@@ -1,6 +1,6 @@
 # French glossary and style sheet
 
-For Perfect 7 Handball, written for France. Checked on French handball sites on 25 December 2026 (list at the end). Where a note says **own choice**, no page settled it and a French fan should confirm it.
+For Handball Perfect 7, written for France. Checked on French handball sites on 25 December 2026 (list at the end). Where a note says **own choice**, no page settled it and a French fan should confirm it.
 
 ## Style
 
@@ -16,7 +16,7 @@ For Perfect 7 Handball, written for France. Checked on French handball sites on 
 - Ordinals: 1er, 2e, 3e, 6e. Never 2ème.
 - 0 and 1 are singular: 0 défaite, 1 nul, 2 nuls.
 - Everybody in the first version is a man, so masculine forms are right. The seven is **le sept** (masculine): ton sept, dans ton sept.
-- The name Perfect 7 Handball is never translated.
+- The name Handball Perfect 7 is never translated.
 
 **Player names in a sentence.** Never put `{1}` after de, que, jusque or parce que. It breaks with a vowel: de Karabatic, but d'Omeyer. Use avec, par, pour, à, sur, chez, or make the name the subject: "{1} verrouille la défense".
 

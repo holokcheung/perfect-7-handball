@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   // Change this to your own reverse-domain id before the first App Store upload. It can't be changed later.
-  appId: 'com.example.perfect7handball',
+  appId: 'com.example.handballperfect7',
   appName: 'Perfect 7',
   webDir: 'dist',
   backgroundColor: '#8FD3C1',

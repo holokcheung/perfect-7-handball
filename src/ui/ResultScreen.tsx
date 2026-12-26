@@ -99,7 +99,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
         <header className="bar">
           <button type="button" className="icon-btn" aria-label={t.back} onClick={() => go('home')}><Back /></button>
           <p className="bar-title">{words.played(draft)}</p>
-          <p className="bar-end" aria-hidden="true">{APP_LINES[0]}</p>
+          <p className="bar-end" aria-hidden="true">{APP_LINES[1]}</p>
         </header>
         <div className="result-top">
           <div>

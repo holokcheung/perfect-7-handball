@@ -59,7 +59,7 @@ export function Home() {
     <main className="home">
       <Court className="court-home"><SpinTape reel={reel} room={10.4} /></Court>
       <header className="home-bar">
-        <p className="brand">{APP_LINES[0]} <span>{APP_LINES[1]}</span></p>
+        <p className="brand"><span>{APP_LINES[0]}</span> {APP_LINES[1]}</p>
         <label className="pick-list">
           <span className="sr">{h.language}</span>
           <select value={lang} onChange={(e) => void speak(e.target.value as Lang)}>

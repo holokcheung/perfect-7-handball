@@ -41,7 +41,7 @@ const base64 = (blob: Blob) => new Promise<string>((done, fail) => {
   r.readAsDataURL(blob)
 })
 
-const FILE = 'perfect-7-handball.png'
+const FILE = 'handball-perfect-7.png'
 /** 'unsupported' means the caller should offer copy and save instead. */
 export type Shared = 'shared' | 'cancelled' | 'unsupported'
 

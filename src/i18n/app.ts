@@ -1,7 +1,7 @@
 /** The name of the game. It is the same in every language. */
-export const APP = 'Perfect 7 Handball'
+export const APP = 'Handball Perfect 7'
 /** The same name on two lines, for the corner of the home screen. */
-export const APP_LINES = ['Perfect 7', 'Handball'] as const
+export const APP_LINES = ['Handball', 'Perfect 7'] as const
 
 export const LANGS = ['en', 'de', 'fr', 'da'] as const
 export type Lang = (typeof LANGS)[number]

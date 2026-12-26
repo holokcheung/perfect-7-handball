@@ -1,6 +1,6 @@
-# Perfect 7 Handball: design
+# Handball Perfect 7: design
 
-The owner chose the name on 25 December 2026. On the home screen the app is called "Perfect 7". A handball draft game for the web and iPhone. Written 25 December 2026.
+The owner chose the name on 26 December 2026. On the home screen the app is called "Perfect 7". A handball draft game for the web and iPhone. Written 25 December 2026.
 
 ## What it is
 
@@ -29,7 +29,7 @@ It takes the loop of the viral basketball game 82-0 and rebuilds it for handball
 1. All-time covers 2000 to today, because few people know older players. The great names from before 2000 stay in as rare legends.
 2. Free, with no ads and nothing to buy.
 3. Four languages in the first version: English, German, French and Danish.
-4. The name is Perfect 7 Handball.
+4. The name is Handball Perfect 7.
 
 ## Choices the player makes
 

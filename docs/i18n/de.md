@@ -1,6 +1,6 @@
 # German glossary and style sheet
 
-For Perfect 7 Handball, written for Germany. Checked on German handball sites on 25 December 2026 (list at the end). Where a note says **own choice**, no page settled it and a German fan should confirm it.
+For Handball Perfect 7, written for Germany. Checked on German handball sites on 25 December 2026 (list at the end). Where a note says **own choice**, no page settled it and a German fan should confirm it.
 
 ## Style
 
@@ -13,7 +13,7 @@ For Perfect 7 Handball, written for Germany. Checked on German handball sites on
 - Quotation marks „so“. Apostrophe ’, not the straight one: So geht’s. Dash with spaces – like this – and rarely.
 - Handball people write short: verb early, one idea per sentence. Say Tor, Kreis, Mitte, hinten, vorne.
 - The seven is **die Sieben** (feminine): deine Sieben, in deiner Sieben.
-- The name Perfect 7 Handball is never translated and never bent.
+- The name Handball Perfect 7 is never translated and never bent.
 
 ## Positions
 

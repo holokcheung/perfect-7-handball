@@ -1,10 +1,10 @@
-# Perfect 7 Handball
+# Handball Perfect 7
 
 A handball draft game you play in the browser. Spin a team, take one of its players, fill all seven positions, then send your seven to the 2027 World Championship or through a club season. **Can you go 9-0?**
 
 **[▶ Play it now: holokcheung.com/perfect-7-handball](https://holokcheung.com/perfect-7-handball/)**. Free, no ads, no account, nothing to install.
 
-![Perfect 7 Handball](public/preview.png)
+![Handball Perfect 7](public/preview.png)
 
 ## How it works
 

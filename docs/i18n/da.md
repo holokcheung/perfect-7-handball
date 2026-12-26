@@ -1,6 +1,6 @@
 # Danish glossary and style sheet
 
-For Perfect 7 Handball, written for Denmark. Checked on Danish handball and sports sites on 25 December 2026 (list at the end). Where a note says **own choice**, no page settled it and a Danish fan should confirm it.
+For Handball Perfect 7, written for Denmark. Checked on Danish handball and sports sites on 25 December 2026 (list at the end). Where a note says **own choice**, no page settled it and a Danish fan should confirm it.
 
 ## Style
 
@@ -14,7 +14,7 @@ For Perfect 7 Handball, written for Denmark. Checked on Danish handball and spor
 - Write compounds as one word: håndboldlegende, straffekastkonkurrence, kvartfinale.
 - Our starting seven is **startsyver** (en startsyver): din startsyver. For variety: holdet, dit hold.
 - **Rating:** en rating, ratingen, ratings, ratingerne. "The ratings" at the start of a sentence is Ratingerne or Vores ratings, not bare Ratings.
-- The game's name stays Perfect 7 Handball, with an a. The sport is håndbold.
+- The game's name stays Handball Perfect 7, with an a. The sport is håndbold.
 
 ## Positions
 
