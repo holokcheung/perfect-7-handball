@@ -5,7 +5,7 @@
 | Path | What it is | Edit by hand? |
 |---|---|---|
 | `data/teams.json` | Teams, colours, name aliases. Written by `scripts/make-teams.mjs`. | No, edit the script |
-| `data/candidates/<teamId>.json` | Everyone Wikipedia or Wikidata says played for the team, with years, positions, caps, goals and medals. Written by `scripts/wiki-candidates.py`. | No |
+| `data/candidates/<teamId>.json` | Everyone Wikipedia or Wikidata says played for the team, with years, positions, caps, goals and medals. Written by `scripts/wiki-candidates.py`. The public copy on GitHub doesn't have these files, so there `npm run data` can't tell whether a player without a `src` played for his team, and says so. | No |
 | `data/candidates/now/<teamId>.txt` | Squad section of the team's Wikipedia page, December 2026. `_wc27`, `_euro26` and `_wc25` are tournament squad pages. | No |
 | `data/rosters/<teamId>.json` | **The rosters we ship.** Written by the scouts. | Yes |
 | `data/wc.json`, `data/league.json` | 2027 World Championship draw and the club league, with opponent strength. | Yes |

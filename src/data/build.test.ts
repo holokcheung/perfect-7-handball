@@ -52,11 +52,11 @@ function build(change: Files = {}, ...flags: string[]) {
   const read = (path: string) => (existsSync(join(root, path)) ? JSON.parse(readFileSync(join(root, path), 'utf8')) : undefined)
   return { ok: status === 0, out: stdout + stderr, read, game: read('src/data/game.json') as GameData }
 }
-/** The real project, built somewhere else. */
-function again() {
+/** The real project, built somewhere else. The public copy has no data/candidates. */
+function again(candidates = true) {
   const root = mkdtempSync(join(tmpdir(), 'perfect7-'))
   made.push(root)
-  cpSync('data', join(root, 'data'), { recursive: true })
+  cpSync('data', join(root, 'data'), { recursive: true, filter: (from) => candidates || from !== join('data', 'candidates') })
   mkdirSync(join(root, 'src/data'), { recursive: true })
   const { stdout, stderr } = spawnSync(process.execPath, [SCRIPT], { env: { ...process.env, DATA_ROOT: root }, encoding: 'utf8' })
   return { root, out: stdout + stderr }
@@ -71,6 +71,14 @@ it('was run after the last change to a squad, an opponent or a translation. If n
   for (const file of [...written, 'data/i18n/facts.en.json']) {
     expect(readFileSync(join(root, file), 'utf8') === readFileSync(file, 'utf8'), `${file} is up to date`).toBe(true)
   }
+})
+
+it('can be run in the public copy, which has no list of who is known to have played', () => {
+  const { root, out } = again(false)
+  expect(existsSync(join(root, 'data/candidates'))).toBe(false)
+  expect(out).toContain(', 0 errors')
+  expect(out).toMatch(/warning .*no data\/candidates here/)
+  expect(readFileSync(join(root, 'src/data/game.json'), 'utf8') === readFileSync('src/data/game.json', 'utf8')).toBe(true)
 })
 
 describe('building the player data', () => {
@@ -90,6 +98,14 @@ describe('building the player data', () => {
     const half = build(nation('AAA', { '1980s': old('AAA', 3).slice(0, 5) }))
     expect(half.ok).toBe(false)
     expect(half.out).toContain('AAA 1980s: 5 players, needs 7 to 16')
+  })
+
+  it('asks for a source for everybody the lists of known players do not have', () => {
+    const now = squad('AAA', 'now').map((p, i) => (i ? p : { ...p, src: undefined }))
+    const file = { 'data/candidates/BBB.json': [] }
+    const { ok, out } = build({ ...nation('AAA', { now }), ...file })
+    expect(ok).toBe(false)
+    expect(out).toContain('AAA now AAA now 0: not a known Land AAA player, needs src')
   })
 
   it('uses a throwing hand known from one roster on all his cards', () => {

@@ -28,6 +28,9 @@ const warnings = []
 const teams = json('data/teams.json')
 const cards = []
 const people = new Map()
+/** The lists of who is known to have played for a team are not in the public copy. */
+const canCheck = existsSync(join(root, 'data/candidates'))
+if (!canCheck) warnings.push('no data/candidates here, so nobody checks whether a player without a src played for his team')
 
 for (const t of teams) {
   if (only.length && !only.includes(t.id)) continue
@@ -81,8 +84,9 @@ for (const t of teams) {
       const c = cand.get(p.qid)
       const [from, to] = ERAS[era]
       if (!p.src) {
-        if (!c) errors.push(`${who}: not a known ${t.name} player, needs src`)
-        else if (era !== 'now' && !c.years.some(([a, b]) => a <= to && b >= from)) errors.push(`${who}: known years ${JSON.stringify(c.years)} miss the ${era}, needs src`)
+        if (!c) {
+          if (canCheck) errors.push(`${who}: not a known ${t.name} player, needs src`)
+        } else if (era !== 'now' && !c.years.some(([a, b]) => a <= to && b >= from)) errors.push(`${who}: known years ${JSON.stringify(c.years)} miss the ${era}, needs src`)
       } else if (!/^https?:\/\//.test(p.src)) errors.push(`${who}: src is not a URL`)
       if (c?.estimated && era !== 'now' && !p.src && c.years.every(([a]) => Math.floor(a / 10) * 10 !== from)) warnings.push(`${who}: end year is an estimate, debut ${c.years[0][0]}`)
       if (c?.pos.length && !p.pos.some((x) => c.pos.includes(x))) warnings.push(`${who}: positions ${p.pos} but Wikipedia says ${c.pos}`)
