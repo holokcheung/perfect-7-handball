@@ -2,7 +2,7 @@
 
 A handball draft game you play in the browser. Spin a team, take one of its players, fill all seven positions, then send your seven to the 2027 World Championship or through a club season. **Can you go 9-0?**
 
-**[▶ Play it now: holokcheung.com/perfect-7-handball](https://holokcheung.com/perfect-7-handball/)**. Free, no ads, no account, nothing to install.
+**[▶ Play it now: handball.win](https://handball.win/)**. Free, no ads, no account, nothing to install.
 
 ![Handball Perfect 7](public/preview.png)
 
@@ -24,11 +24,11 @@ There is also one daily draw a day, with the same spins for everyone. The game s
 
 1,653 real players on 3,577 cards. The ratings were made with the help of AI from titles, awards and goals, and they are opinions, not official numbers. Found a mistake, or miss somebody? [Open an issue](https://github.com/holokcheung/perfect-7-handball/issues) with a link to a source.
 
-If you are a player and don't want to be in the game, write to the address on the [support page](https://holokcheung.com/perfect-7-handball/support.html).
+If you are a player and don't want to be in the game, write to the address on the [support page](https://handball.win/support.html).
 
 ## Your data
 
-The game collects nothing. Drafts and results stay in your browser. See the [privacy page](https://holokcheung.com/perfect-7-handball/privacy.html).
+The game collects nothing. Drafts and results stay in your browser. See the [privacy page](https://handball.win/privacy.html).
 
 ## Run it yourself
 
