@@ -42,7 +42,7 @@ const squad = (team: TeamWord, when: EraWord) => (when === 'legends' ? label(tea
 
 /* Labels that the rules quote, so that both always say the same. */
 const say = {
-  alltime: '歷代球員', now: '現役陣容', open: '輕鬆', memory: '真．高手', budget: '預算', newLegends: '換另一隊名宿', leaveLegends: '同隊，2000年後',
+  alltime: '歷代球員', now: '現役陣容', open: '輕鬆', memory: '真．高手', budget: '預算', newLegends: '換另一隊名宿', leaveLegends: '同隊，2000年起',
 }
 
 const mode = ({ kind, pool, style }: Choices) => [{ nation: '代表隊', club: '球會' }[kind], say[pool], say[style]].join('、')
@@ -241,8 +241,8 @@ const zh: Texts = {
     spin: '這輪抽到的球隊',
     team: label,
     players: (team, when) => `球員名單：${squad(team, when)}`,
-    legends: (team) => `難得一遇：${team.name}名宿，2000年前的球星。他們是誰，黃色那行有答案。`,
-    legendsMemory: (team) => `難得一遇：${team.name}名宿，2000年前的球星。這裏沒有提示，你認得多少個？`,
+    legends: (team) => `難得一遇：${team.name}名宿，2000年以前的球星。名字下面寫着他是誰。`,
+    legendsMemory: (team) => `難得一遇：${team.name}名宿，2000年以前的球星。這裏沒有提示，你認得多少個？`,
 
     newTeam: '換球隊',
     newEra: '換年代',
@@ -268,7 +268,7 @@ const zh: Texts = {
     canMove: '選擇他的新位置',
     cantMove: '沒有其他空缺適合他',
 
-    spun: (round, team, when) => `第${round}輪，共7輪：${squad(team, when)}${when === 'legends' ? '，2000年前的球星' : ''}。`,
+    spun: (round, team, when) => `第${round}輪，共7輪：${squad(team, when)}${when === 'legends' ? '，2000年以前的球星' : ''}。`,
     selected: (name, open) => `${name}${canPlay(open)}。`,
     placed: (name, p) => `${name}出任${posName[p]}。`,
     complete: '你的7人陣容已經齊全。',
@@ -379,8 +379,8 @@ const zh: Texts = {
     rerolls: `不滿意抽到的球隊？「${say.alltime}」每局可換1次球隊、1次年代。「${say.now}」可換2次球隊。`,
 
     legends: '名宿',
-    legends1: `「${say.alltime}」由2000年到今天。不過大約每抽8次，就有1次抽到名宿：一支球隊在2000年前的頂尖球星。不認識他們也不要緊，名字下面的黃色那行會告訴你他是誰，「${say.memory}」除外。`,
-    legends2: `想選其他人？按「${say.newLegends}」，會抽出另一隊的名宿。按「${say.leaveLegends}」，就會放下名宿，換成同一隊2000年後某個年代的陣容，如果這隊有的話。`,
+    legends1: `「${say.alltime}」由2000年到今天。不過大約每抽8次，就有1次抽到名宿：一支球隊在2000年以前的頂尖球星。不認識他們也不要緊，名字下面那行字會告訴你他是誰，「${say.memory}」模式除外。`,
+    legends2: `想選其他人？按「${say.newLegends}」，會抽出另一隊的名宿。按「${say.leaveLegends}」，就會放下名宿，換成同一隊2000年起某個年代的陣容，如果這隊有的話。`,
 
     good: '好陣容的條件',
     good1: '門將最重要，其次是控球後衛。不過，7個只會入球、不懂防守的人，很少能走到最後。守門、防守、進攻、組織和速度各有評分，任何一項偏低，都會拖低整隊。',
@@ -392,7 +392,7 @@ const zh: Texts = {
 
     styles: '3種組隊方式',
     open: '你會看到所有評分。',
-    memory: '你只看到名字和位置，次序隨機：沒有評分，沒有慣用手，也不會說明名宿是誰。最後評分由低至高逐一揭開，再公布你的評級。',
+    memory: '你只看到名字和位置，次序隨機：不顯示評分和慣用手，也不會說明名宿是誰。最後評分由低至高逐一揭開，再公布你的評級。',
     budget: (count) => `你有${coins(count)}，要選7名球員。遊戲會為你預留足夠的金幣，讓你一定能選齊全隊。`,
 
     daily: '每日挑戰',

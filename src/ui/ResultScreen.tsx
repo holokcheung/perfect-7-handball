@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { POSITIONS, type LineKey, type Pos, type Run } from '../engine/types'
 import { APP_LINES } from '../i18n'
 import { canCopyImage, copyImage, copyText, haptic, isNative, saveImage, share } from '../native'
+import { TeamMark } from './Badge'
 import { Court } from './court/Court'
 import { Spots } from './court/Spots'
 import { Fit } from './Fit'
@@ -145,7 +146,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
               return (
                 <li key={p} className="row">
                   <span className="sr">{words.player(c, { numbers: true, ovr: rating.players[p], as: { pos: p, team: from, era: eraOf(c) } })}</span>
-                  <PlayerRow card={c} showNumbers value={rating.players[p]} note={r.as(p, from, c.decade ? undefined : c.era)} />
+                  <PlayerRow card={c} showNumbers value={rating.players[p]} note={<span><TeamMark id={c.teamId} small />{r.as(p, from, c.decade ? undefined : c.era)}</span>} />
                 </li>
               )
             })}
@@ -206,7 +207,7 @@ function Table({ title, named, stage, rows }: { title: string; named: boolean } 
         {rows.map((r, i) => (
           <tr key={r.id} className={r.you ? 'is-you' : ''}>
             <td>{i + 1}</td>
-            <th scope="row">{r.you ? t.result.seven : teamName(r.id, r.name)}</th>
+            <th scope="row">{stage === 'league' && !r.you && <TeamMark id={r.id} small />}{r.you ? t.result.seven : teamName(r.id, r.name)}</th>
             <td>{r.played}</td><td>{r.w}</td><td>{r.d}</td><td>{r.l}</td>
             <td>{r.gf > r.ga ? `+${r.gf - r.ga}` : r.gf - r.ga}</td><td><b>{t.result.points({ ...r, stage })}</b></td>
           </tr>

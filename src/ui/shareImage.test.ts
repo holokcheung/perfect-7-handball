@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { beforeAll, beforeEach, expect, it, vi } from 'vitest'
-import { newDraft, pick, play, pool, rate, type Kind, type Pool } from '../engine'
+import { newDraft, pick, play, pool, POSITIONS, rate, type Kind, type Pool } from '../engine'
 import { APP, capital, current, LANGS } from '../i18n'
 import en from '../i18n/en'
 import { loadNames, loadTexts } from '../i18n/load'
 import { stretch } from '../i18n/stretch'
 import { data } from './data'
 import { isHan } from './han'
+import { kitOf } from './kit'
 import { drawShareImage } from './shareImage'
 import { wordsOf } from './words'
 
@@ -15,12 +16,16 @@ const LETTER: Record<string, number> = {
   'ultra-expanded': 0.89, 'extra-expanded': 0.89, expanded: 0.75, normal: 0.6, 'semi-condensed': 0.53, condensed: 0.46, 'extra-condensed': 0.38, 'ultra-condensed': 0.31,
 }
 
-/** A canvas that only remembers where text went. jsdom has none. */
+/** A canvas that only remembers where text went, and the colours of the discs. jsdom has none. */
 function spy() {
-  const texts: { text: string; from: number; to: number; y: number }[] = []
+  const texts: { text: string; from: number; to: number; y: number; font: string }[] = []
   let at = { x: 0, y: 0, scale: 1 }
+  const discs: { r: number; colour: string }[] = []
+  let r = 0
   const c = {
-    font: '', textAlign: 'left',
+    font: '', textAlign: 'left', fillStyle: '',
+    beginPath: () => { r = 0 }, arc: (_x: number, _y: number, radius: number) => { r = radius },
+    fill: (path?: unknown) => { if (r && !path) discs.push({ r, colour: c.fillStyle }) },
     measureText: (text: string) => {
       const size = Number(/(\d+)px/.exec(c.font)![1])
       const latin = c.font.includes('Anybody') ? LETTER[c.font.split(' ')[0]!]! : 0.47
@@ -32,14 +37,14 @@ function spy() {
     fillText: (text: string, x: number, y: number) => {
       const width = c.measureText(text).width * at.scale
       const from = at.x + x - (c.textAlign === 'right' ? width : c.textAlign === 'center' ? width / 2 : 0)
-      texts.push({ text, from, to: from + width, y: at.y + y })
+      texts.push({ text, from, to: from + width, y: at.y + y, font: c.font })
     },
   }
   const rest = () => {}
-  return { texts, context: new Proxy(c, { get: (t, k) => (k in t ? t[k as keyof typeof t] : rest) }) }
+  return { texts, discs, context: new Proxy(c, { get: (t, k) => (k in t ? t[k as keyof typeof t] : rest) }) }
 }
 
-const { texts, context } = spy()
+const { texts, discs, context } = spy()
 beforeAll(() => {
   vi.stubGlobal('Path2D', class {})
   Object.defineProperty(document, 'fonts', { value: { load: async () => [], ready: Promise.resolve() } })
@@ -78,6 +83,8 @@ for (const [language, words] of [
       // The figures of the record are about 175 high.
       expect(record.y - 175 - mode.y, mode.text).toBeGreaterThanOrEqual(24)
       for (const t of texts) expect(t.from >= 0 && t.to <= 1080, `${t.text} runs from ${t.from} to ${t.to}`).toBe(true)
+      // From about 80% on the letters clot, so a long name gets smaller ones instead. The next cut a canvas knows is 75%.
+      for (const t of texts) expect(t.font, t.text).not.toMatch(/(^|extra-|ultra-)condensed/)
       // The wings' names and the floor around them end before the goal area, 6 m from the post at 54 px a metre.
       for (const t of texts.filter((x) => x.y > 452 && x.y < 760 && (x.from === 24 || Math.abs(x.to - 1056) < 1e-6))) {
         const post = t.from === 24 ? 459 - (t.to + 8) : t.from - 8 - 621
@@ -109,4 +116,19 @@ it.each(LANGS)('has the record and its small word next to the grade, and the pla
     expect(word.to).toBeLessThanOrEqual(810)
   }
   expect(texts.filter((x) => x.text === 'Hans Local').length).toBe(7)
+})
+
+it('has every player in the colours of his own team', async () => {
+  let d = newDraft({ kind: 'club', pool: 'alltime', style: 'open' }, 'colours', data)
+  while (!d.done) {
+    const e = pool(d, data).find((x) => x.open.length)!
+    d = pick(d, e.card.id, e.open[0]!, data)
+  }
+  const kits = POSITIONS.map((p) => kitOf(data.cards.find((c) => c.id === d.picks[p])!.teamId))
+  expect(new Set(kits.map((k) => k.main)).size).toBeGreaterThan(1)
+  discs.length = 0
+  await drawShareImage(d, rate(d.picks, data), play(d, data), english)
+  // The ring around the disc, and the disc.
+  expect(discs.filter((x) => x.r === 52).map((x) => x.colour)).toEqual(kits.map((k) => k.second))
+  expect(discs.filter((x) => x.r === 42).map((x) => x.colour)).toEqual(kits.map((k) => k.main))
 })

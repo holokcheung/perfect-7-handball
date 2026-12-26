@@ -63,7 +63,7 @@ const eraFull: Record<EraWord, string> = {
   '1970s': "1970'erne", '1980s': "1980'erne", '1990s': "1990'erne", '2000s': "2000'erne", '2010s': "2010'erne", '2020s': "2020'erne", now: '2026/27', legends: 'legender',
 }
 
-/** "Landshold, alle tider, åben" */
+/** "Landshold, alle tider, let" */
 const mode = ({ kind, pool, style }: Choices) => [
   { nation: 'Landshold', club: 'Klubber' }[kind],
   { alltime: 'alle tider', now: 'aktuelle trupper' }[pool],
@@ -263,7 +263,7 @@ const da: Texts = {
     spin: 'Holdet, du har trukket',
     team: (team: TeamWord, when: EraWord) => `${team.name} ${era[when]}`,
     players: (team, when) => (when === 'legends' ? `Spillere, legender fra ${team.name}` : `Spillere, ${team.name} ${eraFull[when]}`),
-    legends: (team) => `Sjældent held: legenderne fra ${team.name} før 2000. De gule linjer fortæller, hvem de var.`,
+    legends: (team) => `Sjældent held: legenderne fra ${team.name} før 2000. Se under navnene, hvem de var.`,
     legendsMemory: (team) => `Sjældent held: legenderne fra ${team.name} før 2000. Ingen hjælp her. Kender du dem?`,
 
     newTeam: 'Nyt hold',
@@ -411,7 +411,7 @@ const da: Texts = {
     rerolls: 'Ikke tilfreds med holdet? Med Alle tider kan du få ét nyt hold og ét nyt årti i hvert spil. Med Aktuelle trupper kan du få to nye hold.',
 
     legends: 'Legender',
-    legends1: 'Alle tider går fra 2000 til i dag. Men cirka hver ottende gang trækker du i stedet legender: de største fra ét hold før 2000. Du behøver ikke at kende dem. Den gule linje under hvert navn fortæller, hvem han var, undtagen når du spiller Benhård.',
+    legends1: 'Alle tider går fra 2000 til i dag. Men cirka hver ottende gang trækker du i stedet legender: de største fra ét hold før 2000. Du behøver ikke at kende dem. Linjen under hvert navn fortæller, hvem han var, undtagen når du spiller Benhård.',
     legends2: 'Vil du hellere have nogle andre? Knappen Nyt legendehold giver dig legenderne fra et andet hold. Knappen Holdet efter 2000 dropper legenderne og giver dig samme hold i et nyere årti. Den virker kun, hvis holdet har et.',
 
     good: 'Sådan sætter du et godt hold',
@@ -424,7 +424,7 @@ const da: Texts = {
 
     styles: 'Tre måder at drafte på',
     open: 'Du ser alle ratings.',
-    memory: 'Du ser kun navne og positioner i tilfældig rækkefølge: ingen ratings, ingen skudhånd og intet om, hvem en legende var. Til sidst bliver ratingerne vendt én ad gangen, den dårligste først, og så får du din karakter.',
+    memory: 'Du ser kun navne og positioner i tilfældig rækkefølge: ingen ratings, ingen skudhånd og intet om, hvem en legende var. Til sidst bliver ratingerne vendt én ad gangen, den laveste først, og så får du din karakter.',
     budget: (count) => `Du har ${coins(count)} til syv spillere. Spillet sørger for, at der altid er nok til de sidste pladser.`,
 
     daily: 'Dagens draft',

@@ -5,13 +5,13 @@ import { haptic } from '../native'
 import { Court } from './court/Court'
 import { Spots } from './court/Spots'
 import { hurried } from './doubleTap'
-import { Fit } from './Fit'
 import { Back, Close, Down } from './Icons'
 import { reduced } from './motion'
 import { PlayerRow } from './PlayerRow'
 import { go, swap, type Slot } from './router'
-import { lasts, reelTo, SpinTape, turnsOver, type Reel } from './SpinTape'
+import { lasts, reelTo, SpinTape, surprises, type Reel } from './SpinTape'
 import { finish, setDraft } from './store'
+import { TeamStrip } from './TeamStrip'
 import { SPARE } from './tempo'
 import { whole } from './whole'
 import { useWords } from './words'
@@ -25,7 +25,7 @@ const spinKey = (d: Draft) => `${d.history.length}:${d.spin.teamId}:${d.spin.era
 
 export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   const words = useWords()
-  const { t, data, card, teamWord, teamName, fact, player } = words
+  const { t, data, card, teamWord, fact, player } = words
   const w = t.draft
   const [selected, setSelected] = useState<Selected>(null)
   const [filter, setFilter] = useState<Pos | 'all'>('all')
@@ -93,7 +93,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   const feel = useCallback((last: boolean) => {
     if (!spin || felt.current === spin.reel) return
     if (last) felt.current = spin.reel
-    haptic(last && turnsOver(spin.reel) ? 'medium' : 'light')
+    haptic(last && surprises(spin.reel) ? 'medium' : 'light')
   }, [spin])
   const land = useCallback(() => {
     feel(true)
@@ -255,9 +255,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
 
       <div className="panel">
         <section className="spin" aria-label={w.spin}>
-          <h2 ref={stripRef} tabIndex={-1} className={`spin-tape-strip ${!spinning && legends ? 'is-legends' : ''}`}>
-            {!spinning && <span className="spin-in"><span className="spin-team"><Fit max={125} wrap={false}>{teamName(draft.spin.teamId)}</Fit></span><span className="spin-era">{t.era[draft.spin.era]}</span></span>}
-          </h2>
+          <TeamStrip ref={stripRef} spin={draft.spin} spinning={spinning} />
           {/* What these say would give the first spin away. */}
           <div className={`rerolls ${listed ? '' : 'is-waiting'}`}>
             <Reroll wheel="team" draft={listed ?? draft} onClick={() => spinAgain('team')} />

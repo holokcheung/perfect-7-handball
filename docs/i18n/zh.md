@@ -168,7 +168,7 @@ These are this game's own words, so no page can confirm them all. Let a Hong Kon
 |---|---|---|
 | decade, 2010s | 2010年代 | On labels and in sentences. It fits the 8 letters of a label |
 | decade, short | 10年代, 90年代 | Only where 2010年代 doesn't fit. 80年代 and 90年代 are everyday words, 00年代 and 10年代 are not |
-| legend, legends | 名宿 | S uses it for retired stars of a football club: 曼城名宿. Explain it once: 2000年前的球星 |
+| legend, legends | 名宿 | S uses it for retired stars of a football club: 曼城名宿. Explain it once: 2000年以前的球星 |
 | a player's legends squad | 名宿 | 瑞典名宿 |
 | today's squads | 現役陣容 | |
 | all time | 歷代球員 | |
@@ -184,7 +184,7 @@ These are this game's own words, so no page can confirm them all. Let a Hong Kon
 | new team (reroll) | 換球隊 | |
 | new decade (reroll) | 換年代 | |
 | new team's legends (reroll) | 換另一隊名宿 | |
-| same team since 2000 (reroll) | 同隊，2000年後 | |
+| same team since 2000 (reroll) | 同隊，2000年起 | |
 | a rare spin | 難得一遇 | |
 | 1 left | 剩1次 | |
 | round 3 of 7 | 第3輪，共7輪 | |

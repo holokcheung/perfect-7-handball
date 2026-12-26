@@ -14,19 +14,32 @@ const twoLines = (text: string): [string, string] | null => {
   return best
 }
 
-/** The narrowest cut of the font. Fine for a big team name, hard to read in small print. */
-const NARROWEST = 50
+/** One long word on two lines, in front of the last consonant before a vowel: Karscha-kewitsch, Cauwen-berghs. */
+const syllables = (word: string): [string, string] | null => {
+  const longer = (at: number) => Math.max(at + 1, word.length - at)
+  const cuts = [...word.matchAll(/(?:t?sch|[scpt]h|[^\Waeiouy_\d])(?=[aeiouyäöüåæøáéíóú])/gi)].map((m) => m.index).filter((at) => at > 2 && word.length - at > 2)
+  if (!cuts.length) return null
+  const at = cuts.reduce((a, b) => (longer(b) < longer(a) ? b : a))
+  return [`${word.slice(0, at)}-`, word.slice(at)]
+}
+
+/** The narrowest cut in use. The font goes down to 50, but from about here on the letters clot. */
+export const NARROWEST = 80
+/** One word on one line goes down to this share of its size. A name on the court is 16 px, so to 12. */
+const LEAST = 0.75
 
 /**
  * Text that keeps its size and gives up width instead: it sets the font's width axis so the text fills
- * at most the space it has. When one line would have to go narrower than `min`, it breaks onto a second line.
+ * at most the space it has. When one line would have to go narrower than `min`, it breaks onto a second line, and what
+ * is still too long after that gets smaller, never narrower. A single word gets a little smaller first, and only breaks,
+ * with a hyphen, when it would be hard to read otherwise.
  * `after` is a small word behind it that keeps its width, so the text gets what is left. When it hangs, it stands outside
  * the text, which is then centred without it.
  *
  * Chinese has no width axis. A `max` above 100 opens it up with space between the letters. When that is used up, only the
  * figures in it get narrower, and then it gets smaller, on two lines before it gets much smaller.
  */
-export function Fit({ children: text, after, hang = false, max = 100, min = 66, wrap = true }: {
+export function Fit({ children: text, after, hang = false, max = 100, min = NARROWEST, wrap = true }: {
   children: string
   after?: string
   hang?: boolean
@@ -80,21 +93,17 @@ export function Fit({ children: text, after, hang = false, max = 100, min = 66, 
       if (room <= 0 || (!force && room === last)) return
       last = room
       el.textContent = text
-      Object.assign(el.style, { transform: '', marginRight: '', letterSpacing: '', fontSize: '' })
+      Object.assign(el.style, { marginRight: '', letterSpacing: '', fontSize: '' })
       if (isHan(text)) return space(room)
-      const lines = wrap ? twoLines(text) : null
+      let lines = wrap ? twoLines(text) : null
       if (squeeze(room, lines ? min : NARROWEST)) return
+      if (!lines && wrap && room < at(NARROWEST) * LEAST) lines = syllables(text)
       if (lines) {
         el.replaceChildren(lines[0], document.createElement('br'), lines[1])
         if (squeeze(room, NARROWEST)) return
       }
-      // Last resort for one very long word in a very small space.
       const w = at(NARROWEST)
-      if (w > room) {
-        el.style.transform = `scaleX(${room / w})`
-        // Squeezing doesn't move what stands behind it.
-        el.style.marginRight = `${room - w}px`
-      }
+      if (w > room) el.style.fontSize = `${Math.floor((100 * room) / w) / 100}em`
     }
     fit(true)
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => fit())

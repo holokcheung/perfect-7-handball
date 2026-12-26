@@ -1,9 +1,8 @@
 import { POSITIONS, type Draft, type Run, type TeamRating } from '../engine/types'
 import { APP, capital } from '../i18n'
 import * as g from './court/geometry'
-import { inkOn } from './court/ink'
-import { team } from './data'
 import { HAN_FACE, HAN_FACES, isHan } from './han'
+import { kitOf } from './kit'
 import { mood, type Mood } from './mood'
 import type { Words } from './words'
 
@@ -17,30 +16,20 @@ const EDGE = 24
 const TAPE = { side: 8, top: 28, height: 36 }
 const COLOR = { floor: '#8FD3C1', goal: '#F2643D', line: '#FFFFFF', tape: '#FFD447' }
 
-/** Canvas only knows the width axis by these names. Widest first. */
-const WIDTHS = ['ultra-expanded', 'extra-expanded', 'expanded', 'normal', 'semi-condensed', 'condensed', 'extra-condensed', 'ultra-condensed']
+/** Canvas only knows the width axis by these names. Widest first. The next one, 75%, is where the letters start to clot. */
+const WIDTHS = ['ultra-expanded', 'extra-expanded', 'expanded', 'normal', 'semi-condensed']
 const face = (width: string, weight: number, size: number) => `${width} ${weight} ${size}px Anybody, ${HAN_FACES}, sans-serif`
-const SMALL = `600 30px "Familjen Grotesk", ${HAN_FACES}, sans-serif`
+const small = (size: number) => `600 ${size}px "Familjen Grotesk", ${HAN_FACES}, sans-serif`
 
 type Ctx = CanvasRenderingContext2D
 
-/** Picks the widest cut that fits. Returns the width that is still missing as a scale below 1. */
-function fit(c: Ctx, text: string, weight: number, size: number, room: number, from = 'normal'): number {
-  // In a Chinese text only the figures have cuts. Before they get very narrow, all of it gets smaller.
-  for (const w of WIDTHS.slice(WIDTHS.indexOf(from), isHan(text) ? WIDTHS.indexOf('condensed') : undefined)) {
+/** Sets the widest cut that fits. When even the narrowest is too wide, the letters get smaller. In a Chinese text only the figures have cuts. */
+function fit(c: Ctx, text: string, weight: number, size: number, room: number, from = 'normal') {
+  for (const w of WIDTHS.slice(WIDTHS.indexOf(from))) {
     c.font = face(w, weight, size)
-    if (c.measureText(text).width <= room) return 1
+    if (c.measureText(text).width <= room) return
   }
-  return room / c.measureText(text).width
-}
-
-/** Latin letters may be squeezed a little when no cut is narrow enough. Chinese ones keep their shape and get smaller. */
-function print(c: Ctx, text: string, x: number, y: number, scale = 1) {
-  c.save()
-  c.translate(x, y)
-  c.scale(scale, isHan(text) ? scale : 1)
-  c.fillText(text, 0, 0)
-  c.restore()
+  c.font = face(WIDTHS.at(-1)!, weight, Math.floor((size * room) / c.measureText(text).width))
 }
 
 function splitName(name: string): string[] {
@@ -118,24 +107,28 @@ export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run,
   c.textBaseline = 'alphabetic'
   c.textAlign = 'left'
   // What was played, along the top.
-  c.font = SMALL
-  print(c, played, 54, 62, Math.min(1, (W - 2 * 54) / c.measureText(played).width))
+  c.font = small(30)
+  c.font = small(Math.min(30, Math.floor((30 * (W - 2 * 54)) / c.measureText(played).width)))
+  c.fillText(played, 54, 62)
 
   // The small word stands right behind the record, and the record gets the room that is left.
   c.font = face('normal', 800, 46)
   const word = t.recordWord ? 18 + c.measureText(t.recordWord).width : 0
-  const narrow = fit(c, score, 900, 250, 750 - word, 'ultra-expanded')
-  print(c, score, 50, 276, narrow)
-  const end = 50 + c.measureText(score).width * narrow
+  fit(c, score, 900, 250, 750 - word, 'ultra-expanded')
+  c.fillText(score, 50, 276)
+  const end = 50 + c.measureText(score).width
   c.font = face('normal', 800, 46)
   c.fillText(t.recordWord, end + 18, 276)
 
-  c.font = face('normal', 800, 46)
   const finish = t.result.headline(run)
   const headline = run.perfect ? t.result.perfect : finish
-  print(c, headline, 54, 346, fit(c, headline, 800, 46, 940))
+  fit(c, headline, 800, 46, 940)
+  c.fillText(headline, 54, 346)
   // Next to the goal there is room for how it ended, too.
-  if (run.perfect) print(c, finish, 54, 392, fit(c, finish, 700, 32, 380))
+  if (run.perfect) {
+    fit(c, finish, 700, 32, 380)
+    c.fillText(finish, 54, 392)
+  }
 
   // Grade, on a disc of floor tape.
   c.beginPath()
@@ -154,7 +147,7 @@ export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run,
     const { x, y } = g.SPOT[pos]
     const cx = x * M
     const cy = GOAL_Y + y * M
-    const [main, second] = team(who.teamId)?.colors ?? [INK, COLOR.line]
+    const { main, second, on, seam, rim } = kitOf(who.teamId)
     c.beginPath()
     c.arc(cx, cy, 52, 0, Math.PI * 2)
     c.fillStyle = second
@@ -163,7 +156,10 @@ export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run,
     c.arc(cx, cy, 42, 0, Math.PI * 2)
     c.fillStyle = main
     c.fill()
-    c.fillStyle = inkOn(main)
+    c.strokeStyle = seam
+    c.lineWidth = 3
+    c.stroke()
+    c.fillStyle = on
     c.textAlign = 'center'
     c.textBaseline = 'middle'
     c.font = face('normal', 800, 42)
@@ -174,19 +170,20 @@ export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run,
     const right = pos === 'RW'
     c.textAlign = left ? 'left' : right ? 'right' : 'center'
     const tx = left ? EDGE : right ? W - EDGE : cx
-    splitName(who.name).forEach((line, i) => {
+    // On the yellow floor a yellow shirt needs an edge. It is painted first, so that it runs around both lines of a name.
+    for (const edge of who.decade && how === 'perfect' ? [3, 0] : [0]) splitName(who.name).forEach((line, i) => {
       const y = cy + 88 + i * 36
-      const scale = fit(c, line, 700, 33, left || right ? wingRoom(y) : 310)
+      fit(c, line, 700, 33, left || right ? wingRoom(y) : 310)
       if (who.decade || left || right) {
-        // Floor tape under the name of a legend, white on the yellow floor. Under any other wing's name bare floor, so that
-        // the dashed line doesn't run through the letters.
-        const wide = c.measureText(line).width * scale + 2 * TAPE.side
-        const [bare, tape] = how === 'perfect' ? [COLOR.tape, COLOR.line] : [COLOR.floor, COLOR.tape]
-        c.fillStyle = who.decade ? tape : bare
-        c.fillRect(left ? tx - TAPE.side : right ? tx - wide + TAPE.side : tx - wide / 2, y - TAPE.top, wide, TAPE.height)
+        // Floor tape in his team's colours under the name of a legend. Under any other wing's name bare floor, so that the
+        // dashed line doesn't run through the letters.
+        const wide = c.measureText(line).width + 2 * (TAPE.side + edge)
+        c.fillStyle = edge ? rim : who.decade ? main : how === 'perfect' ? COLOR.tape : COLOR.floor
+        c.fillRect(left ? tx - TAPE.side - edge : right ? tx - wide + TAPE.side + edge : tx - wide / 2, y - TAPE.top - edge, wide, TAPE.height + 2 * edge)
       }
-      c.fillStyle = INK
-      print(c, line, tx, y, scale)
+      if (edge) return
+      c.fillStyle = who.decade ? on : INK
+      c.fillText(line, tx, y)
     })
   }
 
@@ -197,13 +194,14 @@ export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run,
   c.font = face('normal', 800, 36)
   const wide = c.measureText(dare).width
   const beside = W - 2 * 54 - 30 - wide
-  c.font = face('condensed', 900, 46)
+  c.font = face('semi-condensed', 900, 46)
   const oneLine = c.measureText(APP).width <= beside
-  c.font = face('normal', 800, 36)
   c.textAlign = oneLine ? 'right' : 'left'
-  print(c, dare, oneLine ? W - 54 : 54, oneLine ? H - 54 : H - 104, Math.min(1, (W - 2 * 54) / wide))
+  fit(c, dare, 800, 36, W - 2 * 54)
+  c.fillText(dare, oneLine ? W - 54 : 54, oneLine ? H - 54 : H - 104)
   c.textAlign = 'left'
-  print(c, APP, 54, H - 52, fit(c, APP, 900, 46, oneLine ? beside : W - 2 * 54, 'expanded'))
+  fit(c, APP, 900, 46, oneLine ? beside : W - 2 * 54, 'expanded')
+  c.fillText(APP, 54, H - 52)
 
   return new Promise((done) => canvas.toBlob(done, 'image/png'))
 }

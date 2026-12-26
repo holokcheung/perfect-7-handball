@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react'
 import type { Card, Pos } from '../engine/types'
 import { Fit } from './Fit'
+import { kitStyle } from './kit'
 import { whole } from './whole'
 import { statsOf, useWords } from './words'
 
@@ -14,7 +16,7 @@ export function PlayerRow({ card, open, showNumbers, price, why, note, value }: 
   /** After the positions: why he can't be picked. */
   why?: string
   /** Instead of the positions: where he played. */
-  note?: string
+  note?: ReactNode
   /** Overall to print when it isn't the card's own, for example after playing out of position. */
   value?: number
 }) {
@@ -41,8 +43,8 @@ export function PlayerRow({ card, open, showNumbers, price, why, note, value }: 
           {price && <span className="coin">{card.price}</span>}
         </span>
       )}
-      {/* Nobody has to know a legend's name: a strip of tape under it says when he played and why he matters. */}
-      {showNumbers && card.decade && <span className="row-legend"><span><b>{t.era[card.decade]}</b> {whole(fact(card) ?? '')}</span></span>}
+      {/* Nobody has to know a legend's name: a strip of tape in his team's colours says when he played and why he matters. Not in Real Baller. */}
+      {showNumbers && card.decade && <span className="row-legend" style={kitStyle(card.teamId)}><span><b>{t.era[card.decade]}</b> {whole(fact(card) ?? '')}</span></span>}
     </>
   )
 }

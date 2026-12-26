@@ -56,4 +56,4 @@ Built with React, TypeScript, Vite and Capacitor. Fonts: Anybody, Familjen Grote
 
 ## Not official
 
-This is a fan game. It isn't connected to any federation, league, club or player. Names are used as facts about the sport. The idea of drafting an all-time team comes from the 82-0 basketball games.
+This is a fan game. It isn't connected to any federation, league, club or player. Names are used as facts about the sport. The badges were drawn for this game and are not the clubs' real logos. The idea of drafting an all-time team comes from the 82-0 basketball games.

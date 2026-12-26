@@ -323,10 +323,10 @@ const en = {
     players: (team: TeamWord, when: EraWord) => (when === 'legends' ? `Players, legends of ${the(team)}` : `Players, ${team.name} ${era[when]}`),
     /**
      * Above the list when the wheel stops on legends, which happens about once in eight spins. Most people don't know these players.
-     * It says what happened, and that the yellow line under each name tells them who he was. Room: two lines, 95 letters.
-     * Not in Real Baller, which has no yellow lines.
+     * It says what happened, and that the line under each name tells them who he was. Room: two lines, 95 letters.
+     * Not in Real Baller, which has no such lines.
      */
-    legends: (team: TeamWord) => `A rare one: the greats of ${the(team)}, from before 2000. The yellow lines say who they were.`,
+    legends: (team: TeamWord) => `A rare one: the greats of ${the(team)}, from before 2000. Under each name it says who he was.`,
     /** The same in Real Baller, where nothing says who they were. Room: 95 letters. */
     legendsMemory: (team: TeamWord) => `A rare one: the greats of ${the(team)}, from before 2000. No hints. Do you know them?`,
 
@@ -464,7 +464,7 @@ const en = {
     picky: 'If we have to be picky',
     /** Also your own row in the tables, where the room is 16 letters. */
     seven: 'Your seven',
-    /** Small print under a player: "LB, Denmark 2010s". Legends come without a decade, it stands on the yellow line below. */
+    /** Small print under a player: "LB, Denmark 2010s". Legends come without a decade, it stands on the line below. */
     as: (p: Pos, team: TeamWord, when?: EraWord) => `${posShort[p]}, ${team.name}${when ? ` ${era[when]}` : ''}`,
     matches: 'Matches',
     /** Home and away in a season. `short` is one letter next to the opponent, `long` explains it below. */
@@ -537,7 +537,7 @@ const en = {
     rerolls: "Not happy with the team? All-time drafts give you one new team and one new decade per game. With today's squads you get two new teams.",
 
     legends: 'Legends',
-    legends1: "All-time drafts run from 2000 to today. About once in eight spins the wheel stops on Legends instead: the greats of one team from before 2000. You don't have to know them. The yellow line under each name says who he was, except in Real Baller.",
+    legends1: "All-time drafts run from 2000 to today. About once in eight spins the wheel stops on Legends instead: the greats of one team from before 2000. You don't have to know them. The line under each name says who he was, except in Real Baller.",
     legends2: "Want someone else? A new team brings you another team's legends. The other button leaves the legends and gives you the same team in a decade since 2000, if it has one.",
 
     good: 'What makes a good seven',

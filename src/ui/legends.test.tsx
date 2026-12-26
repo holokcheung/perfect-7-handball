@@ -42,10 +42,10 @@ describe.each(['open', 'memory', 'budget'] as const)('a legend spin in %s', (sty
     const { name } = team(draft.spin.teamId)
     expect(document.querySelector('.spin-era')!.textContent).toBe('Legends')
     expect(document.querySelector('.legends-say')!.textContent).toContain(name)
+    expect(document.querySelector('.legends-say')!.textContent).toMatch(style === 'memory' ? /No hints/ : /who he was/)
+    if (style === 'memory') expect(document.querySelector('.panel')!.innerHTML).not.toMatch(/19[789]0s|Made-up/)
     const entries = pool(draft, data)
     expect(rows().length).toBe(entries.length)
-    expect(document.querySelector('.legends-say')!.textContent).toMatch(style === 'memory' ? /No hints/ : /yellow lines/)
-    if (style === 'memory') expect(document.querySelector('.panel')!.innerHTML).not.toMatch(/19[789]0s|Made-up/)
     for (const { card } of entries) {
       const row = rows().find((r) => r.getAttribute('aria-label')!.startsWith(`${card.name}, `))!
       const told = style !== 'memory'
@@ -68,7 +68,7 @@ describe.each(['open', 'memory', 'budget'] as const)('a legend spin in %s', (sty
     expect(other.teamId).not.toBe(draft.spin.teamId)
   })
 
-  it('goes back to a decade since 2000, where nothing is yellow and the usual buttons return', () => {
+  it('goes back to a decade since 2000, where no line says who they were and the usual buttons return', () => {
     const draft = onLegends(style)
     open({ drafts: { free: draft } }, '#/draft')
     const leave = screen.getByRole('button', { name: /^Same team since 2000/ }) as HTMLButtonElement

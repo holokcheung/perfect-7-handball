@@ -1,10 +1,9 @@
 import type { CSSProperties } from 'react'
 import { POSITIONS, type Draft, type Pos } from '../../engine/types'
-import { team } from '../data'
 import { Fit } from '../Fit'
+import { kitStyle } from '../kit'
 import { useWords } from '../words'
 import { SPOT } from './geometry'
-import { inkOn } from './ink'
 
 interface Props {
   picks: Draft['picks']
@@ -31,7 +30,6 @@ export function Spots({ picks, number, lit = [], offer, selected, marked, fresh,
       {/* Goal first, then left to right through the attack: the order of the tab key and screen readers. */}
       {POSITIONS.map((pos, i) => {
         const who = card(picks[pos])
-        const colors = who ? team(who.teamId)?.colors : undefined
         const value = lit.includes(pos) ? offer?.(pos) : who ? number?.(pos) : undefined
         const state = [
           who ? 'is-filled' : 'is-open',
@@ -45,7 +43,7 @@ export function Spots({ picks, number, lit = [], offer, selected, marked, fresh,
           '--x': SPOT[pos].x,
           '--y': SPOT[pos].y,
           '--i': i,
-          ...(colors && { '--main': colors[0], '--second': colors[1], '--on-main': inkOn(colors[0]) }),
+          ...(who && kitStyle(who.teamId)),
         } as CSSProperties
         // In Chinese the short word is mostly the whole word. Then it stands on the disc or under it, not twice.
         const twice = !who && value === undefined && t.posShort[pos] === t.posName[pos]
@@ -56,7 +54,7 @@ export function Spots({ picks, number, lit = [], offer, selected, marked, fresh,
             </span>
             {/* Surnames, the way it says on a shirt. The list and a screen reader have the whole name. */}
             <span className="spot-name">
-              {who ? <Fit min={62}>{names[pos] ?? who.name}</Fit> : !twice && <span className="spot-empty"><Fit min={62}>{t.posName[pos]}</Fit></span>}
+              {who ? <Fit>{names[pos] ?? who.name}</Fit> : !twice && <span className="spot-empty"><Fit>{t.posName[pos]}</Fit></span>}
             </span>
           </>
         )

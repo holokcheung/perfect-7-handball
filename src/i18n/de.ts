@@ -257,8 +257,8 @@ const de: Texts = {
     spin: 'Diese Runde',
     team: squad,
     players: (team, when) => `Spieler: ${squad(team, when)}`,
-    // The team stands right above on the tape. Without it the sentence fits and needs no article.
-    legends: () => 'Glücksfall: Legenden aus der Zeit vor 2000. Die gelben Streifen verraten, wer sie waren.',
+    // The team stands right above on the strip. Without it the sentence fits and needs no article.
+    legends: () => 'Glücksfall: Legenden aus der Zeit vor 2000. Unter jedem Namen steht, wer das war.',
     legendsMemory: () => 'Glücksfall: Legenden aus der Zeit vor 2000. Tipps gibt’s hier keine. Kennst du sie?',
 
     newTeam: label.newTeam,
@@ -397,7 +397,7 @@ const de: Texts = {
     rerolls: `Das Team gefällt dir nicht? Bei „${label.alltime}“ bekommst du pro Draft einmal ein neues Team und einmal ein neues Jahrzehnt. Bei „${label.now}“ gibt es zweimal ein neues Team.`,
 
     legends: 'Legenden',
-    legends1: `„${label.alltime}“ geht von 2000 bis heute. Aber ungefähr jede achte Runde bringt dir stattdessen Legenden: die ganz Großen eines Teams aus der Zeit vor 2000. Du musst sie nicht kennen. Unter jedem Namen steht auf einem gelben Streifen, wer das war. Nur als „${label.memory}“ musst du das selbst wissen.`,
+    legends1: `„${label.alltime}“ geht von 2000 bis heute. Aber ungefähr jede achte Runde bringt dir stattdessen Legenden: die ganz Großen eines Teams aus der Zeit vor 2000. Du musst sie nicht kennen. Unter jedem Namen steht, wer das war. Nur als „${label.memory}“ musst du das selbst wissen.`,
     legends2: `Keiner für dich dabei? „${label.newLegends}“ bringt dir die eines anderen Teams. Mit „${label.leaveLegends}“ bleibst du beim Team und bekommst stattdessen eins seiner Jahrzehnte ab 2000, falls es eins gibt.`,
 
     good: 'Was eine gute Sieben ausmacht',

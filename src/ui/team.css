@@ -1,0 +1,93 @@
+/*
+ * Whatever wears a team's own colours: the badge, the strip above the list, the tape and the lines of the legends.
+ * The colours come from kit.ts as --main, --second, --on-main, --rim, --seam and --post.
+ */
+
+/* A badge or a flag. Both have the same room. */
+.mark { --mark: 36px; flex: none; display: grid; place-items: center; width: var(--mark); height: calc(var(--mark) * 1.1); }
+.mark.is-small { --mark: 18px; }
+.badge { display: block; width: 100%; height: 100%; }
+.badge-main { fill: var(--main); }
+.badge-second { fill: var(--second); stroke: var(--seam); stroke-width: 3; }
+.badge-rim { fill: none; stroke: var(--mark-rim, var(--rim)); stroke-width: 5; }
+.is-small .badge-rim { stroke-width: 7; }
+.badge text { font: 900 14.5px var(--display); font-stretch: 85%; fill: var(--on-main); }
+/* A country without a flag: its letters, or in lines of text a small disc. */
+.mark-flag { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; background: var(--main); box-shadow: inset 0 0 0 2px var(--mark-rim, var(--rim)); color: var(--on-main); font: 900 calc(var(--mark) * .38)/1 var(--display); font-stretch: 85%; }
+.mark-flag.is-long { font-size: calc(var(--mark) * .3); }
+.mark-disc { width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--main); box-shadow: inset 0 0 0 1.5px var(--rim), inset 0 0 0 4.5px var(--second), inset 0 0 0 5.5px var(--seam); }
+
+/*
+ * The strip. On a legend spin it is two posts higher, and there are no menus below it. Between the posts it needs a little
+ * more height as well, or the hook of a Š and the tail of a g would run into them. layout.test.ts does the sum.
+ */
+.panel { --strip: 48px; --post-high: 10px; --post-long: 14px; }
+.panel:has(.team-strip.is-legends) { --strip: 54px; }
+.team-strip { height: var(--strip); overflow: hidden; font-family: var(--display); }
+.team-strip.is-legends { height: calc(var(--strip) + 2 * var(--post-high)); }
+.strip-floor { position: relative; display: flex; align-items: center; height: var(--strip); overflow: hidden; background: var(--main); color: var(--on-main); animation: lay .16s ease-out; }
+/* The badge stands on the second colour, so its edge is whatever is seen on that: the shirt, or white where the two are close. */
+.strip-area { --mark-rim: var(--post); position: relative; flex: none; margin-right: 12px; padding: 0 13px 0 calc(var(--pad) + var(--left)); }
+/* Part of a circle that is larger than the strip, so the line curves like the one on the court and stays as thick all the way. */
+.strip-area::before { content: ''; position: absolute; inset: calc(var(--strip) * -.12) 0 calc(var(--strip) * -.12) -60px; border: var(--w) solid var(--line); border-radius: 0 999px 999px 0; background: var(--second); }
+.strip-area > .mark { position: relative; }
+.strip-words { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 2px calc(var(--pad) + var(--right)) 0 0; line-height: 1; }
+.strip-words .spin-team { font-size: 26px; font-weight: 900; }
+.strip-words .spin-era { font-size: clamp(16px, .94rem, 20px); font-weight: 700; }
+.strip-words .spin-legends { font-size: 19px; font-weight: 900; }
+.is-legends .strip-words { gap: 2px; }
+/* Legends stand between two goal posts, painted in blocks like the real ones. The thin line keeps white blocks in shape on white. */
+.team-strip.is-legends .strip-floor { height: 100%; padding-block: var(--post-high); }
+.is-legends .strip-floor::before, .is-legends .strip-floor::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; height: var(--post-high); border: solid var(--rim); border-width: 1.5px 0; background: repeating-linear-gradient(90deg, var(--second) 0 var(--post-long), var(--post) 0 calc(2 * var(--post-long))); }
+.is-legends .strip-floor::before { top: 0; }
+.is-legends .strip-floor::after { bottom: 0; }
+
+/* A legend's line and his name on the court lie on tape in his team's colours. The line starts with a piece of the post. */
+.row-legend > span { padding-left: 15px; background: repeating-linear-gradient(var(--second) 0 8px, var(--post) 0 16px) 0 0 / 7px 100% no-repeat, var(--main); color: var(--on-main); }
+.is-legend .fit-in, .spot-LW.is-legend .fit-in, .spot-RW.is-legend .fit-in { background: var(--main); color: var(--on-main); }
+/* On the yellow floor a yellow shirt needs an edge. */
+[data-mood='perfect'] .is-legend .fit-in { box-shadow: 0 0 0 1.5px var(--rim); }
+
+/*
+ * The tape on the 9 m line is yellow while the names pass, and puts on the colours of the team that lands. The letters stand
+ * inside the shirt colour, with their tails and with the hook of a Š: it is 1.42 m high at least, and they need 1.36 m.
+ */
+.tape-edge, .tape-in { visibility: hidden; }
+.spin-tape.is-landed path { stroke: var(--second); visibility: visible; }
+.spin-tape.is-landed .tape-edge { stroke: var(--seam); stroke-width: 1.6; }
+.spin-tape.is-landed .tape-in { stroke: var(--main); stroke-width: 1.48; }
+.spin-tape.is-landed text { fill: var(--on-main); }
+.spin-tape.is-legends path { stroke: var(--post); }
+.spin-tape.is-legends .tape-edge { stroke: var(--second); stroke-width: 1.85; stroke-dasharray: .45; }
+.spin-tape.is-legends .tape-in { stroke-width: 1.42; }
+
+/* Small badges in front of a team's name, in lines of text and in tables. A second line starts below the first letter, not below the badge. */
+.row-pos .mark, tbody .mark { display: inline-grid; vertical-align: middle; margin: -3px 6px 0 0; text-indent: 0; }
+.row-pos > span:has(> .mark) { padding-left: 24px; text-indent: -24px; }
+tbody th:has(.mark) { padding-left: 30px; text-indent: -24px; }
+
+@media (max-height: 700px) and (max-width: 599px) {
+  .panel { --strip: 42px; --post-high: 8px; }
+  .panel:has(.team-strip.is-legends) { --strip: 48px; }
+  .strip-area .mark { --mark: 32px; }
+  .strip-words .spin-team { font-size: 23px; }
+  .strip-words .spin-era { font-size: clamp(15px, .88rem, 17px); }
+  .strip-words .spin-legends { font-size: 17px; }
+  .panel:has(.team-strip.is-legends) .confirm { top: calc(var(--strip) + 2 * var(--post-high)); }
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  .panel { --strip: 68px; --post-high: 12px; --post-long: 18px; }
+  .panel:has(.team-strip.is-legends) { --strip: 74px; }
+  .strip-area { margin-right: 16px; padding-right: 18px; }
+  .strip-area .mark { --mark: 50px; }
+  .strip-words .spin-team { font-size: 36px; }
+  .strip-words .spin-era { font-size: clamp(22px, 1.3rem, 28px); }
+  .strip-words .spin-legends { font-size: 27px; }
+}
+
+/* Chinese letters fill their line and stand higher in it than Latin ones. The two lines need a little air, and to come down. */
+:root:lang(zh) .strip-words { gap: 2px; padding-top: calc(var(--strip) * .1); }
+:root:lang(zh) .strip-words .spin-team { font-size: calc(var(--strip) / 2); }
+:root:lang(zh) .is-legends .strip-words { gap: 3px; }
+:root:lang(zh) .is-legends .strip-words .spin-team { font-size: calc(var(--strip) * .47); }
+:root:lang(zh) .is-legends .strip-words .spin-legends { font-size: calc(var(--strip) * .35); }

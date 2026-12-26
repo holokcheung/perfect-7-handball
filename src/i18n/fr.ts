@@ -284,7 +284,7 @@ const fr: Texts = {
     spin: 'Ce tirage',
     team: (team: TeamWord, when: EraWord) => `${team.name}, ${when === 'now' ? era.now : eraLong[when]}`,
     players: (team: TeamWord, when: EraWord) => (when === 'legends' ? `Joueurs de légende, ${team.name}` : `Joueurs, ${team.name}, ${eraLong[when]}`),
-    legends: (team: TeamWord) => `Tirage rare\u00a0: ${team.name}, les légendes d'avant 2000. La ligne jaune te dit qui c'était.`,
+    legends: (team: TeamWord) => `Tirage rare\u00a0: ${team.name}, les légendes d'avant 2000. Sous chaque nom, tu lis qui c'était.`,
     legendsMemory: (team: TeamWord) => `Tirage rare\u00a0: ${team.name}, les légendes d'avant 2000. Aucun indice. Tu les connais\u202f?`,
 
     newTeam: 'Autre équipe',
@@ -435,7 +435,7 @@ const fr: Texts = {
     rerolls: "L'équipe ne te plaît pas\u202f? Avec «\u00a0Toutes époques\u00a0», tu peux changer une fois d'équipe et une fois de décennie par partie. Avec «\u00a0Cette saison\u00a0», tu peux changer deux fois d'équipe.",
 
     legends: 'Les légendes',
-    legends1: "«\u00a0Toutes époques\u00a0» va de 2000 à aujourd'hui. Mais environ une fois sur huit, le tirage tombe sur des légendes\u00a0: les grands noms d'une même équipe avant 2000. Pas besoin de les connaître. Sous chaque nom, la ligne jaune te dit qui c'était, sauf en mode Boss.",
+    legends1: "«\u00a0Toutes époques\u00a0» va de 2000 à aujourd'hui. Mais environ une fois sur huit, le tirage tombe sur des légendes\u00a0: les grands noms d'une même équipe avant 2000. Pas besoin de les connaître. Sous chaque nom, une ligne te dit qui c'était, sauf en mode Boss.",
     legends2: "Tu veux quelqu'un d'autre\u202f? «\u00a0Autres légendes\u00a0» te donne celles d'une autre équipe. «\u00a0L'équipe après\u00a02000\u00a0» quitte les légendes et te donne la même équipe dans une de ses décennies depuis 2000, si elle en a une.",
 
     good: 'Ce qui fait un bon sept',

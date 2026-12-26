@@ -84,8 +84,8 @@
   "name": "East Germany",
   "short": "GDR",
   "colors": [
-   "#1F4FA3",
-   "#FFFFFF"
+   "#FFFFFF",
+   "#1F4FA3"
   ],
   "alltime": true,
   "now": false,
@@ -180,7 +180,7 @@
   "short": "HUN",
   "colors": [
    "#CE2939",
-   "#477050"
+   "#FFFFFF"
   ],
   "alltime": true,
   "now": false,
@@ -217,7 +217,7 @@
   "name": "Slovenia",
   "short": "SLO",
   "colors": [
-   "#1B6EC2",
+   "#005DA4",
    "#FFFFFF"
   ],
   "alltime": true,
@@ -236,7 +236,7 @@
   "name": "Russia",
   "short": "RUS",
   "colors": [
-   "#FFFFFF",
+   "#E00000",
    "#0039A6"
   ],
   "alltime": true,
@@ -256,7 +256,7 @@
   "short": "URS",
   "colors": [
    "#CC0000",
-   "#FFD700"
+   "#FFFFFF"
   ],
   "alltime": true,
   "now": false,
@@ -353,7 +353,7 @@
   "name": "Portugal",
   "short": "POR",
   "colors": [
-   "#A5001E",
+   "#C8102E",
    "#046A38"
   ],
   "alltime": true,
@@ -413,7 +413,7 @@
   "short": "KOR",
   "colors": [
    "#CD2E3A",
-   "#0047A0"
+   "#FFFFFF"
   ],
   "alltime": true,
   "now": false,
@@ -656,7 +656,7 @@
   "short": "MAG",
   "country": "Germany",
   "colors": [
-   "#0B7A3B",
+   "#008C62",
    "#D9001B"
   ],
   "alltime": true,
@@ -692,7 +692,7 @@
   "country": "Germany",
   "colors": [
    "#FFD500",
-   "#0B3B8C"
+   "#002038"
   ],
   "alltime": true,
   "now": true,
@@ -725,7 +725,7 @@
   "short": "LEM",
   "country": "Germany",
   "colors": [
-   "#0A4DA1",
+   "#1259D1",
    "#FFFFFF"
   ],
   "alltime": true,
@@ -759,7 +759,7 @@
   "country": "Germany",
   "colors": [
    "#0F6B3A",
-   "#FFFFFF"
+   "#111111"
   ],
   "alltime": false,
   "now": true,
@@ -774,7 +774,7 @@
   "short": "HAM",
   "country": "Germany",
   "colors": [
-   "#0E5AA7",
+   "#1B3580",
    "#FFFFFF"
   ],
   "alltime": true,
@@ -863,8 +863,8 @@
   "short": "CRE",
   "country": "Spain",
   "colors": [
-   "#0A4C9A",
-   "#FFD200"
+   "#FFFFFF",
+   "#9E1B32"
   ],
   "alltime": true,
   "now": false,
@@ -900,8 +900,8 @@
   "short": "ADE",
   "country": "Spain",
   "colors": [
-   "#0A5FA8",
-   "#FFFFFF"
+   "#FFFFFF",
+   "#E30032"
   ],
   "alltime": true,
   "now": false,
@@ -919,7 +919,7 @@
   "country": "Spain",
   "colors": [
    "#FFFFFF",
-   "#D50032"
+   "#1F3F99"
   ],
   "alltime": true,
   "now": false,
@@ -937,8 +937,8 @@
   "short": "VAL",
   "country": "Spain",
   "colors": [
-   "#6A2C91",
-   "#FFFFFF"
+   "#FFE000",
+   "#663399"
   ],
   "alltime": true,
   "now": false,
@@ -993,8 +993,8 @@
   "short": "MON",
   "country": "France",
   "colors": [
-   "#0A3C7D",
-   "#F26522"
+   "#11356F",
+   "#FFFFFF"
   ],
   "alltime": true,
   "now": true,
@@ -1013,7 +1013,7 @@
   "country": "France",
   "colors": [
    "#4B2A7B",
-   "#F2C6DE"
+   "#FEE037"
   ],
   "alltime": true,
   "now": true,
@@ -1028,8 +1028,8 @@
   "short": "CHA",
   "country": "France",
   "colors": [
-   "#111111",
-   "#FFD100"
+   "#FFDD00",
+   "#111111"
   ],
   "alltime": true,
   "now": false,
@@ -1155,7 +1155,7 @@
   "short": "PLO",
   "country": "Poland",
   "colors": [
-   "#0A4C9A",
+   "#0066BB",
    "#FFFFFF"
   ],
   "alltime": true,
@@ -1287,8 +1287,8 @@
   "short": "KIF",
   "country": "Denmark",
   "colors": [
-   "#0A4DA1",
-   "#FFFFFF"
+   "#FFFFFF",
+   "#C8102E"
   ],
   "alltime": true,
   "now": false,
@@ -1306,8 +1306,8 @@
   "short": "GOG",
   "country": "Denmark",
   "colors": [
-   "#FFD400",
-   "#111111"
+   "#FFC800",
+   "#E2001A"
   ],
   "alltime": true,
   "now": true,
@@ -1326,8 +1326,8 @@
   "short": "AGK",
   "country": "Denmark",
   "colors": [
-   "#111111",
-   "#C9A24A"
+   "#0077C6",
+   "#E8100B"
   ],
   "alltime": true,
   "now": false,
@@ -1402,8 +1402,8 @@
   "short": "RIK",
   "country": "Sweden",
   "colors": [
-   "#1C4E9D",
-   "#FFD200"
+   "#FFFFFF",
+   "#205090"
   ],
   "alltime": true,
   "now": false,
@@ -1418,8 +1418,8 @@
   "short": "DRO",
   "country": "Sweden",
   "colors": [
-   "#C8102E",
-   "#FFFFFF"
+   "#FFFFFF",
+   "#C8102E"
   ],
   "alltime": true,
   "now": false,
@@ -1435,8 +1435,8 @@
   "short": "KOL",
   "country": "Norway",
   "colors": [
-   "#1A1A1A",
-   "#4FB6E8"
+   "#E2001A",
+   "#FFFFFF"
   ],
   "alltime": false,
   "now": true,
@@ -1454,7 +1454,7 @@
   "country": "Belarus",
   "colors": [
    "#C8102E",
-   "#FFD700"
+   "#FFFFFF"
   ],
   "alltime": true,
   "now": false,
@@ -1531,7 +1531,7 @@
   "short": "GCZ",
   "country": "Switzerland",
   "colors": [
-   "#0A3D91",
+   "#1560BD",
    "#FFFFFF"
   ],
   "alltime": true,

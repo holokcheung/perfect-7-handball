@@ -52,7 +52,7 @@ h1:focus, h2:focus { outline: none; }
 
 /* Text that gives up width before it wraps */
 .fit { display: block; width: 100%; min-width: 0; }
-.fit-in { display: inline-block; white-space: nowrap; transform-origin: 0 50%; }
+.fit-in { display: inline-block; white-space: nowrap; }
 .fit-after { display: inline-block; }
 
 /* Buttons. The main one is a little goal area: straight on top, two quarter circles below. */
@@ -96,9 +96,10 @@ h1:focus, h2:focus { outline: none; }
 
 /* Players on the floor */
 .spot { position: absolute; top: calc(var(--m) * var(--y) - var(--disc) / 2); left: calc(var(--m) * var(--x)); width: calc(var(--m) * 6.2); transform: translateX(-50%); }
-.spot-PV { width: calc(var(--m) * 4.7); }
-/* As far as the goal area leaves room at the height of a wing's name. The bigger the disc, the lower the name and the more room. */
-.spot-LW, .spot-RW { width: calc(var(--m) * 3 + var(--disc) / 3); transform: none; --edge: max(4px, calc(var(--m) * 1.65 - var(--disc) / 2)); }
+/* On the smallest phones the discs are large for the court. There the pivot steps back from the second line of the goalkeeper's name, as far as the centre back leaves room for two lines of his own. */
+.spot-PV { top: clamp(var(--m) * var(--y) - var(--disc) / 2, var(--m) * 1.5 + var(--disc) / 2 + 35px, var(--m) * 11.4 - var(--disc) * 1.5 - 34px); width: calc(var(--m) * 4.7); }
+/* As far as the goal area at the height of a wing's name. Its line curves away: the larger the disc above it, the more room. */
+.spot-LW, .spot-RW { width: calc(var(--m) * 3.1 + var(--disc) * .575); transform: none; --edge: max(4px, calc(var(--m) * 1.65 - var(--disc) / 2)); }
 .spot-LW { left: 0; }
 .spot-RW { left: auto; right: 0; }
 .spot-in, .spot-look { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: center; }
@@ -107,7 +108,14 @@ button.spot-in { cursor: pointer; min-height: 60px; }
 .spot-RW .spot-in { align-items: flex-end; text-align: right; padding-right: var(--edge); }
 .spot-LW .spot-look { align-items: flex-start; text-align: left; }
 .spot-RW .spot-look { align-items: flex-end; text-align: right; }
-.spot-RW .fit-in { transform-origin: 100% 50%; }
+/* A wing's name begins below the edge of his disc. A long one also takes the space from there to the sideline. */
+.spot-LW .spot-name, .spot-RW .spot-name { width: calc(100% + var(--edge) - 4px); }
+.spot-LW .spot-name { margin-left: calc(4px - var(--edge)); }
+.spot-RW .spot-name { margin-right: calc(4px - var(--edge)); }
+.spot-LW .fit, .spot-RW .fit { display: flex; }
+.spot-LW .fit::before, .spot-RW .fit::after { content: ''; flex: 0 1 calc(var(--edge) - 4px); }
+.spot-RW .fit { justify-content: flex-end; }
+.spot-LW .fit-in, .spot-RW .fit-in { flex: none; }
 .spot-in:focus-visible { outline: none; }
 .spot-in:focus-visible .disc { outline: var(--w) solid var(--ink); outline-offset: 2px; }
 .disc {
@@ -118,19 +126,22 @@ button.spot-in { cursor: pointer; min-height: 60px; }
   background: var(--line);
   font: 800 calc(var(--disc) * .36)/1 var(--display);
 }
-.is-filled .disc { background: var(--main); border: calc(var(--disc) * .1) solid var(--second); color: var(--on-main); font-size: calc(var(--disc) * .43); }
-.disc.is-word { font-size: calc(var(--disc) * .31); font-stretch: 75%; }
+.is-filled .disc { background: var(--main); border: calc(var(--disc) * .1) solid var(--second); box-shadow: inset 0 0 0 1.5px var(--seam); color: var(--on-main); font-size: calc(var(--disc) * .43); }
+.disc.is-word { font-size: calc(var(--disc) * .3); font-stretch: 80%; }
 .spot-name { display: block; width: 100%; margin-top: 2px; font: 700 16px/16px var(--display); }
 .spot-empty { display: block; font: 500 14px/14px var(--display); }
 /* The 9 m line starts under the wings' names. It makes room for them. */
 .spot-LW .fit-in, .spot-RW .fit-in { background: var(--page); }
 /* A legend's name lies on floor tape, like his line in the list. */
-.is-legend .fit-in, .spot-LW.is-legend .fit-in, .spot-RW.is-legend .fit-in { padding: 1px 4px; background: var(--tape); color: var(--ink); }
-[data-mood='perfect'] .is-legend .fit-in { background: var(--line); }
+.is-legend .fit-in, .spot-LW.is-legend .fit-in, .spot-RW.is-legend .fit-in { padding: 1px 4px; }
 .is-lit .disc:not(.is-word) { font-size: calc(var(--disc) * .43); }
-.is-lit .disc { background: var(--tape); color: var(--ink); border: 0; box-shadow: 0 0 0 var(--w) var(--ink); animation: lit .18s ease-out; }
+/* The ring lies inside, where the word below the disc has nothing to fear from it. */
+.is-lit .disc { background: var(--tape); color: var(--ink); border: 0; box-shadow: inset 0 0 0 var(--w) var(--ink); animation: lit .18s ease-out; }
 .is-fresh .disc { animation: drop .25s ease-in; }
 .is-selected .disc, .is-marked .disc { box-shadow: 0 0 0 var(--w) var(--ink); }
+.is-open.is-marked .disc { box-shadow: inset 0 0 0 var(--w) var(--ink); }
+/* On a player it lies outside, around the colours of his team. His name makes way. */
+.is-filled.is-selected .spot-name { transform: translateY(var(--w)); }
 @keyframes lit { from { transform: scale(.8); } }
 @keyframes drop { from { transform: scale(1.6); opacity: 0; } 70% { box-shadow: 0 0 0 0 var(--ink); } 85% { box-shadow: 0 0 0 6px var(--ink); } }
 
@@ -166,7 +177,7 @@ button.spot-in { cursor: pointer; min-height: 60px; }
 .ask-small { font-size: 26px; line-height: 1; font-weight: 800; font-stretch: 100%; }
 /* As wide as the goal area is where the figure ends. */
 .ask-big { width: min(100%, calc(var(--m) * 11.2)); font-size: min(28.5vw, 190px); line-height: .98; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; text-align: center; }
-.ask-big .fit-after { padding-left: .04em; font-stretch: 75%; }
+.ask-big .fit-after { padding-left: .04em; font-stretch: 80%; }
 /* The figure stands in the middle of the goal, and the question mark next to it. */
 .fit-after.is-hung { position: absolute; }
 /* Pulled up into the space under the figure. Otherwise the g of "Siege?" stands on the line on a small phone. */
@@ -203,15 +214,9 @@ button.spot-in { cursor: pointer; min-height: 60px; }
 .draft-floor { position: relative; flex: none; height: calc(var(--goal-y) + var(--m) * 11.4 + var(--disc) / 2 + 34px); }
 .panel { position: relative; z-index: 3; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bench); border-top: var(--w) solid var(--line); }
 .spin { flex: none; }
-.spin-tape-strip { height: 48px; background: var(--tape); font-family: var(--display); overflow: hidden; }
-.is-spinning .spin-tape-strip { background: transparent; }
-.is-legends .spin-in { background: var(--ink); color: var(--tape); }
 /* While the wheel turns, the old list is only a shadow, out of reach. It comes back at once, so the new one is there when the tape stops. */
 .is-spinning .players, .is-spinning .rerolls, .is-spinning .tools { opacity: .15; transition: opacity .2s; }
 .rerolls.is-waiting { visibility: hidden; }
-.spin-in { display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); background: var(--tape); animation: lay .16s ease-out; }
-.spin-team { flex: 1; min-width: 0; font-size: 28px; line-height: 1.1; font-weight: 900; }
-.spin-era { flex: none; font-size: 24px; line-height: 1; font-weight: 700; font-stretch: 80%; }
 @keyframes lay { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
 .rerolls { display: flex; gap: 8px; padding: 8px calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); }
 .reroll { flex: 1; min-height: 44px; padding: 4px 8px; font-size: 16px; }
@@ -244,11 +249,11 @@ button.row:focus-visible { outline-offset: -3px; }
 .row-ovr { font: 800 23px/1 var(--display); font-stretch: 90%; }
 .is-shut .row-ovr { font-weight: 500; }
 .coin { display: grid; place-items: center; min-width: 30px; height: 20px; padding: 0 7px; border-radius: 10px; background: var(--line); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1; }
-/* A strip of floor tape: the only yellow in the list, and only legends have it. */
+/* A strip of floor tape in the team's colours (team.css). Only legends have it. */
 .row:has(.row-legend) { flex-wrap: wrap; row-gap: 5px; padding-bottom: 10px; }
 /* Always a line of its own. A short line would push in next to the name where there are no numbers. */
 .row-legend { flex: 0 0 100%; }
-.row-legend > span { display: inline-block; padding: 3px 8px; background: var(--tape); color: var(--ink); font-weight: 600; line-height: 1.2; }
+.row-legend > span { display: inline-block; padding: 3px 8px; font-weight: 600; line-height: 1.2; }
 .row-legend b { margin-right: 4px; font-weight: 700; }
 .legends-say { text-wrap: balance; padding: 8px calc(var(--pad) + var(--right)) 10px calc(var(--pad) + var(--left)); line-height: 1.25; font-weight: 600; }
 .none { display: grid; gap: 12px; justify-items: start; padding: 18px var(--pad); font-weight: 600; }
@@ -262,13 +267,10 @@ button.row:focus-visible { outline-offset: -3px; }
 .confirm-btns small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; }
 .is-blind .row-name { font-size: 24px; }
 
-.spin-tape { position: absolute; inset: 0; z-index: 1; }
-.spin-tape path { fill: none; stroke: var(--tape); stroke-width: 1.75; }
-.spin-tape text { font: 900 1.35px var(--display); font-stretch: 100%; fill: var(--ink); }
-.spin-tape text { transition: opacity .2s; }
+.spin-tape { --letters: 1.22px; position: absolute; inset: 0; z-index: 1; }
+.spin-tape path { fill: none; stroke: var(--tape); stroke-width: 1.85; }
+.spin-tape text { font: 900 var(--letters) var(--display); font-stretch: 100%; fill: var(--ink); transition: opacity .2s; }
 .spin-tape .spin-ruler { visibility: hidden; }
-.spin-tape.is-legends path { stroke: var(--ink); }
-.spin-tape.is-legends text { fill: var(--tape); }
 
 /* The line-up: the seven walk out one by one, goalkeeper first, and their names open up. */
 .lineup {
@@ -450,7 +452,7 @@ dt { font-weight: 700; }
 .sheet-body dd { margin-bottom: 8px; }
 .share-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 56vh; margin: 12px auto 0; }
 .share-text { white-space: pre-line; overflow-wrap: anywhere; }
-.share-btns { display: flex; gap: 8px; margin-top: 14px; max-width: 34em; }
+.share-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; max-width: 34em; }
 .share-btns .btn { flex: 1; min-height: 52px; }
 .share-btns .btn-main { border-radius: 0 0 52px 52px; }
 .share-said { min-height: 1.4em; font-weight: 700; }
@@ -499,9 +501,8 @@ dt { font-weight: 700; }
 /* Low phones: the court gives way, and the bar lies over the rerolls and menus, so the list stays where it is. */
 @media (max-height: 700px) and (max-width: 599px) {
   .draft { --m: min(5vw, 3dvh); --goal-y: calc(var(--top) + 46px); }
-  .spin-tape-strip { height: 42px; }
   .rerolls { padding-top: 6px; }
-  .confirm { position: absolute; z-index: 1; top: 42px; left: 0; right: 0; min-height: 94px; padding-top: 8px; padding-bottom: 8px; border-bottom: var(--w) solid var(--floor); }
+  .confirm { position: absolute; z-index: 1; top: var(--strip); left: 0; right: 0; min-height: 94px; padding-top: 8px; padding-bottom: 8px; border-bottom: var(--w) solid var(--floor); }
   /* On a legend spin there are no menus to cover, and the chosen player moves out from under the bar. */
   .spin + .players { scroll-padding-top: 46px; }
   /* One line above the buttons. What doesn't fit next to the name drops out of it, so that the name itself stays whole. */
@@ -557,9 +558,6 @@ dt { font-weight: 700; }
   :root { --pad: 24px; }
   .spot-name { font-size: 20px; line-height: 20px; }
   .spot-empty { font-size: 17px; line-height: 17px; }
-  .spin-tape-strip { height: 68px; }
-  .spin-team { font-size: 40px; }
-  .spin-era { font-size: 32px; }
   .stat { min-width: 46px; }
   .row { min-height: 64px; }
   .row-name { font-size: 19px; }
@@ -616,7 +614,7 @@ dt { font-weight: 700; }
 }
 :root:lang(zh) :is(h1, h2, h3, .lead, .btn, .daily-date) { text-wrap: balance; }
 /* Lines made of a few short words break between the words, at a mark or a space, and not inside "10年代". */
-:root:lang(zh) :is(.bar-title, .row-pos, .start-note, .lineup-say p, .result-finish, .run-line, .daily p) { word-break: keep-all; overflow-wrap: anywhere; }
+:root:lang(zh) :is(.bar-title, .row-pos, .legends-say, .start-note, .lineup-say p, .result-finish, .run-line, .daily p) { word-break: keep-all; overflow-wrap: anywhere; }
 /* Nothing below 12 px: a Chinese letter has three times the strokes of a Latin one. */
 :root:lang(zh) .disc.is-word { font-size: max(12px, calc(var(--disc) * .34)); font-stretch: normal; }
 :root:lang(zh) .stat small { font-size: 12px; }

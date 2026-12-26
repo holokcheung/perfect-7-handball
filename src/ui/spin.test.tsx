@@ -67,7 +67,7 @@ describe('what a spin shows', () => {
     expect(r.passing[0]).toBe(nameOf(had.teamId))
     expect(r.passing.length).toBe(4)
     expect(r.stops.map((s) => s.text)).toEqual([nameOf(three), expect.stringMatching(new RegExp(`^${nameOf(three)} (2000|2020)s$`)), `${nameOf(three)} 2010s`])
-    expect(r.stops.some((s) => s.ink)).toBe(false)
+    expect(r.stops.some((s) => s.legends)).toBe(false)
   })
 
   it('draws who runs past from the draft and the round, so nobody can tell the team from it', () => {
@@ -89,15 +89,15 @@ describe('what a spin shows', () => {
     expect(rows.size).toBeGreaterThan(200)
   })
 
-  it('turns the tape over for legends only at the very end, unless they were legends before', () => {
-    const ink = (turn: 'first' | 'picked' | 'team', id: string, before?: Spin) => reelTo({ teamId: id, era: 'legends' }, alltime, words, turn, before).stops.map((s) => s.ink)
-    expect(ink('first', both)).toEqual([false, false, true])
-    expect(ink('picked', both, had)).toEqual([false, false, true])
-    expect(ink('picked', gone, had)).toEqual([false, true])
-    expect(ink('team', both, { teamId: gone, era: 'legends' })).toEqual([true, true])
+  it('says legends only at the very end, unless they were legends before', () => {
+    const said = (turn: 'first' | 'picked' | 'team', id: string, before?: Spin) => reelTo({ teamId: id, era: 'legends' }, alltime, words, turn, before).stops.map((s) => s.legends)
+    expect(said('first', both)).toEqual([false, false, true])
+    expect(said('picked', both, had)).toEqual([false, false, true])
+    expect(said('picked', gone, had)).toEqual([false, true])
+    expect(said('team', both, { teamId: gone, era: 'legends' })).toEqual([true, true])
     const back = reelTo({ teamId: both, era: '2010s' }, alltime, words, 'era', { teamId: both, era: 'legends' })
-    expect(back.stops[0]).toMatchObject({ text: `${nameOf(both)} Legends`, ink: true })
-    expect(back.stops.slice(1).some((s) => s.ink)).toBe(false)
+    expect(back.stops[0]).toMatchObject({ text: `${nameOf(both)} Legends`, legends: true })
+    expect(back.stops.slice(1).some((s) => s.legends)).toBe(false)
   })
 
   it('never shows a decade the team does not have, never the right one too early, and no name twice', () => {
@@ -294,8 +294,8 @@ describe('a running spin', () => {
     ms(2200)
     expect(haptic).not.toHaveBeenCalled()
     ms(3000)
-    const turns = stops.at(-1)!.ink
-    expect(haptic.mock.calls.map(([x]) => x)).toEqual(stops.map((_, i) => (turns && i === stops.length - 1 ? 'medium' : 'light')))
+    const legends = stops.at(-1)!.legends
+    expect(haptic.mock.calls.map(([x]) => x)).toEqual(stops.map((_, i) => (legends && i === stops.length - 1 ? 'medium' : 'light')))
 
     fireEvent.click(rows()[0]!)
     fireEvent.click(document.querySelector<HTMLElement>('.confirm .btn-main')!)

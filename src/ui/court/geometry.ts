@@ -37,11 +37,14 @@ export const NET = [
 /** Lines are drawn wider than the real 5 cm so they hold up on a phone. */
 export const LINE = 0.13
 
-/** Where each position stands in attack. The wings are far enough down that disc and name stay clear of the 6 m line. */
+/**
+ * Where each position stands in attack. The wings are far enough down that disc and name stay clear of the 6 m line, and that
+ * a long name has room: the line curves away from the sideline there.
+ */
 export const SPOT: Record<Pos, { x: number; y: number }> = {
   GK: { x: 10, y: 1.5 },
-  LW: { x: 1.65, y: 2.6 },
-  RW: { x: 18.35, y: 2.6 },
+  LW: { x: 1.65, y: 3.4 },
+  RW: { x: 18.35, y: 3.4 },
   PV: { x: 12.9, y: 5.83 },
   LB: { x: 3.4, y: 9.9 },
   RB: { x: 16.6, y: 9.9 },

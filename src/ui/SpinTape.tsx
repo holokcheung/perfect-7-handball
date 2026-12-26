@@ -4,22 +4,22 @@ import { hash } from '../engine/rng'
 import type { Draft, Era, Kind, Mode, Pool, Spin } from '../engine/types'
 import { HALF, NINE, WIDTH } from './court/geometry'
 import { teamsOf } from './data'
+import { NARROWEST } from './Fit'
 import { isHan } from './han'
+import { kitStyle } from './kit'
 import { reduced } from './motion'
 import { SPIN, type Turn } from './tempo'
 import type { Words } from './words'
 
 /** Space between two names on the tape, in metres. */
 const GAP = 1.5
-/** Height of the letters, in metres. The style sheet says the same. */
-const SIZE = 1.35
 
 type Cut = Partial<Record<'fontStretch' | 'letterSpacing', string>>
 /**
- * How a name can be set, from the widest to the narrowest. Any narrower than 70% and Latin letters touch at the top, where
- * the line bends: "Danemark, années 2010". Chinese letters keep their shape and give up the space between them.
+ * How a name can be set, from the widest to the narrowest. One that is still too long gets smaller letters. Chinese ones keep
+ * their shape and give up the space between them.
  */
-const LATIN: Cut[] = [100, 90, 80, 70].map((s) => ({ fontStretch: `${s}%` }))
+const LATIN: Cut[] = [100, 90, NARROWEST].map((s) => ({ fontStretch: `${s}%` }))
 const CHINESE: Cut[] = [0.16, 0.1, 0.05, 0].map((gap) => ({ letterSpacing: `${gap}em` }))
 const cutsOf = (name: string) => (isHan(name) ? CHINESE : LATIN)
 const PLAIN: Cut = { fontStretch: '', letterSpacing: '' }
@@ -27,12 +27,14 @@ const PLAIN: Cut = { fontStretch: '', letterSpacing: '' }
 /** One click of the wheel: what the tape reads now that it stands still, and for how long. */
 export interface Stop {
   text: string
-  /** The tape is turned over: ink, with yellow letters. That means legends. */
-  ink: boolean
+  /** The edges of the tape are goal posts. */
+  legends: boolean
   ms: number
 }
 
 export interface Reel {
+  /** The team that stays. The tape puts its colours on. */
+  teamId: string
   /** Teams that run past before the one that stays. None when only the decade changes. */
   passing: string[]
   /** One more behind the one that stays. It never arrives, but without it everybody would see which name is the last. */
@@ -45,8 +47,8 @@ export interface Reel {
 }
 export const lasts = (r: Reel) => r.before + r.run + r.stops.reduce((sum, s) => sum + s.ms, 0)
 
-/** The tape turns over at the end: these are legends, and until then nobody could know. */
-export const turnsOver = (r: Reel) => r.stops.at(-1)!.ink && !r.stops[0]!.ink
+/** These are legends, and until the last click nobody could know. */
+export const surprises = (r: Reel) => r.stops.at(-1)!.legends && !r.stops[0]!.legends
 
 /**
  * All teams in the order in which they may run past in the nth spin of a draft. It never depends on the team the wheel stops
@@ -84,16 +86,17 @@ export function reelTo(spin: Spin, { kind, pool }: Pick<Mode, 'kind' | 'pool'>, 
   const at = (era: Era) => t.draft.team(teamWord(spin.teamId), era)
   const name = teamName(spin.teamId)
   const stops: Stop[] = pool === 'now'
-    ? [{ text: name, ink: false, ms: beat.today }]
+    ? [{ text: name, legends: false, ms: beat.today }]
     : [
         turn === 'era' && had
-          ? { text: at(had.era), ink: had.era === 'legends', ms: beat.team }
+          ? { text: at(had.era), legends: had.era === 'legends', ms: beat.team }
           // A team that only has legends has no wrong decade to show, so its name stands there as long as both would have.
-          : { text: name, ink: legends && turn === 'team', ms: beat.team + (legends && !near ? wrong : 0) },
-        ...(near ? [{ text: at(near), ink: false, ms: wrong }] : []),
-        { text: at(spin.era), ink: legends, ms: right },
+          : { text: name, legends: legends && turn === 'team', ms: beat.team + (legends && !near ? wrong : 0) },
+        ...(near ? [{ text: at(near), legends: false, ms: wrong }] : []),
+        { text: at(spin.era), legends, ms: right },
       ]
   return {
+    teamId: spin.teamId,
     passing: [...(from ? [from.teamId] : []), ...others.slice(0, count).map((x) => x.id)].map((id) => teamName(id)),
     behind: beat.run && others[count] ? teamName(others[count].id) : undefined,
     stops,
@@ -104,8 +107,9 @@ export function reelTo(spin: Spin, { kind, pool }: Pick<Mode, 'kind' | 'pool'>, 
 
 /**
  * The spin: floor tape lies along the 9 m line, and the names of the teams run over it, slower and slower, until one
- * stops at the top of the arc. It stands there on its own for a moment, then the decade clicks round, and only then comes
- * the list. A spin onto legends turns the tape over: ink, with yellow letters. tempo.ts says how long all of it takes.
+ * stops at the top of the arc. The tape is yellow until then, now it wears the colours of that team. The team stands there
+ * on its own for a moment, then the decade clicks round, and only then comes the list. On a spin onto legends the edges of
+ * the tape turn into goal posts. tempo.ts says how long all of it takes.
  */
 export function SpinTape({ reel, room = 20, onStop, onLand }: {
   reel: Reel
@@ -143,7 +147,7 @@ export function SpinTape({ reel, room = 20, onStop, onLand }: {
         const cut = cuts.find((c) => width(name, c) <= room) ?? cuts.at(-1)!
         const wide = width(name, cut)
         const size = Math.min(1, room / wide)
-        Object.assign(texts[i]!.style, PLAIN, cut, { fontSize: `${size * SIZE}px` })
+        Object.assign(texts[i]!.style, PLAIN, cut, { fontSize: `calc(var(--letters) * ${size})` })
         return wide * size
       })
       // How far each name is behind the first one, from middle to middle.
@@ -158,7 +162,9 @@ export function SpinTape({ reel, room = 20, onStop, onLand }: {
         // Once it stands still, half a name at the end of the tape would only look cut off.
         texts.forEach((x, i) => { x.style.opacity = gone < 1 || i === winner ? '1' : '0' })
         paths[winner]!.textContent = stops[stop]!.text
-        el.classList.toggle('is-legends', stops[stop]!.ink)
+        el.classList.toggle('is-landed', gone === 1)
+        // From one team's legends to another's the first stop is legends already, but the names still pass on yellow tape.
+        el.classList.toggle('is-legends', gone === 1 && stops[stop]!.legends)
       }
       if (reduced()) { show(1, stops.length - 1); land.current?.(); return }
       show(run ? 0 : 1, 0)
@@ -195,12 +201,14 @@ export function SpinTape({ reel, room = 20, onStop, onLand }: {
   }, [reel, room])
 
   return (
-    <svg ref={svg} className="court-lines spin-tape" viewBox={`0 0 ${WIDTH} ${HALF}`} aria-hidden="true">
+    <svg ref={svg} className="court-lines spin-tape" viewBox={`0 0 ${WIDTH} ${HALF}`} aria-hidden="true" style={kitStyle(reel.teamId)}>
       <path id="nine-line" d={NINE} />
+      <path className="tape-edge" d={NINE} />
+      <path className="tape-in" d={NINE} />
       {/* Out of sight and not on the line: Safari only counts the letters that stand on a path, and at first none does. */}
       <text className="spin-ruler" />
       {[...reel.passing, reel.stops[0]!.text, ...(reel.behind ? [reel.behind] : [])].map((name, i) => (
-        <text key={i} dy="0.36em" textAnchor="middle"><textPath href="#nine-line" startOffset="-50">{name}</textPath></text>
+        <text key={i} dy="0.3em" textAnchor="middle"><textPath href="#nine-line" startOffset="-50">{name}</textPath></text>
       ))}
     </svg>
   )
