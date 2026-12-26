@@ -12,9 +12,13 @@ const TEXTS: Record<Other, () => Promise<{ default: Texts }>> = {
   de: () => import('./de'),
   fr: () => import('./fr'),
   da: () => import('./da'),
+  ja: () => import('./ja'),
+  ko: () => import('./ko'),
   zh: () => import('./zh'),
+  cn: () => import('./cn'),
 }
-const NAMES = import.meta.glob<File>('../data/{de,fr,da,zh}.json', { import: 'default' })
+/** Every file with a name of two letters. game.json is not a language. */
+const NAMES = import.meta.glob<File>('../data/??.json', { import: 'default' })
 
 export const loadTexts = async (lang: Other): Promise<Texts> => (await TEXTS[lang]()).default
 

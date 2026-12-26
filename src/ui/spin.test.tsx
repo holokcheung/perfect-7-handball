@@ -163,7 +163,8 @@ describe('a running spin', () => {
     ms(all - 40)
     expect(turning()).toBe(true)
     // The last click of the wheel has come, the list has not: that is the moment to read what it is.
-    expect(document.querySelector('.spin-tape')!.textContent).toContain(`${nameOf(free().spin.teamId)} ${free().spin.era}`.slice(0, 8))
+    // Some spins stop at the legends, which are written with a capital letter.
+    expect(document.querySelector('.spin-tape')!.textContent!.toLowerCase()).toContain(`${nameOf(free().spin.teamId)} ${free().spin.era}`.slice(0, 8).toLowerCase())
     ms(100)
     expect(turning()).toBe(false)
     expect(rows().length).toBeGreaterThan(0)

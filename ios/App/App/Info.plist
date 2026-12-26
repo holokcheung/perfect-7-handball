@@ -20,7 +20,10 @@
 		<string>de</string>
 		<string>fr</string>
 		<string>da</string>
+		<string>ja</string>
+		<string>ko</string>
 		<string>zh-Hant</string>
+		<string>zh-Hans</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>

@@ -14,15 +14,15 @@ A handball draft game you play in the browser. Spin a team, take one of its play
 
 | Choice | Options |
 | --- | --- |
-| Teams | 32 countries, Hong Kong included, or 50 clubs |
+| Teams | 44 countries (all 32 of the 2027 World Championship, and Hong Kong too) or 50 clubs |
 | Players | All time, or today's squads |
 | Style | Easy: ratings shown. Real Baller: only names and positions in random order, and your score at the end. Budget: seven players for 70 coins |
 
-There is also one daily draw a day, with the same spins for everyone. The game speaks English, German, French, Danish and Traditional Chinese (繁體中文, written for Hong Kong).
+There is also one daily draw a day, with the same spins for everyone. The game speaks eight languages: English, German, French, Danish, Japanese (日本語), Korean (한국어), Traditional Chinese (繁體中文, written for Hong Kong) and Simplified Chinese (简体中文). The translations were made with the help of AI. If a sentence sounds wrong in your language, please [open an issue](https://github.com/holokcheung/perfect-7-handball/issues).
 
 ## The players and their ratings
 
-1,653 real players on 3,577 cards. The ratings were made with the help of AI from titles, awards and goals, and they are opinions, not official numbers. Found a mistake, or miss somebody? [Open an issue](https://github.com/holokcheung/perfect-7-handball/issues) with a link to a source.
+2,053 real players on 4,170 cards. The ratings were made with the help of AI from titles, awards and goals, and they are opinions, not official numbers. Found a mistake, or miss somebody? [Open an issue](https://github.com/holokcheung/perfect-7-handball/issues) with a link to a source.
 
 If you are a player and don't want to be in the game, write to the address on the [support page](https://handball.win/support.html).
 
@@ -52,7 +52,7 @@ Then open `http://127.0.0.1:5177`.
 | `npm run balance` | Play thousands of games by computer to see how hard each mode is |
 | `npm run ios:sync` | Build the game into the iPhone app in `ios/` (needs a Mac with Xcode) |
 
-Built with React, TypeScript, Vite and Capacitor. Fonts: Anybody, Familjen Grotesk and Noto Sans HK, all under the SIL Open Font License. The flags use drawings from country-flag-icons and flag-icons (MIT License). The full licence texts are in [public/licences.txt](public/licences.txt) and [public/licences-fonts.txt](public/licences-fonts.txt). How the game is designed is in [docs/DESIGN.md](docs/DESIGN.md), and how the player data works is in [docs/DATA.md](docs/DATA.md).
+Built with React, TypeScript, Vite and Capacitor. Fonts: Anybody, Familjen Grotesk and Noto Sans (HK, JP, KR and SC), all under the SIL Open Font License. The flags use drawings from country-flag-icons and flag-icons (MIT License). The full licence texts are in [public/licences.txt](public/licences.txt). How the game is designed is in [docs/DESIGN.md](docs/DESIGN.md), and how the player data works is in [docs/DATA.md](docs/DATA.md).
 
 ## Not official
 

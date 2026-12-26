@@ -90,9 +90,9 @@ tbody th:has(.mark) { padding-left: 30px; text-indent: -24px; }
   .strip-words .spin-legends { font-size: 27px; }
 }
 
-/* Chinese letters fill their line and stand higher in it than Latin ones. The two lines need a little air, and to come down. */
-:root:lang(zh) .strip-words { gap: 2px; padding-top: calc(var(--strip) * .1); }
-:root:lang(zh) .strip-words .spin-team { font-size: calc(var(--strip) / 2); }
-:root:lang(zh) .is-legends .strip-words { gap: 3px; }
-:root:lang(zh) .is-legends .strip-words .spin-team { font-size: calc(var(--strip) * .47); }
-:root:lang(zh) .is-legends .strip-words .spin-legends { font-size: calc(var(--strip) * .35); }
+/* Japanese, Korean and Chinese letters fill their line and stand higher in it than Latin ones. The two lines need a little air, and to come down. */
+:root:is(:lang(ja), :lang(ko), :lang(zh)) .strip-words { gap: 2px; padding-top: calc(var(--strip) * .1); }
+:root:is(:lang(ja), :lang(ko), :lang(zh)) .strip-words .spin-team { font-size: calc(var(--strip) / 2); }
+:root:is(:lang(ja), :lang(ko), :lang(zh)) .is-legends .strip-words { gap: 3px; }
+:root:is(:lang(ja), :lang(ko), :lang(zh)) .is-legends .strip-words .spin-team { font-size: calc(var(--strip) * .47); }
+:root:is(:lang(ja), :lang(ko), :lang(zh)) .is-legends .strip-words .spin-legends { font-size: calc(var(--strip) * .35); }

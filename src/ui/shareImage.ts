@@ -1,7 +1,6 @@
 import { POSITIONS, type Draft, type Run, type TeamRating } from '../engine/types'
 import { APP, capital } from '../i18n'
 import * as g from './court/geometry'
-import { HAN_FACE, HAN_FACES, isHan } from './han'
 import { kitOf } from './kit'
 import { mood, type Mood } from './mood'
 import type { Words } from './words'
@@ -18,12 +17,14 @@ const COLOR = { floor: '#8FD3C1', goal: '#F2643D', line: '#FFFFFF', tape: '#FFD4
 
 /** Canvas only knows the width axis by these names. Widest first. The next one, 75%, is where the letters start to clot. */
 const WIDTHS = ['ultra-expanded', 'extra-expanded', 'expanded', 'normal', 'semi-condensed']
-const face = (width: string, weight: number, size: number) => `${width} ${weight} ${size}px Anybody, ${HAN_FACES}, sans-serif`
-const small = (size: number) => `600 ${size}px "Familjen Grotesk", ${HAN_FACES}, sans-serif`
+/** The same families as on the page, where the stylesheet puts the font of the language behind our own two. */
+const families = (name: '--display' | '--text') => getComputedStyle(document.documentElement).getPropertyValue(name)
+const face = (width: string, weight: number, size: number) => `${width} ${weight} ${size}px ${families('--display')}`
+const small = (size: number) => `600 ${size}px ${families('--text')}`
 
 type Ctx = CanvasRenderingContext2D
 
-/** Sets the widest cut that fits. When even the narrowest is too wide, the letters get smaller. In a Chinese text only the figures have cuts. */
+/** Sets the widest cut that fits. When even the narrowest is too wide, the letters get smaller. Only Latin letters and figures have cuts. */
 function fit(c: Ctx, text: string, weight: number, size: number, room: number, from = 'normal') {
   for (const w of WIDTHS.slice(WIDTHS.indexOf(from))) {
     c.font = face(w, weight, size)
@@ -80,19 +81,17 @@ function floor(c: Ctx, how: Mood) {
 export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run, words: Words): Promise<Blob | null> {
   const { t, card } = words
   const names = POSITIONS.map((p) => card(draft.picks[p])?.name ?? '')
-  // Asking for the exact letters makes the browser fetch the extended Latin file too, for the Nordic and Balkan names.
+  // Asking for the exact letters makes the browser fetch the extended Latin file too, for the Nordic and Balkan names, and
+  // the font behind it in Japanese, Korean and Chinese.
   const score = t.record(run)
   const letters = names.join('') + '0123456789' + score + t.recordWord + t.result.headline(run)
   const played = capital(words.played(draft), t.locale)
   const how = mood(run)
   const dare = t.share.dare[how === 'perfect' ? 'perfect' : how === 'won' ? 'beat' : 'better']
-  const chinese = [letters, played, dare, t.result.perfect].join('')
   await Promise.all([
-    document.fonts.load('900 100px Anybody', letters),
-    document.fonts.load('700 32px Anybody', letters),
-    document.fonts.load('600 32px "Familjen Grotesk"', 'abc'),
-    // One file for all weights. Nobody needs it who has no Chinese on the picture.
-    ...(isHan(chinese) ? [document.fonts.load(`900 100px "${HAN_FACE}"`, chinese)] : []),
+    document.fonts.load(face('normal', 900, 100), [letters, played, dare, t.result.perfect].join('')),
+    document.fonts.load(face('normal', 700, 32), letters),
+    document.fonts.load(small(32), played),
   ]).catch(() => { /* the fallback font will do */ })
   await document.fonts.ready
 

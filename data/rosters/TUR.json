@@ -1,0 +1,65 @@
+{
+  "team": "TUR",
+  "eras": {
+    "2000s": [
+      {"qid": "Q19613639", "name": "İbrahim Demir", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 74, "out": 69, "src": "https://statistics.eurohandball.com/reports/?m=101112008"},
+      {"qid": "x-altug-tasdemir", "name": "Altuğ Taşdemir", "pos": ["GK"], "hand": null, "ovr": 70, "sav": 71, "out": 67, "src": "https://statistics.eurohandball.com/reports/?m=101112008"},
+      {"qid": "x-alp-eren-pektas", "name": "Alp Eren Pektaş", "pos": ["LW"], "hand": null, "ovr": 69, "att": 69, "ply": 58, "def": 64, "spd": 77, "src": "https://statistics.eurohandball.com/reports/?m=101112018"},
+      {"qid": "x-okan-yalciner", "name": "Okan Yalçıner", "pos": ["LB"], "hand": null, "ovr": 72, "att": 74, "ply": 69, "def": 71, "spd": 68, "fact": "Scored eight in Montenegro in June 2009", "src": "https://statistics.eurohandball.com/reports/?m=101112012"},
+      {"qid": "Q19613936", "name": "Şenol Boyar", "pos": ["CB"], "hand": null, "ovr": 71, "att": 70, "ply": 75, "def": 66, "spd": 69, "fact": "Scored six against Italy in January 2007", "src": "https://statistics.eurohandball.com/reports/?m=081113051"},
+      {"qid": "Q15841683", "name": "Ramazan Döne", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 81, "ply": 70, "def": 70, "spd": 71, "fact": "Top scorer of the 2008/09 Challenge Cup with 62 goals", "src": "https://statistics.eurohandball.com/reports/?m=101112012"},
+      {"qid": "Q19612757", "name": "Tolga Özbahar", "pos": ["PV"], "hand": null, "ovr": 72, "att": 73, "ply": 55, "def": 76, "spd": 58, "src": "https://statistics.eurohandball.com/reports/?m=101112019"},
+      {"qid": "x-umit-kirkayak", "name": "Ümit Kırkayak", "pos": ["PV"], "hand": null, "ovr": 67, "att": 65, "ply": 53, "def": 74, "spd": 58, "src": "https://statistics.eurohandball.com/reports/?m=101112002"}
+    ],
+    "2010s": [
+      {"qid": "Q22062010", "name": "Yunus Özmusul", "pos": ["GK"], "hand": null, "ovr": 75, "sav": 76, "out": 70, "fact": "30 Bundesliga matches for Stuttgart in 2015/16", "src": "https://statistics.eurohandball.com/reports/?m=202111030102027"},
+      {"qid": "x-coskun-goktepe", "name": "Coşkun Göktepe", "pos": ["GK"], "hand": null, "ovr": 71, "sav": 72, "out": 67, "src": "https://statistics.eurohandball.com/reports/?m=202111030102027"},
+      {"qid": "x-alp-eren-pektas", "name": "Alp Eren Pektaş", "pos": ["LW"], "hand": null, "ovr": 73, "att": 73, "ply": 61, "def": 68, "spd": 79, "src": "https://statistics.eurohandball.com/reports/?m=202111030102027"},
+      {"qid": "Q62663329", "name": "Doruk Pehlivan", "pos": ["LB", "CB"], "hand": "R", "ovr": 76, "att": 81, "ply": 71, "def": 68, "spd": 70, "fact": "Scored 11 against Estonia in October 2019", "src": "https://statistics.eurohandball.com/reports/?m=202111030102025"},
+      {"qid": "Q142139833", "name": "Baran Nalbantoğlu", "pos": ["LB"], "hand": null, "ovr": 71, "att": 72, "ply": 67, "def": 74, "spd": 66, "src": "https://statistics.eurohandball.com/reports/?m=201911030103032"},
+      {"qid": "Q110934783", "name": "Onur Ersin", "pos": ["CB"], "hand": null, "ovr": 73, "att": 74, "ply": 76, "def": 66, "spd": 70, "src": "https://statistics.eurohandball.com/reports/?m=201711030103045"},
+      {"qid": "Q19613936", "name": "Şenol Boyar", "pos": ["CB"], "hand": null, "ovr": 71, "att": 69, "ply": 76, "def": 66, "spd": 66, "src": "https://statistics.eurohandball.com/reports/?m=201411010103019"},
+      {"qid": "Q15841683", "name": "Ramazan Döne", "pos": ["RB"], "hand": "L", "ovr": 79, "att": 84, "ply": 72, "def": 69, "spd": 70, "fact": "Scored 13 against Norway in October 2014", "src": "https://statistics.eurohandball.com/reports/?m=201611010102002"},
+      {"qid": "Q17045557", "name": "Can Çelebi", "pos": ["RB", "CB"], "hand": "L", "ovr": 73, "att": 74, "ply": 70, "def": 73, "spd": 69, "fact": "First Turkish player in the SEHA League, with Nexe", "src": "https://statistics.eurohandball.com/reports/?m=201911030103032"},
+      {"qid": "x-cetin-celik", "name": "Çetin Çelik", "pos": ["RW"], "hand": null, "ovr": 71, "att": 73, "ply": 58, "def": 62, "spd": 78, "src": "https://statistics.eurohandball.com/reports/?m=202011010103005"},
+      {"qid": "x-gorkem-bicer", "name": "Görkem Biçer", "pos": ["RW"], "hand": null, "ovr": 70, "att": 72, "ply": 57, "def": 60, "spd": 78, "src": "https://statistics.eurohandball.com/reports/?m=202011010102030"},
+      {"qid": "Q19612757", "name": "Tolga Özbahar", "pos": ["PV"], "hand": null, "ovr": 77, "att": 79, "ply": 57, "def": 79, "spd": 60, "fact": "Scored seven against Belgium in April 2016", "src": "https://statistics.eurohandball.com/reports/?m=201811010103006"},
+      {"qid": "x-ugur-erceylan", "name": "Uğur Erceylan", "pos": ["PV"], "hand": null, "ovr": 69, "att": 62, "ply": 54, "def": 82, "spd": 58, "src": "https://statistics.eurohandball.com/reports/?m=201911030103034"},
+      {"qid": "x-mehmet-demirezen", "name": "Mehmet Demirezen", "pos": ["PV"], "hand": null, "ovr": 68, "att": 67, "ply": 53, "def": 74, "spd": 60, "src": "https://statistics.eurohandball.com/reports/?m=202011010103008"}
+    ],
+    "2020s": [
+      {"qid": "Q22062010", "name": "Yunus Özmusul", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 74, "out": 69, "src": "https://statistics.eurohandball.com/reports/?m=202311030103005"},
+      {"qid": "x-coskun-goktepe", "name": "Coşkun Göktepe", "pos": ["GK"], "hand": null, "ovr": 70, "sav": 71, "out": 66, "src": "https://statistics.eurohandball.com/reports/?m=202511030103010"},
+      {"qid": "Q116587833", "name": "Enis Harun Hacıoğlu", "pos": ["LW"], "hand": null, "ovr": 71, "att": 72, "ply": 59, "def": 64, "spd": 79, "fact": "Scored seven against Switzerland in March 2025", "src": "https://statistics.eurohandball.com/reports/?m=202611010102078"},
+      {"qid": "Q118928539", "name": "Samet Kanberoğlu", "pos": ["LW"], "hand": null, "ovr": 70, "att": 71, "ply": 56, "def": 60, "spd": 79, "fact": "Scored eight against Cyprus in January 2022", "src": "https://statistics.eurohandball.com/reports/?m=202411010103001"},
+      {"qid": "Q62663329", "name": "Doruk Pehlivan", "pos": ["LB", "CB"], "hand": "R", "ovr": 80, "att": 85, "ply": 74, "def": 69, "spd": 70, "fact": "107 goals for Minden in his first Bundesliga season", "src": "https://statistics.eurohandball.com/reports/?m=202611010102082"},
+      {"qid": "Q142139833", "name": "Baran Nalbantoğlu", "pos": ["LB"], "hand": null, "ovr": 72, "att": 73, "ply": 68, "def": 75, "spd": 65, "src": "https://statistics.eurohandball.com/reports/?m=202811010102014"},
+      {"qid": "Q85971175", "name": "Halil İbrahim Öztürk", "pos": ["CB", "LB"], "hand": null, "ovr": 72, "att": 73, "ply": 75, "def": 67, "spd": 69, "src": "https://statistics.eurohandball.com/reports/?m=202611010102078"},
+      {"qid": "x-ozan-erdogan", "name": "Ozan Erdoğan", "pos": ["CB"], "hand": null, "ovr": 69, "att": 67, "ply": 73, "def": 69, "spd": 66, "src": "https://statistics.eurohandball.com/reports/?m=202411010103001"},
+      {"qid": "x-eyup-arda-yildiz", "name": "Eyüp Arda Yıldız", "pos": ["RB"], "hand": null, "ovr": 73, "att": 77, "ply": 66, "def": 61, "spd": 75, "fact": "Eleven goals in the 37-35 win over Bulgaria in 2026", "src": "https://statistics.eurohandball.com/reports/?m=202811010103001"},
+      {"qid": "Q15841683", "name": "Ramazan Döne", "pos": ["RB"], "hand": "L", "ovr": 73, "att": 78, "ply": 71, "def": 60, "spd": 58, "fact": "Scored ten against Italy in November 2023, aged 42", "src": "https://statistics.eurohandball.com/reports/?m=202511030103009"},
+      {"qid": "x-gorkem-bicer", "name": "Görkem Biçer", "pos": ["RW"], "hand": null, "ovr": 73, "att": 75, "ply": 57, "def": 62, "spd": 79, "fact": "Scored 12 against Cyprus in January 2022", "src": "https://statistics.eurohandball.com/reports/?m=202411010103002"},
+      {"qid": "Q142139878", "name": "Şevket Yağmuroğlu", "pos": ["RW"], "hand": null, "ovr": 70, "att": 71, "ply": 56, "def": 62, "spd": 78, "src": "https://statistics.eurohandball.com/reports/?m=202811010103002"},
+      {"qid": "Q125246936", "name": "Koray Ayar", "pos": ["PV"], "hand": "R", "ovr": 73, "att": 73, "ply": 56, "def": 77, "spd": 64, "fact": "Turkish league and cup double with Beşiktaş in 2026", "src": "https://statistics.eurohandball.com/reports/?m=202411010102012"},
+      {"qid": "Q142139883", "name": "Alper Aydın", "pos": ["PV"], "hand": null, "ovr": 69, "att": 66, "ply": 53, "def": 76, "spd": 62, "src": "https://statistics.eurohandball.com/reports/?m=202611010102078"}
+    ],
+    "now": [
+      {"qid": "Q22062010", "name": "Yunus Özmusul", "pos": ["GK"], "hand": null, "ovr": 71, "sav": 72, "out": 68, "fact": "78 matches for Türkiye", "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q142139824", "name": "Enis Yatkın", "pos": ["GK"], "hand": null, "ovr": 70, "sav": 71, "out": 66, "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q65718534", "name": "Can Adanır", "pos": ["GK"], "hand": null, "ovr": 69, "sav": 70, "out": 66, "fact": "First match for Türkiye in January 2026, at 26", "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q116587833", "name": "Enis Harun Hacıoğlu", "pos": ["LW"], "hand": null, "ovr": 72, "att": 73, "ply": 60, "def": 64, "spd": 79, "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "x-danyel-kaya", "name": "Danyel Kaya", "pos": ["LW"], "hand": null, "ovr": 69, "att": 69, "ply": 57, "def": 60, "spd": 79, "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q62663329", "name": "Doruk Pehlivan", "pos": ["LB", "CB"], "hand": "R", "ovr": 80, "att": 85, "ply": 74, "def": 69, "spd": 70, "fact": "371 goals in 67 matches for Türkiye", "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q140160272", "name": "Tobias Cvetko", "pos": ["LB"], "hand": null, "ovr": 75, "att": 77, "ply": 71, "def": 70, "spd": 71, "fact": "Scored 11 against Norway in November 2026", "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q142139833", "name": "Baran Nalbantoğlu", "pos": ["LB"], "hand": null, "ovr": 72, "att": 73, "ply": 68, "def": 75, "spd": 64, "fact": "120 goals in 50 matches for Türkiye", "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q142139889", "name": "Ali Emre Babacan", "pos": ["CB"], "hand": null, "ovr": 70, "att": 69, "ply": 73, "def": 66, "spd": 70, "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q142139788", "name": "Sadık Emre Herseklioğlu", "pos": ["CB"], "hand": null, "ovr": 69, "att": 71, "ply": 71, "def": 57, "spd": 75, "fact": "Scored four against Austria in November 2026, aged 19", "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "x-eyup-arda-yildiz", "name": "Eyüp Arda Yıldız", "pos": ["RB"], "hand": null, "ovr": 75, "att": 79, "ply": 67, "def": 62, "spd": 76, "fact": "98 goals in 30 matches for Türkiye", "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q142139895", "name": "Buğra Olgun", "pos": ["RB"], "hand": null, "ovr": 68, "att": 70, "ply": 61, "def": 63, "spd": 72, "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "x-gorkem-bicer", "name": "Görkem Biçer", "pos": ["RW"], "hand": null, "ovr": 74, "att": 76, "ply": 58, "def": 63, "spd": 79, "fact": "Scored seven against Austria in November 2024", "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q142139878", "name": "Şevket Yağmuroğlu", "pos": ["RW"], "hand": null, "ovr": 71, "att": 72, "ply": 56, "def": 62, "spd": 78, "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q142139883", "name": "Alper Aydın", "pos": ["PV"], "hand": null, "ovr": 70, "att": 67, "ply": 53, "def": 77, "spd": 62, "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"},
+      {"qid": "Q142139844", "name": "Ediz Aktaş", "pos": ["PV"], "hand": null, "ovr": 71, "att": 73, "ply": 55, "def": 72, "spd": 64, "src": "https://www.ihf.info/sites/default/files/competitions/013348b3-7c01-4fea-bc71-51334f6c75dc/pdf/Provisional/TUR.pdf"}
+    ]
+  }
+}

@@ -434,9 +434,11 @@ const de: Texts = {
     privacyLink: 'Datenschutz',
     supportLink: 'Hilfe und Kontakt',
     fonts: 'Schriften',
-    fonts1: 'Anybody, Familjen Grotesk und Noto Sans HK, alle unter der SIL Open Font License.',
+    fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK und Noto Sans SC, alle unter der SIL Open Font License.',
     flags: 'Flaggen',
     flags1: 'Die Wappen und Zeichen auf den Flaggen stammen aus country-flag-icons (© 2020 @catamphetamine) und flag-icons (© 2013 Panayiotis Lipiridis), beide unter der MIT-Lizenz.',
+    licences: 'Lizenzen im Wortlaut',
+    licencesFailed: 'Die Lizenzen konnten nicht geladen werden. Prüf deine Verbindung und versuch es noch mal.',
   },
 
   notes,

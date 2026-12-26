@@ -2,6 +2,7 @@ import { STEPS } from '../engine'
 import type { Match, Run } from '../engine/types'
 import { Flag } from './Flag'
 import type { Goals } from './matchTempo'
+import { whole } from './whole'
 import { useWords } from './words'
 
 /** A match while it is on: the score as far as it is known, and the clock if it goes on after 60 minutes. */
@@ -40,8 +41,8 @@ export function MatchList({ run, upTo, live }: { run: Run; upTo?: number; live?:
       </ol>
       <p className="key" aria-hidden="true">
         <span className="res-W">{columns.w.long}</span><span className="res-D">{columns.d.long}</span><span className="res-L">{columns.l.long}</span>
-        {/* One inside the other, so that home and away always stand in the same line. */}
-        <span>{sides.home.short} {sides.home.long} <span>{sides.away.short} {sides.away.long}</span></span>
+        {/* One inside the other, so that home and away always stand in the same line. In Korean the cells have whole words. */}
+        {sides.away.short.length === 1 && <span>{sides.home.short} {sides.home.long} <span>{sides.away.short} {sides.away.long}</span></span>}
       </p>
     </>
   ) : (
@@ -60,7 +61,7 @@ export function MatchList({ run, upTo, live }: { run: Run; upTo?: number; live?:
         return (
           <li key={i} className={how} aria-hidden={!done}>
             {done && <span className="sr">{aloud(m)}</span>}
-            <span aria-hidden="true" className="match-stage">{t.stage[stage]}</span>
+            <span aria-hidden="true" className="match-stage">{whole(t.stage[stage])}</span>
             {m && <Flag id={m.opponent.id} />}
             <span aria-hidden="true" className="match-who">
               {m && teamName(m.opponent.id, m.opponent.name)}

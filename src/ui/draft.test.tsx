@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
 import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Card, GameData, Pos, Run, Team } from '../engine/types'
@@ -19,7 +20,7 @@ vi.mock('../data/game.json', () => {
   const cards: Card[] = teams.flatMap((t) => squad.map(([name, pos, ovr], i): Card => {
     const gk = pos[0] === 'GK'
     return {
-      id: `${t.id}:2010s:${t.id}${i}`, personId: `${t.id}${i}`, name: `${t.name} ${name}`, teamId: t.id, era: '2010s', pos, hand: i === 3 ? 'R' : null, ovr,
+      id: `${t.id}:2010s:${t.id}${i}`, personId: `${t.id}${i}`, name: `${t.name} ${name}`, teamId: t.id, era: '2010s', pos, hand: i === 3 || i === 6 ? 'R' : null, ovr,
       att: gk ? 0 : ovr, ply: gk ? 0 : 71, def: gk ? 0 : 72, spd: gk ? 0 : 73, sav: gk ? ovr : 0, out: gk ? 74 : 0, price: ovr - 78,
       ...(i === 3 && { fact: 'Olympic champion 2012' }),
     }
@@ -43,6 +44,7 @@ vi.mock('./shareImage', () => ({ drawShareImage: async () => new Blob(['picture'
 const { App } = await import('./App')
 const { MatchList } = await import('./MatchList')
 const { reload } = await import('./store')
+const { use } = await import('../i18n')
 const { data } = await import('./data')
 const { pool, rate, reserve } = await import('../engine')
 const { COINS } = await import('../engine/tuning')
@@ -110,6 +112,23 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers() })
 
 describe('home', () => {
+  it('fetches the letters of rare names ahead of time, for somebody who loses the connection later', async () => {
+    const asked: string[] = []
+    const fonts = { ready: Promise.resolve(), status: 'loaded', addEventListener() {}, removeEventListener() {}, load: async (font: string, text: string) => { asked.push(`${font} ${text}`); return [] } }
+    Object.defineProperty(document, 'fonts', { configurable: true, value: fonts })
+    try {
+      render(<App />)
+      await waitFor(() => expect(asked).toHaveLength(2))
+      // One file each. fonts.css says which letters are in it.
+      const rare = [...readFileSync('src/ui/fonts.css', 'utf8').matchAll(/font-family: '([^']+)';[^}]*latin-ext[^}]*unicode-range: ([^;]+);/g)]
+      for (const [, family, range] of rare) {
+        const text = asked.find((x) => x.includes(family!))!.at(-1)!.codePointAt(0)!
+        expect(range!.split(', ').some((r) => { const [a, b = a] = r.slice(2).split('-').map((x) => parseInt(x, 16)); return a! <= text && text <= b! }), family).toBe(true)
+      }
+      expect(rare).toHaveLength(2)
+    } finally { delete (document as { fonts?: unknown }).fonts }
+  })
+
   it('asks for 34-0 when clubs are chosen', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Can you go 9-0?')
@@ -134,6 +153,19 @@ describe('privacy and support', () => {
     expect(location.hash).toBe('#/about')
     // Still the same sheet, so it is still scrolled to where the link stands.
     expect(about.isConnected).toBe(true)
+  })
+
+  it('says so when the licences do not load, and has them the next time', async () => {
+    const path = '../../public/licences.txt?raw'
+    vi.doMock(path, () => { throw new Error('offline') })
+    reopen('#/about')
+    const box = document.querySelector<HTMLElement>('.licences')!
+    fireEvent(box, new Event('toggle'))
+    await waitFor(() => expect(box.textContent).toContain("The licences didn't load."))
+    vi.doMock(path, () => ({ default: 'SIL Open Font License' }))
+    fireEvent(box, new Event('toggle'))
+    await waitFor(() => expect(box.textContent).toContain('SIL Open Font License'))
+    vi.doUnmock(path)
   })
 
   it('copies the support address, and selects it where copying is blocked', async () => {
@@ -635,6 +667,17 @@ describe('the matches', () => {
     expect([...container.querySelectorAll('.match-stage')].slice(-2).map((x) => x.textContent)).toEqual(['Semi-final', 'Final'])
   })
 
+  it('explain a single letter for home and away, but not a whole word', async () => {
+    const match = { n: 1, stage: 'league', opponent: { id: 'L1', name: 'Club 1', short: 'L1' }, us: 30, them: 20, result: 'W', home: true }
+    const run = { kind: 'club', matches: [match], tables: [] } as unknown as Run
+    const key = () => { const { container, unmount } = render(<MatchList run={run} />); const said = container.querySelector('.key')!.textContent!; unmount(); return said }
+    expect(key()).toContain('H Home A Away')
+    await act(() => use('ko'))
+    // The cells say 홈 and 원정 themselves.
+    expect(key()).not.toMatch(/홈|원정/)
+    await act(() => use('en'))
+  })
+
   it('don\'t start again when another tab saves something', () => {
     vi.useFakeTimers()
     toMatches()
@@ -970,6 +1013,33 @@ describe('the result', () => {
     expect(document.querySelector('dialog')).toBeNull()
   })
 
+  it('says the round in words to a screen reader, which would read "第1/7轮" as a fraction', async () => {
+    begin()
+    await act(() => use('cn'))
+    const title = screen.getByRole('heading', { level: 1 })
+    expect(title.textContent).toBe('第1/7轮')
+    expect(title.getAttribute('aria-label')).toMatch(/^[^/]*1[^/]*7[^/]*$/)
+    await act(() => use('en'))
+  })
+
+  it('gives out the shared text without the marks for the screen when somebody copies it by hand', async () => {
+    begin()
+    finishDraft()
+    toResult()
+    URL.createObjectURL = () => 'blob:x'
+    URL.revokeObjectURL = () => {}
+    await act(async () => screen.getByRole('button', { name: 'Share' }).click())
+    const text = document.querySelector('.share-text')!
+    expect(text.textContent).toMatch(/[\u2060\u00A0]/)
+    getSelection()!.selectAllChildren(text)
+    const copy = createEvent.copy(text)
+    const setData = vi.fn()
+    Object.defineProperty(copy, 'clipboardData', { value: { setData } })
+    fireEvent(text, copy)
+    expect(copy.defaultPrevented).toBe(true)
+    expect(setData).toHaveBeenCalledWith('text/plain', phone.share.mock.calls[0]![0])
+  })
+
   it('opens the share sheet once for two quick taps', async () => {
     let answer = (_: string) => {}
     phone.share.mockImplementation(() => new Promise((done) => { answer = done }))
@@ -1212,6 +1282,15 @@ describe('out of position', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Place at centre back/ }))
     skipSpin()
     expect(document.querySelector('.spot-CB .disc')!.textContent).toBe('93')
+  })
+
+  it('says so too when a right-handed man loses a point in his own place on the right side', () => {
+    begin()
+    const row = rows().find((r) => /Rightwing/.test(r.textContent!))!
+    expect(row.querySelector('.row-ovr')!.textContent).toBe('85')
+    fireEvent.click(row)
+    expect(screen.getAllByRole('button', { name: /^Place (at|on)/ }).map((b) => b.textContent)).toEqual(['Place at right wing 1 point less'])
+    expect(document.querySelector('.is-lit .disc')!.textContent).toBe('84')
   })
 })
 

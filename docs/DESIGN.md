@@ -28,7 +28,7 @@ It takes the loop of the viral basketball game 82-0 and rebuilds it for handball
 
 1. All-time covers 2000 to today, because few people know older players. The great names from before 2000 stay in as rare legends.
 2. Free, with no ads and nothing to buy.
-3. Four languages in the first version: English, German, French and Danish. Chinese for Hong Kong came later, as the fifth.
+3. Four languages in the first version: English, German, French and Danish. Chinese for Hong Kong came later, then Japanese, Korean and Simplified Chinese (26 December 2026), so there are eight.
 4. The name is Handball Perfect 7.
 
 **The owner's wishes, 26 December 2026,** for the World Championship: show the flags, let the results come in slower, and give it sound.
@@ -37,8 +37,8 @@ It takes the loop of the viral basketball game 82-0 and rebuilds it for handball
 
 | Choice | Options |
 |---|---|
-| Competition | **National teams** play the World Championship. **Clubs** play a league season. |
-| Players | **All time** (spin a team and a decade since 2000, with rare legends) or **Today's squads** (spin a team) |
+| Competition | **National teams** play the World Championship. **Clubs** play a league season. There are 44 nations, among them all 32 of the 2027 World Championship, and 50 clubs. |
+| Players | **All time** (spin a team and a decade since 2000, with rare legends) or **Today's squads** (spin a team). 2,053 players on 4,170 cards, one card for each squad or decade. |
 | Style | **Easy**: ratings shown. **Real Baller**: only names and positions, in random order, and the score comes at the end. **Budget**: every player has a price. |
 
 In the code and in saves these three are still called `open`, `memory` and `budget`, so nobody loses a draft or a best result over a name.
@@ -53,7 +53,7 @@ In the code and in saves these three are still called `open`, `memory` and `budg
 ## Draft rules
 
 1. Seven positions: goalkeeper (GK), left wing (LW), left back (LB), centre back (CB), right back (RB), right wing (RW), pivot (PV).
-2. Each round spins a team, plus a decade in all-time mode. The pool is every player on that card.
+2. Each round spins a team, plus a decade in all-time mode. The pool is every player on that card. A country with a star, somebody rated 86 or better in the squads of the mode, has four tickets in the draw and every other country one. So all of them come up, the small ones less often. Hong Kong has four as well, without a star: the makers' home team comes up as often as the strong ones. It is the first spin in 3 of 100 all-time drafts and in 5 of 100 with today's squads. Clubs and legends are drawn evenly.
 3. Pick one player and put him in an open position he can play. Players list one to three positions, main position first.
 4. The same person can only be drafted once, whichever team or decade he comes from.
 5. A spin is only allowed if at least one undrafted player fits an open position (and, in Budget, can be afforded).
@@ -76,13 +76,18 @@ Players from before 2000 who changed the sport. Most people who play won't know 
 
 ## Languages
 
-English, German, French, Danish, and Traditional Chinese for Hong Kong. The app starts in the device's language if it is one of the five, otherwise in English. Every kind of Chinese on a device (zh-HK, zh-TW, zh-CN, yue) gets the one Chinese the game has. A choice on the home screen overrides that and is remembered.
+English, German, French, Danish, Japanese, Korean, Traditional Chinese for Hong Kong (`zh`) and Simplified Chinese (`cn`). They are listed once, in `src/i18n/app.ts`, in the order of the menu. The app starts in the device's language if it is one of the eight, otherwise in English. A choice on the home screen overrides that and is remembered.
 
-- Everything the player reads is translated: screens, notes on the result, player facts, country names, dates, shared text, privacy and support pages, and the App Store listing.
+- **Which Chinese:** the script decides before the region. Hant, zh-HK, zh-TW, zh-MO and yue get the Traditional one, Hans, zh-CN, zh-SG, zh-MY and a bare zh the Simplified one.
+- **An update never changes a language somebody chose.** Without a choice the game follows the device, so a Japanese or Korean device now gets its own language. The one exception is Chinese: a player with a save and no chosen language whose device asks for Simplified Chinese keeps the Traditional he has had so far. Somebody new gets the Simplified, and it is written down at once.
+- Each language is a file of texts, a file of names and facts, and for the last four a font. English is always there; of the others only the chosen one is downloaded, after the start-up script. The iPhone app has all of them inside.
+
+- Everything the player reads is translated: screens, notes on the result, player facts, country names, dates, shared text, privacy and support pages. The App Store listing exists in English, German, French and Danish so far.
 - Written the way handball fans speak in that language, not word for word. German says Kreisläufer, Rückraum Mitte and Siebenmeter. Danish says streg, playmaker and straffekast. French says pivot, demi-centre and jet de sept mètres.
-- German and French address the player informally (du, tu).
+- German and French address the player informally (du, tu). Japanese is short です／ます, Korean 해요, Chinese 你.
+- Japanese, Korean and both Chinese were written and read by AI, checked against pages in that language (`docs/i18n`). No native speaker has confirmed them yet.
 - The engine returns ids and numbers, never sentences. All words live in `src/i18n`.
-- Each language writes the record its own way: 9-0 in English, 9:0 Siege in German, 9-0 i sejre in Danish. French says 9/9, wins out of matches, because a French fan reads 9-0 as a score.
+- Each language writes the record its own way: 9-0 in English, 9:0 Siege in German, 9-0 i sejre in Danish. French says 9/9, wins out of matches, because a French fan reads 9-0 as a score. Japanese and Korean say 9-0 with a small 勝敗 and 승-패 behind it.
 
 ## Ratings
 
@@ -136,17 +141,19 @@ S, A+, A, B+, B, C+, C, D from the overall.
 
 ### Balance targets
 
-Measured over at least 5,000 games with `npm run balance`.
+Measured over at least 5,000 games with `npm run balance`, last on 26 December 2026 with all 32 countries of the World Championship. All time, Easy:
 
-| Drafter | World Championship 9-0 | Typical result | Club 34-0 | Typical result |
-|---|---|---|---|---|
-| Random legal picks | under 1% | out in the main round | 0% | mid-table, 15 to 20 wins |
-| Highest overall that fits | 8 to 15% | semi-final | 1 to 3% | 27 to 30 wins |
-| Smart (balance, saves spots) | 18 to 30% | final | 3 to 8% | 29 to 32 wins |
+| Drafter | 9-0, target | 9-0, measured | Typical result | 34-0, target | 34-0, measured | Typical result |
+|---|---|---|---|---|---|---|
+| Random legal picks | under 1% | 0.5% | out in the main round | 0% | 0% | mid-table, 20 wins |
+| Highest overall that fits | 8 to 15% | 11% | quarter-final or fourth | 1 to 3% | 2% | 29 wins |
+| Smart (balance, saves spots) | 18 to 30% | 19% | third or fourth, the title in 34% | 3 to 8% | 4% | 31 wins |
 
-Budget and today's squads can be harder than this, never easier by more than a few points.
+The last twelve countries and Hong Kong's four tickets bring fewer great players into a draft. With them a smart drafter went 9-0 in only 15% of games, so on 26 December the nations' hidden points (`EDGE` in `src/engine/tuning.ts`) went from 1.9 to 2.5. They count in matches only: no spin and no daily draw changed.
 
-In Budget a smart drafter goes 9-0 in about 1% of games, and 34-0 is next to impossible. The coins have to hurt: someone who always buys the best player finds him too expensive in about half of all spins in all-time drafts, and in three of ten with today's squads. A 98 costs 36 of the 70 coins, a 90 costs 16, an 85 costs 9 and an 80 costs 5, so one star costs as much as four good starters.
+Budget and today's squads can be harder than this, never easier by more than a few points. With today's squads a smart drafter goes 9-0 in about 12% of games and 34-0 in 2%.
+
+In Budget a smart drafter goes 9-0 in about 1% of games, and 34-0 is next to impossible. The coins have to hurt: someone who always buys the best player finds him too expensive in about four of ten spins in all-time drafts. With today's squads it is two of ten with countries and almost four of ten with clubs. A 98 costs 36 of the 70 coins, a 90 costs 16, an 85 costs 9 and an 80 costs 5, so one star costs as much as four good starters.
 
 ## Screens
 
@@ -172,8 +179,9 @@ The idea: **the screen is a sports hall floor seen from above.** Indoor handball
 | Tape | `#FFD447` | selection, highlights, the tape while names run past. Never a team |
 | Bench | `#E9F6F1` | quiet surface behind lists |
 
-- **Type:** *Anybody* (variable width) for display. Its width axis is the signature: the record is set ultra wide, player names go narrower as they get longer. **80% is the narrowest cut.** Below that the letters clot, so a longer name takes a second line or gets smaller. A single long surname gets a hyphen and a second line before its letters are too small to read. The name of a team and its decade stand below each other, so neither takes room from the other. *Familjen Grotesk* for everything else. Both are bundled, both cover Nordic and Balkan letters. The licence of the fonts goes out with the game (`public/licences-fonts.txt`).
-- **Chinese type:** neither font has Chinese letters, so *Noto Sans HK* stands behind them, from Medium to Black in one file. `scripts/make-font.py` cuts it down to the letters the game uses, and only the Chinese game loads it. Run the script again after a change to a Chinese text; a test fails when a letter is missing. Figures and Latin names stay in our own fonts. Chinese has no width axis: a word opens up with space between its letters, then gets smaller, and is never stretched or squeezed. Nothing in Chinese is smaller than 12 px, and there is no gap between Chinese and figures. Lines break at marks where they can, never inside a player's name or between a figure and what it counts.
+- **Type:** *Anybody* (variable width) for display. Its width axis is the signature: the record is set ultra wide, player names go narrower as they get longer. **80% is the narrowest cut.** Below that the letters clot, so a longer name takes a second line or gets smaller. A single long surname gets a hyphen and a second line before its letters are too small to read. The name of a team and its decade stand below each other, so neither takes room from the other. *Familjen Grotesk* for everything else. Both are bundled, both cover Nordic and Balkan letters. The licence of every font goes out with the game (`public/licences.txt`).
+- **Chinese, Japanese and Korean type:** neither font has these letters, so a *Noto Sans* stands behind them, from Medium to Black in one file: JP, KR, HK or SC. The same code can have another shape in each, so each is a family of its own ('Seven JP' and so on) and only the one of the language on the page is named and loaded. `scripts/make-font.py` cuts them down to the letters the game uses. Run it again after a change to one of these texts; a test fails when a letter is missing. The menu shows the names of the languages in the device's own fonts and loads none for that. Figures and Latin names stay in our own fonts. In Simplified Chinese a curly quote is as wide as a letter, so there it comes from the Noto Sans, too. These fonts have no width axis: a word opens up with space between its letters, then gets smaller, and is never stretched or squeezed. Nothing is smaller than 12 px, and there is no gap between these letters and figures.
+- **Where a line may break:** Korean between words only. Chinese and Japanese at marks where they can, never in front of a mark or a small kana, inside a player's name, a team's name or a short katakana word, or between a figure and what it counts. A long katakana name that is made of two words may break between them. Short Japanese lines break between phrases where the browser knows them (`word-break: auto-phrase`). `src/ui/whole.ts` and the last block of `styles.css` do it.
 - **Court lines are the structure.** The solid 6-metre arc and the dashed 9-metre arc are drawn to real proportions (court 20 m wide, goal 3 m, arcs 6 m and 9 m from the posts). Sheets and dividers borrow the same line weight. Nothing else is decorated.
 - **One memorable moment:** the spin. Tape lies on the 9-metre line, team names run along it, slow down, and the last one lands in the middle. It is yellow until then, and turns into the colours of the team that lands. On a legend spin its edges turn into goal posts.
   - **It takes its time, so there is something to hope for.** It starts with the team you just had. The new one lands with nothing but its name, then one wrong decade clicks in, then the right one, and after a short look at it comes the list. Only decades the team really has are shown. For legends the wheel stays on the wrong decade a little longer, and then the goal posts come up.
@@ -225,7 +233,7 @@ What a handball hall sounds like from the stands: a ball on the floor, a whistle
 
 ## Not in the first version
 
-Women's handball, live multiplayer, online leaderboards, accounts, more than five languages, Android. The data format does not block any of them.
+Women's handball, live multiplayer, online leaderboards, accounts, more than eight languages, Android. The data format does not block any of them.
 
 ## Legal position
 

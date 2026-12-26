@@ -30,7 +30,7 @@ const spinKey = (d: Draft) => `${d.history.length}:${d.spin.teamId}:${d.spin.era
 
 export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   const words = useWords()
-  const { t, data, card, teamWord, fact, player } = words
+  const { t, data, card, teamWord, factLang, factShown, player } = words
   const w = t.draft
   const [selected, setSelected] = useState<Selected>(null)
   const [filter, setFilter] = useState<Pos | 'all'>('all')
@@ -225,7 +225,8 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
 
   /** What a player is worth at a position. Not in Real Baller. */
   const worth = (who: Card | undefined, pos: Pos) => (who && !memory ? playerRating(who, pos) : undefined)
-  const cost = (who: Card, pos: Pos) => playerRating(who, who.pos[0]!) - playerRating(who, pos)
+  /** Measured against the number in the list, so a right-hander loses his point on the right side even where he always plays. */
+  const cost = (who: Card, pos: Pos) => who.ovr - playerRating(who, pos)
 
   const spotLabel = (pos: Pos) => {
     const who = card(draft.picks[pos])
@@ -241,7 +242,8 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
       <div className="draft-floor">
         <header className="bar">
           <button type="button" className="icon-btn" aria-label={t.back} onClick={() => go('home')}><Back /></button>
-          <h1 className="bar-title" tabIndex={-1}>{w.round(draft.round)}</h1>
+          {/* "第3/7轮" would be read out as a fraction. */}
+          <h1 className="bar-title" tabIndex={-1} aria-label={t.daily.going(draft.round)}>{w.round(draft.round)}</h1>
           <p className="bar-end">
             {budget
               ? <><strong>{w.coins(draft.coins)}</strong>{keep > 0 && <span>{w.keep(keep)}</span>}</>
@@ -335,7 +337,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
               {/* Real Baller says nothing but the name: a fact, a hand or what he loses out of position can all give him away. */}
               {!memory && chosen.card.hand && <span>{w.hand[chosen.card.hand]}</span>}
               {/* A legend's line is right under his name in the list already. */}
-              {!memory && !chosen.card.decade && chosen.card.fact && <span className="fact">{whole(fact(chosen.card) ?? '')}</span>}
+              {!memory && !chosen.card.decade && chosen.card.fact && <span className="fact" lang={factLang(chosen.card)}>{factShown(chosen.card)}</span>}
             </p>
             <div className="confirm-btns">
               {places?.map((pos) => (

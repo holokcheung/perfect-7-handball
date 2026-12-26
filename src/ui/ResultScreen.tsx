@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ClipboardEvent } from 'react'
 import { POSITIONS, type LineKey, type Pos, type Run } from '../engine/types'
 import { APP_LINES } from '../i18n'
 import { canCopyImage, copyImage, copyText, isNative, saveImage, share } from '../native'
@@ -20,7 +20,7 @@ import type { Finished } from './storage'
 import { seen, startFree, useSave } from './store'
 import { REVEAL, STAMP } from './tempo'
 import { useHush } from './useHush'
-import { whole } from './whole'
+import { plain, whole } from './whole'
 import { eraOf, useWords } from './words'
 
 /** Where the link in shared text goes. Set VITE_SITE_URL when the site has an address, the iPhone app needs it. */
@@ -177,7 +177,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
               return (
                 <li key={p} className="row">
                   <span className="sr">{words.player(c, { numbers: true, ovr: rating.players[p], as: { pos: p, team: from, era: eraOf(c) } })}</span>
-                  <PlayerRow card={c} showNumbers value={rating.players[p]} note={<span><TeamMark id={c.teamId} small />{r.as(p, from, c.decade ? undefined : c.era)}</span>} />
+                  <PlayerRow card={c} showNumbers value={rating.players[p]} note={<span><TeamMark id={c.teamId} small />{whole(r.as(p, from, c.decade ? undefined : c.era))}</span>} />
                 </li>
               )
             })}
@@ -238,7 +238,7 @@ function Table({ title, named, stage, rows }: { title: string; named: boolean } 
         {rows.map((r, i) => (
           <tr key={r.id} className={r.you ? 'is-you' : ''}>
             <td>{i + 1}</td>
-            <th scope="row">{r.you ? t.result.seven : <><TeamMark id={r.id} small />{teamName(r.id, r.name)}</>}</th>
+            <th scope="row">{r.you ? t.result.seven : <><TeamMark id={r.id} small />{whole(teamName(r.id, r.name))}</>}</th>
             <td>{r.played}</td><td>{r.w}</td><td>{r.d}</td><td>{r.l}</td>
             <td>{r.gf > r.ga ? `+${r.gf - r.ga}` : r.gf - r.ga}</td><td><b>{t.result.points({ ...r, stage })}</b></td>
           </tr>
@@ -264,6 +264,8 @@ function ShareSheet({ image, text, onClose }: { image: Blob | null; text: string
     if (await copyImage(blob)) say(s.imageCopied)
     else if (!isNative) onSave(blob)
   }
+  // Where the button is blocked. The joiners of whole.ts are only for the screen.
+  const onCopyByHand = (e: ClipboardEvent) => { e.preventDefault(); e.clipboardData.setData('text/plain', plain(String(getSelection()))) }
   return (
     <Sheet title={s.title} onClose={onClose}>
       {url && <img className="share-image" src={url} width={1080} height={1350} alt={s.alt} />}
@@ -273,7 +275,7 @@ function ShareSheet({ image, text, onClose }: { image: Blob | null; text: string
         <button type="button" className="btn btn-plain" onClick={async () => say((await copyText(text)) ? s.copied : s.copyBlocked)}>{s.copy}</button>
       </div>
       <p className="share-said" role="status">{said}</p>
-      <p className="share-text">{text}</p>
+      <p className="share-text" onCopy={onCopyByHand}>{text.split('\n').map(whole).join('\n')}</p>
     </Sheet>
   )
 }

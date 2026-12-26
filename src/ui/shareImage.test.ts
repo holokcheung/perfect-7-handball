@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import { newDraft, pick, play, pool, POSITIONS, rate, type Kind, type Pool } from '../engine'
-import { APP, capital, current, LANGS } from '../i18n'
+import { APP, capital, current, LANG_NAME, LANGS } from '../i18n'
 import en from '../i18n/en'
 import { loadNames, loadTexts } from '../i18n/load'
 import { stretch } from '../i18n/stretch'
@@ -29,7 +29,7 @@ function spy() {
     measureText: (text: string) => {
       const size = Number(/(\d+)px/.exec(c.font)![1])
       const latin = c.font.includes('Anybody') ? LETTER[c.font.split(' ')[0]!]! : 0.47
-      // A Chinese letter is a square, in every cut.
+      // A Chinese, Japanese or Korean letter is a square, in every cut.
       return { width: [...text].reduce((w, x) => w + size * (isHan(x) ? 1 : latin), 0) }
     },
     save: () => {}, restore: () => { at = { x: 0, y: 0, scale: 1 } },
@@ -47,6 +47,9 @@ function spy() {
 const { texts, discs, context } = spy()
 beforeAll(() => {
   vi.stubGlobal('Path2D', class {})
+  // jsdom has no stylesheet, and the picture takes its families from there.
+  document.documentElement.style.setProperty('--display', "'Anybody', 'Seven JP'")
+  document.documentElement.style.setProperty('--text', "'Familjen Grotesk', 'Seven JP'")
   Object.defineProperty(document, 'fonts', { value: { load: async () => [], ready: Promise.resolve() } })
   HTMLCanvasElement.prototype.getContext = (() => context) as never
   HTMLCanvasElement.prototype.toBlob = (done) => done(null)
@@ -55,14 +58,14 @@ beforeEach(() => { texts.length = 0 })
 
 const english = wordsOf(current())
 const longer = wordsOf({ ...current(), t: stretch(current().t) })
-const zh = await loadTexts('zh')
-const names = await loadNames('zh')
-const chinese = wordsOf({ lang: 'zh', t: zh, names })
-const longerChinese = wordsOf({ lang: 'zh', t: stretch(zh), names })
+/** Every other language with its own names, and those with square letters a third longer, too. */
+const others = await Promise.all(LANGS.filter((lang) => lang !== 'en').map(async (lang) => ({ lang, t: await loadTexts(lang), names: await loadNames(lang) })))
 
 for (const [language, words] of [
-  ['English', english], ['a language that is a third longer', longer], ['Chinese', chinese], ['Chinese that is a third longer', longerChinese],
-] as const) {
+  ['English', english] as const, ['a language that is a third longer', longer] as const,
+  ...others.map((o) => [LANG_NAME[o.lang], wordsOf(o)] as const),
+  ...others.filter((o) => isHan(LANG_NAME[o.lang])).map((o) => [`${LANG_NAME[o.lang]} that is a third longer`, wordsOf({ ...o, t: stretch(o.t) })] as const),
+]) {
   it(`keeps the name of the game and the dare apart, and everything on the picture, in ${language}`, async () => {
     for (const kind of ['nation', 'club'] as Kind[]) for (const from of ['alltime', 'now'] as Pool[]) for (const daily of [undefined, '2027-09-29']) {
       let d = newDraft({ kind, pool: from, style: 'memory', daily }, 'picture', data)
@@ -85,6 +88,8 @@ for (const [language, words] of [
       for (const t of texts) expect(t.from >= 0 && t.to <= 1080, `${t.text} runs from ${t.from} to ${t.to}`).toBe(true)
       // From about 80% on the letters clot, so a long name gets smaller ones instead. The next cut a canvas knows is 75%.
       for (const t of texts) expect(t.font, t.text).not.toMatch(/(^|extra-|ultra-)condensed/)
+      // Without the family behind our own two, a Japanese letter comes from whatever the device has.
+      for (const t of texts) expect(t.font, t.text).toContain("'Seven JP'")
       // The wings' names and the floor around them end before the goal area, 6 m from the post at 54 px a metre.
       for (const t of texts.filter((x) => x.y > 452 && x.y < 760 && (x.from === 24 || Math.abs(x.to - 1056) < 1e-6))) {
         const post = t.from === 24 ? 459 - (t.to + 8) : t.from - 8 - 621

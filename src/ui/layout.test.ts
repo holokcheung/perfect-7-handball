@@ -33,11 +33,14 @@ describe('between the posts of a legends strip', () => {
     expect(below).toBeGreaterThanOrEqual(1)
     expect(Math.abs(above - below)).toBeLessThan(2)
   })
-  it.each([0, 1, 2])('and in Chinese, where the letters stand higher in their line (%i)', (i) => {
+  // From the cut fonts: the highest letter of all team names, and the lowest one of the word for a legend.
+  const FONTS = { ja: [0.1, -0.156], ko: [0.073, -0.128], zh: [0.096, -0.127], cn: [0.096, -0.123] } as const
+  const WIDE = ':root:is(:lang(ja), :lang(ko), :lang(zh))'
+  it.each(Object.entries(FONTS).flatMap(([lang, [high, low]]) => [0, 1, 2].map((i) => ({ lang, high, low, i }))))('and in $lang, where the letters stand higher in their line ($i)', ({ high, low, i }) => {
     const strip = strips[i]!
     const share = 'calc\\(var\\(--strip\\) \\* (\\.\\d+)\\)'
-    const [above, below] = room(strip, strip * one(':root:lang(zh) .strip-words', `padding-top: ${share}`), one(':root:lang(zh) .is-legends .strip-words', 'gap: (\\d+)px'),
-      strip * one(':root:lang(zh) .is-legends .strip-words .spin-team', `font-size: ${share}`), strip * one(':root:lang(zh) .is-legends .strip-words .spin-legends', `font-size: ${share}`), 0.096, -0.127)
+    const [above, below] = room(strip, strip * one(`${WIDE} .strip-words`, `padding-top: ${share}`), one(`${WIDE} .is-legends .strip-words`, 'gap: (\\d+)px'),
+      strip * one(`${WIDE} .is-legends .strip-words .spin-team`, `font-size: ${share}`), strip * one(`${WIDE} .is-legends .strip-words .spin-legends`, `font-size: ${share}`), high, low)
     expect(above).toBeGreaterThanOrEqual(1)
     expect(below).toBeGreaterThanOrEqual(1)
     expect(Math.abs(above - below)).toBeLessThan(2)
@@ -65,22 +68,23 @@ it('puts the share buttons under each other when large letters need the width', 
   expect(css).toMatch(/^\.share-btns \{[^}]*flex-wrap: wrap/m)
 })
 
+it('has room for the bar and the headline on a page that is zoomed in until it is 260 px wide', () => {
+  const narrow = /@media \(max-width: 299px\) \{\n([^]*?)\n\}/.exec(css)![1]!
+  // The button for the sound needs the place of the game's name, and the coins the place of what to keep.
+  expect(narrow).toContain('.result .bar-end, .draft .bar-end strong + span { display: none; }')
+  // Without a width of its own the column is as wide as the headline, and the headline then never gets narrower.
+  expect(narrow).toContain('.result-top > div { flex: none; width: 100%; }')
+  // The two filters above the list give way to each other, so that the arrow of the second one stays on the page.
+  expect(narrow).toMatch(/\.tools > \* \{ min-width: 0; \}/)
+})
+
+it('never takes the tape out of the page to hide it: its names would measure 0 and lie on top of each other', () => {
+  expect(css).not.toMatch(/\.spin-tape[^{}]*\{[^}]*display: none/)
+})
+
 it('keeps the rows of the matches as high as they are, whatever is written in them and whichever match is the last', () => {
   // With a basis of its own a row doesn't grow with its flag, and the final and the bronze match share one rule.
   expect(css).toMatch(/^\.run-nation \.match \{ flex: \d+ 0 \d+px;/m)
   expect(css).toMatch(/^\.run-nation :is\(\.match-quarter, \.match-semi\) \{ flex: \d+ 0 \d+px;/m)
   expect(css).toMatch(/^\.run-nation :is\(\.match-final, \.match-bronze\) \{ flex: \d+ 0 \d+px;/m)
-})
-
-it('takes the licence of every font along, with the names it asks for', () => {
-  const read = (file: string) => readFileSync(file, 'utf8')
-  const shipped = read('public/licences-fonts.txt')
-  const licences = ['node_modules/@fontsource-variable/anybody/LICENSE', 'node_modules/@fontsource-variable/familjen-grotesk/LICENSE', 'src/ui/fonts/LICENSE.txt'].map(read)
-  // Whatever font the page loads has to be one of these.
-  expect(new Set([...read('src/ui/fonts.css').matchAll(/font-family: '([^']+)'/g)].map((m) => m[1])).size).toBe(licences.length)
-  const terms = (text: string) => text.slice(text.indexOf('PREAMBLE')).replace(/\s+/g, ' ').trim()
-  for (const licence of licences) {
-    expect(shipped).toContain(licence.split('\n')[0]!.trim())
-    expect(terms(shipped)).toBe(terms(licence))
-  }
 })

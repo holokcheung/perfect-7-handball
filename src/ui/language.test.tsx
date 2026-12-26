@@ -39,7 +39,7 @@ vi.mock('../i18n/load', async () => {
 const { App } = await import('./App')
 const { reload, startLanguage } = await import('./store')
 const { data } = await import('./data')
-const { current, use } = await import('../i18n')
+const { current, LANG_NAME, LANGS, pretend, use } = await import('../i18n')
 const { wordsOf } = await import('./words')
 
 const KEY = 'perfect-seven'
@@ -87,7 +87,7 @@ describe('the language', () => {
   it('is the chosen one from then on, whatever the device says', async () => {
     device('en')
     await open()
-    expect(within(menu()).getAllByRole('option').map((o) => o.textContent)).toEqual(['English', 'Deutsch', 'Français', 'Dansk', '繁體中文'])
+    expect(within(menu()).getAllByRole('option').map((o) => o.textContent)).toEqual(LANGS.map((l) => LANG_NAME[l]))
     await choose('de')
     expect(screen.getByRole('button', { name: 'Draft starten' })).toBeTruthy()
     expect(document.documentElement.lang).toBe('de')
@@ -151,6 +151,48 @@ describe('the language', () => {
     expect(screen.getByRole<HTMLInputElement>('radio', { name: /Clubs/ }).checked).toBe(true)
   })
 
+  it('is Simplified Chinese on a device from China, and stays that on the next visit', async () => {
+    device('zh-CN', 'en')
+    await open()
+    expect(menu().value).toBe('cn')
+    expect(document.documentElement.lang).toBe('zh-Hans-CN')
+    await use('en')
+    await open()
+    expect(menu().value).toBe('cn')
+  })
+
+  it('stays Traditional for whoever got that before there was a Simplified one', async () => {
+    device('zh-CN', 'en')
+    localStorage.setItem(KEY, JSON.stringify({ v: 1, settings: { kind: 'club', pool: 'now', style: 'budget' } }))
+    await open()
+    expect(menu().value).toBe('zh')
+    expect(saved()).toMatchObject({ lang: 'zh', settings: { kind: 'club' } })
+    await open()
+    expect(menu().value).toBe('zh')
+    await choose('cn')
+    await open()
+    expect(menu().value).toBe('cn')
+  })
+
+  it.each([['zh', 'zh-CN'], ['cn', 'zh-HK'], ['en', 'ja'], ['fr', 'ko-KR']])('stays %s once it was chosen, also on a device that says %s', async (lang, says) => {
+    device(says)
+    localStorage.setItem(KEY, JSON.stringify({ v: 1, lang }))
+    await open()
+    expect(menu().value).toBe(lang)
+  })
+
+  it('is Simplified Chinese on the next visit when it did not load at first, also with a draft begun in English', async () => {
+    device('zh-CN')
+    file.broken = true
+    await open()
+    expect(menu().value).toBe('en')
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    expect(saved().drafts.free).toBeTruthy()
+    file.broken = false
+    await open()
+    expect(menu().value).toBe('cn')
+  })
+
   it('ignores a saved language the game does not speak', async () => {
     device('da')
     localStorage.setItem(KEY, JSON.stringify({ v: 1, lang: 'xx' }))
@@ -192,6 +234,26 @@ describe('names and facts', () => {
     expect(row.textContent).toContain(`Auf Deutsch: ${c.fact}`)
     expect(row.getAttribute('aria-label')).toContain(`Auf Deutsch: ${c.fact}`)
     expect(document.querySelector('.legends-say')!.textContent).toContain(land(c.teamId))
+  })
+
+  it('that have no translation yet are marked as English, so that a screen reader reads them with the right voice', async () => {
+    const start = newDraft({ kind: 'nation', pool: 'alltime', style: 'open' }, 'names', data)
+    const star = data.cards.find((x) => x.fact && x.era !== 'legends' && x.era !== 'now' && data.teams.some((t) => t.id === x.teamId && t.kind === 'nation'))!
+    const legend = data.cards.find((x) => x.era === 'legends' && data.teams.some((t) => t.id === x.teamId && t.kind === 'nation'))!
+    for (const [c, at] of [[star, '.confirm .fact'], [legend, '.row-legend [lang], .row-legend > span']] as const) {
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, lang: 'de', drafts: { free: { ...start, spin: { teamId: c.teamId, era: c.era } } } }))
+      await open('#/draft')
+      act(() => { document.body.click() })
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${local(c.name)},`) }))
+      expect(document.querySelector(at)!.textContent).toContain('Auf Deutsch: ')
+      expect(document.querySelector('.draft [lang]')).toBeNull()
+      act(() => pretend((t) => t, { facts: {} }))
+      const marked = [...document.querySelectorAll('.draft [lang]')]
+      expect(marked.length).toBeGreaterThan(0)
+      expect(marked.every((x) => x.getAttribute('lang') === 'en' && x.textContent === c.fact)).toBe(true)
+    }
+    await use('en')
+    expect(document.querySelector('.draft [lang]')).toBeNull()
   })
 
   it('are translated in the notes, and the shared text comes in the same language', async () => {

@@ -38,6 +38,11 @@ describe.each(data.teams.map((t) => [t.name, t] as const))('the colours of %s', 
   })
 })
 
+it('has the colours we settled on, not those of an older branch', () => {
+  const ours = { GDR: ['#FFFFFF', '#1F4FA3'], HUN: ['#CE2939', '#FFFFFF'], SLO: ['#005DA4', '#FFFFFF'], RUS: ['#E00000', '#0039A6'], URS: ['#CC0000', '#FFFFFF'], POR: ['#C8102E', '#046A38'], KOR: ['#CD2E3A', '#FFFFFF'] }
+  expect(Object.fromEntries(data.teams.filter((t) => t.id in ours).map((t) => [t.id, t.colors]))).toEqual(ours)
+})
+
 it('finds letters for any two colours, also for teams to come', () => {
   const steps = ['00', '33', '66', '99', 'CC', 'FF']
   for (const r of steps) for (const g of steps) for (const b of steps) for (const second of ['#FFFFFF', '#111111', '#808080', '#D4002A']) {

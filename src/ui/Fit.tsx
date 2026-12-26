@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { current } from '../i18n'
 import { halves, isHan, SMALLEST, spread } from './han'
 
 const twoLines = (text: string): [string, string] | null => {
@@ -36,7 +37,7 @@ const LEAST = 0.75
  * `after` is a small word behind it that keeps its width, so the text gets what is left. When it hangs, it stands outside
  * the text, which is then centred without it.
  *
- * Chinese has no width axis. A `max` above 100 opens it up with space between the letters. When that is used up, only the
+ * Chinese, Japanese and Korean have no width axis. A `max` above 100 opens it up with space between the letters. When that is used up, only the
  * figures in it get narrower, and then it gets smaller, on two lines before it gets much smaller.
  */
 export function Fit({ children: text, after, hang = false, max = 100, min = NARROWEST, wrap = true }: {
@@ -83,13 +84,13 @@ export function Fit({ children: text, after, hang = false, max = 100, min = NARR
       if (plain <= room) { opened(Math.floor((100 * (room - plain)) / (size * Math.max(letters - 1, 1))) / 100); return }
       if (squeeze(room, Math.min(min, max))) return
       const shrink = (w: number) => Math.max(SMALLEST, Math.floor((10 * size * room) / w) / 10)
-      const lines = wrap && shrink(at(Math.min(min, max))) < size * 0.8 ? halves(text) : null
+      const lines = wrap && shrink(at(Math.min(min, max))) < size * 0.8 ? halves(text, current().lang) : null
       if (lines) el.replaceChildren(lines[0], document.createElement('br'), lines[1])
       const w = el.getBoundingClientRect().width
       if (w > room) el.style.fontSize = `${shrink(w)}px`
     }
     const fit = (force = false) => {
-      const room = box.clientWidth - (small.current?.offsetWidth ?? 0) * (hang ? 2 : 1)
+      const room = box.clientWidth - Math.ceil(small.current?.getBoundingClientRect().width ?? 0) * (hang ? 2 : 1)
       if (room <= 0 || (!force && room === last)) return
       last = room
       el.textContent = text

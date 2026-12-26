@@ -86,18 +86,18 @@
     "now": [
       {"qid": "x-marcel-jastrzebski", "name": "Marcel Jastrzębski", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 74, "src": "https://pl.wikipedia.org/wiki/Reprezentacja_Polski_w_pi%C5%82ce_r%C4%99cznej_m%C4%99%C5%BCczyzn"},
       {"qid": "Q56043557", "name": "Miłosz Wałach", "pos": ["GK"], "hand": "R", "ovr": 74, "sav": 75, "out": 70},
-      {"qid": "Q142618550", "name": "Kacper Ligarzewski", "pos": ["GK"], "hand": null, "ovr": 74, "sav": 75, "out": 69},
       {"qid": "Q114594188", "name": "Mikołaj Czapliński", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 80, "ply": 63, "def": 69, "spd": 86},
       {"qid": "Q60439516", "name": "Piotr Jarosiewicz", "pos": ["LW"], "hand": null, "ovr": 76, "att": 76, "ply": 62, "def": 73, "spd": 85},
       {"qid": "Q110391892", "name": "Ariel Pietrasik", "pos": ["LB", "CB"], "hand": "R", "ovr": 79, "att": 81, "ply": 75, "def": 74, "spd": 75},
+      {"qid": "x-piotr-mielczarski", "name": "Piotr Mielczarski", "pos": ["LB", "CB"], "hand": null, "ovr": 76, "att": 79, "ply": 74, "def": 67, "spd": 78, "src": "https://zprp.pl/archiwa/284865"},
       {"qid": "Q21524073", "name": "Tomasz Gębala", "pos": ["LB"], "hand": null, "ovr": 77, "att": 77, "ply": 64, "def": 89, "spd": 60},
       {"qid": "Q110391896", "name": "Piotr Jędraszczyk", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 82, "ply": 82, "def": 66, "spd": 88},
       {"qid": "Q59782082", "name": "Michał Olejniczak", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 79, "ply": 83, "def": 86, "spd": 80},
       {"qid": "Q135668432", "name": "Andrzej Widomski", "pos": ["RB"], "hand": "L", "ovr": 76, "att": 79, "ply": 71, "def": 67, "spd": 78, "src": "https://pl.wikipedia.org/wiki/Reprezentacja_Polski_w_pi%C5%82ce_r%C4%99cznej_m%C4%99%C5%BCczyzn"},
       {"qid": "Q110392647", "name": "Wiktor Tomczak", "pos": ["RB"], "hand": null, "ovr": 71, "att": 74, "ply": 65, "def": 69, "spd": 68},
       {"qid": "Q14459626", "name": "Michał Daszek", "pos": ["RW", "RB"], "hand": "L", "ovr": 80, "att": 81, "ply": 74, "def": 73, "spd": 81, "fact": "World Championship bronze 2015"},
-      {"qid": "Q28057596", "name": "Arkadiusz Moryto", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 89, "ply": 67, "def": 72, "spd": 88},
-      {"qid": "Q946012", "name": "Kamil Syprzak", "pos": ["PV"], "hand": "R", "ovr": 87, "att": 92, "ply": 65, "def": 75, "spd": 62, "fact": "World Championship bronze 2015"},
+      {"qid": "x-filip-michalowicz", "name": "Filip Michałowicz", "pos": ["RW"], "hand": null, "ovr": 73, "att": 74, "ply": 60, "def": 68, "spd": 81, "src": "https://zprp.pl/archiwa/284865"},
+      {"qid": "x-wiktor-jankowski", "name": "Wiktor Jankowski", "pos": ["PV"], "hand": null, "ovr": 75, "att": 76, "ply": 58, "def": 79, "spd": 66, "src": "https://zprp.pl/archiwa/284865"},
       {"qid": "Q21524071", "name": "Maciej Gębala", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 74, "ply": 60, "def": 87, "spd": 65},
       {"qid": "Q55390725", "name": "Dawid Dawydzik", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 75, "ply": 58, "def": 83, "spd": 67}
     ]

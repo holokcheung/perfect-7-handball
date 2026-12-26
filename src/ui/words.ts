@@ -3,6 +3,7 @@ import { POSITIONS, type Card, type Draft, type Note, type Run, type TeamRating 
 import { capital, useLanguage, type EraWord, type Language, type PlayerWords, type StatKey, type TeamWord } from '../i18n'
 import { data as english, team } from './data'
 import { inOne } from './han'
+import { whole } from './whole'
 
 /*
  * Between the game's ids and the words of a language. Nothing here is a word itself: it looks up who and what a text
@@ -30,10 +31,16 @@ function words({ lang, t, names: known }: Language) {
   const cards = new Map(data.cards.map((c) => [c.id, c]))
   const card = (id: string | undefined): Card | undefined => (id === undefined ? undefined : cards.get(id))
 
-  /** A team's name in this language. `fallback` helps with teams that are only opponents. */
+  /** A team's name in this language. `fallback` is the name a saved run has for a team that is no longer in the game. */
   const teamName = (id: string, fallback?: string) => known.teams[id] ?? fallback ?? team(id)?.name ?? id
   const teamWord = (id: string, fallback?: string): TeamWord => ({ id, kind: team(id)?.kind ?? 'nation', name: teamName(id, fallback) })
   const fact = (c: Card) => (c.fact === undefined ? undefined : known.facts[c.fact] ?? c.fact)
+  /** Teams whose name is two to five Chinese letters, like 明斯克SKA. A line may break behind any of them, and "维斯普雷姆" is one word. */
+  const teams = new RegExp(Object.values(known.teams).filter((x) => /^\p{Script=Han}{2,5}[A-Z]*$/u.test(x)).sort((a, b) => b.length - a.length).join('|'), 'g')
+  /** The same for the screen. */
+  const factShown = (c: Card) => whole((fact(c) ?? '').replace(teams, inOne))
+  /** A fact without a translation comes in English, and the page has to say so: otherwise a screen reader reads it with the voice of the other language. */
+  const factLang = (c: Card) => (lang === 'en' || c.fact === undefined || known.facts[c.fact] ? undefined : 'en')
 
   /** A player for a screen reader. Numbers and coins are only given when the player may see them, and without numbers nobody hears who a legend was either. */
   const player = (c: Card, show: { numbers?: boolean; coins?: boolean; ovr?: number; as?: PlayerWords['as'] }): string => t.player({
@@ -79,7 +86,7 @@ function words({ lang, t, names: known }: Language) {
   /** What was played: "Daily draw, Wednesday 13 January" or "National teams, all time, easy". */
   const played = ({ mode }: Draft) => (mode.daily ? t.daily.heading(mode.daily) : t.mode(mode))
 
-  return { lang, t, data, card, surnames, teamName, teamWord, fact, player, note, shareText, played }
+  return { lang, t, data, card, surnames, teamName, teamWord, fact, factLang, factShown, player, note, shareText, played }
 }
 export type Words = ReturnType<typeof words>
 

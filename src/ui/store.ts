@@ -4,7 +4,7 @@ import type { Draft, Run } from '../engine/types'
 import { current, detect, use, type Lang } from '../i18n'
 import { data } from './data'
 import type { Slot } from './router'
-import { dailyMode, freeMode, KEY, load, store, type Finished, type Save, type Settings } from './storage'
+import { dailyMode, freeMode, KEY, load, returning, store, type Finished, type Save, type Settings } from './storage'
 
 let save: Save | null = null
 const listeners = new Set<() => void>()
@@ -37,8 +37,19 @@ export const today = (d = new Date()) =>
 
 const randomSeed = () => Array.from(crypto.getRandomValues(new Uint32Array(2)), (n) => n.toString(36)).join('')
 
-/** Before the first paint: the language chosen earlier, otherwise the one of the device. English is always there. */
-export const startLanguage = () => use(get().lang ?? detect(navigator.languages)).catch(() => { /* English it is */ })
+/**
+ * Before the first paint: the language chosen earlier, otherwise the one of the device. English is always there.
+ * Before there was Simplified Chinese, a device that asks for it got Traditional. Who has a save from then keeps that,
+ * and so that nobody new is taken for one of them, what such a device gets is written down.
+ */
+export async function startLanguage() {
+  const { lang } = get()
+  const found = lang ?? detect(navigator.languages)
+  const gets = !lang && found === 'cn' && returning() ? 'zh' : found
+  // Before it has loaded: a draft in English, because the file didn't come, would look like a save from back then.
+  if (!lang && found === 'cn') set({ ...get(), lang: gets })
+  try { await use(gets) } catch { /* English it is, until the next visit */ }
+}
 
 /** Switches at once and remembers it. Fails when the language can't be loaded. */
 export async function setLanguage(lang: Lang) {

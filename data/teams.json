@@ -618,6 +618,236 @@
   ]
  },
  {
+  "id": "JPN",
+  "kind": "nation",
+  "name": "Japan",
+  "short": "JPN",
+  "colors": [
+   "#BC002D",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Japan men's national handball team",
+   "Japan national handball team",
+   "Japanische Männer-Handballnationalmannschaft",
+   "Japanische Handballnationalmannschaft",
+   "Japanische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "BRN",
+  "kind": "nation",
+  "name": "Bahrain",
+  "short": "BRN",
+  "colors": [
+   "#CE1126",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Bahrain men's national handball team",
+   "Bahrain national handball team",
+   "Bahrainische Männer-Handballnationalmannschaft",
+   "Bahrainische Handballnationalmannschaft",
+   "Bahrainische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "KSA",
+  "kind": "nation",
+  "name": "Saudi Arabia",
+  "short": "KSA",
+  "colors": [
+   "#006C35",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Saudi Arabia men's national handball team",
+   "Saudi Arabia national handball team",
+   "Saudi-arabische Männer-Handballnationalmannschaft",
+   "Saudi-arabische Handballnationalmannschaft",
+   "Saudi-arabische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "KUW",
+  "kind": "nation",
+  "name": "Kuwait",
+  "short": "KUW",
+  "colors": [
+   "#1E6FD9",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Kuwait men's national handball team",
+   "Kuwait national handball team",
+   "Kuwaitische Männer-Handballnationalmannschaft",
+   "Kuwaitische Handballnationalmannschaft",
+   "Kuwaitische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "ALG",
+  "kind": "nation",
+  "name": "Algeria",
+  "short": "ALG",
+  "colors": [
+   "#006233",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Algeria men's national handball team",
+   "Algeria national handball team",
+   "Algerische Männer-Handballnationalmannschaft",
+   "Algerische Handballnationalmannschaft",
+   "Algerische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "ANG",
+  "kind": "nation",
+  "name": "Angola",
+  "short": "ANG",
+  "colors": [
+   "#CC092F",
+   "#111111"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Angola men's national handball team",
+   "Angola national handball team",
+   "Angolanische Männer-Handballnationalmannschaft",
+   "Angolanische Handballnationalmannschaft",
+   "Angolanische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "CPV",
+  "kind": "nation",
+  "name": "Cape Verde",
+  "short": "CPV",
+  "colors": [
+   "#003893",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Cape Verde men's national handball team",
+   "Cape Verde national handball team",
+   "Kapverdische Männer-Handballnationalmannschaft",
+   "Kapverdische Handballnationalmannschaft",
+   "Kapverdische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "URU",
+  "kind": "nation",
+  "name": "Uruguay",
+  "short": "URU",
+  "colors": [
+   "#5CBFEB",
+   "#111111"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Uruguay men's national handball team",
+   "Uruguay national handball team",
+   "Uruguayische Männer-Handballnationalmannschaft",
+   "Uruguayische Handballnationalmannschaft",
+   "Uruguayische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "CHI",
+  "kind": "nation",
+  "name": "Chile",
+  "short": "CHI",
+  "colors": [
+   "#0039A6",
+   "#D52B1E"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Chile men's national handball team",
+   "Chile national handball team",
+   "Chilenische Männer-Handballnationalmannschaft",
+   "Chilenische Handballnationalmannschaft",
+   "Chilenische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "TUR",
+  "kind": "nation",
+  "name": "Türkiye",
+  "short": "TUR",
+  "colors": [
+   "#E30A17",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Türkiye men's national handball team",
+   "Türkiye national handball team",
+   "Türkische Männer-Handballnationalmannschaft",
+   "Türkische Handballnationalmannschaft",
+   "Türkische Handballnationalmannschaft der Männer",
+   "Turkey men's national handball team"
+  ]
+ },
+ {
+  "id": "GRE",
+  "kind": "nation",
+  "name": "Greece",
+  "short": "GRE",
+  "colors": [
+   "#FFFFFF",
+   "#0D5EAF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Greece men's national handball team",
+   "Greece national handball team",
+   "Griechische Männer-Handballnationalmannschaft",
+   "Griechische Handballnationalmannschaft",
+   "Griechische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "USA",
+  "kind": "nation",
+  "name": "United States",
+  "short": "USA",
+  "colors": [
+   "#B31942",
+   "#0A3161"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "United States men's national handball team",
+   "United States national handball team",
+   "Amerikanische Männer-Handballnationalmannschaft",
+   "Amerikanische Handballnationalmannschaft",
+   "Amerikanische Handballnationalmannschaft der Männer",
+   "United States men's national handball team"
+  ]
+ },
+ {
   "id": "kiel",
   "kind": "club",
   "name": "THW Kiel",

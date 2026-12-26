@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Close } from './Icons'
 import { useWords } from './words'
+import { whole } from './whole'
 
 /** A full-height sheet. The browser's own dialog keeps focus inside and closes it with Escape. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -25,7 +26,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     >
       <div className="sheet-in">
         <header className="sheet-head">
-          <h2 id={heading} tabIndex={-1} autoFocus>{title}</h2>
+          <h2 id={heading} tabIndex={-1} autoFocus>{whole(title)}</h2>
           <button type="button" className="icon-btn" aria-label={t.close} onClick={onClose}><Close /></button>
         </header>
         <div className="sheet-body">{children}</div>

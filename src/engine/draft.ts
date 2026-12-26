@@ -95,20 +95,26 @@ function judge(draft: Situation, data: GameData): (card: Card) => PoolEntry {
 const canPickFrom = (spin: Spin, can: (card: Card) => PoolEntry, data: GameData) =>
   squad(data, spin.teamId, spin.era).some((c) => can(c).open.length > 0)
 
+/** Puts things in the order of their numbers. */
+const inOrder = <T>(list: T[], at: (x: T) => number) =>
+  list.map((x) => ({ x, at: at(x) })).sort((a, b) => a.at - b.at).map(({ x }) => x)
+
 /**
  * A spin from these teams: a team first, then one of its decades. Teams are put in a seeded order and the first one that
- * offers a legal pick wins, so two people with different picks still mostly see the same spins on the same day.
+ * offers a legal pick wins, so two people with different picks still mostly see the same spins on the same day. A team with
+ * several tickets takes its best one. Legends are drawn evenly.
  */
 function draw(draft: Draft, label: string, eras: Map<string, Era[]>, data: GameData, allowed: (spin: Spin) => boolean = () => true): Spin | null {
   const can = judge(draft, data)
   const seen = new Set(draft.history.map((s) => `${s.teamId}:${s.era}`))
-  const order = <T extends string>(list: Iterable<T>, ...name: string[]) =>
-    [...list].map((id) => ({ id, at: hash(draft.seed, label, ...name, id) })).sort((a, b) => a.at - b.at).map((x) => x.id)
-
-  const teams = order(eras.keys())
+  const { eras: usual, tickets } = poolIndex(data, draft.mode)
+  // The first ticket has no number, so a team with one ticket keeps the place it would have without any.
+  const best = (id: string) =>
+    Math.min(...Array.from({ length: eras === usual ? tickets.get(id)! : 1 }, (_, i) => hash(draft.seed, label, id, ...(i ? [i] : []))))
+  const teams = inOrder([...eras.keys()], best)
   for (const repeats of [false, true]) {
     for (const teamId of teams) {
-      for (const era of order<Era>(eras.get(teamId)!, teamId)) {
+      for (const era of inOrder(eras.get(teamId)!, (id) => hash(draft.seed, label, teamId, id))) {
         const spin = { teamId, era }
         if (seen.has(`${teamId}:${era}`) === repeats && allowed(spin) && canPickFrom(spin, can, data)) return spin
       }

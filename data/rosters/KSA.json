@@ -1,0 +1,66 @@
+{
+  "team": "KSA",
+  "eras": {
+    "2000s": [
+      {"qid": "Q28458509", "name": "Manaf Al-Saeed", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 68, "fact": "Top ten for save rate at the 2001 World Championship", "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/KSA-R.pdf"},
+      {"qid": "x-nabil-al-obaidi", "name": "Nabil Al-Obaidi", "pos": ["LW"], "hand": null, "ovr": 75, "att": 76, "ply": 59, "def": 62, "spd": 83, "fact": "All-star left wing at the 2002 Asian Championship", "src": "https://en.wikipedia.org/wiki/2002_Asian_Men%27s_Handball_Championship"},
+      {"qid": "x-faisal-al-flati", "name": "Faisal Al-Flati", "pos": ["LW"], "hand": null, "ovr": 70, "att": 70, "ply": 56, "def": 63, "spd": 80, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/KSA-R.pdf"},
+      {"qid": "x-bandar-al-harbi", "name": "Bandar Al-Harbi", "pos": ["CB"], "hand": null, "ovr": 80, "att": 84, "ply": 78, "def": 64, "spd": 73, "fact": "Sixth-best scorer of the 2009 World Championship, 55 goals", "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/KSA-R.pdf"},
+      {"qid": "x-yasser-shakhor", "name": "Yasser Shakhor", "pos": ["CB"], "hand": null, "ovr": 71, "att": 70, "ply": 73, "def": 68, "spd": 71, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/KSA-R.pdf"},
+      {"qid": "x-ahmed-al-anbawy", "name": "Ahmed Al-Anbawy", "pos": ["CB"], "hand": null, "ovr": 71, "att": 70, "ply": 73, "def": 66, "spd": 74, "fact": "105 caps by January 2009", "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/KSA-R.pdf"},
+      {"qid": "x-mustafa-al-habib", "name": "Mustafa Al-Habib", "pos": ["RB"], "hand": null, "ovr": 73, "att": 77, "ply": 67, "def": 63, "spd": 71, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/KSA-R.pdf"},
+      {"qid": "x-hussain-al-ekhwan", "name": "Hussain Al-Ekhwan", "pos": ["RW"], "hand": null, "ovr": 75, "att": 76, "ply": 58, "def": 62, "spd": 84, "fact": "All-star right wing at the 2008 Asian Championship", "src": "https://en.wikipedia.org/wiki/2008_Asian_Men%27s_Handball_Championship"},
+      {"qid": "x-qusai-al-saeed", "name": "Qusai Al-Saeed", "pos": ["PV"], "hand": null, "ovr": 70, "att": 69, "ply": 57, "def": 74, "spd": 69, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/KSA-R.pdf"}
+    ],
+    "2010s": [
+      {"qid": "Q28458509", "name": "Manaf Al-Saeed", "pos": ["GK"], "hand": null, "ovr": 76, "sav": 77, "out": 67, "fact": "Best goalkeeper of the 2012 Asian Championship", "src": "https://en.wikipedia.org/wiki/2017_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18977642", "name": "Mohammed Al-Salem", "pos": ["GK"], "hand": null, "ovr": 74, "sav": 75, "out": 66, "src": "https://en.wikipedia.org/wiki/2019_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "x-sultan-al-obaidi", "name": "Sultan Al-Obaidi", "pos": ["LW"], "hand": null, "ovr": 74, "att": 75, "ply": 60, "def": 64, "spd": 79, "fact": "284 goals in 97 caps by January 2013", "src": "https://en.wikipedia.org/wiki/2013_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18921281", "name": "Abdullah Al-Abbas", "pos": ["LW"], "hand": null, "ovr": 72, "att": 73, "ply": 57, "def": 62, "spd": 81, "src": "https://en.wikipedia.org/wiki/2019_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "x-hussain-al-mohsin", "name": "Hussain Al-Mohsin", "pos": ["LB"], "hand": null, "ovr": 72, "att": 74, "ply": 66, "def": 65, "spd": 71, "fact": "125 goals in his first 43 internationals", "src": "https://en.wikipedia.org/wiki/2013_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18977647", "name": "Mohammed Al-Zaer", "pos": ["LB", "CB"], "hand": null, "ovr": 71, "att": 72, "ply": 68, "def": 66, "spd": 71, "src": "https://en.wikipedia.org/wiki/2017_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18921850", "name": "Abdullah Al-Hammad", "pos": ["LB", "RB", "CB"], "hand": null, "ovr": 69, "att": 66, "ply": 64, "def": 76, "spd": 67, "src": "https://en.wikipedia.org/wiki/2019_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18977639", "name": "Mahdi Al-Salem", "pos": ["CB", "LB", "PV"], "hand": null, "ovr": 75, "att": 76, "ply": 75, "def": 69, "spd": 73, "fact": "396 goals in 126 caps by January 2019", "src": "https://en.wikipedia.org/wiki/2019_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18921282", "name": "Mohammed Al-Abbas", "pos": ["CB"], "hand": null, "ovr": 72, "att": 71, "ply": 74, "def": 62, "spd": 75, "src": "https://en.wikipedia.org/wiki/2019_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "x-mustafa-al-habib", "name": "Mustafa Al-Habib", "pos": ["RB"], "hand": null, "ovr": 77, "att": 82, "ply": 69, "def": 63, "spd": 72, "fact": "472 goals in 118 caps by January 2013", "src": "https://en.wikipedia.org/wiki/2013_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18977629", "name": "Hisham Al-Obaidi", "pos": ["RB", "CB"], "hand": null, "ovr": 75, "att": 77, "ply": 73, "def": 65, "spd": 75, "fact": "317 goals in 117 caps by January 2017", "src": "https://en.wikipedia.org/wiki/2017_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18921285", "name": "Ahmed Al-Abdulali", "pos": ["RW"], "hand": null, "ovr": 74, "att": 75, "ply": 57, "def": 64, "spd": 82, "fact": "300 goals in 120 caps by January 2019", "src": "https://en.wikipedia.org/wiki/2019_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "x-yousof-al-taweel", "name": "Yousof Al-Taweel", "pos": ["PV"], "hand": null, "ovr": 73, "att": 75, "ply": 58, "def": 72, "spd": 66, "fact": "149 goals in 48 caps by January 2013", "src": "https://en.wikipedia.org/wiki/2013_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18921967", "name": "Hassan Al-Janabi", "pos": ["PV"], "hand": null, "ovr": 70, "att": 66, "ply": 59, "def": 78, "spd": 61, "fact": "Captain at the 2015, 2017 and 2019 World Championships", "src": "https://en.wikipedia.org/wiki/2019_World_Men%27s_Handball_Championship_squads"}
+    ],
+    "2020s": [
+      {"qid": "Q18977642", "name": "Mohammed Al-Salem", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 74, "out": 65, "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18977634", "name": "Ali Al-Saffar", "pos": ["GK"], "hand": null, "ovr": 71, "sav": 72, "out": 63, "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18921929", "name": "Abdullah Al-Hulaili", "pos": ["LW"], "hand": null, "ovr": 71, "att": 71, "ply": 57, "def": 64, "spd": 81, "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18977639", "name": "Mahdi Al-Salem", "pos": ["LB", "CB"], "hand": null, "ovr": 73, "att": 72, "ply": 72, "def": 74, "spd": 68, "fact": "429 goals in 133 caps by January 2023", "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "x-marhoon-al-maa", "name": "Marhoon Al-Maa", "pos": ["LB", "PV"], "hand": null, "ovr": 69, "att": 66, "ply": 60, "def": 78, "spd": 62, "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18977644", "name": "Mojtaba Al-Salem", "pos": ["CB"], "hand": null, "ovr": 76, "att": 79, "ply": 75, "def": 63, "spd": 78, "fact": "40 goals at the 2026 Asian Championship", "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18921282", "name": "Mohammed Al-Abbas", "pos": ["CB"], "hand": null, "ovr": 74, "att": 74, "ply": 76, "def": 60, "spd": 72, "fact": "31 goals at the 2026 Asian Championship", "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q28549231", "name": "Sadiq Al-Mohsin", "pos": ["RB", "CB"], "hand": null, "ovr": 73, "att": 75, "ply": 70, "def": 63, "spd": 77, "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "x-abdulrahman-al-muwallad", "name": "Abdulrahman Al-Muwallad", "pos": ["RB"], "hand": null, "ovr": 72, "att": 75, "ply": 64, "def": 65, "spd": 71, "fact": "60 goals in his first 18 internationals", "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "x-haidar-al-hassan", "name": "Haidar Al-Hassan", "pos": ["RB"], "hand": null, "ovr": 70, "att": 72, "ply": 63, "def": 62, "spd": 73, "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "x-hussain-furaij", "name": "Hussain Furaij", "pos": ["RW"], "hand": null, "ovr": 73, "att": 74, "ply": 56, "def": 61, "spd": 85, "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q18921967", "name": "Hassan Al-Janabi", "pos": ["PV"], "hand": null, "ovr": 69, "att": 65, "ply": 60, "def": 77, "spd": 58, "fact": "Captain at the 2023 World Championship", "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"},
+      {"qid": "Q28549224", "name": "Ali Al-Ibrahim", "pos": ["PV"], "hand": null, "ovr": 72, "att": 72, "ply": 57, "def": 73, "spd": 66, "src": "https://www.ihf.info/sites/default/files/competitions/132b2c37-514f-4c56-8470-892afa0983aa/pdf/KSA.PDF"},
+      {"qid": "x-hussain-al-tarouti", "name": "Hussain Al-Tarouti", "pos": ["PV"], "hand": null, "ovr": 70, "att": 69, "ply": 57, "def": 72, "spd": 68, "src": "https://en.wikipedia.org/wiki/2023_World_Men%27s_Handball_Championship_squads"}
+    ],
+    "now": [
+      {"qid": "x-hassan-al-turaik", "name": "Hassan Al-Turaik", "pos": ["GK"], "hand": null, "ovr": 72, "sav": 73, "out": 64, "fact": "Saved 34% of shots at the 2026 Asian Championship", "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-hussain-al-mohsen", "name": "Hussain Al-Mohsen", "pos": ["GK"], "hand": null, "ovr": 70, "sav": 71, "out": 62, "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-mohammed-al-qaid", "name": "Mohammed Al-Qaid", "pos": ["LW"], "hand": null, "ovr": 67, "att": 67, "ply": 55, "def": 58, "spd": 82, "src": "https://shahdnow.sa/377202/"},
+      {"qid": "Q18977639", "name": "Mahdi Al-Salem", "pos": ["LB", "CB"], "hand": null, "ovr": 70, "att": 68, "ply": 72, "def": 73, "spd": 62, "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-bader-al-qarni", "name": "Bader Al-Qarni", "pos": ["LB"], "hand": null, "ovr": 67, "att": 69, "ply": 61, "def": 58, "spd": 75, "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-hassan-al-ibrahim", "name": "Hassan Al-Ibrahim", "pos": ["LB"], "hand": null, "ovr": 66, "att": 65, "ply": 60, "def": 70, "spd": 70, "src": "https://shahdnow.sa/377202/"},
+      {"qid": "Q18977644", "name": "Mojtaba Al-Salem", "pos": ["CB"], "hand": null, "ovr": 75, "att": 78, "ply": 74, "def": 62, "spd": 76, "fact": "40 goals at the 2026 Asian Championship", "src": "https://shahdnow.sa/377202/"},
+      {"qid": "Q18921282", "name": "Mohammed Al-Abbas", "pos": ["CB"], "hand": null, "ovr": 73, "att": 73, "ply": 75, "def": 59, "spd": 70, "fact": "Scored 21 of 24 penalties at the 2026 Asian Championship", "src": "https://shahdnow.sa/377202/"},
+      {"qid": "Q28549231", "name": "Sadiq Al-Mohsin", "pos": ["RB", "CB"], "hand": null, "ovr": 72, "att": 73, "ply": 70, "def": 64, "spd": 76, "fact": "20 goals at the 2026 Asian Championship", "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-sajjad-al-fardan", "name": "Sajjad Al-Fardan", "pos": ["RB"], "hand": null, "ovr": 67, "att": 69, "ply": 61, "def": 58, "spd": 74, "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-amjad-baydhi", "name": "Amjad Baydhi", "pos": ["RB"], "hand": null, "ovr": 64, "att": 65, "ply": 58, "def": 60, "spd": 73, "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-hussain-furaij", "name": "Hussain Furaij", "pos": ["RW"], "hand": null, "ovr": 74, "att": 76, "ply": 57, "def": 60, "spd": 86, "fact": "Scored 16 of 20 shots at the 2026 Asian Championship", "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-hassan-al-turaiki", "name": "Hassan Al-Turaiki", "pos": ["RW"], "hand": null, "ovr": 72, "att": 73, "ply": 56, "def": 62, "spd": 84, "fact": "15 goals at the 2026 Asian Championship", "src": "https://shahdnow.sa/377202/"},
+      {"qid": "Q28549224", "name": "Ali Al-Ibrahim", "pos": ["PV"], "hand": null, "ovr": 73, "att": 73, "ply": 57, "def": 74, "spd": 65, "fact": "15 goals at the 2026 Asian Championship", "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-hussain-al-tarouti", "name": "Hussain Al-Tarouti", "pos": ["PV"], "hand": null, "ovr": 69, "att": 68, "ply": 57, "def": 72, "spd": 67, "src": "https://shahdnow.sa/377202/"},
+      {"qid": "x-hassan-al-fadhl", "name": "Hassan Al-Fadhl", "pos": ["PV"], "hand": null, "ovr": 66, "att": 66, "ply": 55, "def": 67, "spd": 68, "src": "https://shahdnow.sa/377202/"}
+    ]
+  }
+}

@@ -472,9 +472,11 @@ const fr: Texts = {
     privacyLink: 'Confidentialité',
     supportLink: 'Aide et contact',
     fonts: 'Polices',
-    fonts1: 'Anybody, Familjen Grotesk et Noto Sans HK, toutes sous licence SIL Open Font License.',
+    fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK et Noto Sans SC, toutes sous licence SIL Open Font License.',
     flags: 'Drapeaux',
     flags1: 'Les emblèmes des drapeaux viennent de country-flag-icons (© 2020 @catamphetamine) et de flag-icons (© 2013 Panayiotis Lipiridis), tous les deux sous licence MIT.',
+    licences: 'Texte complet des licences',
+    licencesFailed: 'Impossible de charger les licences. Vérifie ta connexion et réessaie.',
   },
 
   notes,

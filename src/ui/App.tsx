@@ -71,7 +71,16 @@ class Safety extends Component<{ children: ReactNode }, { broken: boolean }> {
   }
 }
 
+/**
+ * Letters like ğ and ș are in files of their own, and a browser only fetches those when such a name comes up. By then the
+ * connection may be gone, so they come right behind the letters of the first page.
+ */
+const rareLetters = () => void document.fonts?.ready
+  .then(() => Promise.all(['Anybody', '"Familjen Grotesk"'].map((family) => document.fonts.load(`700 1em ${family}`, 'ğ'))))
+  .catch(() => { /* then they come with the first name that needs them */ })
+
 export function App() {
   useEffect(ready, [])
+  useEffect(rareLetters, [])
   return <Safety><Screens /></Safety>
 }

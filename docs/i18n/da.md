@@ -223,7 +223,7 @@ The years in the left column only show the pattern. They are not checked facts.
 
 Three traps:
 
-- **i or på.** It is i Danmark but på Island and på Færøerne. Never write `i {team}`. Use for: "24 mål for {team}".
+- **i or på.** It is i Danmark but på Island, på Færøerne and på Kap Verde. Never write `i {team}`. Use for: "24 mål for {team}".
 - **Genitive.** Names ending in s, x or z take only an apostrophe. Never write `{team}s`. Say "holdet fra" or turn the sentence round.
 - **den, det, de.** Don't point back at a country or club with a pronoun. Repeat the name or say holdet.
 

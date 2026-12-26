@@ -233,7 +233,7 @@ const zh: Texts = {
   mode,
 
   draft: {
-    round: (round) => `第${round}輪，共7輪`,
+    round: (round) => `第${round}/7輪`,
     daily: '每日挑戰',
     memory: say.memory,
     coins,
@@ -416,9 +416,11 @@ const zh: Texts = {
     privacyLink: '私隱政策',
     supportLink: '支援及聯絡',
     fonts: '字體',
-    fonts1: 'Anybody、Familjen Grotesk和Noto Sans HK，全部採用SIL Open Font License。',
+    fonts1: 'Anybody、Familjen Grotesk、Noto Sans JP、Noto Sans KR、Noto Sans HK和Noto Sans SC，全部採用SIL Open Font License。',
     flags: '旗幟',
     flags1: '旗幟上的圖案來自country-flag-icons（© 2020 @catamphetamine）和flag-icons（© 2013 Panayiotis Lipiridis），兩者均採用MIT License。',
+    licences: '授權條款全文',
+    licencesFailed: '未能載入授權條款。請檢查網絡連線，然後再試。',
   },
 
   notes,

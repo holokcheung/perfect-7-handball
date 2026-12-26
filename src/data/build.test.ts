@@ -1,14 +1,17 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, describe, expect, it } from 'vitest'
 import type { Card, GameData, Pos } from '../engine/types'
+import { LANGS } from '../i18n/app'
 
 /** scripts/build-data.mjs, run on small made-up projects. */
 const SCRIPT = fileURLToPath(new URL('../../scripts/build-data.mjs', import.meta.url))
 const made: string[] = []
+/** The script has a list of its own. It has to be the one of the app without English. */
+const OTHERS = LANGS.filter((l) => l !== 'en')
 afterAll(() => made.forEach((dir) => rmSync(dir, { recursive: true })))
 
 type Player = { qid: string; name: string; pos: Pos[]; ovr: number; fact?: string; legend?: unknown; [more: string]: unknown }
@@ -49,7 +52,26 @@ function build(change: Files = {}, ...flags: string[]) {
   const read = (path: string) => (existsSync(join(root, path)) ? JSON.parse(readFileSync(join(root, path), 'utf8')) : undefined)
   return { ok: status === 0, out: stdout + stderr, read, game: read('src/data/game.json') as GameData }
 }
+/** The real project, built somewhere else. */
+function again() {
+  const root = mkdtempSync(join(tmpdir(), 'perfect7-'))
+  made.push(root)
+  cpSync('data', join(root, 'data'), { recursive: true })
+  mkdirSync(join(root, 'src/data'), { recursive: true })
+  const { stdout, stderr } = spawnSync(process.execPath, [SCRIPT], { env: { ...process.env, DATA_ROOT: root }, encoding: 'utf8' })
+  return { root, out: stdout + stderr }
+}
 const nation = (id: string, eras: Record<string, Player[]>) => ({ [`data/rosters/${id}.json`]: { team: id, eras: { now: squad(id, 'now'), '2000s': squad(id, '2000s'), ...eras } } })
+
+it('was run after the last change to a squad, an opponent or a translation. If not: npm run data', () => {
+  const { root, out } = again()
+  expect(out).toContain(', 0 errors')
+  const written = readdirSync(join(root, 'src/data')).map((file) => `src/data/${file}`)
+  expect(written).toContain('src/data/game.json')
+  for (const file of [...written, 'data/i18n/facts.en.json']) {
+    expect(readFileSync(join(root, file), 'utf8') === readFileSync(file, 'utf8'), `${file} is up to date`).toBe(true)
+  }
+})
 
 describe('building the player data', () => {
   it('ships marked legends as an era of their own, and nobody else from before 2000', () => {
@@ -104,7 +126,7 @@ describe('building the player data', () => {
 describe('building the translations', () => {
   const cup = Object.fromEntries(Array.from({ length: 32 }, (_, i) => [i ? `W${Math.floor(i / 4)}${i % 4}` : 'AAA', `Name ${i}`]))
   const facts = Object.fromEntries([0, 1, 2].map((i) => [`Great number ${i}`, `Größe ${i}`]))
-  const all = (teams: unknown, lines: unknown): Files => Object.fromEntries(['de', 'fr', 'da', 'zh'].flatMap((l) => [[`data/i18n/${l}/teams.json`, teams], [`data/i18n/${l}/facts.json`, lines]]))
+  const all = (teams: unknown, lines: unknown): Files => Object.fromEntries(OTHERS.flatMap((l) => [[`data/i18n/${l}/teams.json`, teams], [`data/i18n/${l}/facts.json`, lines]]))
   const legends = nation('AAA', { '1980s': old('AAA', 3) })
   const names = { ...cup, BBB: 'Land B' }
 
@@ -113,7 +135,7 @@ describe('building the translations', () => {
     expect(ok).toBe(true)
     expect(read('data/i18n/facts.en.json')).toEqual(['Great number 0', 'Great number 1', 'Great number 2'])
     expect(read('src/data/de.json')).toEqual({ teams: {}, facts: {}, names: {} })
-    for (const lang of ['de', 'fr', 'da', 'zh']) {
+    for (const lang of OTHERS) {
       expect(out).toContain(`${lang}: 3 facts not translated`)
       expect(out).toContain(`${lang}: 32 teams in the World Championship without a name`)
       expect(out).toContain(`${lang}: 1 other nations without a name: BBB`)
@@ -150,10 +172,12 @@ describe('building the translations', () => {
     const long = { ...legends, ...all(names, { ...facts, 'Great number 0': 'x'.repeat(76) }) }
     expect(build(long).ok).toBe(true)
     expect(build(long, '--strict')).toMatchObject({ ok: false, out: expect.stringContaining('max 75') })
-    // A Chinese letter is as wide as two.
-    const wide = (n: number) => build({ ...legends, ...all(names, { ...facts, 'Great number 0': '冠'.repeat(n) }) }, '--strict')
-    expect(wide(37).ok).toBe(true)
-    expect(wide(38)).toMatchObject({ ok: false, out: expect.stringContaining('76 characters, max 75') })
+    // A Chinese, Japanese or Korean letter is as wide as two.
+    const wide = (letter: string, n: number) => build({ ...legends, ...all(names, { ...facts, 'Great number 0': letter.repeat(n) }) }, '--strict')
+    for (const letter of ['冠', 'カ', '우']) {
+      expect(wide(letter, 37).ok, letter).toBe(true)
+      expect(wide(letter, 38), letter).toMatchObject({ ok: false, out: expect.stringContaining('76 characters, max 75') })
+    }
     const broken = { ...legends, ...all(names, '{"Great') }
     expect(build(broken)).toMatchObject({ ok: true, out: expect.stringContaining('not valid JSON') })
     expect(build(broken, '--strict').ok).toBe(false)

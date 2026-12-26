@@ -15,14 +15,14 @@ const POS = ['GK', 'LW', 'LB', 'CB', 'RB', 'RW', 'PV']
 const ERAS = { '1970s': [1970, 1979], '1980s': [1980, 1989], '1990s': [1990, 1999], '2000s': [2000, 2009], '2010s': [2010, 2019], '2020s': [2020, 2026], now: [2026, 2027] }
 /** The app has no whole squads from before 2000, only legends. */
 const OLD = ['1970s', '1980s', '1990s']
-const LANGUAGES = ['de', 'fr', 'da', 'zh']
+const LANGUAGES = ['de', 'fr', 'da', 'ja', 'ko', 'zh', 'cn']
 // Weight of attack, playmaking, defence and pace in the overall, by main position.
 const FIT = {
   LW: [0.5, 0.1, 0.12, 0.28], RW: [0.5, 0.1, 0.12, 0.28], LB: [0.5, 0.25, 0.18, 0.07], RB: [0.5, 0.25, 0.18, 0.07],
   CB: [0.36, 0.45, 0.12, 0.07], PV: [0.48, 0.14, 0.32, 0.06],
 }
-/** How many letters of our alphabet take the same room. A Chinese one is as wide as two. */
-const room = (text) => text.length + (text.match(/[\u2E80-\u9FFF\uF900-\uFAFF\uFF01-\uFF60]/g)?.length ?? 0)
+/** How many letters of our alphabet take the same room. A Chinese, Japanese or Korean one is as wide as two. */
+const room = (text) => text.length + (text.match(/[\u2E80-\u9FFF\uAC00-\uD7A3\uF900-\uFAFF\uFF01-\uFF60]/g)?.length ?? 0)
 const errors = []
 const warnings = []
 const teams = json('data/teams.json')

@@ -187,7 +187,7 @@ These are this game's own words, so no page can confirm them all. Let a Hong Kon
 | same team since 2000 (reroll) | 同隊，2000年起 | |
 | a rare spin | 難得一遇 | |
 | 1 left | 剩1次 | |
-| round 3 of 7 | 第3輪，共7輪 | |
+| round 3 of 7 | 第3輪，共7輪 | Short, on the draft: 第3/7輪. A screen reader hears the long one |
 | coins | 金幣 | 70金幣 |
 | your seven | 你的7人 | In full: 你的7人陣容 |
 | already in your seven | 已在陣中 | |
@@ -214,7 +214,7 @@ All three are **own choice**.
 
 ## Facts
 
-911 facts, 516 patterns. Room: 75 Latin letters, that is 37 Chinese characters. Most should stay under 20.
+1,225 facts. Room: 75 Latin letters, that is 37 Chinese characters. Most should stay under 20.
 
 The years and numbers in the tables only show the pattern. They are not checked facts, so always copy them from the fact you are translating.
 
@@ -429,9 +429,10 @@ Without an entry, so in Latin letters: everybody else. For Partizan, Essen, SKA 
 
 ## Player names
 
-`data/i18n/zh/names.json`, 46 people. All ids are person ids in `data/rosters`.
+`data/i18n/zh/names.json`, 47 people. All ids are person ids in `data/rosters`.
 
 - **Hong Kong (30):** from the checked list `names-zh.json` of the Hong Kong research, unchanged. The whole Hong Kong squad.
+- **Kang Jae-won, 姜在源 (Q562756):** the magazine of the Japan Handball Association, November 1988, and Xinhua and sport.gov.cn, all three under his name (addresses in `ja.md` and `cn.md`). The three characters are the same in every script.
 - **Korea (16):** from the handbooks the Korean Olympic Committee printed for its own teams. The pages are pictures and were read by eye, and the birth dates printed there match Wikidata for each of them.
 
 | Id | Latin | Chinese characters | Beijing 2008 | Guangzhou 2010 |
@@ -455,7 +456,7 @@ Without an entry, so in Latin letters: everybody else. For Partizan, Essen, SKA 
 
 **These Koreans stay in Latin letters, so the squad is mixed:**
 
-- Kang Jae-won and Ji Seung-hyun: 姜在源 and 池承炫 are only on Korean Wikipedia. A search for a second source found none.
+- Ji Seung-hyun: 池承炫 is only on Korean Wikipedia. A search for a second source found none.
 - Jung Su-young: both handbooks print 政秀泳, but 政 is hardly a surname and looks like a misprint.
 - Park Min-chul, Lim Duk-jun, Jeong Han, Na Seung-do, Eom Hyo-won: no page found.
 

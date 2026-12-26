@@ -20,14 +20,19 @@ const listeners = new Set<() => void>()
 export const current = () => now
 export const useLanguage = () => useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb) }, current)
 
+/** Written in traditional letters unless a device says otherwise: Hong Kong, Macau, Taiwan, and Cantonese wherever it is spoken. */
+const TRADITIONAL = ['hant', 'hk', 'mo', 'tw', 'yue']
+
 /**
- * The first language of the device that the game speaks, otherwise English. "de-AT" counts as German. The game has one
- * Chinese, for Hong Kong, and everybody whose device speaks any Chinese gets it. Cantonese has a code of its own.
+ * The first language of the device that the game speaks, otherwise English. "de-AT" counts as German. Chinese comes in
+ * two kinds of letters. The script of a device decides, then the place, and a plain "zh" gets the simplified ones, as in
+ * Unicode's table of likely subtags.
  */
 export function detect(wanted: readonly string[] | undefined): Lang {
   for (const w of wanted ?? []) {
-    const code = w.toLowerCase().split('-')[0]
-    const found = LANGS.find((l) => l === (code === 'yue' ? 'zh' : code))
+    const parts = w.toLowerCase().split('-')
+    if (parts[0] === 'zh' || parts[0] === 'yue') return !parts.includes('hans') && parts.some((p) => TRADITIONAL.includes(p)) ? 'zh' : 'cn'
+    const found = LANGS.find((l) => l === parts[0])
     if (found) return found
   }
   return 'en'

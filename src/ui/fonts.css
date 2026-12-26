@@ -1,11 +1,42 @@
-/* Noto Sans HK, cut down to the letters of the Chinese game by scripts/make-font.py. Only the stylesheet for Chinese asks
-   for it, so nobody else loads it. It has a name of its own, because a cut font must not hide a whole one on the device. */
+/* Noto Sans for Japanese, Korean and the two kinds of Chinese, cut down to the letters of the game by scripts/make-font.py.
+   Only the stylesheet for its language asks for one, so nobody else loads it. They have names of their own, because a cut
+   font must not hide a whole one on the device. */
+@font-face {
+  font-family: 'Seven JP';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 900;
+  src: url('./fonts/noto-sans-jp.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Seven KR';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 900;
+  src: url('./fonts/noto-sans-kr.woff2') format('woff2');
+}
 @font-face {
   font-family: 'Seven HK';
   font-style: normal;
   font-display: swap;
   font-weight: 500 900;
   src: url('./fonts/noto-sans-hk.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Seven SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 900;
+  src: url('./fonts/noto-sans-sc.woff2') format('woff2');
+}
+/* Only its curly quotes, to stand in front of our own two fonts. */
+@font-face {
+  font-family: 'Seven SC Quotes';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 900;
+  src: url('./fonts/noto-sans-sc.woff2') format('woff2');
+  unicode-range: U+201C-201D;
 }
 @font-face {
   font-family: 'Anybody';
@@ -23,7 +54,7 @@
   font-weight: 100 900;
   font-stretch: 50% 150%;
   src: url('@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2') format('woff2');
-  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2212;
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2212;
 }
 @font-face {
   font-family: 'Familjen Grotesk';
@@ -39,5 +70,5 @@
   font-display: swap;
   font-weight: 400 700;
   src: url('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2') format('woff2');
-  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2212;
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2212;
 }

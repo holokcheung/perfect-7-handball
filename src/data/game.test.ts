@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { DECADES, newDraft, pick, play, pool, rate, type GameData, type Kind, type Pool, type Style } from '../engine'
-import { price } from '../engine/tuning'
+import { poolIndex } from '../engine/lookup'
+import { price, STAR, TICKETS } from '../engine/tuning'
 import da from './da.json'
 import de from './de.json'
 import fr from './fr.json'
@@ -39,6 +40,31 @@ describe('the data in the app', () => {
       expect(run.matches.length).toBeGreaterThanOrEqual(mode.kind === 'club' ? 34 : 3)
       expect(run.matches.every((m) => m.opponent.name && m.opponent.short)).toBe(true)
     }
+  })
+
+  it.each(['alltime', 'now'] as Pool[])('lets every country with a squad come up: %s', (p) => {
+    const seen = new Set<string>()
+    for (let i = 0; i < 3000; i++) seen.add(newDraft({ kind: 'nation', pool: p, style: 'open' }, `meet:${i}`, data).spin.teamId)
+    const squads = data.cards.filter((c) => (c.era === 'now') === (p === 'now') && c.era !== 'legends')
+    const nations = data.teams.filter((t) => t.kind === 'nation' && squads.some((c) => c.teamId === t.id)).map((t) => t.id)
+    expect(nations.filter((id) => !seen.has(id))).toEqual([])
+  })
+
+  it.each(['alltime', 'now'] as Pool[])('brings Hong Kong as often as a country with a star, though it has none: %s', (p) => {
+    const mode = { kind: 'nation', pool: p, style: 'open' } as const
+    const { tickets } = poolIndex(data, mode)
+    const stars = data.cards.filter((c) => c.ovr >= STAR && c.era !== 'legends' && (c.era === 'now') === (p === 'now')).map((c) => c.teamId)
+    expect(stars).not.toContain('HKG')
+    // Nobody else has more than one ticket without a star.
+    expect(Object.fromEntries(tickets)).toEqual(Object.fromEntries([...tickets.keys()].map((id) => [id, id === 'HKG' || stars.includes(id) ? TICKETS.nation : 1])))
+    let spins = 0
+    for (let i = 0; i < 6000; i++) if (newDraft(mode, `home:${i}`, data).spin.teamId === 'HKG') spins++
+    expect(spins / 6000).toBeGreaterThan(p === 'now' ? 0.043 : 0.022)
+  })
+
+  it("has today's squad of every country of the World Championship", () => {
+    const squads = new Set(data.cards.filter((c) => c.era === 'now').map((c) => c.teamId))
+    expect(data.wc.flatMap((g) => g.teams).filter((t) => !squads.has(t.id!)).map((t) => t.name)).toEqual([])
   })
 
   it('has the tournament, the league and the prices the engine expects', () => {

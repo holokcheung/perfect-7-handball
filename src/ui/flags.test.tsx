@@ -40,7 +40,7 @@ it('writes the letters the name next to them has', async () => {
   expect(await lettersIn('de')).toBe('URS YUG DDR')
   expect(await lettersIn('fr')).toBe('URSS YUG GDR')
   expect(await lettersIn('da')).toBe('URS YUG GDR')
-  expect(await lettersIn('zh')).toBe('URS YUG GDR')
+  for (const lang of ['ja', 'ko', 'zh', 'cn'] as const) expect(await lettersIn(lang), lang).toBe('URS YUG GDR')
   await use('en')
 })
 
@@ -61,7 +61,7 @@ it('keeps them small, and free of anything the page would have to fetch or have 
     }
   }
   // The licence goes out with the game.
-  expect(readFileSync('public/licences.txt', 'utf8').match(/Permission is hereby granted/g)?.length).toBe(2)
+  expect(readFileSync('public/licences.txt', 'utf8').match(/obtaining\s+a\s+copy\s+of\s+this\s+software/g)?.length).toBe(2)
 })
 
 const css = ['styles', 'team'].map((f) => readFileSync(`src/ui/${f}.css`, 'utf8').replace(/\/\*.*?\*\//gs, '')).join('')

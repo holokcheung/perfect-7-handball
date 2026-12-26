@@ -20,14 +20,14 @@ export function PlayerRow({ card, open, showNumbers, price, why, note, value }: 
   /** Overall to print when it isn't the card's own, for example after playing out of position. */
   value?: number
 }) {
-  const { t, fact } = useWords()
+  const { t, factLang, factShown } = useWords()
   return (
     <>
       <span className="row-who">
         <span className="row-name"><Fit>{card.name}</Fit></span>
         <span className="row-pos">
           {note ?? card.pos.map((p) => <span key={p} className={open && !open.includes(p) ? 'pos-shut' : ''}>{t.posShort[p]}</span>)}
-          {why && <span>{why}</span>}
+          {why && <span>{whole(why)}</span>}
         </span>
       </span>
       {showNumbers && (
@@ -44,7 +44,7 @@ export function PlayerRow({ card, open, showNumbers, price, why, note, value }: 
         </span>
       )}
       {/* Nobody has to know a legend's name: a strip of tape in his team's colours says when he played and why he matters. Not in Real Baller. */}
-      {showNumbers && card.decade && <span className="row-legend" style={kitStyle(card.teamId)}><span><b>{t.era[card.decade]}</b> {whole(fact(card) ?? '')}</span></span>}
+      {showNumbers && card.decade && <span className="row-legend" style={kitStyle(card.teamId)}><span><b>{t.era[card.decade]}</b> <span lang={factLang(card)}>{factShown(card)}</span></span></span>}
     </>
   )
 }

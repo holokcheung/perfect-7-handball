@@ -10,7 +10,7 @@ import type { Grade, Kind, LineKey, Pool, Pos } from './types'
  * Hidden rating points your seven gets in matches, on top of the overall it shows. Your seven are always fit and always
  * start, while real teams rotate and lose players, most of all over a long season. Lower is harder.
  */
-export const EDGE: Record<Kind, number> = { nation: 1.9, club: 6 }
+export const EDGE: Record<Kind, number> = { nation: 2.5, club: 6 }
 /** Luck in a match: the spread of the goal difference between equal teams. It makes 9 to 10% of their matches draws. */
 export const LUCK = 4.2
 /** Goals a rating point is worth in an even match. The gap at which that has halved. */
@@ -21,11 +21,22 @@ export const HOME = 1
 // The draft
 
 export const REROLLS: Record<Pool, { team: number; era: number }> = { alltime: { team: 1, era: 1 }, now: { team: 2, era: 0 } }
+/**
+ * Tickets in the draw for a team with a star: somebody rated `STAR` or better in the squads of the mode. Every other team
+ * has one, so the small countries all come up, but seven spins still mostly bring players people want. Clubs are drawn evenly.
+ */
+export const TICKETS: Record<Kind, number> = { nation: 4, club: 1 }
+export const STAR = 86
+/**
+ * Has as many tickets as a team with a star, without one. The game is made in Hong Kong, and people there should meet their
+ * own team: with one ticket it was the first spin in 0.8% of all-time drafts. docs/DESIGN.md says so too.
+ */
+export const OURS = ['HKG']
 /** Chance that a spin in an all-time draft lands on the legends. */
 export const LEGENDS = 1 / 8
 /**
  * Coins for seven players in budget mode. With 100 the best player of a spin was affordable in 81 to 97% of spins, so the
- * coins hardly mattered. With 70, someone who always buys the best is stopped about every other time in all-time drafts.
+ * coins hardly mattered. With 70, someone who always buys the best is stopped about four times in ten in all-time drafts.
  */
 export const COINS = 70
 /**

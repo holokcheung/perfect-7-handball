@@ -87,6 +87,15 @@ describe('names that are too long', () => {
   })
 })
 
+it('leaves a small word its last part of a pixel, so that it never slides under the text', () => {
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(100)
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    return { width: this.tagName === 'SMALL' ? 20.4 : 79.8 * (cutOf(this) / 100) } as DOMRect
+  })
+  const { container } = render(<Fit after="勝敗">32-0</Fit>)
+  expect(container.querySelector('.fit-in')!.getBoundingClientRect().width).toBeLessThanOrEqual(100 - 20.4)
+})
+
 describe('the tape on the 9 m line', () => {
   let frames: FrameRequestCallback[] = []
   /** Runs what waits for the next frame, at this many milliseconds after the start. */

@@ -22,7 +22,7 @@ export interface Finished {
 export interface Save {
   v: typeof VERSION
   settings: Settings
-  /** Only there once the player has chosen a language. Until then the device decides. */
+  /** Only there once the player has chosen a language, and for Simplified Chinese (see startLanguage). Until then the device decides. */
   lang?: Lang
   /** Only there once somebody has turned the sound off. */
   sound?: false
@@ -134,6 +134,11 @@ export function load(): Save {
   } catch {
     return fresh()
   }
+}
+
+/** Somebody has played here before. */
+export function returning(): boolean {
+  try { return localStorage.getItem(KEY) !== null } catch { return false }
 }
 
 export function store(save: Save) {

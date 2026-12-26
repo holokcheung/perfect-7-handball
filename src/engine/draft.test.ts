@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { canReroll, dailySeed, DECADES, move, moveTargets, newDraft, pick, play, pool, POSITIONS, reroll, reserve, type Card, type Draft, type GameData, type Kind, type Mode, type Pool, type Pos, type Spin, type Style } from '.'
 import { fixture } from './fixture'
+import { poolIndex } from './lookup'
 import { hash, stream, type Rng } from './rng'
-import { COINS } from './tuning'
+import { COINS, STAR, TICKETS } from './tuning'
 
 const MODES: Mode[] = (['nation', 'club'] as Kind[]).flatMap((kind) =>
   (['alltime', 'now'] as Pool[]).flatMap((p) => (['open', 'memory', 'budget'] as Style[]).map((style) => ({ kind, pool: p, style }))),
@@ -130,16 +131,42 @@ describe('a draft never gets stuck', () => {
 describe('spins', () => {
   const alltime: Mode = { kind: 'nation', pool: 'alltime', style: 'open' }
 
-  it('choose the team first, so teams with many decades come up as often as the rest', () => {
+  it.each(['nation', 'club'] as Kind[])('choose the team first, by its tickets, whatever number of decades it has: %s', (kind) => {
+    const mode = { ...alltime, kind }
+    const { tickets } = poolIndex(plain, mode)
     const counts = new Map<string, number>()
-    const n = 6000
+    const n = 20_000
     for (let i = 0; i < n; i++) {
-      const { teamId } = newDraft(alltime, `even:${i}`, plain).spin
+      const { teamId } = newDraft(mode, `even:${i}`, plain).spin
       counts.set(teamId, (counts.get(teamId) ?? 0) + 1)
     }
-    const teams = plain.teams.filter((t) => t.kind === 'nation' && plain.cards.some((c) => c.teamId === t.id)).length
-    expect(counts.size).toBe(teams)
-    for (const c of counts.values()) expect(Math.abs(c / (n / teams) - 1)).toBeLessThan(0.25)
+    const all = [...tickets.values()].reduce((a, b) => a + b, 0)
+    expect(counts.size).toBe(tickets.size)
+    for (const [id, own] of tickets) expect(Math.abs(counts.get(id)! / ((n * own) / all) - 1), id).toBeLessThan(0.25)
+  })
+
+  it('give a country with a star in the squads of the mode more tickets, and every club one', () => {
+    for (const p of ['alltime', 'now'] as Pool[]) {
+      const nations = poolIndex(fixture, { ...alltime, pool: p }).tickets
+      const squads = fixture.cards.filter((c) => c.era !== 'legends' && (c.era === 'now') === (p === 'now'))
+      for (const [id, own] of nations) expect(own, `${id} ${p}`).toBe(squads.some((c) => c.teamId === id && c.ovr >= STAR) ? TICKETS.nation : 1)
+      expect(new Set(nations.values())).toEqual(new Set([TICKETS.nation, 1]))
+      expect(new Set(poolIndex(fixture, { ...alltime, kind: 'club', pool: p }).tickets.values())).toEqual(new Set([1]))
+    }
+  })
+
+  it('leave the clubs and the legends where they were before there were tickets', () => {
+    const first = (seed: string, name: string, teams: Iterable<string>) => [...teams].reduce((a, b) => (hash(seed, name, b) < hash(seed, name, a) ? b : a))
+    let legends = 0
+    for (let i = 0; i < 1000; i++) {
+      const club: Mode = { kind: 'club', pool: 'now', style: 'open' }
+      expect(newDraft(club, `as-before:${i}`, plain).spin.teamId).toBe(first(`as-before:${i}`, 'spin:1', poolIndex(plain, club).eras.keys()))
+      const { spin } = newDraft(alltime, `as-before:${i}`, fixture)
+      if (spin.era !== 'legends') continue
+      legends++
+      expect(spin.teamId).toBe(first(`as-before:${i}`, 'legends:1', poolIndex(fixture, alltime).legends.keys()))
+    }
+    expect(legends).toBeGreaterThan(80)
   })
 
   it('only repeat a team and decade when a decade reroll has nothing new left', () => {
@@ -580,11 +607,13 @@ describe('the random order in memory mode', () => {
   it('left every seed with the spins and matches it had before there was an order', () => {
     // Taken from the version that still sorted by position. Only new test data or new rules may change these numbers.
     // The score after 60 and 70 minutes came later. It is only kept, not drawn, so without it the matches are the old ones.
+    // The nations changed with the tickets: with one each and an EDGE of 1.9 they still give 2369626319511659 and 8442211389864536.
+    // Their matches changed once more with the EDGE of 2.5. With 1.9 they gave 8557130800704158.
     const old = (key: string, value: unknown) => (key === 'level' ? undefined : value)
     const seen = (['nation', 'club'] as const).map((kind) => {
       const drafts = Array.from({ length: 40 }, (_, i) => play7(newDraft({ ...memory, kind }, `before:${i}`, fixture), `before:${i}`))
       return [hash(JSON.stringify(drafts.map((d) => d.history))), hash(JSON.stringify(drafts.map((d) => play(d, fixture)), old))]
     })
-    expect(seen).toEqual([[2369626319511659, 8442211389864536], [7487899049640918, 1915287889722217]])
+    expect(seen).toEqual([[7277557263609941, 8303268903105604], [7487899049640918, 1915287889722217]])
   })
 })

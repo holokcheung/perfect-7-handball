@@ -68,7 +68,7 @@ function inside(html: string): string {
     said.setAttribute('role', 'status')
     main.querySelector('.mail-do')?.append(button, said)
   }
-  return main.innerHTML.replace(/(<\/?)h2\b/g, '$1h3').replace(/>[^<]+/g, whole)
+  return main.innerHTML.replace(/(<\/?)h2\b/g, '$1h3').replace(/<\/a>(?=[。，、])/g, '$&\u2060').replace(/>[^<]+/g, whole)
 }
 
 export function Page({ name }: { name: PageName }) {
@@ -96,6 +96,13 @@ export function Page({ name }: { name: PageName }) {
   )
 }
 
+/** All licences word for word, inside the app: a link to the file would leave the iPhone app without a way back. */
+function Licences({ label, failed }: { label: string; failed: string }) {
+  const [text, setText] = useState('')
+  const load = () => void import('../../public/licences.txt?raw').then((file) => setText(file.default)).catch(() => setText(failed))
+  return <details className="licences" onToggle={load}><summary>{label}</summary><pre lang={text === failed ? undefined : 'en'}>{text}</pre></details>
+}
+
 export function About() {
   const { t } = useWords()
   const a = t.about
@@ -112,13 +119,14 @@ export function About() {
       <h3>{whole(a.privacy)}</h3>
       <p>{whole(a.privacy1)}</p>
       <ul className="pages">
-        <li><a href="#/privacy" onClick={(e) => { e.preventDefault(); go('privacy') }}>{a.privacyLink}</a></li>
-        <li><a href="#/support" onClick={(e) => { e.preventDefault(); go('support') }}>{a.supportLink}</a></li>
+        <li><a href="#/privacy" onClick={(e) => { e.preventDefault(); go('privacy') }}>{whole(a.privacyLink)}</a></li>
+        <li><a href="#/support" onClick={(e) => { e.preventDefault(); go('support') }}>{whole(a.supportLink)}</a></li>
       </ul>
       <h3>{whole(a.fonts)}</h3>
       <p>{whole(a.fonts1)}</p>
       <h3>{whole(a.flags)}</h3>
       <p>{whole(a.flags1)}</p>
+      <Licences label={a.licences} failed={a.licencesFailed} />
     </Sheet>
   )
 }

@@ -1,8 +1,11 @@
+import { OURS, STAR, TICKETS } from './tuning'
 import { POSITIONS, type Card, type Decade, type Era, type GameData, type Mode, type OldDecade, type Pos, type Team } from './types'
 
 export interface PoolIndex {
   /** The eras each team can be spun with, without the legends. */
   eras: Map<string, Era[]>
+  /** How many tickets each of these teams has in the draw. */
+  tickets: Map<string, number>
   /** The teams with legends, in the same form. Empty in today's squads. */
   legends: Map<string, Era[]>
   /** Every card that can play a position, cheapest first. Without the legends, because no draft may count on seeing them. */
@@ -71,8 +74,10 @@ export function poolIndex(data: GameData, mode: Pick<Mode, 'kind' | 'pool'>): Po
     if (!list) teams.set(c.teamId, [c.era])
     else if (!list.includes(c.era)) list.push(c.era)
   }
+  const often = new Set([...OURS, ...byPrice.filter((c) => c.ovr >= STAR).map((c) => c.teamId)])
   pool = {
     eras,
+    tickets: new Map([...eras.keys()].map((id) => [id, often.has(id) ? TICKETS[mode.kind] : 1])),
     legends,
     cheapest: Object.fromEntries(POSITIONS.map((p) => [p, byPrice.filter((c) => c.pos.includes(p))])) as Record<Pos, Card[]>,
   }

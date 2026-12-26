@@ -53,7 +53,7 @@
     "id": "KSA",
     "name": "Saudi Arabia",
     "short": "KSA",
-    "strength": 68
+    "strength": 71
    }
   ]
  },
@@ -111,7 +111,7 @@
     "id": "KUW",
     "name": "Kuwait",
     "short": "KUW",
-    "strength": 70
+    "strength": 72
    }
   ]
  },
@@ -134,7 +134,7 @@
     "id": "GRE",
     "name": "Greece",
     "short": "GRE",
-    "strength": 74
+    "strength": 76
    },
    {
     "id": "QAT",
@@ -192,7 +192,7 @@
     "id": "USA",
     "name": "United States",
     "short": "USA",
-    "strength": 68
+    "strength": 71
    },
    {
     "id": "ANG",
@@ -227,7 +227,7 @@
     "id": "JPN",
     "name": "Japan",
     "short": "JPN",
-    "strength": 76
+    "strength": 73
    }
   ]
  }

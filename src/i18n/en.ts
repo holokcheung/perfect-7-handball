@@ -1,6 +1,6 @@
 /*
  * Every word the player sees, in English. This file also defines the type of the other languages: a text that is
- * missing in de.ts, fr.ts, da.ts or zh.ts is a type error.
+ * missing in one of the other languages is a type error.
  *
  * For translators
  * - Write what a handball fan would say, not what the English says word for word. German uses du, French uses tu.
@@ -577,9 +577,12 @@ const en = {
     privacyLink: 'Privacy policy',
     supportLink: 'Support and contact',
     fonts: 'Fonts',
-    fonts1: 'Anybody, Familjen Grotesk and Noto Sans HK, all under the SIL Open Font License.',
+    fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK and Noto Sans SC, all under the SIL Open Font License.',
     flags: 'Flags',
     flags1: 'The emblems on the flags come from country-flag-icons (© 2020 @catamphetamine) and flag-icons (© 2013 Panayiotis Lipiridis), both under the MIT License.',
+    /** Opens the text of all licences below it. */
+    licences: 'Licences in full',
+    licencesFailed: "The licences didn't load. Check your connection and try again.",
   },
 
   notes,

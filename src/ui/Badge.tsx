@@ -16,7 +16,6 @@ const TOP = 19
  */
 export function TeamMark({ id, small = false }: { id: string; small?: boolean }) {
   const t = team(id)
-  // Some opponents in the World Championship have a flag, but no players in the game.
   const flag = FLAGS[id]
   if (!t && !flag) return null
   return (

@@ -448,9 +448,11 @@ const da: Texts = {
     privacyLink: 'Privatlivspolitik',
     supportLink: 'Hjælp og kontakt',
     fonts: 'Skrifttyper',
-    fonts1: 'Anybody, Familjen Grotesk og Noto Sans HK, alle under SIL Open Font License.',
+    fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK og Noto Sans SC, alle under SIL Open Font License.',
     flags: 'Flag',
     flags1: 'Symbolerne på flagene kommer fra country-flag-icons (© 2020 @catamphetamine) og flag-icons (© 2013 Panayiotis Lipiridis), begge under MIT-licensen.',
+    licences: 'Licenserne i fuld længde',
+    licencesFailed: 'Licenserne kunne ikke hentes. Tjek din forbindelse, og prøv igen.',
   },
 
   notes,

@@ -36,11 +36,13 @@ function hope(draft: Draft, pos: Pos, coins: number, data: GameData): Card {
   const key = `${draft.mode.kind}:${draft.mode.pool}:${pos}:${limit}`
   let card = hopes.get(key)
   if (!card) {
+    // A team counts as often as it has tickets in the draw.
     const found: Card[] = []
-    for (const [teamId, eras] of poolIndex(data, draft.mode).eras)
+    const { eras: teams, tickets } = poolIndex(data, draft.mode)
+    for (const [teamId, eras] of teams)
       for (const era of eras) {
         const fits = squad(data, teamId, era).filter((c) => c.pos.includes(pos) && c.price <= limit)
-        if (fits.length) found.push(best(fits, (c) => c.ovr))
+        if (fits.length) found.push(...Array<Card>(tickets.get(teamId)!).fill(best(fits, (c) => c.ovr)))
       }
     if (!found.length) found.push(poolIndex(data, draft.mode).cheapest[pos][0]!)
     const mean = (k: 'ovr' | 'att' | 'ply' | 'def' | 'spd' | 'sav' | 'out') => found.reduce((sum, c) => sum + c[k], 0) / found.length
