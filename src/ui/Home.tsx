@@ -16,6 +16,8 @@ import { whole } from './whole'
 import { useWords } from './words'
 
 const STYLES: Style[] = ['open', 'memory', 'budget']
+/** What to try next after a perfect record. The easy one last, that's no challenge any more. */
+const HARDEST: Style[] = ['memory', 'budget', 'open']
 
 export function Home() {
   const save = useSave()
@@ -24,12 +26,18 @@ export function Home() {
   const [failed, setFailed] = useState(false)
   const h = t.home
   const s = save.settings
-  /** The row that was touched last. Its hint is the one to read. */
-  const [asked, setAsked] = useState<keyof Settings>('kind')
+  /** The row that was touched last. Its hint is the one to read. Until then it is the version, because its name says the least. */
+  const [asked, setAsked] = useState<keyof Settings>('style')
   const change = (part: Partial<Settings>) => { setSettings({ ...s, ...part }); setAsked(Object.keys(part)[0] as keyof Settings); setReplacing(undefined) }
   const hints = { kind: h.kind[s.kind].hint, pool: h.pool[s.pool].hint, style: s.style === 'budget' ? h.style.budget.hint(COINS) : h.style[s.style].hint }
 
-  const bestIn = (style: Style) => save.best[bestKey(freeMode({ ...s, style }))]
+  /** Drafted, but the matches have not been watched to the end. Home leads to them and does not tell how they went. */
+  const waiting = save.finished.free?.unseen ? save.finished.free : undefined
+  const secret = waiting && bestKey(waiting.draft.mode)
+  const bestIn = (style: Style) => {
+    const key = bestKey(freeMode({ ...s, style }))
+    return key === secret ? undefined : save.best[key]
+  }
   const best = bestIn(s.style)
   const fresh = !Object.keys(save.best).length
 
@@ -52,7 +60,7 @@ export function Home() {
   // An example of a spin on the 9 m line. It turns once, and again when it would look different.
   const reel = useMemo(() => {
     const mode = { kind: s.kind, pool: s.pool }
-    return reelTo({ teamId: teamsOf(s.kind, s.pool)[0]!.id, era: s.pool === 'now' ? 'now' : '2010s' }, mode, words, { first: true, delay: 400 })
+    return reelTo({ teamId: teamsOf(s.kind, s.pool)[0]!.id, era: s.pool === 'now' ? 'now' : '2010s' }, mode, words, 'example')
   }, [s.kind, s.pool, words])
 
   return (
@@ -117,8 +125,10 @@ export function Home() {
           </>
         )}
         <p className="start-note">
-          {best?.perfect ? whole(h.perfect(best, STYLES.find((x) => !bestIn(x)?.perfect))) : best ? whole(h.best(best)) : whole(fresh && !going ? h.first : h.noBest)}
-          {save.finished.free && <a href="#/result" onClick={(e) => { e.preventDefault(); go('result') }}>{h.last}</a>}
+          {secret === bestKey(freeMode(s)) ? t.result.seven : best?.perfect ? whole(h.perfect(best, HARDEST.find((x) => !bestIn(x)?.perfect))) : best ? whole(h.best(best)) : whole(fresh && !going ? h.first : h.noBest)}
+          {waiting
+            ? <a href="#/run" onClick={(e) => { e.preventDefault(); go('run') }}>{t.run.play[waiting.run.kind]}</a>
+            : save.finished.free && <a href="#/result" onClick={(e) => { e.preventDefault(); go('result') }}>{h.last}</a>}
         </p>
       </div>
 
@@ -145,6 +155,8 @@ function Daily() {
   const date = useSyncExternalStore(onReturn, () => today())
   const run = dailyResult(save, date)
   const canSee = save.finished.daily?.draft.mode.daily === date
+  /** Its matches have not been watched to the end yet. */
+  const waiting = canSee && save.finished.daily?.unseen
   const going = save.drafts.daily?.mode.daily === date ? save.drafts.daily : undefined
 
   return (
@@ -152,10 +164,10 @@ function Daily() {
       <div>
         <h2 id="daily-title">{d.title}</h2>
         <p className="daily-date">{capital(d.date(date), t.locale)}</p>
-        <p>{run ? whole(d.done(run)) : whole(going ? d.going(going.round) : d.pitch)}</p>
+        <p>{whole(run && !waiting ? d.done(run) : going ? d.going(going.round) : d.pitch)}</p>
       </div>
       {run
-        ? canSee && <button type="button" className="btn btn-plain" onClick={() => go('result', 'daily')}>{d.see}</button>
+        ? canSee && <button type="button" className="btn btn-plain" onClick={() => go(waiting ? 'run' : 'result', 'daily')}>{waiting ? t.run.play.nation : d.see}</button>
         : <button type="button" className="btn btn-plain" onClick={() => { if (!going) startDaily(); go('draft', 'daily') }}>{going ? d.resume : d.play}</button>}
     </section>
   )

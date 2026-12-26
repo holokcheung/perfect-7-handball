@@ -203,8 +203,8 @@ These are this game's own words, so no page can confirm them all. Let a Hong Kon
 
 | English | Chinese | Line under it |
 |---|---|---|
-| Open | 公開 | 選人時看到所有評分 |
-| Blind | 盲選 | 評分留到最後才揭曉 |
+| Easy (first called Open) | 輕鬆 | 選人時看到所有評分 |
+| Real Baller (first called Blind) | 真．高手 | 只有名字和位置，次序隨機，最後才公布評分 |
 | Budget | 預算 | 你有70金幣，球星不便宜 |
 
 All three are **own choice**.

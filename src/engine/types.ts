@@ -222,7 +222,7 @@ export interface Run {
  * Public engine API, exported from src/engine/index.ts. All functions are pure.
  *
  * newDraft(mode, seed, data): Draft
- * pool(draft, data): PoolEntry[]                       sorted best first, except memory mode: by position, then name
+ * pool(draft, data): PoolEntry[]                       sorted best first, except memory mode: a random order, new for every spin
  * reserve(draft, data): number                         budget: coins this pick must leave for the rest, otherwise 0
  * canReroll(draft, wheel, data): boolean               wheel is 'team' | 'era'
  * reroll(draft, wheel, data): Draft

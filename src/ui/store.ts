@@ -78,7 +78,14 @@ export function finish(slot: Slot, draft: Draft) {
   set({
     ...s,
     drafts,
-    finished: { ...s.finished, [slot]: { draft, run, rating: rate(draft.picks, data, run), best } },
+    finished: { ...s.finished, [slot]: { draft, run, rating: rate(draft.picks, data, run), best, unseen: true } },
     best: best || !before ? { ...s.best, [key]: slim(run) } : s.best,
   })
+}
+
+/** The result has been opened, so from now on it is no secret any more. */
+export function seen(slot: Slot) {
+  const { finished } = get()
+  const one = finished[slot]
+  if (one?.unseen) set({ ...get(), finished: { ...finished, [slot]: { ...one, unseen: undefined } } })
 }

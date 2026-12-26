@@ -188,12 +188,12 @@ These are this game's own words, so no handball site can confirm them. Let a Fre
 
 | English | French | Line under it |
 |---|---|---|
-| Open | Classique | Toutes les notes sont affichées |
-| Blind (first called Memory) | Mémoire | Les notes restent cachées jusqu'à la fin |
+| Easy (first called Open) | Facile | Toutes les notes sont affichées |
+| Real Baller (first called Memory, then Blind) | Boss | Only names and positions, in random order, the grade at the end |
 | Budget | Budget | Tu as 70 pièces, et les stars coûtent cher |
 
-- **Classique** is what French games call the normal way to play, and it has 9 characters, exactly the room. Not Libre: in this game an empty position is libre (Aucun poste libre), and "Nations, toutes époques, libre" on the shared picture says nothing. Ouvert means nothing here either. **Own choice.**
-- **Mémoire** with its accent, never Memory. The German desk found that Ravensburger holds that word as a trademark in Germany. I did not check France.
+- **Facile** and **Boss**, as in a game with levels: both short enough for the switch. Not Libre: in this game an empty position is libre (Aucun poste libre). **Own choice.**
+- Never Memory. The German desk found that Ravensburger holds that word as a trademark in Germany. I did not check France.
 - Not De tête: next to a ball that is a header.
 
 ## Honours

@@ -174,11 +174,11 @@ These are this game's own words, so no handball site can confirm them all. Let a
 
 | English | Danish | Line under it |
 |---|---|---|
-| Open | Åben | Du ser alle ratings, mens du drafter |
-| Blind (first called Memory) | Udenad | Ratingerne er skjult, til du er færdig |
+| Easy (first called Open) | Let | Du ser alle ratings, mens du drafter |
+| Real Baller (first called Memory, then Blind) | Benhård | Only names and positions, in random order, the grade at the end |
 | Budget | Budget | Du har 70 mønter, og stjerner er dyre |
 
-Udenad means by heart, as in "jeg kan holdet udenad". Hukommelse is the literal word, but it is longer and sounds like a test. Don't write Memory: it makes Danes think of the card game with picture pairs. **Own choice.**
+Benhård means hard as nails. Never write Baller in Danish, it reads as buttocks. Don't write Memory: it makes Danes think of the card game with picture pairs. **Own choice.**
 
 ## Honours
 

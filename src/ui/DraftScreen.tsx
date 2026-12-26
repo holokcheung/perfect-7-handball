@@ -4,13 +4,15 @@ import { POSITIONS, type Card, type Draft, type PoolEntry, type Pos } from '../e
 import { haptic } from '../native'
 import { Court } from './court/Court'
 import { Spots } from './court/Spots'
+import { hurried } from './doubleTap'
 import { Fit } from './Fit'
 import { Back, Close, Down } from './Icons'
 import { reduced } from './motion'
 import { PlayerRow } from './PlayerRow'
 import { go, swap, type Slot } from './router'
-import { lasts, reelTo, SpinTape } from './SpinTape'
+import { lasts, reelTo, SpinTape, turnsOver, type Reel } from './SpinTape'
 import { finish, setDraft } from './store'
+import { SPARE } from './tempo'
 import { whole } from './whole'
 import { useWords } from './words'
 
@@ -43,7 +45,6 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   const memory = draft.mode.style === 'memory'
   const budget = draft.mode.style === 'budget'
   const legends = listed?.spin.era === 'legends'
-  const spinTeam = teamWord(draft.spin.teamId)
 
   const entries = useMemo(() => (listed ? pool(listed, data) : []), [listed, data])
   const shown = useMemo(() => {
@@ -74,22 +75,44 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
     origin.current?.focus({ preventScroll: true })
   }, [])
 
-  const land = useCallback(() => {
-    setLanded(draft)
-    haptic(draft.spin.era === 'legends' ? 'medium' : 'light')
-  }, [draft])
-
   /** What moves on the court on the way to the new spin. */
   const spin = useMemo(() => {
     if (!spinning) return null
     const picked = !!landed && draft.order.length > landed.order.length
     const last = draft.order.at(-1)
+    const turn = !landed ? 'first' : picked ? 'picked' : landed.spin.teamId === draft.spin.teamId ? 'era' : 'team'
     return {
       // The disc of the player who was just placed drops in first.
       fresh: picked ? POSITIONS.find((p) => draft.picks[p] === last) : undefined,
-      reel: reelTo(draft.spin, draft.mode, words, { first: !landed, sameTeam: !!landed && !picked && landed.spin.teamId === draft.spin.teamId, delay: picked ? 250 : 0 }),
+      reel: reelTo(draft.spin, draft.mode, words, turn, landed?.spin, draft),
     }
   }, [spinning, landed, draft, words])
+
+  /** The spin whose last click the phone has given. One that is cut short still gets that click, but never a second one. */
+  const felt = useRef<Reel | null>(null)
+  const feel = useCallback((last: boolean) => {
+    if (!spin || felt.current === spin.reel) return
+    if (last) felt.current = spin.reel
+    haptic(last && turnsOver(spin.reel) ? 'medium' : 'light')
+  }, [spin])
+  const land = useCallback(() => {
+    feel(true)
+    setLanded(draft)
+  }, [draft, feel])
+
+  // A finger that comes down while the wheel turns means the spin, even if the wheel stops before it comes up again.
+  // Without this it could press a button that wasn't there yet, and a reroll would be gone.
+  const early = useRef(false)
+  useEffect(() => {
+    const down = () => { early.current = spinning }
+    const up = (e: MouseEvent) => {
+      if (early.current && !spinning && e.detail) { e.preventDefault(); e.stopPropagation() }
+      early.current = false
+    }
+    window.addEventListener('pointerdown', down, true)
+    window.addEventListener('click', up, true)
+    return () => { window.removeEventListener('pointerdown', down, true); window.removeEventListener('click', up, true) }
+  }, [spinning])
 
   useEffect(() => {
     if (!spin) return
@@ -104,7 +127,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
     window.addEventListener('click', skip, true)
     window.addEventListener('keydown', skip, true)
     // Keeps the game going if the animation never reports back, for example in a hidden tab.
-    const late = setTimeout(land, lasts(spin.reel) + 100)
+    const late = setTimeout(land, lasts(spin.reel) + SPARE)
     return () => {
       window.removeEventListener('click', skip, true)
       window.removeEventListener('keydown', skip, true)
@@ -114,9 +137,16 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
 
   // The keyboard goes with the wheel: to the strip while it turns, then to the first player.
   const first = useRef(true)
+  /** The spin a screen reader was told last. A player who is moved on the court is no new spin. */
+  const told = useRef('')
   useEffect(() => {
     if (spinning) return
-    say((s) => s || w.spun(draft.round, teamWord(draft.spin.teamId), draft.spin.era))
+    if (told.current !== spinKey(draft)) {
+      told.current = spinKey(draft)
+      // Behind what was said when he was placed: whoever ends the spin at once would never hear that otherwise.
+      const spun = w.spun(draft.round, teamWord(draft.spin.teamId), draft.spin.era)
+      say((s) => (s ? `${s} ${spun}` : spun))
+    }
     if (!first.current && document.activeElement === stripRef.current) listRef.current?.querySelector<HTMLElement>('button.row')?.focus({ preventScroll: true })
     first.current = false
   }, [spinning, draft, w, teamWord])
@@ -141,12 +171,10 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
     if (listRef.current) listRef.current.scrollTop = 0
   }
 
-  const spunText = (d: Draft) => w.spun(d.round, teamWord(d.spin.teamId), d.spin.era)
-
   const place = (entry: PoolEntry, pos: Pos) => {
     const next = pick(draft, entry.card.id, pos, data)
     haptic('medium')
-    update(next, `${w.placed(entry.card.name, pos)} ${next.done ? w.complete : spunText(next)}`)
+    update(next, next.done ? `${w.placed(entry.card.name, pos)} ${w.complete}` : w.placed(entry.card.name, pos))
   }
 
   const shift = (from: Pos, to: Pos) => {
@@ -158,8 +186,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   }
 
   const spinAgain = (wheel: 'team' | 'era') => {
-    const next = reroll(draft, wheel, data)
-    update(next, spunText(next))
+    update(reroll(draft, wheel, data), '')
   }
 
   const tapSpot = (pos: Pos, on: HTMLElement) => {
@@ -185,7 +212,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
     say(w.selected(entry.card.name, entry.open))
   }
 
-  /** What a player is worth at a position. Not in Blind. */
+  /** What a player is worth at a position. Not in Real Baller. */
   const worth = (who: Card | undefined, pos: Pos) => (who && !memory ? playerRating(who, pos) : undefined)
   const cost = (who: Card, pos: Pos) => playerRating(who, who.pos[0]!) - playerRating(who, pos)
 
@@ -211,7 +238,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
           </p>
         </header>
         <Court className="court-draft">
-          {spin && <SpinTape reel={spin.reel} onLand={land} />}
+          {spin && <SpinTape reel={spin.reel} onStop={feel} onLand={land} />}
           <Spots
             picks={draft.picks}
             number={(pos) => worth(card(draft.picks[pos]), pos)}
@@ -228,10 +255,11 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
 
       <div className="panel">
         <section className="spin" aria-label={w.spin}>
-          <h2 ref={stripRef} tabIndex={-1} className={`spin-tape-strip ${draft.spin.era === 'legends' ? 'is-legends' : ''}`}>
+          <h2 ref={stripRef} tabIndex={-1} className={`spin-tape-strip ${!spinning && legends ? 'is-legends' : ''}`}>
             {!spinning && <span className="spin-in"><span className="spin-team"><Fit max={125} wrap={false}>{teamName(draft.spin.teamId)}</Fit></span><span className="spin-era">{t.era[draft.spin.era]}</span></span>}
           </h2>
-          <div className="rerolls">
+          {/* What these say would give the first spin away. */}
+          <div className={`rerolls ${listed ? '' : 'is-waiting'}`}>
             <Reroll wheel="team" draft={listed ?? draft} onClick={() => spinAgain('team')} />
             {draft.mode.pool === 'alltime' && <Reroll wheel="era" draft={listed ?? draft} onClick={() => spinAgain('era')} />}
           </div>
@@ -261,8 +289,8 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
         )}
 
         <div className="players" ref={listRef} inert={spinning}>
-          {legends && listed && <p className="legends-say">{whole(w.legends(teamWord(listed.spin.teamId)))}</p>}
-          <ul aria-label={w.players(spinTeam, draft.spin.era)} aria-busy={spinning}>
+          {legends && listed && <p className="legends-say">{whole((memory ? w.legendsMemory : w.legends)(teamWord(listed.spin.teamId)))}</p>}
+          <ul aria-label={listed ? w.players(teamWord(listed.spin.teamId), listed.spin.era) : undefined} aria-busy={spinning}>
             {shown.free.map((e) => (
               <li key={e.card.id}>
                 <button
@@ -294,14 +322,15 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
           <section ref={barRef} className="confirm" aria-label={chosen.card.name}>
             <p className="confirm-fact">
               <strong>{chosen.card.name}</strong>
-              {chosen.card.hand && <span>{w.hand[chosen.card.hand]}</span>}
-              {/* A fact can give a rating away. A legend's line is there in every style, right under his name in the list. */}
+              {/* Real Baller says nothing but the name: a fact, a hand or what he loses out of position can all give him away. */}
+              {!memory && chosen.card.hand && <span>{w.hand[chosen.card.hand]}</span>}
+              {/* A legend's line is right under his name in the list already. */}
               {!memory && !chosen.card.decade && chosen.card.fact && <span className="fact">{whole(fact(chosen.card) ?? '')}</span>}
             </p>
             <div className="confirm-btns">
               {places?.map((pos) => (
-                <button key={pos} type="button" className="btn btn-main" onClick={() => place(chosen, pos)}>
-                  {w.place[pos]}{cost(chosen.card, pos) > 0 && <small> {w.cost(cost(chosen.card, pos))}</small>}
+                <button key={pos} type="button" className="btn btn-main" onClick={() => { if (!hurried()) place(chosen, pos) }}>
+                  {w.place[pos]}{!memory && cost(chosen.card, pos) > 0 && <small> {w.cost(cost(chosen.card, pos))}</small>}
                 </button>
               ))}
             </div>

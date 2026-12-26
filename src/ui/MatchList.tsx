@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { STEPS } from '../engine'
 import type { Match, Run } from '../engine/types'
+import { FINAL } from './tempo'
 import { useWords } from './words'
 
-/** How long both scores of the final take to climb to the end. */
-export const FINAL = 2500
 const BEAT = 50
 
 /** The final isn't over in a blink: the goals go up on both sides until the last one is in. */

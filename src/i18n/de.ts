@@ -59,14 +59,14 @@ const wen = ({ id, name }: TeamWord) => `${DEN.includes(id) ? 'den ' : DIE.inclu
 
 /* Labels that the rules quote, so that both always say the same. */
 const label = {
-  alltime: 'Alle Zeiten', now: 'Aktuelle Kader', memory: 'Verdeckt',
+  alltime: 'Alle Zeiten', now: 'Aktuelle Kader', memory: 'Handballgott',
   newTeam: 'Neues Team', newEra: 'Neues Jahrzehnt', newLegends: 'Andere Legenden', leaveLegends: 'Selbes Team ab\u00A02000',
 }
 
 const mode = ({ kind, pool, style }: Choices) => [
   { nation: 'Nationalteams', club: 'Vereine' }[kind],
   { alltime: 'alle Zeiten', now: 'aktuelle Kader' }[pool],
-  { open: 'offen', memory: 'verdeckt', budget: 'Budget' }[style],
+  { open: 'leicht', memory: label.memory, budget: 'Budget' }[style],
 ].join(', ')
 
 /** "8:0 Siege, 1 Unentschieden". The space that doesn't break keeps a bare 8:0 from standing at the end of a line. */
@@ -207,8 +207,8 @@ const de: Texts = {
     },
     style: {
       legend: 'Spielweise',
-      open: { label: 'Offen', hint: 'Du siehst beim Draften alle Werte' },
-      memory: { label: label.memory, hint: 'Die Werte siehst du erst am Schluss' },
+      open: { label: 'Leicht', hint: 'Du siehst beim Draften alle Werte' },
+      memory: { label: 'Handball\u00ADgott', hint: 'Nur Namen und Positionen, bunt gemischt. Deine Note kommt am Schluss' },
       budget: { label: 'Budget', hint: (count) => `Du hast ${coins(count)}, und Stars sind teuer` },
     },
 
@@ -225,8 +225,8 @@ const de: Texts = {
     noBest: 'In diesem Modus hast du noch nicht gespielt',
     first: 'Sieben Spieler, etwa drei Minuten',
     perfect: (o, next) => (next
-      ? `${score(o)} geschafft. Und jetzt ${{ open: 'offen', memory: 'verdeckt', budget: 'mit Budget' }[next]}`
-      : `${score(o)}, offen, verdeckt und mit Budget. Mehr geht nicht`),
+      ? `${score(o)} geschafft. ${{ open: 'Leicht nimmst du auch noch mit', memory: `Und jetzt als ${label.memory}`, budget: 'Und jetzt mit Budget' }[next]}`
+      : `${score(o)}, leicht, als ${label.memory} und mit Budget. Mehr geht nicht`),
     last: 'Letztes Ergebnis ansehen',
 
     more: 'Mehr',
@@ -259,6 +259,7 @@ const de: Texts = {
     players: (team, when) => `Spieler: ${squad(team, when)}`,
     // The team stands right above on the tape. Without it the sentence fits and needs no article.
     legends: () => 'Glücksfall: Legenden aus der Zeit vor 2000. Die gelben Streifen verraten, wer sie waren.',
+    legendsMemory: () => 'Glücksfall: Legenden aus der Zeit vor 2000. Tipps gibt’s hier keine. Kennst du sie?',
 
     newTeam: label.newTeam,
     newEra: label.newEra,
@@ -313,6 +314,7 @@ const de: Texts = {
     match: (now, total) => `Spiel ${now} von ${total}`,
     skip: 'Überspringen',
     see: 'Ergebnis ansehen',
+    seeScore: 'Jetzt die Werte',
   },
 
   stage,
@@ -376,7 +378,7 @@ const de: Texts = {
     imageCopied: 'Bild kopiert',
     dare: { perfect: 'Schaffst du das auch?', beat: 'Schaffst du mehr?', better: 'Kannst du es besser?' },
     first: (o) => `${APP}${o.daily ? `, Tagesdraft vom ${f.date(o.daily)}` : ''}: ${score(o)}, ${finish(o)}`,
-    last: (o) => `Note ${o.grade}, bester Mann: ${o.star}`,
+    last: (o) => `Note ${o.grade}, bester Mann: ${o.star}${o.style === 'memory' ? `. Als ${label.memory}, nur nach Namen` : ''}`,
   },
 
   broken: {
@@ -395,7 +397,7 @@ const de: Texts = {
     rerolls: `Das Team gefällt dir nicht? Bei „${label.alltime}“ bekommst du pro Draft einmal ein neues Team und einmal ein neues Jahrzehnt. Bei „${label.now}“ gibt es zweimal ein neues Team.`,
 
     legends: 'Legenden',
-    legends1: `„${label.alltime}“ geht von 2000 bis heute. Aber ungefähr jede achte Runde bringt dir stattdessen Legenden: die ganz Großen eines Teams aus der Zeit vor 2000. Du musst sie nicht kennen. Unter jedem Namen steht auf einem gelben Streifen, wer das war, auch bei „${label.memory}“.`,
+    legends1: `„${label.alltime}“ geht von 2000 bis heute. Aber ungefähr jede achte Runde bringt dir stattdessen Legenden: die ganz Großen eines Teams aus der Zeit vor 2000. Du musst sie nicht kennen. Unter jedem Namen steht auf einem gelben Streifen, wer das war. Nur als „${label.memory}“ musst du das selbst wissen.`,
     legends2: `Keiner für dich dabei? „${label.newLegends}“ bringt dir die eines anderen Teams. Mit „${label.leaveLegends}“ bleibst du beim Team und bekommst stattdessen eins seiner Jahrzehnte ab 2000, falls es eins gibt.`,
 
     good: 'Was eine gute Sieben ausmacht',
@@ -408,11 +410,11 @@ const de: Texts = {
 
     styles: 'Drei Arten zu draften',
     open: 'Du siehst alle Werte.',
-    memory: 'Du siehst Namen, Positionen und die Wurfhand, der Rest ist deine Sache. Die Werte kommen am Schluss.',
+    memory: 'Du siehst nur Namen und Positionen, bunt gemischt: keine Werte, keine Wurfhand und bei Legenden kein Wort darüber, wer das war. Abgerechnet wird am Schluss. Dann drehen sich die Werte einzeln um, der schlechteste zuerst, und du bekommst deine Note.',
     budget: (count) => `Du hast ${coins(count)} für sieben Spieler. Das Spiel passt auf, dass dir immer genug für die restlichen Positionen bleibt.`,
 
     daily: 'Der Tagesdraft',
-    daily1: 'Einmal am Tag gibt es für alle denselben Draft: Nationalteams, alle Zeiten, offen. Du hast einen Versuch, also vergleich dich mit deinen Freunden. Die letzten Teams können bei euch verschieden sein, weil das Spiel ein Team überspringt, das niemanden für deine freien Positionen hat.',
+    daily1: 'Einmal am Tag gibt es für alle denselben Draft: Nationalteams, alle Zeiten, mit allen Werten. Du hast einen Versuch, also vergleich dich mit deinen Freunden. Die letzten Teams können bei euch verschieden sein, weil das Spiel ein Team überspringt, das niemanden für deine freien Positionen hat.',
   },
 
   about: {

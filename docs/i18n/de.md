@@ -174,11 +174,11 @@ These are this game's own words, so no handball site can confirm them. Let a Ger
 
 | English | German | Line under it |
 |---|---|---|
-| Open | Offen | Du siehst beim Draften alle Werte |
-| Blind (first called Memory) | Verdeckt | Die Werte siehst du erst am Schluss |
+| Easy (first called Open) | Leicht | Du siehst beim Draften alle Werte |
+| Real Baller (first called Memory, then Blind) | Handballgott | Only names and positions, in random order, the grade at the end |
 | Budget | Budget | Du hast 70 Münzen, und Stars sind teuer |
 
-**Verdeckt** is the natural opposite of Offen, as in a card game: offen spielen, verdeckt spielen. Not Auswendig: that is for poems you had to learn by heart.
+**Handballgott** is built like Fußballgott, what fans shout for a player they love. **Own choice.**
 
 **Never write Memory in German.** It is a card game by Ravensburger, who registered the word as a trademark in Germany and had apps with that name removed from the App Store in 2012. It would also make people think of picture pairs.
 

@@ -67,7 +67,7 @@ const eraFull: Record<EraWord, string> = {
 const mode = ({ kind, pool, style }: Choices) => [
   { nation: 'Landshold', club: 'Klubber' }[kind],
   { alltime: 'alle tider', now: 'aktuelle trupper' }[pool],
-  { open: 'åben', memory: 'udenad', budget: 'budget' }[style],
+  { open: 'let', memory: 'benhård', budget: 'budget' }[style],
 ].join(', ')
 
 /** How it ended, inside a sentence. */
@@ -213,8 +213,8 @@ const da: Texts = {
     },
     style: {
       legend: 'Spilform',
-      open: { label: 'Åben', hint: 'Du ser alle ratings, mens du drafter' },
-      memory: { label: 'Udenad', hint: 'Ratingerne er skjult, til du er færdig' },
+      open: { label: 'Let', hint: 'Du ser alle ratings, mens du drafter' },
+      memory: { label: 'Benhård', hint: 'Kun navne og positioner i tilfældig rækkefølge. Karakteren får du til sidst' },
       budget: { label: 'Budget', hint: (count) => `Du har ${coins(count)}, og stjerner er dyre` },
     },
 
@@ -231,7 +231,7 @@ const da: Texts = {
     noBest: 'Du har ikke noget resultat med de her valg endnu',
     first: 'Syv spillere, omkring tre minutter',
     perfect: (o, next) => (next
-      ? `Du sluttede på ${o.w}-${o.l} i sejre. Prøv nu ${{ open: 'Åben', memory: 'Udenad', budget: 'Budget' }[next]}`
+      ? `Du sluttede på ${o.w}-${o.l} i sejre. ${{ open: 'Tag også lige Let med', memory: 'Prøv nu Benhård', budget: 'Prøv nu Budget' }[next]}`
       : `${o.w}-${o.l} i sejre på alle tre måder. Det bliver ikke bedre`),
     last: 'Se dit seneste resultat',
 
@@ -256,7 +256,7 @@ const da: Texts = {
   draft: {
     round: (round) => `Runde ${round} af 7`,
     daily: 'Dagens draft',
-    memory: 'Udenad',
+    memory: 'Benhård',
     coins,
     keep: (count) => `gem ${count} til resten`,
 
@@ -264,6 +264,7 @@ const da: Texts = {
     team: (team: TeamWord, when: EraWord) => `${team.name} ${era[when]}`,
     players: (team, when) => (when === 'legends' ? `Spillere, legender fra ${team.name}` : `Spillere, ${team.name} ${eraFull[when]}`),
     legends: (team) => `Sjældent held: legenderne fra ${team.name} før 2000. De gule linjer fortæller, hvem de var.`,
+    legendsMemory: (team) => `Sjældent held: legenderne fra ${team.name} før 2000. Ingen hjælp her. Kender du dem?`,
 
     newTeam: 'Nyt hold',
     newEra: 'Nyt årti',
@@ -326,6 +327,7 @@ const da: Texts = {
     match: (now, total) => `Kamp ${now} af ${total}`,
     skip: 'Spring over',
     see: 'Se resultatet',
+    seeScore: 'Se ratingerne',
   },
 
   stage,
@@ -390,7 +392,7 @@ const da: Texts = {
     imageCopied: 'Billedet er kopieret',
     dare: { perfect: 'Kan du gøre det samme?', beat: 'Kan du slå det?', better: 'Kan du gøre det bedre?' },
     first: (o: ShareWords) => `${APP}${o.daily ? `, dagens draft den ${f.date(o.daily)}` : ''}: ${score(o)}, ${ended(o)}`,
-    last: (o: ShareWords) => `Karakter ${o.grade}, med ${o.star} i spidsen`,
+    last: (o: ShareWords) => `Karakter ${o.grade}, med ${o.star} i spidsen${o.style === 'memory' ? '. På Benhård, kun ud fra navnene' : ''}`,
   },
 
   broken: {
@@ -409,7 +411,7 @@ const da: Texts = {
     rerolls: 'Ikke tilfreds med holdet? Med Alle tider kan du få ét nyt hold og ét nyt årti i hvert spil. Med Aktuelle trupper kan du få to nye hold.',
 
     legends: 'Legender',
-    legends1: 'Alle tider går fra 2000 til i dag. Men cirka hver ottende gang trækker du i stedet legender: de største fra ét hold før 2000. Du behøver ikke at kende dem. Den gule linje under hvert navn fortæller, hvem han var, også når du spiller Udenad.',
+    legends1: 'Alle tider går fra 2000 til i dag. Men cirka hver ottende gang trækker du i stedet legender: de største fra ét hold før 2000. Du behøver ikke at kende dem. Den gule linje under hvert navn fortæller, hvem han var, undtagen når du spiller Benhård.',
     legends2: 'Vil du hellere have nogle andre? Knappen Nyt legendehold giver dig legenderne fra et andet hold. Knappen Holdet efter 2000 dropper legenderne og giver dig samme hold i et nyere årti. Den virker kun, hvis holdet har et.',
 
     good: 'Sådan sætter du et godt hold',
@@ -422,7 +424,7 @@ const da: Texts = {
 
     styles: 'Tre måder at drafte på',
     open: 'Du ser alle ratings.',
-    memory: 'Du ser navne, positioner og skudhånd, og resten må du have i hovedet. Ratingerne kommer frem til sidst.',
+    memory: 'Du ser kun navne og positioner i tilfældig rækkefølge: ingen ratings, ingen skudhånd og intet om, hvem en legende var. Til sidst bliver ratingerne vendt én ad gangen, den dårligste først, og så får du din karakter.',
     budget: (count) => `Du har ${coins(count)} til syv spillere. Spillet sørger for, at der altid er nok til de sidste pladser.`,
 
     daily: 'Dagens draft',

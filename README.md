@@ -16,7 +16,7 @@ A handball draft game you play in the browser. Spin a team, take one of its play
 | --- | --- |
 | Teams | 32 countries, Hong Kong included, or 50 clubs |
 | Players | All time, or today's squads |
-| Style | Open: ratings shown. Blind: ratings hidden until the end. Budget: seven players for 70 coins |
+| Style | Easy: ratings shown. Real Baller: only names and positions in random order, and your score at the end. Budget: seven players for 70 coins |
 
 There is also one daily draw a day, with the same spins for everyone. The game speaks English, German, French, Danish and Traditional Chinese (繁體中文, written for Hong Kong).
 

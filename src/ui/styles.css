@@ -206,8 +206,9 @@ button.spot-in { cursor: pointer; min-height: 60px; }
 .spin-tape-strip { height: 48px; background: var(--tape); font-family: var(--display); overflow: hidden; }
 .is-spinning .spin-tape-strip { background: transparent; }
 .is-legends .spin-in { background: var(--ink); color: var(--tape); }
-/* The old list waits, out of reach, until the wheel stops. */
-.is-spinning .players, .is-spinning .rerolls, .is-spinning .tools { opacity: .4; }
+/* While the wheel turns, the old list is only a shadow, out of reach. It comes back at once, so the new one is there when the tape stops. */
+.is-spinning .players, .is-spinning .rerolls, .is-spinning .tools { opacity: .15; transition: opacity .2s; }
+.rerolls.is-waiting { visibility: hidden; }
 .spin-in { display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); background: var(--tape); animation: lay .16s ease-out; }
 .spin-team { flex: 1; min-width: 0; font-size: 28px; line-height: 1.1; font-weight: 900; }
 .spin-era { flex: none; font-size: 24px; line-height: 1; font-weight: 700; font-stretch: 80%; }
@@ -245,7 +246,7 @@ button.row:focus-visible { outline-offset: -3px; }
 .coin { display: grid; place-items: center; min-width: 30px; height: 20px; padding: 0 7px; border-radius: 10px; background: var(--line); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1; }
 /* A strip of floor tape: the only yellow in the list, and only legends have it. */
 .row:has(.row-legend) { flex-wrap: wrap; row-gap: 5px; padding-bottom: 10px; }
-/* Always a line of its own. In Blind there are no numbers, and a short line would push in next to the name. */
+/* Always a line of its own. A short line would push in next to the name where there are no numbers. */
 .row-legend { flex: 0 0 100%; }
 .row-legend > span { display: inline-block; padding: 3px 8px; background: var(--tape); color: var(--ink); font-weight: 600; line-height: 1.2; }
 .row-legend b { margin-right: 4px; font-weight: 700; }
@@ -279,8 +280,8 @@ button.row:focus-visible { outline-offset: -3px; }
 .lineup-say { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: calc(var(--goal-y) + var(--m) * 11.4 + var(--disc) / 2 + 40px) calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); text-align: center; }
 .lineup-say h1 { width: 100%; max-width: 6em; margin: 0 auto; font: 900 min(21vw, 13vh, 110px)/.9 var(--display); letter-spacing: -.02em; }
 .lineup-say p { margin-top: 6px; font-weight: 600; text-wrap: balance; }
-.court-lineup .disc { animation: walk-on .45s calc(var(--i) * .25s) ease-out both; }
-.court-lineup .spot-name { animation: lay .3s calc(var(--i) * .25s + .2s) ease-out both; }
+.court-lineup .disc { animation: walk-on .45s calc(.35s + var(--i) * .3s) ease-out both; }
+.court-lineup .spot-name { animation: lay .3s calc(.55s + var(--i) * .3s) ease-out both; }
 @keyframes walk-on { from { transform: scale(0); } 60% { transform: scale(1.18); } }
 
 /* The run */
@@ -374,9 +375,9 @@ button.row:focus-visible { outline-offset: -3px; }
 [data-mood='perfect'] .new-best { background: var(--line); }
 .grade { flex: none; display: grid; place-content: center; justify-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--tape); color: var(--ink); line-height: 1; }
 [data-mood='perfect'] .grade { background: var(--ink); color: var(--tape); }
-/* In Blind the grade waits until all seven have shown what they are worth, and so do the numbers below. */
+/* After Real Baller the grade waits until all seven have shown what they are worth, and so does everything below that says it. */
 .is-veiled .grade { background: transparent; box-shadow: inset 0 0 0 var(--w) var(--lines); }
-.is-veiled .result-panel :is(.team-lines, .notes, .row-stats, .row-end) { visibility: hidden; }
+.is-veiled .result-panel :is(.team-lines, .notes, .row-stats, .row-end, .row-legend, .seven .sr) { visibility: hidden; }
 .grade b { font: 900 38px/1 var(--display); }
 .grade span:last-child { font-weight: 700; font-size: 17px; margin-top: 2px; }
 .court-result { position: relative; top: auto; left: auto; width: 100%; margin-top: calc(var(--m) + 14px); height: calc(var(--m) * 11.4 + var(--disc) / 2 + 40px); }
@@ -576,7 +577,7 @@ dt { font-weight: 700; }
   .home { display: grid; justify-items: center; align-content: start; }
   .lead { font-size: 19px; }
   .hint { grid-column: 1 / -1; margin-top: -10px; text-align: center; }
-  .choices { grid-template-columns: repeat(3, 1fr); gap: 24px; width: min(1080px, 100%, calc(var(--m) * 20 - 48px)); margin-top: calc(var(--m) * 2.2); }
+  .choices { grid-template-columns: repeat(3, 1fr); gap: 24px; width: min(1080px, 100%, max(700px, calc(var(--m) * 20 - 48px))); margin-top: calc(var(--m) * 2.2); }
   .start { width: 380px; margin-top: 24px; }
   .daily { grid-template-columns: 1fr auto; align-items: center; width: min(720px, 100%); }
   /* One line is enough here, and the court takes what is left above it. */

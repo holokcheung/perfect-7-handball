@@ -10,9 +10,21 @@ const NEAR = 30
 
 let last = { until: -Infinity, x: 0, y: 0, twice: false }
 
+/** The tap before, whether it counted or not, and if the newest one came right behind it at the same place. */
+let before = { at: -Infinity, x: 0, y: 0 }
+let burst = false
+
+/**
+ * For what can't be taken back. Somebody who taps on and on to get past the spin would choose whoever lies under the thumb
+ * and place him with one of the next taps. As long as the taps come that fast, nobody has looked at the button.
+ */
+export const hurried = () => burst
+
 function onlyMeant(e: MouseEvent) {
+  burst = e.detail > 0 && e.timeStamp - before.at < THIRD && Math.hypot(e.clientX - before.x, e.clientY - before.y) < NEAR
   // Keys and screen readers click without a finger.
   if (e.detail === 0) return
+  before = { at: e.timeStamp, x: e.clientX, y: e.clientY }
   if (e.timeStamp < last.until && Math.hypot(e.clientX - last.x, e.clientY - last.y) < NEAR) {
     if (!last.twice) last = { ...last, until: Math.max(last.until, e.timeStamp + THIRD), twice: true }
     e.preventDefault()

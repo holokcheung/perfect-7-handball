@@ -150,12 +150,22 @@ export function newDraft(mode: Mode, seed: string, data: GameData): Draft {
   )
 }
 
+/**
+ * Real Baller hides what a player is worth, so his place in the list can't say it either: the order is drawn anew for
+ * every spin, rerolls included. It has a label of its own and only reads the draft, so no spin and no result depends on it.
+ */
+const drawn = (draft: Draft) => {
+  const at = (c: Card) => hash(draft.seed, 'order', draft.history.length, c.id)
+  return (a: Card, b: Card) => at(a) - at(b)
+}
+
+const bestFirst = (a: Card, b: Card) => b.ovr - a.ovr || a.name.localeCompare(b.name, 'en')
+
 export function pool(draft: Draft, data: GameData): PoolEntry[] {
-  const byName = (a: Card, b: Card) => a.name.localeCompare(b.name, 'en')
-  const place = (c: Card) => POSITIONS.indexOf(c.pos[0]!)
+  const order = draft.mode.style === 'memory' ? drawn(draft) : bestFirst
   return squad(data, draft.spin.teamId, draft.spin.era)
     .map(judge(draft, data))
-    .sort(({ card: a }, { card: b }) => (draft.mode.style === 'memory' ? place(a) - place(b) : b.ovr - a.ovr) || byName(a, b))
+    .sort((a, b) => order(a.card, b.card))
 }
 
 /** Coins this pick has to leave for the other open positions. Anyone who can be paid from what is above it is never too expensive. */

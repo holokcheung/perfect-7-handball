@@ -62,4 +62,6 @@ export interface ShareWords extends Outcome {
   grade: Grade
   /** Surname of the best player. */
   star: string
+  /** How it was drafted. Somebody who did it in Real Baller wants that said. */
+  style: Style
 }

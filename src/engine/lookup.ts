@@ -56,7 +56,7 @@ export function cardsOf(data: GameData, personId: string): Card[] {
 /** The decade a card is about: for legends the one on the card. */
 export const decadeOf = (c: Card) => (c.decade ?? c.era) as Decade | OldDecade | 'now'
 
-export function poolIndex(data: GameData, mode: Mode): PoolIndex {
+export function poolIndex(data: GameData, mode: Pick<Mode, 'kind' | 'pool'>): PoolIndex {
   const ix = index(data)
   const key = `${mode.kind}:${mode.pool}`
   let pool = ix.pools.get(key)

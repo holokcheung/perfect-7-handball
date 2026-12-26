@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Card, GameData, Pos, Team } from '../engine/types'
@@ -19,7 +19,7 @@ vi.mock('../data/game.json', () => {
   const cards: Card[] = teams.flatMap((t) => squad.map(([name, pos, ovr], i): Card => {
     const gk = pos[0] === 'GK'
     return {
-      id: `${t.id}:2010s:${t.id}${i}`, personId: `${t.id}${i}`, name: `${t.name} ${name}`, teamId: t.id, era: '2010s', pos, hand: null, ovr,
+      id: `${t.id}:2010s:${t.id}${i}`, personId: `${t.id}${i}`, name: `${t.name} ${name}`, teamId: t.id, era: '2010s', pos, hand: i === 3 ? 'R' : null, ovr,
       att: gk ? 0 : ovr, ply: gk ? 0 : 71, def: gk ? 0 : 72, spd: gk ? 0 : 73, sav: gk ? ovr : 0, out: gk ? 74 : 0, price: ovr - 78,
       ...(i === 3 && { fact: 'Olympic champion 2012' }),
     }
@@ -43,20 +43,25 @@ vi.mock('./shareImage', () => ({ drawShareImage: async () => new Blob(['picture'
 const { App } = await import('./App')
 const { reload } = await import('./store')
 const { data } = await import('./data')
-const { rate, reserve } = await import('../engine')
+const { pool, rate, reserve } = await import('../engine')
 const { COINS } = await import('../engine/tuning')
+const { REVEAL } = await import('./tempo')
 
 const list = () => within(screen.getByRole('list', { name: /^Players/ }))
 const rows = () => list().getAllByRole('button')
 const court = (name: RegExp) => screen.getByRole('button', { name })
 const saved = () => JSON.parse(localStorage.getItem('perfect-seven')!)
 
-/** Where a row's main position comes in the order of positions. */
-const order = (label: string) => ['goalkeeper', 'left wing', 'left back', 'centre back', 'right back', 'right wing', 'pivot'].indexOf(label.split(', ')[1]!)
-
 /** The first tap after a spin only skips the animation. */
 const skipSpin = () => { act(() => { document.body.click() }) }
 const begin = () => { render(<App />); fireEvent.click(screen.getByRole('button', { name: 'Start draft' })); skipSpin() }
+/** The version without a single number. */
+const baller = () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('radio', { name: 'Real Baller' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+  skipSpin()
+}
 /** Close the app and open it again at an address. */
 const reopen = (at = '#/') => { cleanup(); location.hash = at; reload(); render(<App />) }
 /** Takes the first player on the list who can still be placed. */
@@ -79,7 +84,11 @@ const withTape = (test: () => void) => {
 const finishDraft = () => { while (location.hash.startsWith('#/draft')) { pickFirst(); if (location.hash.startsWith('#/draft')) skipSpin() } }
 /** From the line-up to the matches. */
 const kickOff = () => fireEvent.click(screen.getByRole('button', { name: /^Play the/ }))
-const toResult = () => { kickOff(); fireEvent.click(screen.getByRole('button', { name: /^Skip|^See your result/ })) }
+const toResult = () => { kickOff(); fireEvent.click(screen.getByRole('button', { name: /^Skip|^See your (result|score)/ })) }
+/** How many of the seven discs on the result show their rating. */
+const turned = () => [...document.querySelectorAll('.result .disc')].filter((x) => /^\d/.test(x.textContent!)).length
+/** One tap of a finger at a place on the glass. The keyboard and screen readers click without one. */
+const tap = (el: Element, x = 195, y = 760) => fireEvent.click(el, { detail: 1, clientX: x, clientY: y })
 const startDaily = () => { fireEvent.click(screen.getByRole('button', { name: "Play today's draw" })); skipSpin() }
 /** What another tab does: it saves, and the browser tells this one. */
 const otherTab = (save: unknown) => act(() => {
@@ -190,30 +199,30 @@ describe('draft', () => {
     expect(rows().length).toBe(8)
   })
 
-  it('shows no ratings or facts in Blind', () => {
-    render(<App />)
-    fireEvent.click(screen.getByRole('radio', { name: 'Blind' }))
+  it('shows a name and positions in Real Baller, and nothing else', () => {
+    baller()
+    expect(document.querySelectorAll('.row-stats, .row-ovr, .row-end').length).toBe(0)
+    fireEvent.click(list().getByRole('button', { name: /Leftback/ }))
+    expect(document.querySelector('.confirm')!.textContent).toMatch(/^\w+ LeftbackPlace at left backPlace at centre back$/)
+    // The same player in Easy, to be sure that there was something to hide.
+    reopen()
+    fireEvent.click(screen.getByRole('radio', { name: 'Easy' }))
     fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
     skipSpin()
-    expect(document.querySelectorAll('.row-stats, .row-ovr').length).toBe(0)
     fireEvent.click(list().getByRole('button', { name: /Leftback/ }))
-    expect(screen.queryByText('Olympic champion 2012')).toBeNull()
-    expect(document.querySelector('main')!.textContent).not.toMatch(/\b9[05]\b/)
+    expect(document.querySelector('.confirm')!.textContent).toMatch(/^\w+ LeftbackRight-handedOlympic champion 2012Place at left backPlace at centre back 2 points less$/)
   })
 
-  it('leaves no trace of a rating anywhere in the page in Blind', () => {
-    render(<App />)
-    fireEvent.click(screen.getByRole('radio', { name: 'Blind' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
-    skipSpin()
+  it('leaves no trace of a rating anywhere in the page in Real Baller', () => {
+    baller()
     const numbers = new Set(data.cards.flatMap((c) => [c.ovr, c.att, c.ply, c.def, c.spd, c.sav, c.out]).filter(Boolean))
     // Text, labels and every other attribute.
-    const leaks = () => (document.body.innerHTML.match(/(?<![\d.])\d\d(?![\d.])/g) ?? []).filter((n) => numbers.has(Number(n)))
+    const leaks = () => [
+      ...(document.body.innerHTML.match(/(?<![\d.])\d\d(?![\d.])/g) ?? []).filter((n) => numbers.has(Number(n))),
+      ...(document.body.innerHTML.match(/handed|points less|overall|coins?\b|Olympic/g) ?? []),
+    ]
     for (let i = 0; i < 6; i++) {
       expect(leaks()).toEqual([])
-      // Sorted by position and name: the better goalkeeper isn't given away by being on top.
-      const names = rows().map((r) => r.getAttribute('aria-label')!)
-      expect(names).toEqual([...names].sort((a, b) => order(a) - order(b) || a.localeCompare(b, 'en')))
       fireEvent.click(rows()[0]!)
       expect(leaks()).toEqual([])
       fireEvent.click(screen.getAllByRole('button', { name: /^Place at|^Place in/ })[0]!)
@@ -221,11 +230,38 @@ describe('draft', () => {
     }
   })
 
-  it('keeps the position on the disc of a player in Blind, because a team mark can look the same', () => {
-    render(<App />)
-    fireEvent.click(screen.getByRole('radio', { name: 'Blind' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
-    skipSpin()
+  it('has its own order in Real Baller, and keeps it whatever you do on the screen', () => {
+    baller()
+    // Only players: when the filter leaves nobody, there is a button to show all.
+    const names = () => [...document.querySelectorAll('.players button.row')].map((r) => r.getAttribute('aria-label')!.split(',')[0])
+    const drawn = () => pool(saved().drafts.free, data).map((e) => e.card.name)
+    const seen: string[] = []
+    for (let i = 0; i < 6; i++) {
+      const order = names()
+      expect(order).toEqual(drawn().filter((n) => order.includes(n)))
+      // Without the team, because both teams have the same players here.
+      seen.push(drawn().map((n) => n.split(' ').slice(1).join(' ')).join())
+      // Looking at a player and closing him, and filtering by a position and back.
+      fireEvent.click(rows().at(-1)!)
+      fireEvent.keyDown(window, { key: 'Escape' })
+      expect(names()).toEqual(order)
+      fireEvent.change(screen.getByRole('combobox', { name: 'Show' }), { target: { value: 'PV' } })
+      expect(names()).toEqual(order.filter((n) => /Pivot/.test(n!)))
+      fireEvent.change(screen.getByRole('combobox', { name: 'Show' }), { target: { value: 'all' } })
+      expect(names()).toEqual(order)
+      reopen('#/draft')
+      expect(names()).toEqual(order)
+      // Nobody can ask for a better one.
+      expect(screen.queryByRole('combobox', { name: 'Sort by' })).toBeNull()
+      pickFirst()
+      skipSpin()
+    }
+    // Eight players can stand in 40320 orders, so two rounds may be the same once in a blue moon.
+    expect(new Set(seen).size).toBeGreaterThan(4)
+  })
+
+  it('keeps the position on the disc of a player in Real Baller, because a team mark can look the same', () => {
+    baller()
     const discs = () => [...document.querySelectorAll('.disc')].map((x) => x.textContent)
     const empty = discs()
     expect(empty).toEqual(['GK', 'LW', 'LB', 'CB', 'RB', 'RW', 'PV'])
@@ -381,6 +417,7 @@ describe('the daily draw', () => {
     render(<App />)
     startDaily()
     finishDraft()
+    toResult()
     reopen()
     expect(screen.getByText(/^Done: /)).toBeTruthy()
     expect(screen.queryByRole('button', { name: "Play today's draw" })).toBeNull()
@@ -400,6 +437,7 @@ describe('the daily draw', () => {
     startDaily()
     const halfway = saved()
     finishDraft()
+    toResult()
     const done = saved()
     localStorage.setItem('perfect-seven', JSON.stringify(halfway))
     reopen('#/draft/daily')
@@ -455,9 +493,11 @@ describe('the matches', () => {
     // The whole way to the final is there from the start.
     expect(document.querySelectorAll('.match').length).toBe(9)
     expect(played()).toBe(0)
-    act(() => { vi.advanceTimersByTime(470) })
+    act(() => { vi.advanceTimersByTime(1000) })
     expect(played()).toBe(1)
-    act(() => { vi.advanceTimersByTime(470) })
+    act(() => { vi.advanceTimersByTime(590) })
+    expect(played()).toBe(1)
+    act(() => { vi.advanceTimersByTime(10) })
     expect(played()).toBe(2)
     fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
     expect(leftRunning()).toBe(0)
@@ -475,7 +515,7 @@ describe('the matches', () => {
     finishDraft()
     kickOff()
     for (let n = 1; n <= 34; n++) {
-      act(() => { vi.advanceTimersByTime(210) })
+      act(() => { vi.advanceTimersByTime(n === 34 ? 900 : 200) })
       expect(seen.at(-1), `match ${n}`).toBe(document.querySelectorAll('.cell')[n - 1])
     }
     delete (Element.prototype as Partial<Element>).scrollIntoView
@@ -564,23 +604,138 @@ describe('the result', () => {
     expect(document.querySelector('.result')).toBeNull()
   })
 
-  it('turns the ratings of a Blind draft over one by one, but only the first time', () => {
-    render(<App />)
-    fireEvent.click(screen.getByRole('radio', { name: 'Blind' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
-    skipSpin()
+  it('turns the ratings of a Real Baller draft over one by one, but only the first time', () => {
+    baller()
+    finishDraft()
+    const { rating } = saved().finished.free
+    vi.useFakeTimers()
+    kickOff()
+    expect(document.querySelector('main')!.textContent).not.toMatch(/overall/)
+    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
+    const open = () => [...document.querySelectorAll('.result .disc')].map((x) => x.textContent!).filter((x) => /^\d/.test(x)).map(Number)
+    const worstFirst = (Object.values(rating.players) as number[]).sort((a, b) => a - b)
+    const grade = () => document.querySelector('.grade')!.textContent
+    expect(open()).toEqual([])
+    REVEAL.slice(0, 7).forEach((ms, i) => {
+      act(() => { vi.advanceTimersByTime(ms - 1) })
+      expect(open().length).toBe(i)
+      act(() => { vi.advanceTimersByTime(1) })
+      expect(open().sort((a, b) => a - b)).toEqual(worstFirst.slice(0, i + 1))
+      // Not even a screen reader hears the grade before it is there.
+      expect(grade()).toBe('')
+      expect(document.querySelector('.is-veiled')).toBeTruthy()
+    })
+    act(() => { vi.advanceTimersByTime(REVEAL[7]!) })
+    expect(grade()).toContain(rating.grade)
+    expect(grade()).toContain(String(rating.ovr))
+    expect(document.querySelector('.is-veiled')).toBeNull()
+    reopen('#/result')
+    expect(open().length).toBe(7)
+    expect(grade()).toContain(rating.grade)
+  })
+
+  it('shows all the ratings at once after a tap', () => {
+    baller()
     finishDraft()
     vi.useFakeTimers()
     toResult()
-    const open = () => [...document.querySelectorAll('.result .disc')].filter((x) => /^\d/.test(x.textContent!)).length
-    expect(open()).toBe(0)
-    act(() => { vi.advanceTimersByTime(700) })
-    act(() => { vi.advanceTimersByTime(200) })
-    expect(open()).toBe(2)
-    act(() => { window.dispatchEvent(new Event('pointerdown')) })
-    expect(open()).toBe(7)
-    reopen('#/result')
-    expect(open()).toBe(7)
+    for (const ms of REVEAL.slice(0, 2)) act(() => { vi.advanceTimersByTime(ms) })
+    expect(turned()).toBe(2)
+    // A finger that comes down to scroll is no tap.
+    fireEvent.pointerDown(document.querySelector('.result-panel')!)
+    expect(turned()).toBe(2)
+    // The button to this page was where "Play again" is now. The tap means the ratings, not the button.
+    tap(screen.getByRole('button', { name: 'Play again' }), 290)
+    expect(turned()).toBe(7)
+    expect(document.querySelector('.grade')!.textContent).not.toBe('')
+    expect(location.hash).toBe('#/result')
+    expect(saved().drafts.free).toBeUndefined()
+    tap(screen.getByRole('button', { name: 'Play again' }), 290, 700)
+    expect(location.hash).toBe('#/draft')
+  })
+
+  it('does not lose the ratings of a Real Baller draft to a double tap on the button that leads to them', () => {
+    baller()
+    finishDraft()
+    kickOff()
+    const button = screen.getByRole('button', { name: 'Skip' })
+    fireEvent.pointerDown(button)
+    tap(button)
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Play again' }))
+    tap(screen.getByRole('button', { name: 'Play again' }), 197, 762)
+    expect(location.hash).toBe('#/result')
+    expect(turned()).toBe(0)
+    expect(document.querySelector('.is-veiled')).toBeTruthy()
+  })
+
+  it('stays a secret until the matches have been watched, wherever you go in between', async () => {
+    baller()
+    finishDraft()
+    const { run } = saved().finished.free
+    const link = () => document.querySelector('.start a')!
+    const secret = () => {
+      expect(document.querySelector('.home')!.textContent).not.toMatch(new RegExp(`${run.w}-\u2060?${run.l}|Your best|You went`))
+      expect(link().textContent).toBe('Play the World Championship')
+    }
+    reopen()
+    secret()
+    // Halfway through the matches is not enough either.
+    const lineUp = async () => { fireEvent.click(link()); await screen.findByText('Your seven', { selector: '.lineup *' }) }
+    await lineUp()
+    kickOff()
+    reopen()
+    secret()
+    await lineUp()
+    toResult()
+    expect(turned()).toBe(0)
+    reopen()
+    expect(document.querySelector('.home')!.textContent).toMatch(/Your best|You went/)
+    expect(link().textContent).toBe('See your last result')
+    fireEvent.click(link())
+    await screen.findByRole('button', { name: 'Play again' })
+    expect(turned()).toBe(7)
+  })
+
+  it('stays a secret after the daily draw too', async () => {
+    render(<App />)
+    startDaily()
+    finishDraft()
+    reopen()
+    expect(screen.queryByText(/^Done: /)).toBeNull()
+    expect(screen.queryByRole('button', { name: "Play today's draw" })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Play the World Championship' }))
+    expect(location.hash).toBe('#/run/daily')
+    await screen.findByText('Your seven', { selector: '.lineup *' })
+    toResult()
+    reopen()
+    expect(screen.getByText(/^Done: /)).toBeTruthy()
+  })
+
+  it('is open in a save from before there was a secret', () => {
+    begin()
+    finishDraft()
+    const s = saved()
+    delete s.finished.free.unseen
+    localStorage.setItem('perfect-seven', JSON.stringify(s))
+    reopen()
+    expect(document.querySelector('.start a')!.textContent).toBe('See your last result')
+    expect(screen.getByText(/^Your best|^You went/)).toBeTruthy()
+  })
+
+  it('says in the shared text that it was Real Baller, and only then', async () => {
+    for (const [style, said] of [['Real Baller', true], ['Easy', false], ['Budget', false]] as const) {
+      reopen()
+      fireEvent.click(screen.getByRole('radio', { name: style }))
+      fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+      skipSpin()
+      finishDraft()
+      toResult()
+      // The first tap after Real Baller only shows the ratings.
+      if (said) fireEvent.click(document.body)
+      phone.share.mockReset().mockResolvedValue('cancelled')
+      await act(async () => screen.getByRole('button', { name: 'Share' }).click())
+      expect(/Real Baller/.test(phone.share.mock.calls[0]![0] as string), style).toBe(said)
+    }
   })
 
   it('closes the share sheet with back, like any other screen', async () => {
@@ -641,9 +796,6 @@ describe('the result', () => {
     expect(row.querySelector('.sr')!.textContent).toContain('overall 93')
   })
 })
-
-/** One tap of a finger at a place on the glass. The keyboard and screen readers click without one. */
-const tap = (el: Element, x = 195, y = 760) => fireEvent.click(el, { detail: 1, clientX: x, clientY: y })
 
 describe('a double tap', () => {
   it('on the last button of the matches keeps the result on the screen', () => {
@@ -712,6 +864,40 @@ describe('a third tap', () => {
     await wait(200)
     tap(rows()[0]!)
     expect(pressed()).toBe('false')
+  })
+})
+
+describe('a finger that taps on and on', () => {
+  const place = () => screen.getAllByRole('button', { name: /^Place at|^Place in/ })[0]!
+
+  it('places nobody, because nobody has looked at the button', () => {
+    begin()
+    // With times of its own, because finding a button takes the test longer than a finger needs.
+    let now = new Event('now').timeStamp - 5000
+    const next = (el: Element, ms: number) => {
+      const click = createEvent.click(el, { detail: 1, clientX: 60, clientY: 700 })
+      Object.defineProperty(click, 'timeStamp', { value: (now += ms) })
+      fireEvent(el, click)
+    }
+    // The first one selects somebody, and from then on the button lies under the finger.
+    next(rows()[0]!, 0)
+    for (const ms of [160, 160, 160, 160, 160, 250, 250, 250, 290]) next(place(), ms)
+    expect(rows()[0]!.getAttribute('aria-pressed')).toBe('true')
+    expect(saved().drafts.free.round).toBe(1)
+    // One short stop, and the next tap counts.
+    next(place(), 520)
+    expect(saved().drafts.free.round).toBe(2)
+  })
+
+  it('does not stand in the way of a quick tap somewhere else, or of the keyboard', () => {
+    begin()
+    tap(rows()[0]!, 195, 500)
+    tap(place(), 195, 760)
+    expect(saved().drafts.free.round).toBe(2)
+    skipSpin()
+    fireEvent.click(rows()[0]!)
+    fireEvent.click(place())
+    expect(saved().drafts.free.round).toBe(3)
   })
 })
 

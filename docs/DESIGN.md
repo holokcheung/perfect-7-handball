@@ -37,9 +37,11 @@ It takes the loop of the viral basketball game 82-0 and rebuilds it for handball
 |---|---|
 | Competition | **National teams** play the World Championship. **Clubs** play a league season. |
 | Players | **All time** (spin a team and a decade since 2000, with rare legends) or **Today's squads** (spin a team) |
-| Style | **Open**: ratings shown. **Blind**: ratings hidden until the end. **Budget**: every player has a price. |
+| Style | **Easy**: ratings shown. **Real Baller**: only names and positions, in random order, and the score comes at the end. **Budget**: every player has a price. |
 
-**Daily draw:** one draft a day, the same spins for everyone, except that the wheel skips a team with nobody for the open positions, so the last spins can differ. National teams, all time, open. One result per day is kept as the daily result.
+In the code and in saves these three are still called `open`, `memory` and `budget`, so nobody loses a draft or a best result over a name.
+
+**Daily draw:** one draft a day, the same spins for everyone, except that the wheel skips a team with nobody for the open positions, so the last spins can differ. National teams, all time, Easy. One result per day is kept as the daily result.
 
 ## The perfect record
 
@@ -63,7 +65,7 @@ It takes the loop of the viral basketball game 82-0 and rebuilds it for handball
 Players from before 2000 who changed the sport. Most people who play won't know them, so the game has to introduce them.
 
 - In all-time drafts every spin has a seeded one in eight chance of being a **legend spin**. The wheel lands on "Legends" and a team, and offers three to eight of its greats. About six drafts in ten see at least one.
-- **Every legend has a line that says why he was great**, such as "World Player of the Century". It is always visible in the list, in every style, Blind included. Nobody has to know the name already.
+- **Every legend has a line that says why he was great**, such as "World Player of the Century". It is visible in the list in Easy and Budget, so nobody has to know the name already. Real Baller leaves it out, because there it would give the answer away.
 - This is the only place where the Soviet Union, Yugoslavia, East Germany and clubs whose great days were before 2000 appear.
 - Rerolling the team on a legend spin gives another team's legends. Rerolling the decade leaves the legends for one of that team's decades since 2000, and has no button if the team has none. Rerolling the decade on a normal spin never gives legends.
 - A player with a legend card and a card from the 2000s is one person and can only be drafted once.
@@ -146,10 +148,11 @@ In Budget a smart drafter goes 9-0 in about 1% of games, and 34-0 is next to imp
 
 ## Screens
 
-1. **Home.** The court, the question "Can you go 9-0?" (it changes to 34-0 with clubs), the choices, one big start button, the daily draw, best results. An example spin runs once along the 9-metre line, and again when the competition or the players change. It never loops: motion that doesn't stop pulls the eye off the choices. The big button always plays what the choices say. A half-done draft is offered next to it and only thrown away after a question.
+1. **Home.** The court, the question "Can you go 9-0?" (it changes to 34-0 with clubs), the choices, one big start button, the daily draw, best results. An example spin runs once along the 9-metre line, and again when the competition or the players change. It never loops: motion that doesn't stop pulls the eye off the choices. The big button always plays what the choices say. Seven whose matches haven't been watched to the end stay a secret here: no record and no best, only the way to their matches, after the daily draw too. A half-done draft is offered next to it and only thrown away after a question.
 2. **Draft.** Court with seven positions, the spin, the player list. On a phone the court is on top and the list is below, both visible without scrolling the page. On a wide screen they sit side by side.
-3. **The run.** First the line-up: your seven walk out one by one, and you start the tournament or the season yourself. Then the matches come in one by one with scores. In the World Championship the whole way to the final is there from the start, and what isn't played is only outlined. The later the round, the higher the row, and the final counts up on both sides. Can be skipped at any time.
-4. **Result.** Record, how far you got, grade, your seven with every player's ratings, team lines, what won it and what cost you, and share. Then play again. After a Blind draft the ratings turn over here, the worst first and the grade last. A tap shows them all. Who won the title didn't pay for his weak spot, so a champion never reads "What cost you": it says where it was close, or, after a perfect run, what a very picky fan would say.
+   - **Real Baller gives no hint of who is good.** No ratings, no throwing hand, no facts, no word about a legend or his decade, no points lost out of position, and none of it for a screen reader either. The order says nothing: it is drawn from the seed for every spin, rerolls included, so it is the same after a reload, in every language and with every filter, and no spin or match depends on it. There is a filter by position, but nothing to sort by.
+3. **The run.** First the line-up: your seven walk out one by one (2.6 seconds), and you start the tournament or the season yourself. Then the matches come in one by one with scores. In the World Championship the whole way to the final is there from the start, and what isn't played is only outlined. The later the round, the higher the row and the longer the wait, and the final counts up on both sides. About ten seconds for nine matches, seven and a half for a season. Can be skipped at any time.
+4. **Result.** Record, how far you got, grade, your seven with every player's ratings, team lines, what won it and what cost you, and share. Then play again. After a Real Baller draft this is the reward: the ratings turn over here one by one in just under five seconds, the worst first, a pause before the best one, and the grade last. Until then nothing on the page gives them away, not even to a screen reader. A tap shows them all and does nothing else, but not the second tap of a double tap, and not a finger that scrolls. Who won the title didn't pay for his weak spot, so a champion never reads "What cost you": it says where it was close, or, after a perfect run, what a very picky fan would say.
 5. **How to play** and **About** (ratings are our opinion, unofficial, data sources, privacy).
 
 Sharing gives an image of the court with the seven names and record, and a dare for whoever gets it, plus text. On iPhone it uses the system share sheet.
@@ -171,6 +174,12 @@ The idea: **the screen is a sports hall floor seen from above.** Indoor handball
 - **Chinese type:** neither font has Chinese letters, so *Noto Sans HK* stands behind them, from Medium to Black in one file. `scripts/make-font.py` cuts it down to the letters the game uses, and only the Chinese game loads it. Run the script again after a change to a Chinese text; a test fails when a letter is missing. Figures and Latin names stay in our own fonts. Chinese has no width axis: a word opens up with space between its letters, then gets smaller, and is never stretched or squeezed. Nothing in Chinese is smaller than 12 px, and there is no gap between Chinese and figures. Lines break at marks where they can, never inside a player's name or between a figure and what it counts.
 - **Court lines are the structure.** The solid 6-metre arc and the dashed 9-metre arc are drawn to real proportions (court 20 m wide, goal 3 m, arcs 6 m and 9 m from the posts). Sheets and dividers borrow the same line weight. Nothing else is decorated.
 - **One memorable moment:** the spin. Tape lies on the 9-metre line, team names run along it, slow down, and the last one lands in the middle. On a legend spin the tape is ink and the letters are yellow.
+  - **It takes its time, so there is something to hope for.** It starts with the team you just had. The new one lands with nothing but its name, then one wrong decade clicks in, then the right one, and after a short look at it comes the list. Only decades the team really has are shown. For legends the wheel stays on the wrong decade a little longer, and then the tape turns over.
+  - The first spin of a draft takes 3.4 seconds, one after a pick 2.6, a new team 2.0, a new decade 1.1, legends up to 4.3. All of it is in `src/ui/tempo.ts`, with the matches and the ratings that turn over.
+  - Who runs past is drawn from the draft and the round, never from the team it stops at, and nobody comes twice in two spins in a row.
+  - A tap or a key ends it and does nothing else. Only the second tap of a double tap doesn't count, otherwise a nervous thumb on "Place" would lose the spin. Whoever taps on and on may end up with a player selected, but never with one placed.
+  - While it runs the old list is only a shadow, and nothing on the page says what is coming. A screen reader hears at once that the player is placed, and the new team when the wheel stops.
+  - On the iPhone every click of the wheel can be felt: light for the team and its decades, stronger when the tape turns over.
 - **The lines tell how it went.** They are white while you play. A title turns them yellow. A perfect run turns the whole floor yellow and the lines ink. Going out before the medals switches the hall lights off: ink floor, dark goal area. The shared picture keeps the light on after a defeat.
 - Corners are square or fully round like court markings, never an in-between card radius. No drop shadows, no gradients, no glass.
 - Sentence case everywhere. No small all-caps labels, no dots between metadata, no arrows in button text.

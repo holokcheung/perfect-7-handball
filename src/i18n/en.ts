@@ -60,7 +60,7 @@ const era: Record<EraWord, string> = {
 const mode = ({ kind, pool, style }: Choices) => [
   { nation: 'National teams', club: 'Clubs' }[kind],
   { alltime: 'all time', now: "today's squads" }[pool],
-  { open: 'open', memory: 'blind', budget: 'budget' }[style],
+  { open: 'easy', memory: 'real baller', budget: 'budget' }[style],
 ].join(', ')
 
 /** "8-0 with 1 draw" */
@@ -252,8 +252,9 @@ const en = {
     },
     style: {
       legend: 'Style',
-      open: { label: 'Open', hint: 'You see every rating while you pick' },
-      memory: { label: 'Blind', hint: 'Ratings stay hidden until the end' },
+      // 'open' is the easy version, 'memory' the one for people who know their players: a name, his positions and nothing else.
+      open: { label: 'Easy', hint: 'You see every rating while you pick' },
+      memory: { label: 'Real Baller', hint: 'Only names and positions, in random order. Your score comes at the end' },
       budget: { label: 'Budget', hint: (coins: number) => `You have ${n(coins, 'coin')}, and stars cost a lot` },
     },
 
@@ -261,7 +262,7 @@ const en = {
     start: 'Start draft',
     /** The big button while a draft is half done. */
     resume: 'Continue draft',
-    /** Under the button: "Round 3 of 7. National teams, all time, open" */
+    /** Under the button: "Round 3 of 7. National teams, all time, easy" */
     progress: (round: number, choices: Choices) => `Round ${round} of 7. ${mode(choices)}`,
     /** Smaller button. It throws the half-done draft away. */
     startNew: 'Start a new draft',
@@ -276,9 +277,9 @@ const en = {
     noBest: 'No result with these choices yet',
     /** The very first time instead of that. */
     first: 'Seven picks, about three minutes',
-    /** After a perfect record: what is left to do. `next` is a style without one, nothing when all three have it. */
+    /** After a perfect record: what is left to do. `next` is a style without one, nothing when all three have it. The easy one comes last. */
     perfect: (o: Tally, next?: Style) => (next
-      ? `You went ${o.w}-${o.l}. Now do it in ${{ open: 'Open', memory: 'Blind', budget: 'Budget' }[next]}`
+      ? `You went ${o.w}-${o.l}. Now ${{ open: 'tick off Easy too', memory: 'do it in Real Baller', budget: 'do it in Budget' }[next]}`
       : `You went ${o.w}-${o.l} in all three styles. Nobody can do more`),
     /** Small button, once a game is finished. */
     last: 'See your last result',
@@ -308,9 +309,9 @@ const en = {
   draft: {
     /** Heading. Room: 16 letters. */
     round: (round: number) => `Round ${round} of 7`,
-    /** Top right in the daily draw, in Blind, and the coins in Budget. Room: 14 letters. */
+    /** Top right in the daily draw, in Real Baller, and the coins in Budget. Room: 14 letters. */
     daily: 'Daily draw',
-    memory: 'Blind',
+    memory: 'Real Baller',
     coins: (coins: number) => n(coins, 'coin'),
     /** Under the coins: what has to stay for the positions that are still open. Room: 24 letters. */
     keep: (coins: number) => `keep ${coins} for the rest`,
@@ -323,8 +324,11 @@ const en = {
     /**
      * Above the list when the wheel stops on legends, which happens about once in eight spins. Most people don't know these players.
      * It says what happened, and that the yellow line under each name tells them who he was. Room: two lines, 95 letters.
+     * Not in Real Baller, which has no yellow lines.
      */
     legends: (team: TeamWord) => `A rare one: the greats of ${the(team)}, from before 2000. The yellow lines say who they were.`,
+    /** The same in Real Baller, where nothing says who they were. Room: 95 letters. */
+    legendsMemory: (team: TeamWord) => `A rare one: the greats of ${the(team)}, from before 2000. No hints. Do you know them?`,
 
     /*
      * Two buttons side by side that change the spin. The count stands after the label. Room for the first two: 16 letters.
@@ -412,6 +416,8 @@ const en = {
     skip: 'Skip',
     /** The big button when they are over. Room: 20 letters. */
     see: 'See your result',
+    /** The same after a Real Baller draft, because that is where the ratings turn over. */
+    seeScore: 'See your score',
   },
 
   /** Rounds of the competition, in front of each match. Room: 14 letters. */
@@ -510,7 +516,7 @@ const en = {
     /** First line of the shared text. Rows of green, yellow and red squares follow, one for each match. */
     first: (o: ShareWords) => `${APP}${o.daily ? ` daily draw, ${f.date(o.daily)}` : ''}: ${score(o)}, ${ended(o)}`,
     /** Below the squares. */
-    last: (o: ShareWords) => `Grade ${o.grade}, led by ${o.star}`,
+    last: (o: ShareWords) => `Grade ${o.grade}, led by ${o.star}${o.style === 'memory' ? '. Real Baller, names only' : ''}`,
   },
 
   /** Shown if saved data ever trips the app up. */
@@ -531,7 +537,7 @@ const en = {
     rerolls: "Not happy with the team? All-time drafts give you one new team and one new decade per game. With today's squads you get two new teams.",
 
     legends: 'Legends',
-    legends1: "All-time drafts run from 2000 to today. About once in eight spins the wheel stops on Legends instead: the greats of one team from before 2000. You don't have to know them. The yellow line under each name says who he was, and you see it in Blind too.",
+    legends1: "All-time drafts run from 2000 to today. About once in eight spins the wheel stops on Legends instead: the greats of one team from before 2000. You don't have to know them. The yellow line under each name says who he was, except in Real Baller.",
     legends2: "Want someone else? A new team brings you another team's legends. The other button leaves the legends and gives you the same team in a decade since 2000, if it has one.",
 
     good: 'What makes a good seven',
@@ -545,7 +551,7 @@ const en = {
     /** Followed by the names of the three styles, as on the home screen, each with one of these sentences. */
     styles: 'Three ways to draft',
     open: 'You see every rating.',
-    memory: 'You see names, positions and the throwing hand, and the rest is up to you. Ratings come out at the end.',
+    memory: 'You see only names and positions, in random order: no ratings, no throwing hand, and nothing about who a legend was. At the end the ratings turn over one by one, the worst first, and then you get your grade.',
     budget: (coins: number) => `You have ${n(coins, 'coin')} for seven players. The game keeps enough back so you can always fill your team.`,
 
     daily: 'The daily draw',

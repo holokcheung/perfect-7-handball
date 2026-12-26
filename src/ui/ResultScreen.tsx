@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { POSITIONS, type LineKey, type Pos, type Run } from '../engine/types'
 import { APP_LINES } from '../i18n'
-import { canCopyImage, copyImage, copyText, isNative, saveImage, share } from '../native'
+import { canCopyImage, copyImage, copyText, haptic, isNative, saveImage, share } from '../native'
 import { Court } from './court/Court'
 import { Spots } from './court/Spots'
 import { Fit } from './Fit'
@@ -14,7 +14,8 @@ import { back, go, swap, type Slot } from './router'
 import { Sheet } from './Sheet'
 import { drawShareImage } from './shareImage'
 import type { Finished } from './storage'
-import { startFree, useSave } from './store'
+import { seen, startFree, useSave } from './store'
+import { REVEAL } from './tempo'
 import { whole } from './whole'
 import { eraOf, useWords } from './words'
 
@@ -23,26 +24,26 @@ const SITE = (import.meta.env.VITE_SITE_URL as string | undefined) ?? (!isNative
 
 const LINES: LineKey[] = ['goalkeeping', 'defence', 'attack', 'playmaking', 'pace']
 
-/**
- * Drafts in Blind whose ratings nobody has seen yet, by seed. They are turned over one by one when the result opens for
- * the first time, straight after the matches.
- */
-export const veiled = new Set<string>()
-
 /** How many of the seven discs show their rating. The grade is the eighth. */
-const ALL = POSITIONS.length + 1
+const ALL = REVEAL.length
 
-/** The players turn over from the worst to the best, and the grade comes last. A tap shows everything at once. */
-function useReveal({ draft, rating }: Finished) {
-  const [open, setOpen] = useState(() => (draft.mode.style === 'memory' && veiled.has(draft.seed) && !reduced() ? 0 : ALL))
-  useEffect(() => { veiled.delete(draft.seed) }, [draft])
+/**
+ * After Real Baller the players turn over from the worst to the best, and the grade comes last. Only when the result opens
+ * for the first time. A tap shows everything at once.
+ */
+function useReveal({ draft, rating, unseen }: Finished, slot: Slot) {
+  const [open, setOpen] = useState(() => (draft.mode.style === 'memory' && unseen && !reduced() ? 0 : ALL))
+  useEffect(() => { if (unseen) seen(slot) }, [unseen, slot])
   useEffect(() => {
     if (open >= ALL) return
-    const all = () => setOpen(ALL)
-    window.addEventListener('pointerdown', all)
+    const all = () => { haptic('medium'); setOpen(ALL) }
+    // A whole tap, not a finger that comes down to scroll. The second one of a double tap never gets here (doubleTap.ts), and
+    // the tap does nothing else: "Play again" lies where the button to this page was.
+    const tap = (e: Event) => { e.preventDefault(); e.stopPropagation(); all() }
+    window.addEventListener('click', tap, true)
     window.addEventListener('keydown', all)
-    const timer = setTimeout(() => setOpen(open + 1), open ? 200 : 700)
-    return () => { window.removeEventListener('pointerdown', all); window.removeEventListener('keydown', all); clearTimeout(timer) }
+    const timer = setTimeout(() => { haptic(open + 1 === ALL ? 'medium' : 'light'); setOpen(open + 1) }, REVEAL[open])
+    return () => { window.removeEventListener('click', tap, true); window.removeEventListener('keydown', all); clearTimeout(timer) }
   }, [open])
   const order = [...POSITIONS].sort((a, b) => rating.players[a] - rating.players[b])
   return { done: open >= ALL, last: open < ALL ? order[open - 1] : undefined, shows: (p: Pos) => order.indexOf(p) < open }
@@ -60,7 +61,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
   const now = mood(run)
   const title = now === 'won' || now === 'perfect'
   useStatusBar(now)
-  const reveal = useReveal(finished)
+  const reveal = useReveal(finished, slot)
 
   // The picture is made ahead of time. Safari only opens the share sheet straight after a tap.
   const image = useRef<Promise<Blob | null> | null>(null)
@@ -108,7 +109,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
             <p className="result-finish"><Fit>{r.finish(run)}</Fit>{run.d > 0 && <span className="result-draws">{r.draws(run.d)}</span>}</p>
             {best && !draft.mode.daily && <p className="new-best">{r.newBest}</p>}
           </div>
-          <p className="grade"><span className="sr">{r.grade(rating.grade, rating.ovr)}</span>{reveal.done && <><b aria-hidden="true">{rating.grade}</b><span aria-hidden="true">{rating.ovr}</span></>}</p>
+          <p className="grade">{reveal.done && <><span className="sr">{r.grade(rating.grade, rating.ovr)}</span><b aria-hidden="true">{rating.grade}</b><span aria-hidden="true">{rating.ovr}</span></>}</p>
         </div>
         <div className="result-court">
           <Court className="court-result">

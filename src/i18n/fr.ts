@@ -82,7 +82,7 @@ const the = ({ id, name }: TeamWord) => `${LA.includes(id) ? 'la ' : LE.includes
 const mode = ({ kind, pool, style }: Choices) => [
   { nation: 'Nations', club: 'Clubs' }[kind],
   { alltime: 'toutes époques', now: 'cette saison' }[pool],
-  { open: 'classique', memory: 'mémoire', budget: 'budget' }[style],
+  { open: 'facile', memory: 'boss', budget: 'budget' }[style],
 ].join(', ')
 
 /** How it ended, inside a sentence. "éliminé" goes with ton sept. */
@@ -234,8 +234,8 @@ const fr: Texts = {
     },
     style: {
       legend: 'Style',
-      open: { label: 'Classique', hint: 'Toutes les notes sont affichées' },
-      memory: { label: 'Mémoire', hint: "Les notes restent cachées jusqu'à la fin" },
+      open: { label: 'Facile', hint: 'Toutes les notes sont affichées' },
+      memory: { label: 'Boss', hint: 'Rien que les noms et les postes, dans le désordre. Ta note tombe à la fin' },
       budget: { label: 'Budget', hint: (coins) => `Tu as ${n(coins, 'pièce')}, et les stars coûtent cher` },
     },
 
@@ -252,7 +252,7 @@ const fr: Texts = {
     noBest: 'Pas encore de résultat avec ces choix',
     first: 'Sept joueurs, trois minutes environ',
     perfect: (o, next) => (next
-      ? `Sans-faute\u00a0: ${o.w}/${o.w}. Et maintenant en ${{ open: 'Classique', memory: 'Mémoire', budget: 'Budget' }[next]}\u202f?`
+      ? `Sans-faute\u00a0: ${o.w}/${o.w}. ${{ open: 'Il te reste le mode Facile', memory: 'Et maintenant en mode Boss\u202f?', budget: 'Et maintenant en mode Budget\u202f?' }[next]}`
       : `${o.w}/${o.w} dans les trois styles. Personne ne fait mieux`),
     last: 'Voir ton dernier résultat',
 
@@ -277,7 +277,7 @@ const fr: Texts = {
   draft: {
     round: (round: number) => `Tour ${round} sur 7`,
     daily: 'Draft du jour',
-    memory: 'Mémoire',
+    memory: 'Mode Boss',
     coins: (coins: number) => n(coins, 'pièce'),
     keep: (coins: number) => `garde ${coins} pour la suite`,
 
@@ -285,6 +285,7 @@ const fr: Texts = {
     team: (team: TeamWord, when: EraWord) => `${team.name}, ${when === 'now' ? era.now : eraLong[when]}`,
     players: (team: TeamWord, when: EraWord) => (when === 'legends' ? `Joueurs de légende, ${team.name}` : `Joueurs, ${team.name}, ${eraLong[when]}`),
     legends: (team: TeamWord) => `Tirage rare\u00a0: ${team.name}, les légendes d'avant 2000. La ligne jaune te dit qui c'était.`,
+    legendsMemory: (team: TeamWord) => `Tirage rare\u00a0: ${team.name}, les légendes d'avant 2000. Aucun indice. Tu les connais\u202f?`,
 
     newTeam: 'Autre équipe',
     newEra: 'Autre décennie',
@@ -349,6 +350,7 @@ const fr: Texts = {
     match: (now: number, total: number) => `Match ${now} sur ${total}`,
     skip: 'Passer',
     see: 'Voir ton résultat',
+    seeScore: 'Voir les notes',
   },
 
   stage,
@@ -414,7 +416,7 @@ const fr: Texts = {
     imageCopied: 'Image copiée',
     dare: { perfect: "Et toi, tu y arrives\u202f?", beat: 'Qui dit mieux\u202f?', better: 'Tu fais mieux\u202f?' },
     first: (o: ShareWords) => `${APP}${o.daily ? `, draft du jour, ${date(o.daily)}` : ''}\u00a0: ${score(o)}, ${ended(o)}`,
-    last: (o: ShareWords) => `Mention ${o.grade}, avec ${o.star} en chef de file`,
+    last: (o: ShareWords) => `Mention ${o.grade}, avec ${o.star} en chef de file${o.style === 'memory' ? ". En mode Boss, rien qu'avec les noms" : ''}`,
   },
 
   broken: {
@@ -433,7 +435,7 @@ const fr: Texts = {
     rerolls: "L'équipe ne te plaît pas\u202f? Avec «\u00a0Toutes époques\u00a0», tu peux changer une fois d'équipe et une fois de décennie par partie. Avec «\u00a0Cette saison\u00a0», tu peux changer deux fois d'équipe.",
 
     legends: 'Les légendes',
-    legends1: "«\u00a0Toutes époques\u00a0» va de 2000 à aujourd'hui. Mais environ une fois sur huit, le tirage tombe sur des légendes\u00a0: les grands noms d'une même équipe avant 2000. Pas besoin de les connaître. Sous chaque nom, la ligne jaune te dit qui c'était, même en mode Mémoire.",
+    legends1: "«\u00a0Toutes époques\u00a0» va de 2000 à aujourd'hui. Mais environ une fois sur huit, le tirage tombe sur des légendes\u00a0: les grands noms d'une même équipe avant 2000. Pas besoin de les connaître. Sous chaque nom, la ligne jaune te dit qui c'était, sauf en mode Boss.",
     legends2: "Tu veux quelqu'un d'autre\u202f? «\u00a0Autres légendes\u00a0» te donne celles d'une autre équipe. «\u00a0L'équipe après\u00a02000\u00a0» quitte les légendes et te donne la même équipe dans une de ses décennies depuis 2000, si elle en a une.",
 
     good: 'Ce qui fait un bon sept',
@@ -446,7 +448,7 @@ const fr: Texts = {
 
     styles: 'Trois façons de jouer',
     open: 'Tu vois toutes les notes.',
-    memory: "Tu vois les noms, les postes et le bras de tir, et le reste, c'est à toi de le savoir. Les notes tombent à la fin.",
+    memory: "Tu ne vois que les noms et les postes, dans le désordre\u00a0: pas de notes, pas de bras de tir, et rien sur les légendes. À la fin, les notes se dévoilent une par une, en commençant par la plus basse, puis ta mention tombe.",
     budget: (coins) => `Tu as ${n(coins, 'pièce')} pour sept joueurs. Le jeu t'en fait toujours garder assez pour finir ton équipe.`,
 
     daily: 'La draft du jour',

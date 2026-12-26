@@ -35,12 +35,12 @@ function words({ lang, t, names: known }: Language) {
   const teamWord = (id: string, fallback?: string): TeamWord => ({ id, kind: team(id)?.kind ?? 'nation', name: teamName(id, fallback) })
   const fact = (c: Card) => (c.fact === undefined ? undefined : known.facts[c.fact] ?? c.fact)
 
-  /** A player for a screen reader. Numbers and coins are only given when the player may see them. */
+  /** A player for a screen reader. Numbers and coins are only given when the player may see them, and without numbers nobody hears who a legend was either. */
   const player = (c: Card, show: { numbers?: boolean; coins?: boolean; ovr?: number; as?: PlayerWords['as'] }): string => t.player({
     name: c.name,
     pos: c.pos,
     as: show.as,
-    legend: c.decade && { decade: c.decade, fact: fact(c) ?? '' },
+    legend: show.numbers && c.decade ? { decade: c.decade, fact: fact(c) ?? '' } : undefined,
     numbers: show.numbers ? { ovr: show.ovr ?? c.ovr, stats: statsOf(c).map((key) => ({ key, value: c[key] })) } : undefined,
     coins: show.coins ? c.price : undefined,
   })
@@ -69,14 +69,14 @@ function words({ lang, t, names: known }: Language) {
 
   /** At most six lines: how it went, the matches (a season in three rows), the grade, the link. */
   const shareText = (draft: Draft, rating: TeamRating, run: Run, url: string): string => {
-    const said = { ...run, daily: draft.mode.daily, grade: rating.grade, star: surnames(draft.picks)[star(rating)] ?? '' }
+    const said = { ...run, daily: draft.mode.daily, style: draft.mode.style, grade: rating.grade, star: surnames(draft.picks)[star(rating)] ?? '' }
     const squares = run.matches.map((m) => SQUARE[m.result])
     // Twelve squares are as many as fit in one line of a chat on a phone.
     const rows = [0, 12, 24].map((from) => squares.slice(from, from + 12)).filter((row) => row.length)
     return [t.share.first(said), ...rows.map((r) => r.join('')), t.share.last(said), url].filter(Boolean).join('\n')
   }
 
-  /** What was played: "Daily draw, Wednesday 13 January" or "National teams, all time, open". */
+  /** What was played: "Daily draw, Wednesday 13 January" or "National teams, all time, easy". */
   const played = ({ mode }: Draft) => (mode.daily ? t.daily.heading(mode.daily) : t.mode(mode))
 
   return { lang, t, data, card, surnames, teamName, teamWord, fact, player, note, shareText, played }

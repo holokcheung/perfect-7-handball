@@ -1,30 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { STEPS } from '../engine'
-import type { Match, Run } from '../engine/types'
+import type { Run, Style } from '../engine/types'
 import { haptic } from '../native'
 import { Court } from './court/Court'
 import { Spots } from './court/Spots'
 import { Fit } from './Fit'
-import { FINAL, MatchList } from './MatchList'
+import { MatchList } from './MatchList'
 import { mood, useStatusBar } from './mood'
 import { reduced } from './motion'
-import { veiled } from './ResultScreen'
 import { swap, type Slot } from './router'
 import type { Finished } from './storage'
+import { wait } from './tempo'
 import { useWords } from './words'
-
-/** How long the next match hangs before its score appears. About 8 seconds up to the final whistle, 7 for a season. */
-function wait(run: Run, m: Match): number {
-  if (run.kind === 'club') return 200
-  if (m.stage === 'final') return FINAL + 200
-  const base = m.stage === 'group' ? 460 : m.stage === 'main' ? 540 : 850
-  return m.n === run.matches.length ? base + 350 : base
-}
 
 /** First your seven walks out, then they play. The result was filed with the seventh pick, so nothing here can change it. */
 export function RunScreen({ finished, slot }: { finished: Finished; slot: Slot }) {
   const [on, setOn] = useState(false)
-  return on ? <Matches run={finished.run} slot={slot} /> : <LineUp finished={finished} onPlay={() => { veiled.add(finished.draft.seed); setOn(true) }} />
+  return on ? <Matches run={finished.run} style={finished.draft.mode.style} slot={slot} /> : <LineUp finished={finished} onPlay={() => setOn(true)} />
 }
 
 function LineUp({ finished: { draft, run, rating }, onPlay }: { finished: Finished; onPlay: () => void }) {
@@ -46,7 +38,7 @@ function LineUp({ finished: { draft, run, rating }, onPlay }: { finished: Finish
   )
 }
 
-function Matches({ run, slot }: { run: Run; slot: Slot }) {
+function Matches({ run, style, slot }: { run: Run; style: Style; slot: Slot }) {
   const { t } = useWords()
   const total = run.matches.length
   const [shown, setShown] = useState(() => (reduced() ? total : 0))
@@ -94,7 +86,7 @@ function Matches({ run, slot }: { run: Run; slot: Slot }) {
       </div>
       <div ref={list} className="run-list"><MatchList run={run} upTo={shown} /></div>
       <div className="run-foot">
-        <button type="button" className={over ? 'btn btn-main btn-big' : 'btn btn-plain'} onClick={() => swap('result', slot)}>{over ? <Fit max={120}>{t.run.see}</Fit> : t.run.skip}</button>
+        <button type="button" className={over ? 'btn btn-main btn-big' : 'btn btn-plain'} onClick={() => swap('result', slot)}>{over ? <Fit max={120}>{style === 'memory' ? t.run.seeScore : t.run.see}</Fit> : t.run.skip}</button>
       </div>
       <p className="sr" role="status">{over ? t.result.aloud(run) : ''}</p>
     </main>

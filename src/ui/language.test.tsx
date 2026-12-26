@@ -237,19 +237,16 @@ describe('players who are spelled differently in another language', () => {
     nobodyInEnglish()
   })
 
-  it('are sorted by that spelling, from the menu and in Blind', async () => {
+  it('are sorted by that spelling from the menu, but the order in Real Baller stays what it was', async () => {
     await begin('open')
     fireEvent.change(screen.getByRole('combobox', { name: 'Sort by' }), { target: { value: 'name' } })
     const free = labels()
     expect(free.length).toBeGreaterThan(4)
     expect(free).toEqual([...free].sort((a, b) => a.localeCompare(b, 'de')))
     await begin('memory')
-    const place = (b: HTMLElement) => b.getAttribute('aria-label')!.split(', ')
-    const rows = within(screen.getByRole('list', { name: /^Players/ })).getAllByRole('button').map(place)
-    for (const [i, row] of rows.entries()) {
-      const next = rows[i + 1]
-      if (next && next[1] === row[1]) expect(row[0]!.localeCompare(next[0]!, 'en')).toBeLessThanOrEqual(0)
-    }
+    const order = pool(saved().drafts.free, data).filter((e) => e.open.length).map((e) => local(e.card.name))
+    expect(labels()).toEqual(order)
+    expect(order).not.toEqual([...order].sort((a, b) => a.localeCompare(b, 'de')))
   })
 
   it('have it on the result, in the notes and in what is shared', async () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { canReroll, dailySeed, DECADES, move, moveTargets, newDraft, pick, pool, POSITIONS, reroll, reserve, type Card, type Draft, type GameData, type Kind, type Mode, type Pool, type Pos, type Spin, type Style } from '.'
+import { canReroll, dailySeed, DECADES, move, moveTargets, newDraft, pick, play, pool, POSITIONS, reroll, reserve, type Card, type Draft, type GameData, type Kind, type Mode, type Pool, type Pos, type Spin, type Style } from '.'
 import { fixture } from './fixture'
-import { stream, type Rng } from './rng'
+import { hash, stream, type Rng } from './rng'
 import { COINS } from './tuning'
 
 const MODES: Mode[] = (['nation', 'club'] as Kind[]).flatMap((kind) =>
@@ -460,11 +460,9 @@ describe('picks and moves', () => {
     expect(tried).toBeGreaterThan(50)
   })
 
-  it('sorts best first, and in memory mode gives nothing away', () => {
+  it('sorts best first', () => {
     const ovr = pool(newDraft(mode, 'sort', fixture), fixture).map((e) => e.card.ovr)
     expect(ovr).toEqual([...ovr].sort((a, b) => b - a))
-    const places = pool(newDraft({ ...mode, style: 'memory' }, 'sort', fixture), fixture).map((e) => POSITIONS.indexOf(e.card.pos[0]!))
-    expect(places).toEqual([...places].sort((a, b) => a - b))
   })
 
   it('survives being saved as JSON', () => {
@@ -473,5 +471,118 @@ describe('picks and moves', () => {
     expect(saved).toEqual(d)
     const { card, pos } = legal(d, fixture)[0]!
     expect(pick(saved, card.id, pos, fixture)).toEqual(pick(d, card.id, pos, fixture))
+  })
+})
+
+describe('the random order in memory mode', () => {
+  const memory: Mode = { kind: 'nation', pool: 'alltime', style: 'memory' }
+  const ids = (d: Draft, data = fixture) => pool(d, data).map((e) => e.card.id)
+  /** The same draft with everybody spelled another way, which is all that a language changes. */
+  const respelled: GameData = { ...fixture, cards: fixture.cards.map((c) => ({ ...c, name: [...c.name].reverse().join('') })) }
+
+  /** Picks that don't look at the order of the list, so two styles can be compared. */
+  const play7 = (d: Draft, seed: string) => {
+    while (!d.done) {
+      for (const wheel of ['team', 'era'] as const) if (hash(seed, 'again', wheel, d.round) % 5 === 0 && canReroll(d, wheel, fixture)) d = reroll(d, wheel, fixture)
+      const { card, pos } = legal(d, fixture).map((x) => ({ ...x, at: hash(seed, 'mine', d.round, x.card.id, x.pos) })).reduce((a, b) => (b.at < a.at ? b : a))
+      d = pick(d, card.id, pos, fixture)
+    }
+    return d
+  }
+
+  it('is the same for the same draft: after a reload, in another language, and after a move on the court', () => {
+    let moved = 0
+    for (let i = 0; i < 100; i++) {
+      let d = newDraft(memory, `same:${i}`, fixture)
+      while (!d.done) {
+        const order = ids(d)
+        expect(ids(JSON.parse(JSON.stringify(d)))).toEqual(order)
+        expect(ids(d, respelled)).toEqual(order)
+        for (const from of POSITIONS) {
+          for (const to of moveTargets(d, from, fixture)) {
+            expect(ids(move(d, from, to, fixture))).toEqual(order)
+            moved++
+          }
+        }
+        const { card, pos } = legal(d, fixture)[0]!
+        d = pick(d, card.id, pos, fixture)
+      }
+    }
+    expect(moved).toBeGreaterThan(20)
+  })
+
+  it('is another one in every round, after a reroll, and in another draft', () => {
+    const d = newDraft(memory, 'other', fixture)
+    const order = ids(d)
+    expect(order.length).toBeGreaterThan(6)
+    const again = [
+      // The same team and decade, a round later or shown once more.
+      { ...d, round: 2, history: [d.spin, d.spin] },
+      { ...d, history: [d.spin, reroll(d, 'team', fixture).spin, d.spin] },
+      { ...d, seed: 'another' },
+    ].map((x) => ids(x))
+    for (const x of again) expect([...x].sort()).toEqual([...order].sort())
+    expect(new Set([order, ...again].map(String)).size).toBe(4)
+  })
+
+  it('has nothing to do with rating, position, name or the order in the data', () => {
+    const near = { rating: 0, position: 0, name: 0, data: 0 }
+    /** How often the best player stands in each quarter of the list, and how often pure luck would put him there. */
+    const best = [0, 0, 0, 0]
+    const luck = [0, 0, 0, 0]
+    let spins = 0
+    /** How much two orders of the same players agree: 1 the same, -1 turned around, 0 nothing to do with each other. */
+    const agree = (a: number[], b: number[]) => {
+      const rank = (x: number[]) => x.map((v) => x.filter((w) => w < v).length + (x.filter((w) => w === v).length - 1) / 2)
+      const [p, q] = [rank(a), rank(b)]
+      const mid = (a.length - 1) / 2
+      const sum = (f: (i: number) => number) => p.reduce((s, _, i) => s + f(i), 0)
+      const spread = Math.sqrt(sum((i) => (p[i]! - mid) ** 2) * sum((i) => (q[i]! - mid) ** 2))
+      return spread ? sum((i) => (p[i]! - mid) * (q[i]! - mid)) / spread : 0
+    }
+    for (const kind of ['nation', 'club'] as const) {
+      for (let i = 0; i < 400; i++) {
+        let d = newDraft({ ...memory, kind }, `luck:${i}`, fixture)
+        while (!d.done) {
+          const cards = pool(d, fixture).map((e) => e.card)
+          const place = cards.map((_, at) => at)
+          near.rating += agree(place, cards.map((c) => c.ovr))
+          near.position += agree(place, cards.map((c) => POSITIONS.indexOf(c.pos[0]!)))
+          near.name += agree(place, cards.map((c) => [...cards].sort((a, b) => a.name.localeCompare(b.name, 'en')).indexOf(c)))
+          near.data += agree(place, cards.map((c) => fixture.cards.indexOf(c)))
+          const quarter = (at: number) => Math.floor((at / cards.length) * 4)
+          const stars = place.filter((at) => cards.every((c) => c.ovr <= cards[at]!.ovr))
+          for (const at of stars) best[quarter(at)]! += 1 / stars.length
+          for (const at of place) luck[quarter(at)]! += 1 / cards.length
+          spins++
+          const { card, pos } = legal(d, fixture)[0]!
+          d = pick(d, card.id, pos, fixture)
+        }
+      }
+    }
+    expect(spins).toBe(5600)
+    for (const [what, sum] of Object.entries(near)) expect(Math.abs(sum / spins), what).toBeLessThan(0.02)
+    for (const q of [0, 1, 2, 3]) expect(Math.abs(best[q]! - luck[q]!) / spins, `quarter ${q}`).toBeLessThan(0.02)
+  })
+
+  it('changes no spin and no match: the same seed and the same picks give what they give with ratings shown', () => {
+    for (const kind of ['nation', 'club'] as const) {
+      for (const from of ['alltime', 'now'] as const) {
+        for (let i = 0; i < 60; i++) {
+          const [hidden, shown] = (['memory', 'open'] as const).map((style) => play7(newDraft({ kind, pool: from, style }, `still:${i}`, fixture), `still:${i}`))
+          expect(hidden!.history).toEqual(shown!.history)
+          expect(play(hidden!, fixture)).toEqual(play(shown!, fixture))
+        }
+      }
+    }
+  })
+
+  it('left every seed with the spins and matches it had before there was an order', () => {
+    // Taken from the version that still sorted by position. Only new test data or new rules may change these numbers.
+    const seen = (['nation', 'club'] as const).map((kind) => {
+      const drafts = Array.from({ length: 40 }, (_, i) => play7(newDraft({ ...memory, kind }, `before:${i}`, fixture), `before:${i}`))
+      return [hash(JSON.stringify(drafts.map((d) => d.history))), hash(JSON.stringify(drafts.map((d) => play(d, fixture))))]
+    })
+    expect(seen).toEqual([[2369626319511659, 8442211389864536], [7487899049640918, 1915287889722217]])
   })
 })

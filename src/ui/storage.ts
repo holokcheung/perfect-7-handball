@@ -10,7 +10,14 @@ const VERSION = 1
 
 export interface Settings { kind: Kind; pool: Pool; style: Style }
 /** A finished game. The run and the rating are kept as they were, so an update of the game never changes a result. */
-export interface Finished { draft: Draft; run: Run; rating: TeamRating; best: boolean }
+export interface Finished {
+  draft: Draft
+  run: Run
+  rating: TeamRating
+  best: boolean
+  /** The result has not been opened yet. It is known since the seventh pick, but until then nothing may give it away. */
+  unseen?: boolean
+}
 
 export interface Save {
   v: typeof VERSION
@@ -106,7 +113,7 @@ function clean(x: unknown): Save {
     if (usable(draft) && playable(draft)) out.drafts[slot] = draft
     const finished = isObject(x.finished) ? x.finished[slot] : undefined
     if (isObject(finished) && usable(finished.draft) && finished.draft.done && isRun(finished.run) && isRating(finished.rating)) {
-      out.finished[slot] = { draft: finished.draft, run: finished.run, rating: finished.rating, best: finished.best === true }
+      out.finished[slot] = { draft: finished.draft, run: finished.run, rating: finished.rating, best: finished.best === true, ...(finished.unseen === true && { unseen: true }) }
     }
   }
   if (isObject(x.best)) {

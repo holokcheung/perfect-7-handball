@@ -36,7 +36,7 @@ beforeEach(() => { localStorage.clear(); window.scrollTo = () => {} })
 afterEach(cleanup)
 
 describe.each(['open', 'memory', 'budget'] as const)('a legend spin in %s', (style) => {
-  it('says what happened, and shows for everyone when he played and why he was great', () => {
+  it('says what happened, and who everyone was, except in Real Baller', () => {
     const draft = onLegends(style)
     open({ drafts: { free: draft } }, '#/draft')
     const { name } = team(draft.spin.teamId)
@@ -44,11 +44,14 @@ describe.each(['open', 'memory', 'budget'] as const)('a legend spin in %s', (sty
     expect(document.querySelector('.legends-say')!.textContent).toContain(name)
     const entries = pool(draft, data)
     expect(rows().length).toBe(entries.length)
+    expect(document.querySelector('.legends-say')!.textContent).toMatch(style === 'memory' ? /No hints/ : /yellow lines/)
+    if (style === 'memory') expect(document.querySelector('.panel')!.innerHTML).not.toMatch(/19[789]0s|Made-up/)
     for (const { card } of entries) {
       const row = rows().find((r) => r.getAttribute('aria-label')!.startsWith(`${card.name}, `))!
-      expect(row.querySelector('.row-legend')!.textContent).toBe(`${card.decade} ${card.fact}`)
-      expect(row.getAttribute('aria-label')).toContain(card.decade)
-      expect(row.getAttribute('aria-label')).toContain(card.fact)
+      const told = style !== 'memory'
+      expect(row.querySelector('.row-legend')?.textContent).toBe(told ? `${card.decade} ${card.fact}` : undefined)
+      expect(row.getAttribute('aria-label')!.includes(card.decade!)).toBe(told)
+      expect(row.getAttribute('aria-label')!.includes(card.fact!)).toBe(told)
       expect(row.querySelectorAll('.row-stats, .row-ovr').length).toBe(style === 'memory' ? 0 : 2)
       expect(/overall/.test(row.getAttribute('aria-label')!)).toBe(style !== 'memory')
     }
@@ -135,7 +138,7 @@ describe('saves from before the legends', () => {
     open({ lang: 'da', settings: { kind: 'club', pool: 'now', style: 'budget' }, best: { 'nation|alltime|open': run, old: { finish: 'gold' } }, drafts: { free: { v: 1, junk: true } } }, '#/')
     home()
     expect((screen.getByRole('radio', { name: 'Clubs' }) as HTMLInputElement).checked).toBe(true)
-    fireEvent.click(screen.getByRole('radio', { name: 'Open' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'Easy' }))
     expect(saved().lang).toBe('da')
     expect(Object.keys(saved().best)).toEqual(['nation|alltime|open'])
   })

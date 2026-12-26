@@ -8,6 +8,7 @@ export function PlayerRow({ card, open, showNumbers, price, why, note, value }: 
   card: Card
   /** Positions to print strong, because they are still free. */
   open?: Pos[]
+  /** Without them nothing says how good he is, and a legend's line would. */
   showNumbers: boolean
   price?: boolean
   /** After the positions: why he can't be picked. */
@@ -41,7 +42,7 @@ export function PlayerRow({ card, open, showNumbers, price, why, note, value }: 
         </span>
       )}
       {/* Nobody has to know a legend's name: a strip of tape under it says when he played and why he matters. */}
-      {card.decade && <span className="row-legend"><span><b>{t.era[card.decade]}</b> {whole(fact(card) ?? '')}</span></span>}
+      {showNumbers && card.decade && <span className="row-legend"><span><b>{t.era[card.decade]}</b> {whole(fact(card) ?? '')}</span></span>}
     </>
   )
 }
