@@ -221,7 +221,7 @@ const fr: Texts = {
     ask: (record: string) => `Sauras-tu faire ${record}\u202f?`,
     lead: 'Tire sept équipes au sort, prends un joueur à chacune et vise le sans-faute.',
     language: 'Langue',
-    languageFailed: 'Impossible de charger cette langue. Vérifie ta connexion et réessaie.',
+    languageFailed: 'Impossible de charger cette langue. Vérifie ta connexion et recharge la page.',
 
     kind: {
       legend: 'Compétition',
@@ -471,12 +471,13 @@ const fr: Texts = {
     privacy1: "Rien n'est collecté. Pas de compte, pas de pistage. Tes drafts, tes résultats et tes réglages restent sur cet appareil, et ils disparaissent si tu effaces les données de l'appli.",
     privacyLink: 'Confidentialité',
     supportLink: 'Aide et contact',
+    pageFailed: 'Impossible de charger le texte. Vérifie ta connexion et recharge la page, ou ouvre-le sur sa propre page\u00a0:',
     fonts: 'Polices',
     fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK et Noto Sans SC, toutes sous licence SIL Open Font License.',
     flags: 'Drapeaux',
     flags1: 'Les emblèmes des drapeaux viennent de country-flag-icons (© 2020 @catamphetamine) et de flag-icons (© 2013 Panayiotis Lipiridis), tous les deux sous licence MIT.',
     licences: 'Texte complet des licences',
-    licencesFailed: 'Impossible de charger les licences. Vérifie ta connexion et réessaie.',
+    licencesFailed: 'Impossible de charger les licences. Vérifie ta connexion et recharge la page.',
   },
 
   notes,

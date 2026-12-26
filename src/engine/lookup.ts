@@ -37,6 +37,7 @@ function index(data: GameData): Index {
     add(ix.squads, `${c.teamId}:${c.era}`)
     add(ix.people, c.personId)
   }
+  for (const c of data.retired ?? []) ix.cards.set(c.id, c)
   built.set(data, ix)
   return ix
 }

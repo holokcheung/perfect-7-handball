@@ -18,7 +18,7 @@ Sources in the tables: **A** the association's rulebook 2025, **C** the handball
 - Four digits take a comma, as in English: 1,015球.
 - **Dates:** 12月25日星期五, 2027年1月13日. Seasons: 2026/27球季. Spans: 2010至2015年. Lists: 2019、2021、2023年 (年 only once, at the end).
 - **Match scores take a colon: 28:29.** Every score in the opened reports has one, half or full width. We use the half-width one. A hyphen is for the record only, see below.
-- **Names of people:** the 30 Hong Kong players and 16 Koreans are in Chinese, see "Player names". Everybody else keeps the Latin spelling. Never invent a Chinese form for a European player.
+- **Names of people:** 30 Hong Kong players, 17 Koreans and 44 Japanese are in Chinese, see "Player names". Everybody else keeps the Latin spelling. Never invent a Chinese form for a European player.
 - The game's name stays Handball Perfect 7. The sport is 手球.
 - **Room.** The limits in `en.ts` count Latin letters. A Chinese character is as wide as two, so halve them.
 
@@ -102,6 +102,7 @@ Sources in the tables: **A** the association's rulebook 2025, **C** the handball
 | National Games | 全運會 | H, M |
 | Junior World Championship | 青年世錦賽 | **Own choice** |
 | South and Central American Championship | 中南美洲錦標賽 | **Own choice** |
+| Nor.Ca. Championship | 北美及加勒比海錦標賽 | North America and the Caribbean. **Own choice** |
 | Champions League | 歐聯 | H, about handball: Paris 「曾一度打入歐聯四強」 |
 | European Cup (until 1993) | 歐冠盃 | O explains the football one as 歐冠盃（歐聯前身）. Keep the two apart as English does |
 | Cup Winners' Cup | 歐洲盃賽冠軍盃 | O, football |
@@ -201,6 +202,8 @@ These are this game's own words, so no page can confirm them all. Let a Hong Kon
 | skip (the matches) | 略過 | |
 | flags | 旗幟 | A single one: 旗, 區旗 for Hong Kong's |
 | unofficial fan game | 非官方球迷遊戲 | |
+| licences in full (link and headline) | 授權條款全文 | |
+| The licences didn't load. Check your connection and reload the page. | 未能載入授權條款。請檢查網絡連線，然後重新載入頁面。 | The same second sentence stands behind a language or a text that didn't load |
 
 ### The three styles
 
@@ -429,11 +432,12 @@ Without an entry, so in Latin letters: everybody else. For Partizan, Essen, SKA 
 
 ## Player names
 
-`data/i18n/zh/names.json`, 47 people. All ids are person ids in `data/rosters`.
+`data/i18n/zh/names.json`, 91 people. All ids are person ids in `data/rosters`.
 
 - **Hong Kong (30):** from the checked list `names-zh.json` of the Hong Kong research, unchanged. The whole Hong Kong squad.
 - **Kang Jae-won, 姜在源 (Q562756):** the magazine of the Japan Handball Association, November 1988, and Xinhua and sport.gov.cn, all three under his name (addresses in `ja.md` and `cn.md`). The three characters are the same in every script.
 - **Korea (16):** from the handbooks the Korean Olympic Committee printed for its own teams. The pages are pictures and were read by eye, and the birth dates printed there match Wikidata for each of them.
+- **Japan (44):** the characters of the Japanese names, see `ja.md`. 38 are the same as there, the others are in the form Hong Kong uses: 宮崎 for 宮﨑, 豐田 for 豊田. No Hong Kong page is noted for any of them.
 
 | Id | Latin | Chinese characters | Beijing 2008 | Guangzhou 2010 |
 |---|---|---|---|---|
@@ -489,3 +493,13 @@ Seen only as headlines or search result text, not opened: 漢諾威, 巴塞隆�
 Could not be opened: sportsroad.hk (blocks tools), three RTHK pages (1826933, 1728363 and the Paris 2024 video page), the match tables of on.cc. Not looked at: sportsoho.com, lcsd.gov.hk.
 
 No Hong Kong page was found for: 世界手球先生, 歐錦賽 for handball, 歐洲手協盃, 非洲錦標賽, 長傳 for the keeper's pass, 組隊 for a draft, 9-0 as a record.
+
+## For a native speaker to read first
+
+1. 名宿 for the legends. Does everybody know the word outside football?
+2. 組隊 for the draft.
+3. 真．高手 as the name of the mode without ratings.
+4. 授權條款全文 for "Licences in full".
+5. 戰績 as the small word next to a very large `9-0`.
+6. 北美及加勒比海錦標賽 and 中南美洲錦標賽.
+7. 預留6金幣 in the bar of a Budget draft: the coins the game keeps for the open positions.

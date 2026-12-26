@@ -179,7 +179,7 @@ const zh: Texts = {
     ask: (record) => `${record}全勝，你做得到嗎？`,
     lead: '抽7隊，每隊選1人，組成你的7人陣容，向冠軍進發。',
     language: '語言',
-    languageFailed: '未能載入這種語言。請檢查網絡連線，然後再試。',
+    languageFailed: '未能載入這種語言。請檢查網絡連線，然後重新載入頁面。',
 
     kind: {
       legend: '賽事',
@@ -237,7 +237,7 @@ const zh: Texts = {
     daily: '每日挑戰',
     memory: say.memory,
     coins,
-    keep: (count) => `預留${count}給其餘位置`,
+    keep: (count) => `預留${count}金幣`,
 
     spin: '這輪抽到的球隊',
     team: label,
@@ -390,7 +390,7 @@ const zh: Texts = {
     matches: '比賽',
     matches1: '代表隊按真實的抽籤結果，出戰2027年世錦賽。你會頂替其中一組最弱的球隊。打出9-0戰績，即9戰全勝，就是完美的冠軍。',
     matches2: '球會打一季聯賽，對手是當今17家頂尖球會，主場和作客各打一場。完美的球季是34-0，即34戰全勝。基爾在2011/12球季的德甲做到過。',
-    matches3: '賽果會逐場公布。想快一點，可以按一下賽程，也可以按「略過」，直接看你的賽果。',
+    matches3: '賽果會逐場公布。想快一點，可以按一下畫面，也可以按「略過」，直接看你的賽果。',
 
     styles: '3種組隊方式',
     open: '你會看到所有評分。',
@@ -415,12 +415,13 @@ const zh: Texts = {
     privacy1: '我們不收集任何資料，沒有帳戶，也沒有追蹤。你的組隊進度、賽果和設定都只留在這部裝置上，清除應用程式的資料後就會消失。',
     privacyLink: '私隱政策',
     supportLink: '支援及聯絡',
+    pageFailed: '未能載入內容。請檢查網絡連線並重新載入頁面，或直接開啟以下網頁：',
     fonts: '字體',
     fonts1: 'Anybody、Familjen Grotesk、Noto Sans JP、Noto Sans KR、Noto Sans HK和Noto Sans SC，全部採用SIL Open Font License。',
     flags: '旗幟',
     flags1: '旗幟上的圖案來自country-flag-icons（© 2020 @catamphetamine）和flag-icons（© 2013 Panayiotis Lipiridis），兩者均採用MIT License。',
     licences: '授權條款全文',
-    licencesFailed: '未能載入授權條款。請檢查網絡連線，然後再試。',
+    licencesFailed: '未能載入授權條款。請檢查網絡連線，然後重新載入頁面。',
   },
 
   notes,

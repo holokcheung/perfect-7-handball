@@ -153,13 +153,13 @@ function Matches({ run, style, slot }: { run: Run; style: Style; slot: Slot }) {
   const of = over ? undefined : run.kind === 'nation' ? STEPS.length : total
 
   return (
-    <main className={`run run-${run.kind}`} data-mood={now} onClick={onTap}>
+    <main className={`run run-${run.kind} ${over ? 'is-over' : ''}`} data-mood={now} onClick={onTap}>
       <Court className="court-run" />
       <SoundButton />
       <div className="run-top">
         <h1 ref={heading} className="sr" tabIndex={-1}>{t.run.heading[run.kind]}</h1>
         <p className="run-record" aria-hidden="true"><Fit max={150} wrap={false} after={t.recordWord}>{t.record({ w, d, l, of })}</Fit></p>
-        {now === 'perfect' && <p className="run-perfect" aria-hidden="true">{t.result.perfect}</p>}
+        {now === 'perfect' && <p className="run-perfect" aria-hidden="true"><Fit wrap={false}>{t.result.perfect}</Fit></p>}
         <p className="run-line" aria-hidden="true">
           {over ? <Fit>{t.result.finish(run)}</Fit> : run.kind === 'nation' ? t.run.cup : t.run.match(Math.min(shown + 1, total), total)}
           {d > 0 && <> <span className="run-draws">{t.result.draws(d)}</span></>}
@@ -167,7 +167,7 @@ function Matches({ run, style, slot }: { run: Run; style: Style; slot: Slot }) {
       </div>
       <div ref={list} className="run-list"><MatchList run={run} upTo={shown} live={on && { score: beat!.phase === 'enter' ? undefined : scoreAt(beat!, part, on.stage), clock: clockAt(show, at, part) }} /></div>
       <div ref={foot} className="run-foot">
-        <button type="button" className={over ? 'btn btn-main btn-big' : 'btn btn-plain'} onClick={leave}>{over ? <Fit max={120}>{style === 'memory' ? t.run.seeScore : t.run.see}</Fit> : t.run.skip}</button>
+        <button type="button" className={over ? 'btn btn-main btn-big' : 'btn btn-plain'} onClick={leave}>{over ? <Fit max={120}>{style === 'memory' ? t.run.seeScore : t.run.see}</Fit> : whole(t.run.skip)}</button>
       </div>
       {/* Each match once, when it is over. 34 of them would only be a jumble. */}
       <p className="sr" role="status">{over ? t.result.aloud(run) : run.kind === 'nation' && shown > 0 ? aloud(run.matches[shown - 1]!) : ''}</p>

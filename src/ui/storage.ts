@@ -54,7 +54,7 @@ const isMode = (x: unknown) =>
   isObject(x) && KINDS.some((k) => k === x.kind) && POOLS.some((p) => p === x.pool) && STYLES.some((s) => s === x.style) &&
   (x.daily === undefined || (typeof x.daily === 'string' && !Number.isNaN(Date.parse(x.daily))))
 
-const CARDS = new Set(data.cards.map((c) => c.id))
+const CARDS = new Set([...data.cards, ...(data.retired ?? [])].map((c) => c.id))
 const ERAS: readonly unknown[] = [...DECADES, 'legends', 'now']
 const isPos = (x: unknown) => POSITIONS.some((p) => p === x)
 const isSpin = (x: unknown) => isObject(x) && !!team(String(x.teamId)) && ERAS.includes(x.era)

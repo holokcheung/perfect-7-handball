@@ -184,8 +184,8 @@ These are this game's own words, so no handball page can confirm them all. Let a
 | spin (noun) | ルーレット | **Own choice.** Never ガチャ: that means paid loot boxes, and this game is free |
 | a rare spin | レジェンド登場。 | Only on a legend spin. |
 | round 3 of 7 | 7人中3人目 | 10 wide. ラウンド3/7 is the literal form |
-| coin, coins | コイン | 100コイン |
-| keep 12 for the rest | 残り枠に12 | 10 wide |
+| coin, coins | コイン | 70コイン |
+| keep 12 for the rest | 残り枠に12コイン | 16 wide. With the word, because 12 alone could be players. Three lines in the bar at 320 px |
 | reroll (noun, verb) | 引き直し, 引き直す | |
 | new team (reroll) | 別チーム | 8 wide |
 | new decade (reroll) | 別年代 | 6 wide |
@@ -195,7 +195,7 @@ These are this game's own words, so no handball page can confirm them all. Let a
 | your seven | スタメン | Starting seven, in JHA reports. In sentences この7人 |
 | already in your seven | 選択済み | |
 | no open position | 空きなし | 空きポジションなし is 18 wide and doesn't fit under a name on a small phone |
-| nobody here fits left wing | 左サイドに置ける選手がいません | |
+| nobody here fits left wing | このチームに、今選べる左サイドの選手はいません | |
 | costs too much | コイン不足 | |
 | result, matches | 結果, 試合 | |
 | share, copy text, save image | シェア, テキストをコピー, 画像を保存 | |
@@ -204,6 +204,8 @@ These are this game's own words, so no handball page can confirm them all. Let a
 | new best | 自己ベスト | |
 | how to play, about | 遊び方, このゲームについて | |
 | unofficial fan game | 非公式ファンゲーム | |
+| licences in full (link and headline) | ライセンス全文 | |
+| The licences didn't load. Check your connection and reload the page. | ライセンスを読み込めませんでした。通信状況を確認して、ページを再読み込みしてください。 | The same second sentence stands behind a language or a text that didn't load |
 
 ### The three styles
 
@@ -693,7 +695,7 @@ No page was found for: シティカップ, チャレンジカップ, 欧州チ�
 1. `9-0 全勝できますか？` and the small 勝敗 behind the record. Would 9勝0敗 in large type be better?
 2. ガチ勢 as the name of a mode in a game that is also for handball people over 50.
 3. レジェンド登場。 for a legend spin, シュートが枠を外れました on the error screen, 大黒柱は … for "led by" on the shared text.
-4. 残り枠に12 under the coins, コイン不足, 空きなし.
+4. 残り枠に12コイン under the coins, コイン不足, 空きなし.
 5. ポスト for the pivot (the rules say once that it is the ピヴォット, PV. The press about today's national team often writes ピボット), 左バック／右バック for the backs, 司令塔 for playmaker.
 6. The notes about a match: 中央を封じます, 壁は誰も破れません, 攻めあぐねたら, 光るのは.
 7. 北米・カリブ海選手権, EHFヨーロピアンカップ and the clubs named above.

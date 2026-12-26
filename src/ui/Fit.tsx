@@ -109,9 +109,19 @@ export function Fit({ children: text, after, hang = false, max = 100, min = NARR
     fit(true)
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => fit())
     ro?.observe(box)
-    const again = () => fit(true)
-    document.fonts?.addEventListener?.('loadingdone', again)
-    return () => { ro?.disconnect(); document.fonts?.removeEventListener?.('loadingdone', again) }
+    // Safari says when a font begins to load, but never that it is done. `ready` is a new promise each time.
+    const fonts = document.fonts
+    let gone = false
+    const again = () => { if (!gone) fit(true) }
+    const soon = () => void fonts.ready.then(again)
+    fonts?.addEventListener?.('loadingdone', again)
+    fonts?.addEventListener?.('loading', soon)
+    return () => {
+      gone = true
+      ro?.disconnect()
+      fonts?.removeEventListener?.('loadingdone', again)
+      fonts?.removeEventListener?.('loading', soon)
+    }
   }, [text, after, hang, max, min, wrap])
 
   return (

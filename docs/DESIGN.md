@@ -81,8 +81,10 @@ English, German, French, Danish, Japanese, Korean, Traditional Chinese for Hong 
 - **Which Chinese:** the script decides before the region. Hant, zh-HK, zh-TW, zh-MO and yue get the Traditional one, Hans, zh-CN, zh-SG, zh-MY and a bare zh the Simplified one.
 - **An update never changes a language somebody chose.** Without a choice the game follows the device, so a Japanese or Korean device now gets its own language. The one exception is Chinese: a player with a save and no chosen language whose device asks for Simplified Chinese keeps the Traditional he has had so far. Somebody new gets the Simplified, and it is written down at once.
 - Each language is a file of texts, a file of names and facts, and for the last four a font. English is always there; of the others only the chosen one is downloaded, after the start-up script. The iPhone app has all of them inside.
+- **When a file doesn't load:** a page that was open during an update asks for files that are gone. It then loads itself again once, and the language just chosen is kept (`src/ui/renew.ts`). Without a connection, or the second time within ten minutes, one sentence says what to do.
+- The folder of a language on the website, like `/de/`, leads to the game in that language.
 
-- Everything the player reads is translated: screens, notes on the result, player facts, country names, dates, shared text, privacy and support pages. The App Store listing exists in English, German, French and Danish so far.
+- Everything the player reads is translated: screens, notes on the result, player facts, country names, dates, shared text, privacy and support pages. The App Store listing exists in all eight, too: `docs/store`, and English in `docs/APP-STORE.md`.
 - Written the way handball fans speak in that language, not word for word. German says Kreisläufer, Rückraum Mitte and Siebenmeter. Danish says streg, playmaker and straffekast. French says pivot, demi-centre and jet de sept mètres.
 - German and French address the player informally (du, tu). Japanese is short です／ます, Korean 해요, Chinese 你.
 - Japanese, Korean and both Chinese were written and read by AI, checked against pages in that language (`docs/i18n`). No native speaker has confirmed them yet.

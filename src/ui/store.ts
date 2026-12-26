@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { bestKey, compareRuns, dailySeed, newDraft, play, rate } from '../engine'
 import type { Draft, Run } from '../engine/types'
-import { current, detect, use, type Lang } from '../i18n'
+import { current, detect, LANGS, use, type Lang } from '../i18n'
 import { data } from './data'
+import { renew } from './renew'
 import type { Slot } from './router'
 import { dailyMode, freeMode, KEY, load, returning, store, type Finished, type Save, type Settings } from './storage'
 
@@ -43,17 +44,26 @@ const randomSeed = () => Array.from(crypto.getRandomValues(new Uint32Array(2)), 
  * and so that nobody new is taken for one of them, what such a device gets is written down.
  */
 export async function startLanguage() {
+  // The folder of a language on the website, like /de/, leads to the game with ?lang=de. That is a choice like the one in the menu.
+  const folder = LANGS.find((l) => l === new URLSearchParams(location.search).get('lang'))
+  if (folder) {
+    set({ ...get(), lang: folder })
+    history.replaceState(history.state, '', location.pathname + location.hash)
+  }
   const { lang } = get()
   const found = lang ?? detect(navigator.languages)
   const gets = !lang && found === 'cn' && returning() ? 'zh' : found
   // Before it has loaded: a draft in English, because the file didn't come, would look like a save from back then.
   if (!lang && found === 'cn') set({ ...get(), lang: gets })
-  try { await use(gets) } catch { /* English it is, until the next visit */ }
+  try { await use(gets) } catch { renew() /* and English until then */ }
 }
 
 /** Switches at once and remembers it. Fails when the language can't be loaded. */
 export async function setLanguage(lang: Lang) {
-  await use(lang)
+  try { await use(lang) } catch (e) {
+    renew(() => set({ ...get(), lang }))
+    throw e
+  }
   // Unless another one was chosen while this one was loading.
   if (current().lang === lang) set({ ...get(), lang })
 }

@@ -27,3 +27,19 @@ it('knows every language of the game outside of it, too: without JavaScript, and
   // Apple names the Chinese ones by their letters only.
   expect([...list.matchAll(/<string>(.*?)<\/string>/g)].map((m) => m[1])).toEqual(LANGS.map((l) => HTML_LANG[l].replace(/-(HK|CN)$/, '')))
 })
+
+// Without the sentence the share sheet of the iPhone has no "Save Image".
+it('says in every language why it wants to add a picture to the photos, and never asks to see them', () => {
+  const [info, project] = [read('ios/App/App/Info.plist'), read('ios/App/App.xcodeproj/project.pbxproj')]
+  const KEY = 'NSPhotoLibraryAddUsageDescription'
+  expect(info).toMatch(new RegExp(`<key>${KEY}</key>\\s*<string>[^<]{20,}</string>`))
+  expect(info).not.toContain('NSPhotoLibraryUsageDescription')
+  expect(project).toContain('/* InfoPlist.strings in Resources */,')
+  const said = LANGS.map((l) => {
+    const name = HTML_LANG[l].replace(/-(HK|CN)$/, '')
+    expect(project, l).toContain(`path = ${name.includes('-') ? `"${name}.lproj/InfoPlist.strings"` : `${name}.lproj/InfoPlist.strings`};`)
+    return new RegExp(`^"?${KEY}"? = "([^"]{15,})";$`, 'm').exec(read(`ios/App/App/${name}.lproj/InfoPlist.strings`))![1]
+  })
+  expect(new Set(said).size).toBe(LANGS.length)
+  expect(info).toContain(`<string>${said[LANGS.indexOf('en')]}</string>`)
+})

@@ -122,7 +122,15 @@ for (const [id, k] of people) for (const n of k.names.keys()) {
 }
 
 /** A throwing hand known from one roster goes for all his cards. */
-const handOf = (p) => p.hand ?? people.get(p.qid).cards.find((c) => c.hand)?.hand ?? null
+const handOf = (p) => p.hand ?? people.get(p.qid)?.cards.find((c) => c.hand)?.hand ?? null
+
+/** Players who were in a published version and have left that squad since. Nobody draws them, but a saved draft or result may have them. */
+const retired = !only.length && existsSync(join(root, 'data/retired.json')) ? json('data/retired.json').map(({ team, era, ...p }) => ({ team, era, p })) : []
+for (const { team, era, p } of retired) {
+  if (!teams.some((t) => t.id === team)) errors.push(`retired: ${p.name} played for ${team} ${era}, which is not in the game`)
+  if (cards.some((c) => c.team === team && c.era === era && c.p.qid === p.qid)) errors.push(`retired: ${p.name} is in the squad ${team} ${era} again, take him out of data/retired.json`)
+  for (const k of ['qid', 'name', 'pos', 'ovr', ...(p.pos?.[0] === 'GK' ? ['sav', 'out'] : ['att', 'ply', 'def', 'spd'])]) if (!p[k]) errors.push(`retired: ${p.name} has no ${k}`)
+}
 
 const legends = cards.filter((c) => c.era === 'legends')
 const used = new Set(cards.map((c) => c.team))
@@ -133,7 +141,7 @@ if (!only.length) {
 
 // Translations. Only what is shipped counts: teams with cards, teams in the World Championship, and their players' facts.
 const wc = json('data/wc.json')
-const facts = [...new Set(cards.filter((c) => c.p.fact).map((c) => c.p.fact))].sort()
+const facts = [...new Set([...cards, ...retired].filter((c) => c.p.fact).map((c) => c.p.fact))].sort()
 const nations = new Map([...wc.flatMap((g) => g.teams), ...teams.filter((t) => t.kind === 'nation' && used.has(t.id))].map((t) => [t.id, t.name]))
 const inCup = new Set(wc.flatMap((g) => g.teams.map((t) => t.id)))
 const languages = new Map()
@@ -185,12 +193,14 @@ if (!only.length) {
   const clubs = new Map(teams.map((t) => [t.id, t]))
   if (wc.length !== 8 || wc.some((g) => g.teams.length !== 4)) throw new Error('wc.json needs 8 groups of 4')
   if (league.length !== 17 || league.some((c) => !clubs.has(c.id))) throw new Error('league.json needs 17 known clubs')
+  const card = ({ team, era, decade, p }) => ({
+    id: `${team}:${era}:${p.qid}`, personId: p.qid, name: p.name, teamId: team, era, pos: p.pos, hand: handOf(p), ovr: p.ovr,
+    att: p.att ?? 0, ply: p.ply ?? 0, def: p.def ?? 0, spd: p.spd ?? 0, sav: p.sav ?? 0, out: p.out ?? 0, price: price(p.ovr), ...(p.fact ? { fact: p.fact } : {}), ...(decade ? { decade } : {}),
+  })
   writeFileSync(join(root, 'src/data/game.json'), JSON.stringify({
     teams: teams.filter((t) => used.has(t.id)).map(({ id, kind, name, short, colors, country }) => ({ id, kind, name, short, colors, country })),
-    cards: cards.map(({ team, era, decade, p }) => ({
-      id: `${team}:${era}:${p.qid}`, personId: p.qid, name: p.name, teamId: team, era, pos: p.pos, hand: handOf(p), ovr: p.ovr,
-      att: p.att ?? 0, ply: p.ply ?? 0, def: p.def ?? 0, spd: p.spd ?? 0, sav: p.sav ?? 0, out: p.out ?? 0, price: price(p.ovr), ...(p.fact ? { fact: p.fact } : {}), ...(decade ? { decade } : {}),
-    })),
+    cards: cards.map(card),
+    ...(retired.length ? { retired: retired.map(card) } : {}),
     wc,
     league: league.map((c) => ({ ...c, name: clubs.get(c.id).name, short: clubs.get(c.id).short })),
   }) + '\n')

@@ -152,7 +152,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
 
       <div className="result-panel">
         <section>
-          <h2>{r.lines}</h2>
+          <h2>{whole(r.lines)}</h2>
           <dl className="team-lines">
             {LINES.map((k) => (
               <div key={k}>
@@ -168,7 +168,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
         {bad.length > 0 && <Notes title={run.perfect ? r.picky : title ? r.close : r.cost} items={(run.perfect ? bad.slice(0, 1) : bad).map((n) => words.note(n, draft.picks))} />}
 
         <section>
-          <h2>{r.seven}</h2>
+          <h2>{whole(r.seven)}</h2>
           <ul className="seven">
             {POSITIONS.map((p) => {
               const c = card(draft.picks[p])
@@ -185,7 +185,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
         </section>
 
         <section>
-          <h2>{r.matches}</h2>
+          <h2>{whole(r.matches)}</h2>
           <MatchList run={run} />
         </section>
 
@@ -196,12 +196,12 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
           </details>
         )}
 
-        <button type="button" className="btn btn-plain change" onClick={() => go('home')}>{r.change}</button>
+        <button type="button" className="btn btn-plain change" onClick={() => go('home')}>{whole(r.change)}</button>
       </div>
 
       <div className="result-actions">
-        <button type="button" className={`btn btn-plain ${waiting ? 'is-busy' : ''}`} aria-busy={waiting} aria-disabled={waiting} onClick={onShare}>{r.share}</button>
-        <button type="button" className="btn btn-main" onClick={again}>{drafts.free ? r.resume : draft.mode.daily ? r.another : r.again}</button>
+        <button type="button" className={`btn btn-plain ${waiting ? 'is-busy' : ''}`} aria-busy={waiting} aria-disabled={waiting} onClick={onShare}>{whole(r.share)}</button>
+        <button type="button" className="btn btn-main" onClick={again}>{whole(drafts.free ? r.resume : draft.mode.daily ? r.another : r.again)}</button>
       </div>
 
       {sharing && <ShareSheet image={picture} text={text} onClose={() => back('result', slot)} />}
@@ -212,7 +212,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
 function Notes({ title, items, good = false }: { title: string; items: string[]; good?: boolean }) {
   return (
     <section>
-      <h2>{title}</h2>
+      <h2>{whole(title)}</h2>
       <ul className="notes">{items.map((t) => <li key={t}>{good ? <Plus /> : <Minus />}<span>{whole(t)}</span></li>)}</ul>
     </section>
   )
@@ -270,9 +270,9 @@ function ShareSheet({ image, text, onClose }: { image: Blob | null; text: string
     <Sheet title={s.title} onClose={onClose}>
       {url && <img className="share-image" src={url} width={1080} height={1350} alt={s.alt} />}
       <div className="share-btns">
-        {image && canCopyImage() && <button type="button" className="btn btn-main" onClick={() => void onCopyImage(image)}>{s.copyImage}</button>}
-        {image && !canCopyImage() && !isNative && <button type="button" className="btn btn-main" onClick={() => onSave(image)}>{s.save}</button>}
-        <button type="button" className="btn btn-plain" onClick={async () => say((await copyText(text)) ? s.copied : s.copyBlocked)}>{s.copy}</button>
+        {image && canCopyImage() && <button type="button" className="btn btn-main" onClick={() => void onCopyImage(image)}>{whole(s.copyImage)}</button>}
+        {image && !canCopyImage() && !isNative && <button type="button" className="btn btn-main" onClick={() => onSave(image)}>{whole(s.save)}</button>}
+        <button type="button" className="btn btn-plain" onClick={async () => say((await copyText(text)) ? s.copied : s.copyBlocked)}>{whole(s.copy)}</button>
       </div>
       <p className="share-said" role="status">{said}</p>
       <p className="share-text" onCopy={onCopyByHand}>{text.split('\n').map(whole).join('\n')}</p>

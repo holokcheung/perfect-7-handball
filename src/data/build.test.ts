@@ -114,6 +114,25 @@ describe('building the player data', () => {
     expect(game.cards.filter((c) => c.personId === wing!.qid).map((c) => c.hand)).toEqual(['L', 'L'])
   })
 
+  it('keeps players who have left a squad apart, for drafts that still have them', () => {
+    const [gone] = squad('AAA', 'now').map((p) => ({ ...p, team: 'AAA', era: 'now', qid: 'x-gone', name: 'Gone', fact: 'Gone for good' }))
+    const { ok, game, read } = build({ 'data/retired.json': [gone] })
+    expect(ok).toBe(true)
+    expect(game.cards.some((c) => c.personId === 'x-gone')).toBe(false)
+    expect(game.retired).toHaveLength(1)
+    expect(game.retired![0]).toMatchObject({ id: 'AAA:now:x-gone', name: 'Gone', pos: ['GK'], ovr: 80, price: 5, fact: 'Gone for good' })
+    expect(Object.keys(game.retired![0]!)).toEqual(Object.keys({ ...game.cards[0], fact: '' }))
+    // His fact is still read by somebody, so it is still translated.
+    expect(read('data/i18n/facts.en.json')).toContain('Gone for good')
+    expect(build().game.retired).toBeUndefined()
+
+    const back = build({ 'data/retired.json': [{ ...gone, qid: 'x-aaa-now-0' }, { ...gone, team: 'XXX' }, { ...gone, ovr: undefined }] })
+    expect(back.ok).toBe(false)
+    expect(back.out).toContain('retired: Gone is in the squad AAA now again')
+    expect(back.out).toContain('retired: Gone played for XXX now, which is not in the game')
+    expect(back.out).toContain('retired: Gone has no ovr')
+  })
+
   it('only warns when nobody is marked yet', () => {
     const { ok, out, game } = build(nation('AAA', { '1980s': old('AAA', 0) }))
     expect(ok).toBe(true)

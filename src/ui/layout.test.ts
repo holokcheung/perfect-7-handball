@@ -88,3 +88,28 @@ it('keeps the rows of the matches as high as they are, whatever is written in th
   expect(css).toMatch(/^\.run-nation :is\(\.match-quarter, \.match-semi\) \{ flex: \d+ 0 \d+px;/m)
   expect(css).toMatch(/^\.run-nation :is\(\.match-final, \.match-bronze\) \{ flex: \d+ 0 \d+px;/m)
 })
+
+it('keeps the words of a match in the middle of its row on a low phone', () => {
+  // The line of the grid is only as high as its words. Without this Safari leaves it at the top of a row that has grown.
+  expect(css).toMatch(/^\.match \{[^}]* align-items: center; align-content: center;/m)
+})
+
+it('gives the whole page the colour of the hall, also behind the clock and below the end', () => {
+  for (const [mood, colour] of [['perfect', 'tape'], ['out', 'ink']]) {
+    expect(css).toContain(`\n:root:has([data-mood='${mood}']) { --page: var(--${colour}); }\n`)
+    expect(css).toContain(`\n[data-mood='${mood}'] { --page: var(--${colour});`)
+  }
+  expect(css).toMatch(/^html \{ background: var\(--page\);/m)
+})
+
+it('leaves room for the island of a phone on its side only where the edge of the screen is', () => {
+  const beside = /@media \(min-width: 900px\), \(min-width: 640px\) and \(orientation: landscape\) \{\n([^]*?)\n\}/.exec(css)![1]!
+  // The court is on the left and the list on the right. In the middle, where they meet, there is no island.
+  expect(beside).toMatch(/\.panel, \.result-panel, \.result-actions \{ --left: 0px; \}/)
+  expect(beside).toMatch(/\.draft-floor, \.result-floor \{ --right: 0px; \}/)
+})
+
+it('keeps the foot of the matches as high as the large button at the end needs, so that nothing jumps when it comes', () => {
+  const foot = one('.run-foot', 'min-height: calc\\((\\d+)px \\+ var\\(--bottom\\)\\)')
+  expect(foot).toBe(one('.btn-big', 'min-height: (\\d+)px') + one('.run-foot', 'padding: (\\d+)px') + one('.run-foot', 'padding: \\d+px [^;]*? calc\\((\\d+)px \\+ var\\(--bottom\\)\\)'))
+})

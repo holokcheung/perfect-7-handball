@@ -194,7 +194,7 @@ const de: Texts = {
     ask: (record) => `Schaffst du ${record} Siege?`,
     lead: 'Sieben zufällige Teams, aus jedem ein Spieler. Dann geht’s um den Titel.',
     language: 'Sprache',
-    languageFailed: 'Die Sprache konnte nicht geladen werden. Prüf deine Verbindung und versuch es noch mal.',
+    languageFailed: 'Die Sprache konnte nicht geladen werden. Prüf deine Verbindung und lade die Seite neu.',
 
     kind: {
       legend: 'Wettbewerb',
@@ -433,12 +433,13 @@ const de: Texts = {
     privacy1: 'Wir sammeln nichts. Es gibt kein Konto und kein Tracking. Deine Drafts, deine Ergebnisse und deine Einstellungen bleiben auf diesem Gerät. Wenn du die Daten der App löschst, sind sie weg.',
     privacyLink: 'Datenschutz',
     supportLink: 'Hilfe und Kontakt',
+    pageFailed: 'Der Text konnte nicht geladen werden. Prüf deine Verbindung und lade die Seite neu, oder öffne ihn auf einer eigenen Seite:',
     fonts: 'Schriften',
     fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK und Noto Sans SC, alle unter der SIL Open Font License.',
     flags: 'Flaggen',
     flags1: 'Die Wappen und Zeichen auf den Flaggen stammen aus country-flag-icons (© 2020 @catamphetamine) und flag-icons (© 2013 Panayiotis Lipiridis), beide unter der MIT-Lizenz.',
     licences: 'Lizenzen im Wortlaut',
-    licencesFailed: 'Die Lizenzen konnten nicht geladen werden. Prüf deine Verbindung und versuch es noch mal.',
+    licencesFailed: 'Die Lizenzen konnten nicht geladen werden. Prüf deine Verbindung und lade die Seite neu.',
   },
 
   notes,

@@ -1,0 +1,12 @@
+[
+  {"team": "SWE", "era": "now", "qid": "Q133272216", "name": "Nikola Roganović", "pos": ["LB", "CB"], "hand": "R", "ovr": 76, "att": 78, "ply": 76, "def": 68, "spd": 80},
+  {"team": "POL", "era": "now", "qid": "Q142618550", "name": "Kacper Ligarzewski", "pos": ["GK"], "hand": null, "ovr": 74, "sav": 75, "out": 69},
+  {"team": "POL", "era": "now", "qid": "Q28057596", "name": "Arkadiusz Moryto", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 89, "ply": 67, "def": 72, "spd": 88},
+  {"team": "POL", "era": "now", "qid": "Q946012", "name": "Kamil Syprzak", "pos": ["PV"], "hand": "R", "ovr": 87, "att": 92, "ply": 65, "def": 75, "spd": 62, "fact": "World Championship bronze 2015"},
+  {"team": "ARG", "era": "now", "qid": "x-agustin-forlino", "name": "Agustín Forlino", "pos": ["GK"], "hand": null, "ovr": 72, "sav": 73, "out": 70},
+  {"team": "ARG", "era": "now", "qid": "x-pablo-minguez", "name": "Pablo Mínguez", "pos": ["PV"], "hand": null, "ovr": 71, "att": 71, "ply": 58, "def": 74, "spd": 68},
+  {"team": "FRO", "era": "now", "qid": "x-tordur-skorheim-guttesen", "name": "Tórður Skorheim Guttesen", "pos": ["GK"], "hand": null, "ovr": 68, "sav": 69, "out": 63},
+  {"team": "FRO", "era": "now", "qid": "x-roi-berg-hansen", "name": "Rói Berg Hansen", "pos": ["LW"], "hand": null, "ovr": 74, "att": 75, "ply": 58, "def": 65, "spd": 80},
+  {"team": "FRO", "era": "now", "qid": "x-kjartan-johansen", "name": "Kjartan Johansen", "pos": ["RB"], "hand": null, "ovr": 73, "att": 74, "ply": 70, "def": 69, "spd": 73},
+  {"team": "FRO", "era": "now", "qid": "x-isak-vedelsbol", "name": "Ísak Vedelsbøl", "pos": ["PV"], "hand": null, "ovr": 75, "att": 75, "ply": 56, "def": 76, "spd": 68}
+]

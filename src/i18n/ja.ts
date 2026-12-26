@@ -181,7 +181,7 @@ const ja: Texts = {
     ask: (record) => `${record} 全勝できますか？`,
     lead: 'ルーレットで7チームを引き、1人ずつ選んで優勝へ。',
     language: '言語',
-    languageFailed: '言語を読み込めませんでした。通信状況を確認して、もう一度お試しください。',
+    languageFailed: '言語を読み込めませんでした。通信状況を確認して、ページを再読み込みしてください。',
 
     kind: {
       legend: '大会',
@@ -240,7 +240,7 @@ const ja: Texts = {
     daily: '今日のドラフト',
     memory: say.memory,
     coins,
-    keep: (count) => `残り枠に${count}`,
+    keep: (count) => `残り枠に${count}コイン`,
 
     spin: '今回のチーム',
     team: label,
@@ -418,12 +418,13 @@ const ja: Texts = {
     privacy1: 'データは一切集めていません。アカウントもトラッキングもありません。ドラフト、結果、設定はこの端末だけに保存され、アプリのデータを消すとなくなります。',
     privacyLink: 'プライバシーポリシー',
     supportLink: 'サポートとお問い合わせ',
+    pageFailed: '文章を読み込めませんでした。通信状況を確認してページを再読み込みするか、次のページを直接開いてください。',
     fonts: 'フォント',
     fonts1: 'Anybody、Familjen Grotesk、Noto Sans JP、Noto Sans KR、Noto Sans HK、Noto Sans SC。すべてSIL Open Font Licenseで提供されています。',
     flags: '旗',
     flags1: '旗の紋章は、country-flag-icons（© 2020 @catamphetamine）とflag-icons（© 2013 Panayiotis Lipiridis）のものです。どちらもMIT Licenseで提供されています。',
     licences: 'ライセンス全文',
-    licencesFailed: 'ライセンスを読み込めませんでした。通信状況を確認して、もう一度お試しください。',
+    licencesFailed: 'ライセンスを読み込めませんでした。通信状況を確認して、ページを再読み込みしてください。',
   },
 
   notes,

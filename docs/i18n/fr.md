@@ -118,6 +118,7 @@ For Handball Perfect 7, written for France. Checked on French handball sites on 
 | draw (result) | nul, nuls | In full match nul. Never tirage |
 | loss, losses | défaite, défaites | |
 | goal difference | différence de buts | Tables: Diff. |
+| Nor.Ca. Championship | championnat d'Amérique du Nord et des Caraïbes | The winner is champion d'Amérique du Nord et des Caraïbes. **Own choice** |
 
 **Table heads:** J, V, N, D, Buts, Diff. (narrow: +/-), Pts. Some French tables print G and P (gagnés, perdus). We stay with V and D because they match victoires and défaites.
 
@@ -183,6 +184,8 @@ These are this game's own words, so no handball site can confirm them. Let a Fre
 | support | Aide | |
 | privacy | Confidentialité | |
 | unofficial fan game | jeu de fans, non officiel | |
+| licences in full (link and headline) | Texte complet des licences | |
+| The licences didn't load. Check your connection and reload the page. | Impossible de charger les licences. Vérifie ta connexion et recharge la page. | The same second sentence stands behind a language or a text that didn't load |
 
 ### The three styles
 

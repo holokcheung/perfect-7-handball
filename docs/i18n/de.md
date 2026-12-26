@@ -103,6 +103,7 @@ For Handball Perfect 7, written for Germany. Checked on German handball sites on
 | win, wins | Sieg, Siege | |
 | draw (result) | Unentschieden | Same in the plural. Remis is press language |
 | loss, losses | Niederlage, Niederlagen | |
+| Nor.Ca. Championship | Nordamerika- und Karibikmeisterschaft | The winner is Nordamerika- und Karibikmeister. **Own choice** |
 
 **Table heads:** Pl., Sp., S, U, N, Tore, Diff., Pkt. In columns with room for three letters: Sp, S, U, N, +/−, Pkt
 
@@ -169,6 +170,8 @@ These are this game's own words, so no handball site can confirm them. Let a Ger
 | how to play | So geht’s | |
 | about | Über das Spiel | |
 | unofficial fan game | inoffizielles Fanspiel | |
+| licences in full (link and headline) | Lizenzen im Wortlaut | |
+| The licences didn't load. Check your connection and reload the page. | Die Lizenzen konnten nicht geladen werden. Prüf deine Verbindung und lade die Seite neu. | The same second sentence stands behind a language or a text that didn't load |
 
 ### The three styles
 

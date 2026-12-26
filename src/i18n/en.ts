@@ -235,7 +235,7 @@ const en = {
     lead: 'Spin seven teams, take one player from each, then play to win it all.',
     /** Label of the language menu. Only screen readers. */
     language: 'Language',
-    languageFailed: "That language didn't load. Check your connection and try again.",
+    languageFailed: "That language didn't load. Check your connection and reload the page.",
 
     /*
      * Three rows of buttons. `legend` is only for screen readers. The labels stand side by side, so they are short: room 14 letters
@@ -576,13 +576,14 @@ const en = {
     /** Two links to pages of their own. */
     privacyLink: 'Privacy policy',
     supportLink: 'Support and contact',
+    pageFailed: "The text didn't load. Check your connection and reload the page, or open the text on a page of its own:",
     fonts: 'Fonts',
     fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK and Noto Sans SC, all under the SIL Open Font License.',
     flags: 'Flags',
     flags1: 'The emblems on the flags come from country-flag-icons (© 2020 @catamphetamine) and flag-icons (© 2013 Panayiotis Lipiridis), both under the MIT License.',
     /** Opens the text of all licences below it. */
     licences: 'Licences in full',
-    licencesFailed: "The licences didn't load. Check your connection and try again.",
+    licencesFailed: "The licences didn't load. Check your connection and reload the page.",
   },
 
   notes,

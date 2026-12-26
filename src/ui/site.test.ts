@@ -76,6 +76,18 @@ it('has a privacy and a support page in every language, with a way back to the g
   }
 })
 
+// Whoever shortens /de/privacy.html to /de/ would otherwise get the error page of the host.
+it('leads from the folder of a language to the game in that language', () => {
+  for (const lang of LANGS.filter((l) => l !== 'en')) {
+    const html = read(`public/${lang}/index.html`)
+    expect(html, lang).toContain(`<html lang="${HTML_LANG[lang]}">`)
+    expect(html, lang).toContain(`<meta http-equiv="refresh" content="0; url=../?lang=${lang}">`)
+    // For browsers that don't do that by themselves.
+    expect(html, lang).toMatch(new RegExp(`<a href="\\.\\./\\?lang=${lang}">[^<]+</a>`))
+    expect(html, lang).not.toContain('<script')
+  }
+})
+
 // On a phone without a mail app a tap on a mailto link does nothing, and the text of a link is hard to select.
 it('shows the support address as plain text, next to the link that writes to it', () => {
   const addresses = LANGS.map((lang) => {
@@ -96,4 +108,8 @@ it('uses one icon: every icon the page asks for is one of the pictures with the 
   for (const icon of icons) expect(existsSync(file(`public/${icon}`)), icon).toBe(true)
   expect(existsSync(file('public/icon.svg')) || existsSync(file('public/favicon.svg'))).toBe(false)
   expect(read('public/manifest.webmanifest')).not.toContain('.svg')
+})
+
+it('says on every privacy page who delivers the website', () => {
+  for (const lang of LANGS) expect(read(`public/${page('privacy', lang)}`), lang).toContain('GitHub')
 })

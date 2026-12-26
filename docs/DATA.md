@@ -8,6 +8,7 @@
 | `data/candidates/<teamId>.json` | Everyone Wikipedia or Wikidata says played for the team, with years, positions, caps, goals and medals. Written by `scripts/wiki-candidates.py`. The public copy on GitHub doesn't have these files, so there `npm run data` can't tell whether a player without a `src` played for his team, and says so. | No |
 | `data/candidates/now/<teamId>.txt` | Squad section of the team's Wikipedia page, December 2026. `_wc27`, `_euro26` and `_wc25` are tournament squad pages. | No |
 | `data/rosters/<teamId>.json` | **The rosters we ship.** Written by the scouts. | Yes |
+| `data/retired.json` | Players who were in a published version and have left that squad since, with `team` and `era`. Nobody draws them, but drafts and results on people's phones still have them. **Whoever takes a player out of a roster puts his line in here.** | Yes |
 | `data/wc.json`, `data/league.json` | 2027 World Championship draw and the club league, with opponent strength. | Yes |
 | `data/i18n/<lang>/teams.json` | Team names in German, French and Danish: `{"DEN": "Dänemark"}`. Every nation, and clubs only when the name differs. | Yes |
 | `data/i18n/<lang>/facts.json` | Player facts: `{"<English fact>": "<translation>"}`, at most 75 characters. | Yes |

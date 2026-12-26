@@ -84,10 +84,11 @@ export function Home() {
         </h1>
       </div>
 
-      {failed && <p className="failed" role="alert">{h.languageFailed}</p>}
       <p className="lead"><span><span>{whole(h.lead)}</span></span></p>
 
       <div className="choices">
+        {/* Below the tape, where it pushes nothing onto the line. */}
+        {failed && <p className="failed" role="alert">{whole(h.languageFailed)}</p>}
         <Segmented
           legend={h.kind.legend}
           value={s.kind}
@@ -114,14 +115,14 @@ export function Home() {
           <>
             <p className="start-note" id="replace">{whole(h.replace.ask(going.round))}</p>
             <button type="button" className="btn btn-main btn-big" autoFocus aria-describedby="replace" onClick={() => setReplacing(false)}><Fit max={120}>{h.replace.no}</Fit></button>
-            <button type="button" className="btn btn-plain" onClick={begin}>{h.replace.yes}</button>
+            <button type="button" className="btn btn-plain" onClick={begin}>{whole(h.replace.yes)}</button>
           </>
         ) : (
           <>
             {/* The big button always plays what the switches say. */}
             <button type="button" className="btn btn-main btn-big" autoFocus={replacing === false} onClick={same ? carryOn : fromScratch}><Fit max={120}>{same ? h.resume : h.start}</Fit></button>
             {going && <p className="start-note">{whole(h.progress(going.round, going.mode))}</p>}
-            {going && <button type="button" className="btn btn-plain" onClick={same ? fromScratch : carryOn}>{same ? h.startNew : h.resume}</button>}
+            {going && <button type="button" className="btn btn-plain" onClick={same ? fromScratch : carryOn}>{whole(same ? h.startNew : h.resume)}</button>}
           </>
         )}
         <p className="start-note">
@@ -162,13 +163,13 @@ function Daily() {
   return (
     <section className="daily" aria-labelledby="daily-title">
       <div>
-        <h2 id="daily-title">{d.title}</h2>
+        <h2 id="daily-title">{whole(d.title)}</h2>
         <p className="daily-date">{capital(d.date(date), t.locale)}</p>
         <p>{whole(run && !waiting ? d.done(run) : going ? d.going(going.round) : d.pitch)}</p>
       </div>
       {run
-        ? canSee && <button type="button" className="btn btn-plain" onClick={() => go(waiting ? 'run' : 'result', 'daily')}>{waiting ? t.run.play.nation : d.see}</button>
-        : <button type="button" className="btn btn-plain" onClick={() => { if (!going) startDaily(); go('draft', 'daily') }}>{going ? d.resume : d.play}</button>}
+        ? canSee && <button type="button" className="btn btn-plain" onClick={() => go(waiting ? 'run' : 'result', 'daily')}>{whole(waiting ? t.run.play.nation : d.see)}</button>
+        : <button type="button" className="btn btn-plain" onClick={() => { if (!going) startDaily(); go('draft', 'daily') }}>{whole(going ? d.resume : d.play)}</button>}
     </section>
   )
 }

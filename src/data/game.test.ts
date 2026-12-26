@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { DECADES, newDraft, pick, play, pool, rate, type GameData, type Kind, type Pool, type Style } from '../engine'
-import { poolIndex } from '../engine/lookup'
+import { cardById, cardsOf, poolIndex, squad } from '../engine/lookup'
 import { price, STAR, TICKETS } from '../engine/tuning'
 import da from './da.json'
 import de from './de.json'
@@ -18,6 +18,16 @@ describe('the data in the app', () => {
     const file = readFileSync(new URL('./game.json', import.meta.url), 'utf8')
     expect(raw).toStrictEqual(JSON.parse(file))
     expect(pack(JSON.parse(file)).length).toBeLessThan(file.length * 0.6)
+  })
+
+  it('still knows everybody who was in a published version, for drafts and results from then', () => {
+    const gone = ['SWE:now:Q133272216', 'POL:now:Q142618550', 'POL:now:Q28057596', 'POL:now:Q946012', 'ARG:now:x-agustin-forlino', 'ARG:now:x-pablo-minguez', 'FRO:now:x-tordur-skorheim-guttesen', 'FRO:now:x-roi-berg-hansen', 'FRO:now:x-kjartan-johansen', 'FRO:now:x-isak-vedelsbol']
+    for (const id of gone) {
+      const card = cardById(data, id)
+      expect(card.id).toBe(id)
+      expect(squad(data, card.teamId, card.era)).not.toContain(card)
+      expect(cardsOf(data, card.personId)).not.toContain(card)
+    }
   })
 
   it('is refused when an id does not say who it is, because the app puts it together again', () => {

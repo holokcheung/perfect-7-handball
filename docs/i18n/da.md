@@ -109,6 +109,7 @@ For Handball Perfect 7, written for Denmark. Checked on Danish handball and spor
 | win, wins | sejr, sejre | |
 | draw (result) | uafgjort | 1 uafgjort, 2 uafgjorte |
 | loss, losses | nederlag | Same in the plural |
+| Nor.Ca. Championship | Nordamerika- og Caribienmesterskabet | **Own choice** |
 
 **Table heads,** as on TV 2: #, Hold, K (matches), V, U, T, +/-, P. V, U, T is wins, draws, losses, the same order as in English.
 
@@ -169,6 +170,8 @@ These are this game's own words, so no handball site can confirm them all. Let a
 | how to play | Sådan spiller du | |
 | about | Om spillet | |
 | unofficial fan game | uofficielt fanspil | |
+| licences in full (link and headline) | Licenserne i fuld længde | |
+| The licences didn't load. Check your connection and reload the page. | Licenserne kunne ikke hentes. Tjek din forbindelse, og genindlæs siden. | The same second sentence stands behind a language or a text that didn't load |
 
 ### The three styles
 

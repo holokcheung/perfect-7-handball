@@ -27,8 +27,9 @@ function words({ lang, t, names: known }: Language) {
    * The game's data with every player spelled the way this language does it. It is swapped here, before anybody reads it, so
    * the engine's surnames, the sorting and every screen follow without knowing about it.
    */
-  const data = { ...english, cards: english.cards.map((c) => ({ ...c, name: known.players[c.personId] ?? c.name })) }
-  const cards = new Map(data.cards.map((c) => [c.id, c]))
+  const spelled = (c: Card): Card => ({ ...c, name: known.players[c.personId] ?? c.name })
+  const data = { ...english, cards: english.cards.map(spelled), retired: english.retired?.map(spelled) }
+  const cards = new Map([...data.cards, ...(data.retired ?? [])].map((c) => [c.id, c]))
   const card = (id: string | undefined): Card | undefined => (id === undefined ? undefined : cards.get(id))
 
   /** A team's name in this language. `fallback` is the name a saved run has for a team that is no longer in the game. */

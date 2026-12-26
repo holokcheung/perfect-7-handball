@@ -319,7 +319,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
             {listed && !shown.free.length && (
               <li className="none">
                 <p>{whole(w.nobody(filter === 'all' ? undefined : filter))}</p>
-                {filter !== 'all' && <button type="button" className="btn btn-plain" onClick={() => setFilter('all')}>{w.showAll}</button>}
+                {filter !== 'all' && <button type="button" className="btn btn-plain" onClick={() => setFilter('all')}>{whole(w.showAll)}</button>}
               </li>
             )}
             {shown.shut.map((e) => (
@@ -342,7 +342,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
             <div className="confirm-btns">
               {places?.map((pos) => (
                 <button key={pos} type="button" className="btn btn-main" onClick={() => { if (!tapping()) place(chosen, pos) }}>
-                  {w.place[pos]}{!memory && cost(chosen.card, pos) > 0 && <small> {w.cost(cost(chosen.card, pos))}</small>}
+                  {whole(w.place[pos])}{!memory && cost(chosen.card, pos) > 0 && <small> {w.cost(cost(chosen.card, pos))}</small>}
                 </button>
               ))}
             </div>
@@ -357,7 +357,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
             </p>
             {moves.length > 0 && (
               <div className="confirm-btns">
-                {moves.map((pos) => <button key={pos} type="button" className="btn btn-main" onClick={() => shift(placed, pos)}>{w.move[pos]}</button>)}
+                {moves.map((pos) => <button key={pos} type="button" className="btn btn-main" onClick={() => shift(placed, pos)}>{whole(w.move[pos])}</button>)}
               </div>
             )}
             <button type="button" className="icon-btn confirm-x" aria-label={t.close} onClick={close}><Close /></button>
@@ -381,7 +381,7 @@ function Reroll({ wheel, draft, onClick }: { wheel: 'team' | 'era'; draft: Draft
   const label = wheel === 'team' ? (legends ? w.newLegends : w.newTeam) : legends ? w.leaveLegends : w.newEra
   return (
     <button type="button" className={`btn btn-plain reroll ${legends ? 'reroll-legends' : ''}`} disabled={!can} onClick={onClick}>
-      {label} <span>{left > 0 && !can ? w.nowhere : w.left(left)}</span>
+      {whole(label)} <span>{left > 0 && !can ? w.nowhere : w.left(left)}</span>
     </button>
   )
 }

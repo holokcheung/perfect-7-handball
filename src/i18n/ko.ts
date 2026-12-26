@@ -178,7 +178,7 @@ const ko: Texts = {
     ask: (record) => `일곱 명으로 ${record} 전승, 가능할까요?`,
     lead: '팀을 일곱 번 뽑아 팀마다 한 명씩 데려온 다음, 우승에 도전하세요.',
     language: '언어',
-    languageFailed: '언어를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+    languageFailed: '언어를 불러오지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요.',
 
     kind: {
       legend: '대회',
@@ -423,12 +423,13 @@ const ko: Texts = {
     privacy1: '아무것도 수집하지 않아요. 계정도, 추적도 없어요. 드래프트와 결과, 설정은 이 기기에만 저장되고, 앱 데이터를 지우면 함께 사라져요.',
     privacyLink: '개인정보 처리방침',
     supportLink: '도움말 및 문의',
+    pageFailed: '내용을 불러오지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침하거나, 아래 페이지를 직접 열어 주세요.',
     fonts: '글꼴',
     fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK, Noto Sans SC. 모두 SIL Open Font License를 따라요.',
     flags: '깃발',
     flags1: '깃발의 문양은 country-flag-icons(© 2020 @catamphetamine)와 flag-icons(© 2013 Panayiotis Lipiridis)에서 가져왔어요. 둘 다 MIT License를 따라요.',
     licences: '라이선스 전문',
-    licencesFailed: '라이선스를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+    licencesFailed: '라이선스를 불러오지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요.',
   },
 
   notes,

@@ -96,6 +96,41 @@ it('leaves a small word its last part of a pixel, so that it never slides under 
   expect(container.querySelector('.fit-in')!.getBoundingClientRect().width).toBeLessThanOrEqual(100 - 20.4)
 })
 
+describe('a font that comes after the text', () => {
+  /** What is on the page: the letters of the device are 10 px wide, ours are 14. */
+  const late = () => {
+    let letter = 10
+    let loaded = () => {}
+    const fonts = Object.assign(new EventTarget(), { ready: Promise.resolve() })
+    Object.defineProperty(document, 'fonts', { value: fonts, configurable: true })
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(100)
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return { width: this.textContent!.length * letter * (cutOf(this) / 100) } as DOMRect
+    })
+    return {
+      start: () => { fonts.ready = new Promise((done) => { loaded = done }); fonts.dispatchEvent(new Event('loading')) },
+      finish: async (say: boolean) => { letter = 14; loaded(); if (say) fonts.dispatchEvent(new Event('loadingdone')); await fonts.ready },
+    }
+  }
+  afterEach(() => { Reflect.deleteProperty(document, 'fonts') })
+
+  // Safari says that it has begun, and never that it is done.
+  it.each([['says so', true], ['never says so', false]])('is measured again when the browser %s', async (_, say) => {
+    const { start, finish } = late()
+    const { container, unmount } = render(<Fit>Hansen A</Fit>)
+    const el = container.querySelector<HTMLElement>('.fit-in')!
+    expect(cutOf(el)).toBe(100)
+    start()
+    await finish(say)
+    expect(cutOf(el)).toBeLessThan(100)
+    expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(100)
+    unmount()
+    // Nobody listens any more.
+    start()
+    await finish(say)
+  })
+})
+
 describe('the tape on the 9 m line', () => {
   let frames: FrameRequestCallback[] = []
   /** Runs what waits for the next frame, at this many milliseconds after the start. */

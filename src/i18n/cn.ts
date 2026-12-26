@@ -187,7 +187,7 @@ const cn: Texts = {
     ask: (record) => `你能打出${record}吗？`,
     lead: '抽七支球队，每队选一人，凑齐首发七人，去争冠军。',
     language: '语言',
-    languageFailed: '这种语言没有加载成功。请检查网络连接，然后重试。',
+    languageFailed: '这种语言没有加载成功。请检查网络连接，然后重新加载页面。',
 
     kind: {
       legend: '赛事',
@@ -424,12 +424,13 @@ const cn: Texts = {
     privacy1: '我们不收集任何信息，没有账号，也没有跟踪。你的选秀进度、战绩和设置都只留在这台设备上，清除应用的数据后就会消失。',
     privacyLink: '隐私政策',
     supportLink: '支持与联系',
+    pageFailed: '内容没有加载成功。请检查网络连接并重新加载页面，或直接打开下面的网页：',
     fonts: '字体',
     fonts1: 'Anybody、Familjen Grotesk、Noto Sans JP、Noto Sans KR、Noto Sans HK和Noto Sans SC，全部采用SIL Open Font License。',
     flags: '旗帜',
     flags1: '旗帜上的图案来自country-flag-icons（© 2020 @catamphetamine）和flag-icons（© 2013 Panayiotis Lipiridis），两者都采用MIT License。',
     licences: '许可证全文',
-    licencesFailed: '许可证没有加载成功。请检查网络连接，然后重试。',
+    licencesFailed: '许可证没有加载成功。请检查网络连接，然后重新加载页面。',
   },
 
   notes,

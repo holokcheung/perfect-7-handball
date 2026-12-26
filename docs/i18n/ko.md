@@ -159,9 +159,9 @@ Ready frames:
 
 | English | Korean |
 |---|---|
-| 9-0 | 9승 0패 |
-| 34-0 | 34승 0패 |
-| Can you go 9-0? (home screen) | 일곱 명으로 9승 0패, 가능할까요? |
+| 9-0 | 9-0, with 승-패 as the small word next to it. In a sentence 9전 전승 |
+| 34-0 | 34-0, the same way. In a sentence 34전 전승 |
+| Can you go 9-0? (home screen) | 일곱 명으로 9-0 전승, 가능할까요? |
 | Can you go 34-0? (home screen) | 일곱 명으로 34승 0패, 가능할까요? |
 | The same question without the record | 9경기 전부 이길 수 있어요? 34경기 전부 이길 수 있어요? |
 | 6-2 | 6승 2패 |
@@ -198,7 +198,7 @@ These are this game's own words, so no handball site can confirm them all. Let a
 | spin (noun) | 이번 팀 | 라운드마다 팀이 하나 나와요 |
 | a rare spin | 레전드 등장 | Above the list on a legend spin |
 | round 3 of 7 | 라운드 3/7 | In a sentence: 7라운드 중 3라운드 |
-| coin, coins | 코인 | 1 코인, 100 코인 |
+| coin, coins | 코인 | 1 코인, 70 코인 |
 | reroll | 다시 뽑기 | |
 | new team | 팀 바꾸기 | 1번 남음 |
 | new decade | 시대 바꾸기 | |
@@ -216,6 +216,8 @@ These are this game's own words, so no handball site can confirm them all. Let a
 | how to play | 게임 방법 | |
 | about | 게임 정보 | |
 | unofficial fan game | 비공식 팬 게임 | |
+| licences in full (link and headline) | 라이선스 전문 | |
+| The licences didn't load. Check your connection and reload the page. | 라이선스를 불러오지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요. | The same second sentence stands behind a language or a text that didn't load |
 
 ### The three styles
 
@@ -223,7 +225,7 @@ These are this game's own words, so no handball site can confirm them all. Let a
 |---|---|---|
 | Easy | **쉬움** | 능력치를 다 보면서 뽑아요 |
 | Real Baller | **핸잘알** | 이름과 포지션만, 순서는 무작위. 능력치는 마지막에 공개 |
-| Budget | **샐러리캡** | 100 코인으로 7명, 스타는 비싸요 |
+| Budget | **샐러리캡** | 70 코인으로 7명, 스타는 비싸요 |
 
 **Real Baller, three candidates:**
 
@@ -550,7 +552,7 @@ No page was found for: 핸잘알, EHF컵, 챌린지컵, 시티컵, 유러피언�
 
 | English | Korean | Remark |
 |---|---|---|
-| Nor.Ca. Championship | 북중미카리브해선수권 | built like the name of the football confederation. I found no Korean handball page that uses it |
+| Nor.Ca. Championship | 북미·카리브해선수권 | North America and the Caribbean, as the federation is called. 북중미 would be North and Central America, which is the football confederation. I found no Korean handball page that uses it |
 | South and Central American / "continental" championship | 중남미선수권 | both English forms mean the same event here |
 | Pan American Championship / Games | 팬아메리칸선수권 / 팬아메리칸게임 | |
 | 2. Bundesliga | 분데스리가 2부 | |
@@ -560,7 +562,7 @@ No page was found for: 핸잘알, EHF컵, 챌린지컵, 시티컵, 유러피언�
 | player of the match / tournament | 경기 MVP / 대회 MVP | |
 | N caps, N internationals | 대표팀 N경기 | |
 | top scorer of a team at a tournament | N골, 그리스 대표팀 내 최다 | 그리스 대표팀 최다 득점자 alone would be the record scorer |
-| Nîmes | USAM 님 | 님 alone reads as the polite ending for people |
+| Nîmes | Nîmes | in Latin letters like the other clubs. 님 reads as the polite ending for people |
 | Nexe, AEK | Latin | no Korean form found |
 
 ## For a native speaker to read first
@@ -569,5 +571,5 @@ No page was found for: 핸잘알, EHF컵, 챌린지컵, 시티컵, 유러피언�
 2. `승-패` as the small word next to a very large `9-0`. The alternative is `전적`.
 3. The tone of the notes on the result (`notes` in ko.ts, 60 sentences), above all `gk-short`, `gap`, `weakest` and `thin-spot`: teasing, or rude?
 4. `퍼펙트 세븐` for "A perfect seven".
-5. `북중미카리브해선수권` and `중남미선수권`.
+5. `북미·카리브해선수권` and `중남미선수권`.
 6. `여러분` and `저희` on the privacy and support pages: friendly enough, correct enough?

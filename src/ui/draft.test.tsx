@@ -29,7 +29,9 @@ vi.mock('../data/game.json', () => {
     id, teams: [90, 82, 76, 65].map((strength, i) => ({ id: `${id}${i}`, name: `Team ${id}${i}`, short: `${id}${i}`, strength })),
   }))
   const league = Array.from({ length: 17 }, (_, i) => ({ id: `L${i}`, name: `Club ${i}`, short: `L${i}`, strength: 70 + i }))
-  return { default: { teams, cards, wc, league } as unknown as GameData }
+  // Was in the squad once. Nobody can draw him any more, but somebody may still have him.
+  const retired: Card[] = [{ ...cards[0]!, id: 'AAA:2010s:old', personId: 'old', name: 'Aland Veteran' }]
+  return { default: { teams, cards, wc, league, retired } as unknown as GameData }
 })
 
 // jsdom has no share sheet and can't draw the picture. Each test says what the phone answers.
@@ -40,6 +42,9 @@ vi.mock('../native', async (original) => ({
   get isNative() { return phone.isNative },
 }))
 vi.mock('./shareImage', () => ({ drawShareImage: async () => new Blob(['picture']) }))
+/** Loads the page again after an update. When it does that is in renew.test.ts. */
+const renew = vi.hoisted(() => vi.fn())
+vi.mock('./renew', () => ({ renew }))
 
 const { App } = await import('./App')
 const { MatchList } = await import('./MatchList')
@@ -104,6 +109,7 @@ const otherTab = (save: unknown) => act(() => {
 beforeEach(() => {
   phone.share.mockReset().mockResolvedValue('unsupported')
   phone.isNative = false
+  renew.mockReset()
   localStorage.clear()
   location.hash = '#/'
   reload()
@@ -155,6 +161,20 @@ describe('privacy and support', () => {
     expect(about.isConnected).toBe(true)
   })
 
+  it('say so when they do not load, and lead to the plain page', async () => {
+    const path = '../../public/privacy.html?raw'
+    vi.doMock(path, () => { throw new Error('offline') })
+    reopen('#/privacy')
+    const sheet = screen.getByRole('dialog', { name: 'Privacy policy' })
+    expect((await within(sheet).findByRole('alert')).textContent).toMatch(/^The text didn't load\./)
+    expect(within(sheet).getByRole('link', { name: 'Privacy policy' }).getAttribute('href')).toBe('./privacy.html')
+    expect(renew).toHaveBeenCalledTimes(1)
+    vi.doUnmock(path)
+    reopen('#/privacy')
+    expect(await screen.findByRole('heading', { name: 'What stays on your device' })).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
   it('says so when the licences do not load, and has them the next time', async () => {
     const path = '../../public/licences.txt?raw'
     vi.doMock(path, () => { throw new Error('offline') })
@@ -162,6 +182,7 @@ describe('privacy and support', () => {
     const box = document.querySelector<HTMLElement>('.licences')!
     fireEvent(box, new Event('toggle'))
     await waitFor(() => expect(box.textContent).toContain("The licences didn't load."))
+    expect(renew).toHaveBeenCalledTimes(1)
     vi.doMock(path, () => ({ default: 'SIL Open Font License' }))
     fireEvent(box, new Event('toggle'))
     await waitFor(() => expect(box.textContent).toContain('SIL Open Font License'))
@@ -354,6 +375,24 @@ describe('saved data', () => {
     reload()
     render(<App />)
     expect(screen.getByRole('button', { name: 'Start draft' })).toBeTruthy()
+  })
+
+  it('keeps a draft and a result with a player who has left his squad, but never draws him again', () => {
+    begin()
+    expect(rows().some((r) => /Veteran/.test(r.textContent!))).toBe(false)
+    fireEvent.click(rows().find((r) => /Aland Keeper|Bergen Keeper/.test(r.textContent!))!)
+    fireEvent.click(screen.getByRole('button', { name: 'Place in goal' }))
+    const s = saved()
+    s.drafts.free.picks.GK = 'AAA:2010s:old'
+    s.drafts.free.order = ['AAA:2010s:old']
+    localStorage.setItem('perfect-seven', JSON.stringify(s))
+    reopen('#/draft')
+    expect(court(/Veteran/)).toBeTruthy()
+    finishDraft()
+    toResult()
+    expect(document.querySelector('.result')!.textContent).toContain('Veteran')
+    reopen('#/result')
+    expect(document.querySelector('.result')!.textContent).toContain('Veteran')
   })
 
   it('starts clean when the save is unreadable', () => {

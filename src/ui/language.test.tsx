@@ -121,12 +121,28 @@ describe('the language', () => {
     file.broken = true
     await choose('de')
     expect(screen.getByRole('alert').textContent).toMatch(/didn't load/)
+    // Above the choices it would push the sentence there onto the tape.
+    expect(screen.getByRole('alert').closest('.choices')).toBeTruthy()
     expect(menu().value).toBe('en')
     expect(document.documentElement.lang).toBe('en')
     file.broken = false
     await choose('de')
     expect(screen.queryByRole('alert')).toBeNull()
     expect(menu().value).toBe('de')
+  })
+
+  it('is the one in the address of a language folder, which then goes out of the address again', async () => {
+    device('en')
+    history.replaceState(null, '', '/?lang=de#/how')
+    await open('#/how')
+    expect(current().lang).toBe('de')
+    expect(saved().lang).toBe('de')
+    expect(location.search).toBe('')
+    expect(location.hash).toBe('#/how')
+    // Not one of ours.
+    history.replaceState(null, '', '/?lang=sv')
+    await open()
+    expect(current().lang).toBe('de')
   })
 
   it('starts in English when the saved one does not load', async () => {

@@ -14,10 +14,14 @@ const OUT: readonly Finish[] = ['group', 'main-round', 'quarter-final', 'fourth'
 export const mood = (run: Run): Mood =>
   run.perfect ? 'perfect' : run.finish === 'champion' || run.place === 1 ? 'won' : OUT.includes(run.finish) ? 'out' : 'plain'
 
-/** Light text in the status bar while the lights are out. */
+/** The browser paints the strip behind the clock in the colour of the page, which the stylesheet knows. */
+const strip = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).backgroundColor)
+
+/** Light text in the status bar while the lights are out, and around the page the colour that it has. */
 export function useStatusBar(now: Mood) {
   useEffect(() => {
     if (now === 'out') statusBar('dark')
-    return () => statusBar('light')
+    strip()
+    return () => { statusBar('light'); strip() }
   }, [now])
 }

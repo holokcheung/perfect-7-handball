@@ -23,7 +23,7 @@ Written by an AI. No native speaker has confirmed any of it. Where the texts in 
 
 | English | Full name | "Place at" button | "Move to" button | Disc | In a sentence |
 |---|---|---|---|---|---|
-| goalkeeper | 守门员 | 放到守门员 | 移到守门员 | 门将 | 镇守球门 |
+| goalkeeper | 守门员 | 把守球门 | 改守球门 | 门将 | 可以守门 |
 | left wing | 左边锋 | 放到左边锋 | 移到左边锋 | 左边 | 打左边锋 |
 | left back | 左内锋 | 放到左内锋 | 移到左内锋 | 左内 | 打左内锋 |
 | centre back | 组织后卫 | 放到组织后卫 | 移到组织后卫 | 组织 | 打组织后卫 |
@@ -136,8 +136,8 @@ Written by an AI. No native speaker has confirmed any of it. Where the texts in 
 
 | English | Chinese |
 |---|---|
-| 9-0 | 9-0 (beside it: 9胜0负) |
-| 34-0 | 34-0 (beside it: 34胜0负) |
+| 9-0 | 9-0, with 战绩 beside it |
+| 34-0 | 34-0, with 战绩 beside it |
 | Can you go 9-0? (home screen) | 你能打出9-0吗？ |
 | Can you go 34-0? (home screen) | 你能打出34-0吗？ |
 | The same question without the record | 你能9战全胜吗？ 你能34战全胜吗？ |
@@ -170,7 +170,7 @@ These are this game's own words, so no handball site can confirm them all. "Seen
 | spin (noun) | avoid it | Say 这一轮 or 抽到的球队 |
 | a rare spin | 手气真好 | Above the list on a legend spin. **Own choice** |
 | round 3 of 7 | 第3轮，共7轮 | Short, on the draft: 第3/7轮. A screen reader hears the long one |
-| coin, coins | 金币 | 100枚金币 |
+| coin, coins | 金币 | 70枚金币 |
 | new team (reroll) | 换球队 | Seen as 更换球队 |
 | new decade (reroll) | 换年代 | Seen as 更换年代 |
 | new team's legends (reroll) | 换一队传奇 | **Own choice** |
@@ -187,6 +187,8 @@ These are this game's own words, so no handball site can confirm them all. "Seen
 | how to play | 玩法说明 | Seen |
 | about | 关于 | |
 | unofficial fan game | 非官方球迷游戏 | |
+| licences in full (link and headline) | 许可证全文 | |
+| The licences didn't load. Check your connection and reload the page. | 许可证没有加载成功。请检查网络连接，然后重新加载页面。 | The same second sentence stands behind a language or a text that didn't load |
 
 ### The styles, and a name for "Real Baller"
 
@@ -196,7 +198,7 @@ These are this game's own words, so no handball site can confirm them all. "Seen
 |---|---|---|
 | Easy | 轻松局 | 能力值全都看得见 |
 | Real Baller | **高端局** | 只有名字和位置，顺序随机，能力值最后揭晓 |
-| Budget | 省钱局 | 100枚金币，球星可不便宜 |
+| Budget | 省钱局 | 你有70枚金币，球星可不便宜 |
 
 Three candidates for Real Baller:
 

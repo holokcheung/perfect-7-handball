@@ -200,7 +200,7 @@ const da: Texts = {
     ask: (record) => `Kan du slutte på ${record} i sejre?`,
     lead: 'Træk syv hold, tag en spiller fra hvert, og prøv at vinde det hele.',
     language: 'Sprog',
-    languageFailed: 'Sproget kunne ikke hentes. Tjek din forbindelse, og prøv igen.',
+    languageFailed: 'Sproget kunne ikke hentes. Tjek din forbindelse, og genindlæs siden.',
 
     kind: {
       legend: 'Turnering',
@@ -447,12 +447,13 @@ const da: Texts = {
     privacy1: 'Vi indsamler ingenting. Der er ingen konto og ingen sporing. Dine drafts, dine resultater og dine indstillinger bliver på denne enhed, og de forsvinder, hvis du sletter appens data.',
     privacyLink: 'Privatlivspolitik',
     supportLink: 'Hjælp og kontakt',
+    pageFailed: 'Teksten kunne ikke hentes. Tjek din forbindelse, og genindlæs siden, eller åbn teksten på sin egen side:',
     fonts: 'Skrifttyper',
     fonts1: 'Anybody, Familjen Grotesk, Noto Sans JP, Noto Sans KR, Noto Sans HK og Noto Sans SC, alle under SIL Open Font License.',
     flags: 'Flag',
     flags1: 'Symbolerne på flagene kommer fra country-flag-icons (© 2020 @catamphetamine) og flag-icons (© 2013 Panayiotis Lipiridis), begge under MIT-licensen.',
     licences: 'Licenserne i fuld længde',
-    licencesFailed: 'Licenserne kunne ikke hentes. Tjek din forbindelse, og prøv igen.',
+    licencesFailed: 'Licenserne kunne ikke hentes. Tjek din forbindelse, og genindlæs siden.',
   },
 
   notes,

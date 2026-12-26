@@ -88,6 +88,8 @@ export interface LeagueClub {
 export interface GameData {
   teams: Team[]
   cards: Card[]
+  /** Have left their squads since an earlier version. Never drawn, only looked up by a draft or a result that has them. */
+  retired?: Card[]
   wc: WcGroup[]
   league: LeagueClub[]
 }
