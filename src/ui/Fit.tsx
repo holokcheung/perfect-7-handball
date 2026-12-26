@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { halves, isHan, SMALLEST, spread } from './han'
 
 const twoLines = (text: string): [string, string] | null => {
   const words = text.split(' ')
@@ -21,6 +22,9 @@ const NARROWEST = 50
  * at most the space it has. When one line would have to go narrower than `min`, it breaks onto a second line.
  * `after` is a small word behind it that keeps its width, so the text gets what is left. When it hangs, it stands outside
  * the text, which is then centred without it.
+ *
+ * Chinese has no width axis. A `max` above 100 opens it up with space between the letters. When that is used up, only the
+ * figures in it get narrower, and then it gets smaller, on two lines before it gets much smaller.
  */
 export function Fit({ children: text, after, hang = false, max = 100, min = 66, wrap = true }: {
   children: string
@@ -51,12 +55,33 @@ export function Fit({ children: text, after, hang = false, max = 100, min = 66, 
       at(Math.max(s, least))
       return true
     }
+    const space = (room: number) => {
+      const size = parseFloat(getComputedStyle(el).fontSize)
+      const letters = [...text].length
+      // The browser puts the space behind the last letter, too. It must not push the word out of the middle.
+      const opened = (gap: number) => {
+        el.style.letterSpacing = gap ? `${gap}em` : ''
+        el.style.marginRight = gap ? `${-gap}em` : ''
+        return at(max) - gap * size
+      }
+      const wide = max > 100 ? spread(text) : 0
+      if (opened(wide) <= room) return
+      const plain = opened(0)
+      if (plain <= room) { opened(Math.floor((100 * (room - plain)) / (size * Math.max(letters - 1, 1))) / 100); return }
+      if (squeeze(room, Math.min(min, max))) return
+      const shrink = (w: number) => Math.max(SMALLEST, Math.floor((10 * size * room) / w) / 10)
+      const lines = wrap && shrink(at(Math.min(min, max))) < size * 0.8 ? halves(text) : null
+      if (lines) el.replaceChildren(lines[0], document.createElement('br'), lines[1])
+      const w = el.getBoundingClientRect().width
+      if (w > room) el.style.fontSize = `${shrink(w)}px`
+    }
     const fit = (force = false) => {
       const room = box.clientWidth - (small.current?.offsetWidth ?? 0) * (hang ? 2 : 1)
       if (room <= 0 || (!force && room === last)) return
       last = room
       el.textContent = text
-      el.style.transform = el.style.marginRight = ''
+      Object.assign(el.style, { transform: '', marginRight: '', letterSpacing: '', fontSize: '' })
+      if (isHan(text)) return space(room)
       const lines = wrap ? twoLines(text) : null
       if (squeeze(room, lines ? min : NARROWEST)) return
       if (lines) {

@@ -11,6 +11,7 @@ import { PlayerRow } from './PlayerRow'
 import { go, swap, type Slot } from './router'
 import { lasts, reelTo, SpinTape } from './SpinTape'
 import { finish, setDraft } from './store'
+import { whole } from './whole'
 import { useWords } from './words'
 
 type Sort = 'ovr' | 'att' | 'ply' | 'def' | 'spd' | 'price' | 'name'
@@ -260,7 +261,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
         )}
 
         <div className="players" ref={listRef} inert={spinning}>
-          {legends && listed && <p className="legends-say">{w.legends(teamWord(listed.spin.teamId))}</p>}
+          {legends && listed && <p className="legends-say">{whole(w.legends(teamWord(listed.spin.teamId)))}</p>}
           <ul aria-label={w.players(spinTeam, draft.spin.era)} aria-busy={spinning}>
             {shown.free.map((e) => (
               <li key={e.card.id}>
@@ -277,7 +278,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
             ))}
             {listed && !shown.free.length && (
               <li className="none">
-                <p>{w.nobody(filter === 'all' ? undefined : filter)}</p>
+                <p>{whole(w.nobody(filter === 'all' ? undefined : filter))}</p>
                 {filter !== 'all' && <button type="button" className="btn btn-plain" onClick={() => setFilter('all')}>{w.showAll}</button>}
               </li>
             )}
@@ -295,7 +296,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
               <strong>{chosen.card.name}</strong>
               {chosen.card.hand && <span>{w.hand[chosen.card.hand]}</span>}
               {/* A fact can give a rating away. A legend's line is there in every style, right under his name in the list. */}
-              {!memory && !chosen.card.decade && chosen.card.fact && <span className="fact">{fact(chosen.card)}</span>}
+              {!memory && !chosen.card.decade && chosen.card.fact && <span className="fact">{whole(fact(chosen.card) ?? '')}</span>}
             </p>
             <div className="confirm-btns">
               {places?.map((pos) => (
@@ -311,7 +312,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
           <section ref={barRef} className="confirm" aria-label={placedCard.name}>
             <p className="confirm-fact">
               <strong>{placedCard.name}</strong>
-              <span>{moves.length ? w.canMove : w.cantMove}</span>
+              <span>{whole(moves.length ? w.canMove : w.cantMove)}</span>
             </p>
             {moves.length > 0 && (
               <div className="confirm-btns">

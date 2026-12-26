@@ -97,8 +97,8 @@ h1:focus, h2:focus { outline: none; }
 /* Players on the floor */
 .spot { position: absolute; top: calc(var(--m) * var(--y) - var(--disc) / 2); left: calc(var(--m) * var(--x)); width: calc(var(--m) * 6.2); transform: translateX(-50%); }
 .spot-PV { width: calc(var(--m) * 4.7); }
-/* 3.9 m is where the goal area begins at the height of a wing's name. */
-.spot-LW, .spot-RW { width: calc(var(--m) * 3.9); transform: none; --edge: max(4px, calc(var(--m) * 1.65 - var(--disc) / 2)); }
+/* As far as the goal area leaves room at the height of a wing's name. The bigger the disc, the lower the name and the more room. */
+.spot-LW, .spot-RW { width: calc(var(--m) * 3 + var(--disc) / 3); transform: none; --edge: max(4px, calc(var(--m) * 1.65 - var(--disc) / 2)); }
 .spot-LW { left: 0; }
 .spot-RW { left: auto; right: 0; }
 .spot-in, .spot-look { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: center; }
@@ -368,8 +368,8 @@ button.row:focus-visible { outline-offset: -3px; }
 .result-record { font: 900 min(25vw, 150px)/.92 var(--display); letter-spacing: -.02em; }
 .result-top > div { flex: 1; min-width: 0; }
 .result-perfect { font: 900 25px/1.1 var(--display); }
-.result-finish { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 4px; font: 800 21px/1.15 var(--display); }
-.result-finish span { font-weight: 600; }
+.result-finish { margin-top: 4px; font: 800 21px/1.15 var(--display); }
+.result-draws { font-weight: 600; }
 .new-best { display: inline-block; margin-top: 6px; padding: 2px 10px; background: var(--tape); color: var(--ink); font-weight: 700; }
 [data-mood='perfect'] .new-best { background: var(--line); }
 .grade { flex: none; display: grid; place-content: center; justify-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--tape); color: var(--ink); line-height: 1; }
@@ -422,6 +422,8 @@ abbr { text-decoration: none; }
 /* Sheets */
 .sheet { width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--line); color: var(--ink); overflow: hidden; }
 .sheet::backdrop { background: rgb(42 16 54 / .55); }
+/* A page on top of About. The game is dark already. */
+.sheet + .sheet::backdrop { background: none; }
 .sheet-in { display: flex; flex-direction: column; height: 100%; }
 .sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--top) + 10px) calc(6px + var(--right)) 10px calc(var(--pad) + var(--left)); border-bottom: var(--w) solid var(--floor); }
 .sheet-head h2 { font: 900 26px/1 var(--display); font-stretch: 110%; }
@@ -430,6 +432,10 @@ abbr { text-decoration: none; }
 .sheet-body p, .sheet-body li, .sheet-body dl { margin-top: 8px; max-width: 34em; }
 .page ul { list-style: disc; padding-left: 1.2em; }
 .page a { display: inline-block; padding: 11px 0; margin: -11px 0; color: inherit; font-weight: 700; text-underline-offset: 4px; }
+/* The address is plain text, which can be selected on every phone. One tap takes all of it. */
+.mail { overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+.mail-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.mail-do [role='status'] { font-weight: 700; }
 /* What is written to be read follows the text size set on the iPhone. The game itself has to fit the court. */
 .sheet-body, .notes, .row-legend > span, .legends-say, .share-text { font-size: clamp(var(--least, 17px), 1rem, 28px); }
 .row-legend > span { --least: 15px; }
@@ -497,7 +503,9 @@ dt { font-weight: 700; }
   .confirm { position: absolute; z-index: 1; top: 42px; left: 0; right: 0; min-height: 94px; padding-top: 8px; padding-bottom: 8px; border-bottom: var(--w) solid var(--floor); }
   /* On a legend spin there are no menus to cover, and the chosen player moves out from under the bar. */
   .spin + .players { scroll-padding-top: 46px; }
-  .confirm-fact { flex-wrap: nowrap; white-space: nowrap; }
+  /* One line above the buttons. What doesn't fit next to the name drops out of it, so that the name itself stays whole. */
+  .confirm-fact { white-space: nowrap; }
+  .confirm-fact:has(+ .confirm-btns) { height: 1.25em; min-height: 0; margin-bottom: 4px; overflow: hidden; }
   .confirm-fact strong { overflow: hidden; text-overflow: ellipsis; }
   .confirm-fact .fact { display: none; }
   .confirm-x { top: -2px; }
@@ -517,6 +525,8 @@ dt { font-weight: 700; }
   .panel { flex: none; width: var(--panel); border-top: 0; border-left: var(--w) solid var(--line); }
   .spot-name { margin-top: 4px; }
   .result { display: grid; grid-template-columns: minmax(0, 1fr) var(--panel); }
+  /* The record scrolls away, the court stays next to the panel. --m leaves it no higher than the screen. */
+  .result-court { position: sticky; top: calc(var(--top) + var(--m) + 8px); }
   .result-record { font-size: min(9vw, 17vh); }
   .court-result { width: calc(var(--m) * 20); margin-left: auto; margin-right: auto; }
   .result-panel { grid-column: 2; border-top: 0; border-left: var(--w) solid var(--line); min-height: 100vh; }
@@ -590,3 +600,24 @@ dt { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/*
+ * Chinese. Its letters are squares that fill their line, so they need more air around them than Latin ones, and the same
+ * size looks bigger. Only these two lines bring in the Chinese font: in every other language nobody loads it.
+ */
+:root:lang(zh) {
+  --display: 'Anybody', 'Seven HK', 'PingFang HK', 'Noto Sans CJK HK', 'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif;
+  --text: 'Familjen Grotesk', 'Seven HK', 'PingFang HK', 'Noto Sans CJK HK', 'Noto Sans CJK TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  /* No mark at the start of a line, and none that opens something at the end. */
+  line-break: strict;
+  /* No gap between Chinese and figures, on any device, as in the shared text and on the picture. */
+  text-autospace: no-autospace;
+}
+:root:lang(zh) :is(h1, h2, h3, .lead, .btn, .daily-date) { text-wrap: balance; }
+/* Lines made of a few short words break between the words, at a mark or a space, and not inside "10年代". */
+:root:lang(zh) :is(.bar-title, .row-pos, .start-note, .lineup-say p, .result-finish, .run-line, .daily p) { word-break: keep-all; overflow-wrap: anywhere; }
+/* Nothing below 12 px: a Chinese letter has three times the strokes of a Latin one. */
+:root:lang(zh) .disc.is-word { font-size: max(12px, calc(var(--disc) * .34)); font-stretch: normal; }
+:root:lang(zh) .stat small { font-size: 12px; }
+/* Two letters are not wide enough for a finger. */
+:root:lang(zh) .home-links a { min-width: 44px; text-align: center; }

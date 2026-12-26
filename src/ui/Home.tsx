@@ -2,7 +2,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react'
 import { bestKey } from '../engine'
 import { COINS } from '../engine/tuning'
 import type { Style } from '../engine/types'
-import { APP_LINES, capital, LANG_NAME, LANGS, type Lang } from '../i18n'
+import { APP_LINES, capital, HTML_LANG, LANG_NAME, LANGS, type Lang } from '../i18n'
 import { Court } from './court/Court'
 import { teamsOf } from './data'
 import { Fit } from './Fit'
@@ -63,7 +63,7 @@ export function Home() {
         <label className="pick-list">
           <span className="sr">{h.language}</span>
           <select value={lang} onChange={(e) => void speak(e.target.value as Lang)}>
-            {LANGS.map((l) => <option key={l} value={l} lang={l}>{LANG_NAME[l]}</option>)}
+            {LANGS.map((l) => <option key={l} value={l} lang={HTML_LANG[l]}>{LANG_NAME[l]}</option>)}
           </select>
           <Down />
         </label>
@@ -77,7 +77,7 @@ export function Home() {
       </div>
 
       {failed && <p className="failed" role="alert">{h.languageFailed}</p>}
-      <p className="lead"><span><span>{h.lead}</span></span></p>
+      <p className="lead"><span><span>{whole(h.lead)}</span></span></p>
 
       <div className="choices">
         <Segmented
@@ -98,13 +98,13 @@ export function Home() {
           onChange={(style) => change({ style })}
           options={STYLES.map((value) => ({ value, label: h.style[value].label }))}
         />
-        <p className="hint" aria-live="polite">{hints[asked]}</p>
+        <p className="hint" aria-live="polite">{whole(hints[asked])}</p>
       </div>
 
       <div className="start">
         {going && replacing ? (
           <>
-            <p className="start-note" id="replace">{h.replace.ask(going.round)}</p>
+            <p className="start-note" id="replace">{whole(h.replace.ask(going.round))}</p>
             <button type="button" className="btn btn-main btn-big" autoFocus aria-describedby="replace" onClick={() => setReplacing(false)}><Fit max={120}>{h.replace.no}</Fit></button>
             <button type="button" className="btn btn-plain" onClick={begin}>{h.replace.yes}</button>
           </>
@@ -112,12 +112,12 @@ export function Home() {
           <>
             {/* The big button always plays what the switches say. */}
             <button type="button" className="btn btn-main btn-big" autoFocus={replacing === false} onClick={same ? carryOn : fromScratch}><Fit max={120}>{same ? h.resume : h.start}</Fit></button>
-            {going && <p className="start-note">{h.progress(going.round, going.mode)}</p>}
+            {going && <p className="start-note">{whole(h.progress(going.round, going.mode))}</p>}
             {going && <button type="button" className="btn btn-plain" onClick={same ? fromScratch : carryOn}>{same ? h.startNew : h.resume}</button>}
           </>
         )}
         <p className="start-note">
-          {best?.perfect ? whole(h.perfect(best, STYLES.find((x) => !bestIn(x)?.perfect))) : best ? whole(h.best(best)) : fresh && !going ? h.first : h.noBest}
+          {best?.perfect ? whole(h.perfect(best, STYLES.find((x) => !bestIn(x)?.perfect))) : best ? whole(h.best(best)) : whole(fresh && !going ? h.first : h.noBest)}
           {save.finished.free && <a href="#/result" onClick={(e) => { e.preventDefault(); go('result') }}>{h.last}</a>}
         </p>
       </div>
@@ -152,7 +152,7 @@ function Daily() {
       <div>
         <h2 id="daily-title">{d.title}</h2>
         <p className="daily-date">{capital(d.date(date), t.locale)}</p>
-        <p>{run ? whole(d.done(run)) : going ? d.going(going.round) : d.pitch}</p>
+        <p>{run ? whole(d.done(run)) : whole(going ? d.going(going.round) : d.pitch)}</p>
       </div>
       {run
         ? canSee && <button type="button" className="btn btn-plain" onClick={() => go('result', 'daily')}>{d.see}</button>

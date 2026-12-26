@@ -44,8 +44,9 @@ function Screens() {
     <>
       <Home />
       {screen === 'how' && <HowTo />}
-      {screen === 'about' && <About />}
-      {(screen === 'privacy' || screen === 'support') && <Page name={screen} />}
+      {/* A page lies on top of About, which stays open below it: closing the page leads back to the line it was opened from. */}
+      {(screen === 'about' || screen === 'privacy' || screen === 'support') && <About />}
+      {(screen === 'privacy' || screen === 'support') && <Page key={screen} name={screen} />}
     </>
   )
 }

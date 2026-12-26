@@ -18,7 +18,7 @@ A handball draft game you play in the browser. Spin a team, take one of its play
 | Players | All time, or today's squads |
 | Style | Open: ratings shown. Blind: ratings hidden until the end. Budget: seven players for 70 coins |
 
-There is also one daily draw a day, with the same spins for everyone. The game speaks English, German, French and Danish.
+There is also one daily draw a day, with the same spins for everyone. The game speaks English, German, French, Danish and Traditional Chinese (繁體中文, written for Hong Kong).
 
 ## The players and their ratings
 
@@ -52,7 +52,7 @@ Then open `http://127.0.0.1:5177`.
 | `npm run balance` | Play thousands of games by computer to see how hard each mode is |
 | `npm run ios:sync` | Build the game into the iPhone app in `ios/` (needs a Mac with Xcode) |
 
-Built with React, TypeScript, Vite and Capacitor. How the game is designed is in [docs/DESIGN.md](docs/DESIGN.md), and how the player data works is in [docs/DATA.md](docs/DATA.md).
+Built with React, TypeScript, Vite and Capacitor. Fonts: Anybody, Familjen Grotesk and Noto Sans HK, all under the SIL Open Font License. How the game is designed is in [docs/DESIGN.md](docs/DESIGN.md), and how the player data works is in [docs/DATA.md](docs/DATA.md).
 
 ## Not official
 

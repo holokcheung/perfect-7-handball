@@ -104,7 +104,7 @@ describe('building the player data', () => {
 describe('building the translations', () => {
   const cup = Object.fromEntries(Array.from({ length: 32 }, (_, i) => [i ? `W${Math.floor(i / 4)}${i % 4}` : 'AAA', `Name ${i}`]))
   const facts = Object.fromEntries([0, 1, 2].map((i) => [`Great number ${i}`, `Größe ${i}`]))
-  const all = (teams: unknown, lines: unknown): Files => Object.fromEntries(['de', 'fr', 'da'].flatMap((l) => [[`data/i18n/${l}/teams.json`, teams], [`data/i18n/${l}/facts.json`, lines]]))
+  const all = (teams: unknown, lines: unknown): Files => Object.fromEntries(['de', 'fr', 'da', 'zh'].flatMap((l) => [[`data/i18n/${l}/teams.json`, teams], [`data/i18n/${l}/facts.json`, lines]]))
   const legends = nation('AAA', { '1980s': old('AAA', 3) })
   const names = { ...cup, BBB: 'Land B' }
 
@@ -113,7 +113,7 @@ describe('building the translations', () => {
     expect(ok).toBe(true)
     expect(read('data/i18n/facts.en.json')).toEqual(['Great number 0', 'Great number 1', 'Great number 2'])
     expect(read('src/data/de.json')).toEqual({ teams: {}, facts: {}, names: {} })
-    for (const lang of ['de', 'fr', 'da']) {
+    for (const lang of ['de', 'fr', 'da', 'zh']) {
       expect(out).toContain(`${lang}: 3 facts not translated`)
       expect(out).toContain(`${lang}: 32 teams in the World Championship without a name`)
       expect(out).toContain(`${lang}: 1 other nations without a name: BBB`)
@@ -150,6 +150,10 @@ describe('building the translations', () => {
     const long = { ...legends, ...all(names, { ...facts, 'Great number 0': 'x'.repeat(76) }) }
     expect(build(long).ok).toBe(true)
     expect(build(long, '--strict')).toMatchObject({ ok: false, out: expect.stringContaining('max 75') })
+    // A Chinese letter is as wide as two.
+    const wide = (n: number) => build({ ...legends, ...all(names, { ...facts, 'Great number 0': '冠'.repeat(n) }) }, '--strict')
+    expect(wide(37).ok).toBe(true)
+    expect(wide(38)).toMatchObject({ ok: false, out: expect.stringContaining('76 characters, max 75') })
     const broken = { ...legends, ...all(names, '{"Great') }
     expect(build(broken)).toMatchObject({ ok: true, out: expect.stringContaining('not valid JSON') })
     expect(build(broken, '--strict').ok).toBe(false)

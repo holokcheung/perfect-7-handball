@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { COINS } from '../engine/tuning'
+import { copyText } from '../native'
 import { back, go } from './router'
 import { Sheet } from './Sheet'
 import { whole } from './whole'
@@ -11,31 +12,31 @@ export function HowTo() {
   const styles = [['open', h.open], ['memory', h.memory], ['budget', h.budget(COINS)]] as const
   return (
     <Sheet title={h.title} onClose={() => back()}>
-      <h3>{h.draft}</h3>
+      <h3>{whole(h.draft)}</h3>
       <ol className="steps">
-        <li>{h.step1}</li>
-        <li>{h.step2}</li>
-        <li>{h.step3}</li>
+        <li>{whole(h.step1)}</li>
+        <li>{whole(h.step2)}</li>
+        <li>{whole(h.step3)}</li>
       </ol>
-      <p>{h.rerolls}</p>
+      <p>{whole(h.rerolls)}</p>
 
-      <h3>{h.legends}</h3>
-      <p>{h.legends1}</p>
-      <p>{h.legends2}</p>
+      <h3>{whole(h.legends)}</h3>
+      <p>{whole(h.legends1)}</p>
+      <p>{whole(h.legends2)}</p>
 
-      <h3>{h.good}</h3>
-      <p>{h.good1}</p>
-      <p>{h.good2}</p>
+      <h3>{whole(h.good)}</h3>
+      <p>{whole(h.good1)}</p>
+      <p>{whole(h.good2)}</p>
 
-      <h3>{h.matches}</h3>
+      <h3>{whole(h.matches)}</h3>
       <p>{whole(h.matches1)}</p>
       <p>{whole(h.matches2)}</p>
 
-      <h3>{h.styles}</h3>
-      <dl>{styles.map(([s, text]) => <div key={s}><dt>{t.home.style[s].label}</dt><dd>{text}</dd></div>)}</dl>
+      <h3>{whole(h.styles)}</h3>
+      <dl>{styles.map(([s, text]) => <div key={s}><dt>{t.home.style[s].label}</dt><dd>{whole(text)}</dd></div>)}</dl>
 
-      <h3>{h.daily}</h3>
-      <p>{h.daily1}</p>
+      <h3>{whole(h.daily)}</h3>
+      <p>{whole(h.daily1)}</p>
     </Sheet>
   )
 }
@@ -58,7 +59,15 @@ function inside(html: string): string {
     const to = /(privacy|support)\.html$/.exec(a.getAttribute('href') ?? '')
     if (to) a.setAttribute('href', `#/${to[1]}`)
   })
-  return main.innerHTML.replace(/(<\/?)h2\b/g, '$1h3')
+  // The address gets a button that copies it. A page has no script and brings only the words for it.
+  const { copy } = main.querySelector<HTMLElement>('.mail')?.dataset ?? {}
+  if (copy) {
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'btn mail-copy', textContent: copy })
+    const said = document.createElement('span')
+    said.setAttribute('role', 'status')
+    main.querySelector('.mail-do')?.append(button, said)
+  }
+  return main.innerHTML.replace(/(<\/?)h2\b/g, '$1h3').replace(/>[^<]+/g, whole)
 }
 
 export function Page({ name }: { name: PageName }) {
@@ -69,10 +78,19 @@ export function Page({ name }: { name: PageName }) {
     void PAGES[`../../public/${page(name, lang).slice(2)}`]?.().then((text) => { if (!gone) setHtml(inside(text)) })
     return () => { gone = true }
   }, [name, lang])
+  const onCopy = async ({ target, currentTarget: page }: MouseEvent<HTMLElement>) => {
+    const mail = page.querySelector<HTMLElement>('.mail')
+    const said = page.querySelector('.mail-do [role=status]')
+    if (!mail || !said || !(target as Element).closest('.mail-copy')) return
+    const done = await copyText(mail.textContent ?? '')
+    // Where copying is blocked the address is at least selected already.
+    if (!done) getSelection()?.selectAllChildren(mail)
+    said.textContent = (done && mail.dataset.copied) || t.share.copyBlocked
+  }
   return (
     <Sheet title={name === 'privacy' ? t.about.privacyLink : t.about.supportLink} onClose={() => back('about')}>
       {/* Our own files from public/, bundled with the app. */}
-      <div className="page" dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="page" onClick={(e) => void onCopy(e)} dangerouslySetInnerHTML={{ __html: html }} />
     </Sheet>
   )
 }
@@ -82,22 +100,22 @@ export function About() {
   const a = t.about
   return (
     <Sheet title={a.title} onClose={() => back()}>
-      <h3>{a.opinion}</h3>
-      <p>{a.opinion1}</p>
-      <h3>{a.unofficial}</h3>
-      <p>{a.unofficial1}</p>
-      <h3>{a.sources}</h3>
-      <p>{a.sources1}</p>
-      <h3>{a.free}</h3>
-      <p>{a.free1}</p>
-      <h3>{a.privacy}</h3>
-      <p>{a.privacy1}</p>
+      <h3>{whole(a.opinion)}</h3>
+      <p>{whole(a.opinion1)}</p>
+      <h3>{whole(a.unofficial)}</h3>
+      <p>{whole(a.unofficial1)}</p>
+      <h3>{whole(a.sources)}</h3>
+      <p>{whole(a.sources1)}</p>
+      <h3>{whole(a.free)}</h3>
+      <p>{whole(a.free1)}</p>
+      <h3>{whole(a.privacy)}</h3>
+      <p>{whole(a.privacy1)}</p>
       <ul className="pages">
         <li><a href="#/privacy" onClick={(e) => { e.preventDefault(); go('privacy') }}>{a.privacyLink}</a></li>
         <li><a href="#/support" onClick={(e) => { e.preventDefault(); go('support') }}>{a.supportLink}</a></li>
       </ul>
-      <h3>{a.fonts}</h3>
-      <p>{a.fonts1}</p>
+      <h3>{whole(a.fonts)}</h3>
+      <p>{whole(a.fonts1)}</p>
     </Sheet>
   )
 }

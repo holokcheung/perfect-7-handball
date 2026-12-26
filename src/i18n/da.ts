@@ -26,6 +26,7 @@ const coins = (count: number) => n(count, 'mønt', 'mønter')
 /** "onsdag den 13. januar". The browser leaves out "den". */
 const day = (iso: string) => f.day(iso).replace(/^(\p{L}+) (?!den )/u, '$1 den ')
 
+const perfect = 'Den perfekte startsyver'
 /** "8 sejre, 1 uafgjort og 1 nederlag" */
 const inWords = ({ w, d, l }: Outcome) => f.and([wins(w), ...(d ? [draws(d)] : []), losses(l)])
 
@@ -337,9 +338,9 @@ const da: Texts = {
     draws,
     headline: (o) => `${finish(o)}${o.d ? `, ${draws(o.d)}` : ''}`,
     recordAloud: inWords,
-    aloud: (o) => `${inWords(o)}. ${finish(o)}.`,
+    aloud: (o) => `${o.perfect ? `${perfect}. ` : ''}${inWords(o)}. ${finish(o)}.`,
     newBest: 'Ny personlig rekord',
-    perfect: 'Den perfekte startsyver',
+    perfect,
     grade: (grade: Grade, ovr) => `Karakter ${grade}, holdets rating ${ovr}`,
 
     lines: 'Dit hold i tal',
@@ -443,7 +444,7 @@ const da: Texts = {
     privacyLink: 'Privatlivspolitik',
     supportLink: 'Hjælp og kontakt',
     fonts: 'Skrifttyper',
-    fonts1: 'Anybody og Familjen Grotesk, begge under SIL Open Font License.',
+    fonts1: 'Anybody, Familjen Grotesk og Noto Sans HK, alle under SIL Open Font License.',
   },
 
   notes,

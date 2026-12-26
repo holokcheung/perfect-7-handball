@@ -14,7 +14,9 @@
   h2 { font-size: 1.2rem; margin: 36px 0 8px; }
   p, ul { margin: 0 0 14px; }
   a { color: inherit; text-underline-offset: 3px; }
-  .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .back, .mail-do a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  /* Plain text and not a link: a link can't be selected, and does nothing on a phone without a mail app. One tap takes all of it. */
+  .mail { overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
   a:focus-visible { outline: 3px solid #F2643D; outline-offset: 3px; }
 </style>
 </head>
@@ -22,7 +24,8 @@
 <main>
 <p><a class="back" href="../">Tilbage til spillet</a></p>
 <h1>Hjælp</h1>
-<p>Skriv til <a href="mailto:holokcheung@ucla.edu">holokcheung@ucla.edu</a>. Fortæl os, hvilken telefon eller browser du bruger, og hvad du var i gang med.</p>
+<p>Skriv til <b class="mail" data-copy="Kopiér adressen" data-copied="Adressen er kopieret">holokcheung@ucla.edu</b>. Fortæl os, hvilken telefon eller browser du bruger, og hvad du var i gang med.</p>
+<p class="mail-do"><a href="mailto:holokcheung@ucla.edu">Skriv en e-mail</a></p>
 <h2>Der mangler en spiller, eller oplysningerne er forkerte</h2>
 <p>Send os spillerens navn, holdet og årstallene. Et link til en kilde hjælper. Vi retter hurtigt faktuelle fejl.</p>
 <h2>Jeg er uenig i en rating</h2>

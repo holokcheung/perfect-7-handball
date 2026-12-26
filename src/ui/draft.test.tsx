@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Card, GameData, Pos, Team } from '../engine/types'
@@ -110,6 +110,7 @@ describe('home', () => {
 describe('privacy and support', () => {
   it('open inside the game, lead to each other, and close to where they were opened', async () => {
     reopen('#/about')
+    const about = screen.getByRole('dialog', { name: 'About' })
     fireEvent.click(screen.getByRole('link', { name: 'Privacy policy' }))
     const sheet = await screen.findByRole('dialog', { name: 'Privacy policy' })
     expect(await within(sheet).findByRole('heading', { name: 'What stays on your device' })).toBeTruthy()
@@ -117,8 +118,28 @@ describe('privacy and support', () => {
     expect(within(sheet).queryByText('Back to the game')).toBeNull()
     expect(within(sheet).getByRole('link', { name: 'support page' }).getAttribute('href')).toBe('#/support')
     fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }))
-    expect(await screen.findByRole('link', { name: 'Support and contact' })).toBeTruthy()
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Privacy policy' })).toBeNull())
     expect(location.hash).toBe('#/about')
+    // Still the same sheet, so it is still scrolled to where the link stands.
+    expect(about.isConnected).toBe(true)
+  })
+
+  it('copies the support address, and selects it where copying is blocked', async () => {
+    const writeText = vi.fn(async (_: string) => {})
+    vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { clipboard: { writeText } }))
+    reopen('#/support')
+    const sheet = screen.getByRole('dialog', { name: 'Support and contact' })
+    const copy = await within(sheet).findByRole('button', { name: 'Copy address' })
+    const address = sheet.querySelector('.mail')!.textContent!
+    fireEvent.click(copy)
+    expect(await within(sheet).findByText('Address copied')).toBeTruthy()
+    expect(writeText).toHaveBeenCalledWith(address)
+    expect(getSelection()!.toString()).toBe('')
+    writeText.mockRejectedValueOnce(new Error('blocked'))
+    fireEvent.click(copy)
+    expect(await within(sheet).findByText(/Copying is blocked/)).toBeTruthy()
+    expect(getSelection()!.toString()).toBe(address)
+    vi.unstubAllGlobals()
   })
 })
 

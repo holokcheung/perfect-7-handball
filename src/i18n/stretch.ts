@@ -5,7 +5,9 @@ import type { Texts } from './en'
  * what German can do to an English layout. To see it in the running dev server, type this in the browser console:
  *   (await import('/src/i18n/index.ts')).pretend((await import('/src/i18n/stretch.ts')).stretch)
  */
-const longer = (text: string) => text.replace(/[\p{L}\u00AD]+/gu, (word) => {
+const longer = (text: string) => text.replace(/\p{Script=Han}+|[\p{Script=Latin}\u00AD]+/gu, (word) => {
+  // Chinese gets more of its own letters, which the cut font is sure to have.
+  if (/\p{Script=Han}/u.test(word)) return word + word.slice(0, Math.round(word.length * 0.35 + 0.25))
   if (word.length < 3) return word
   const more = Math.max(1, Math.round(word.length * 0.35 + 0.25))
   return word + (word === word.toUpperCase() ? 'N' : 'nenenenene'.slice(0, more))
@@ -20,5 +22,6 @@ const deep = (x: unknown): unknown => {
 }
 export const stretch = (t: Texts): Texts => ({
   ...(deep(t) as Texts),
-  posShort: Object.fromEntries(Object.entries(t.posShort).map(([k, v]) => [k, `${v}M`])) as Texts['posShort'],
+  // Two Chinese letters are all a disc has room for, so those stay.
+  posShort: Object.fromEntries(Object.entries(t.posShort).map(([k, v]) => [k, /\p{Script=Han}/u.test(v) ? v : `${v}M`])) as Texts['posShort'],
 })

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { LANGS, type Lang } from './app'
+import { HTML_LANG, LANGS, type Lang } from './app'
 import en, { type Texts } from './en'
 import { loadNames, loadTexts, type Names } from './load'
 
@@ -20,10 +20,14 @@ const listeners = new Set<() => void>()
 export const current = () => now
 export const useLanguage = () => useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb) }, current)
 
-/** The first language of the device that the game speaks, otherwise English. "de-AT" counts as German. */
+/**
+ * The first language of the device that the game speaks, otherwise English. "de-AT" counts as German. The game has one
+ * Chinese, for Hong Kong, and everybody whose device speaks any Chinese gets it. Cantonese has a code of its own.
+ */
 export function detect(wanted: readonly string[] | undefined): Lang {
   for (const w of wanted ?? []) {
-    const found = LANGS.find((l) => l === w.toLowerCase().split('-')[0])
+    const code = w.toLowerCase().split('-')[0]
+    const found = LANGS.find((l) => l === (code === 'yue' ? 'zh' : code))
     if (found) return found
   }
   return 'en'
@@ -43,7 +47,7 @@ export async function use(lang: Lang): Promise<void> {
 
 function show(next: Language) {
   now = next
-  document.documentElement.lang = next.lang
+  document.documentElement.lang = HTML_LANG[next.lang]
   document.querySelector('meta[name="description"]')?.setAttribute('content', next.t.description)
   listeners.forEach((l) => l())
 }

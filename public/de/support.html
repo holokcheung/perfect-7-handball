@@ -14,7 +14,9 @@
   h2 { font-size: 1.2rem; margin: 36px 0 8px; }
   p, ul { margin: 0 0 14px; }
   a { color: inherit; text-underline-offset: 3px; }
-  .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .back, .mail-do a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  /* Plain text and not a link: a link can't be selected, and does nothing on a phone without a mail app. One tap takes all of it. */
+  .mail { overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
   a:focus-visible { outline: 3px solid #F2643D; outline-offset: 3px; }
 </style>
 </head>
@@ -22,7 +24,8 @@
 <main>
 <p><a class="back" href="../">Zurück zum Spiel</a></p>
 <h1>Hilfe</h1>
-<p>Schreib an <a href="mailto:holokcheung@ucla.edu">holokcheung@ucla.edu</a>. Sag uns, welches Handy oder welchen Browser du nutzt und was du gerade gemacht hast.</p>
+<p>Schreib an <b class="mail" data-copy="Adresse kopieren" data-copied="Adresse kopiert">holokcheung@ucla.edu</b>. Sag uns, welches Handy oder welchen Browser du nutzt und was du gerade gemacht hast.</p>
+<p class="mail-do"><a href="mailto:holokcheung@ucla.edu">E-Mail schreiben</a></p>
 <h2>Ein Spieler fehlt, oder etwas stimmt nicht</h2>
 <p>Schick uns den Namen des Spielers, das Team und die Jahre. Ein Link zu einer Quelle hilft. Falsche Fakten korrigieren wir schnell.</p>
 <h2>Ich sehe eine Bewertung anders</h2>

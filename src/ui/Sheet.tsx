@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Close } from './Icons'
 import { useWords } from './words'
 
@@ -6,6 +6,8 @@ import { useWords } from './words'
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   const { t } = useWords()
+  // Two sheets can lie on top of each other, each with a title of its own.
+  const heading = useId()
   // A layout effect, so the dialog closes while it is still on the page and hands focus back to whatever opened it.
   useLayoutEffect(() => {
     const el = ref.current
@@ -17,13 +19,13 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     <dialog
       ref={ref}
       className="sheet"
-      aria-labelledby="sheet-title"
+      aria-labelledby={heading}
       onCancel={(e) => { e.preventDefault(); onClose() }}
       onClick={(e) => { if (e.target === ref.current) onClose() }}
     >
       <div className="sheet-in">
         <header className="sheet-head">
-          <h2 id="sheet-title" tabIndex={-1} autoFocus>{title}</h2>
+          <h2 id={heading} tabIndex={-1} autoFocus>{title}</h2>
           <button type="button" className="icon-btn" aria-label={t.close} onClick={onClose}><Close /></button>
         </header>
         <div className="sheet-body">{children}</div>

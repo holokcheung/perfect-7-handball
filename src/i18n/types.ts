@@ -8,8 +8,8 @@ export interface TeamWord { id: string; kind: Kind; name: string }
 /** Wins, draws and losses. `of` is how many matches there will be, and only there while they are still coming in. */
 export interface Tally { w: number; d: number; l: number; of?: number }
 
-/** How a competition ended. `place` is the league place and only there for clubs. */
-export interface Outcome extends Tally { finish: Finish; place?: number }
+/** How a competition ended. `place` is the league place and only there for clubs. `perfect` means every match won. */
+export interface Outcome extends Tally { finish: Finish; place?: number; perfect?: boolean }
 
 /** One row of a table. `pts` is two for a win and one for a draw. */
 export interface PointsWords extends Pick<TableRow, 'w' | 'd' | 'l' | 'pts'> { stage: Run['tables'][number]['stage'] }

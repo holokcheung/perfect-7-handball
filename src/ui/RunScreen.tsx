@@ -88,7 +88,7 @@ function Matches({ run, slot }: { run: Run; slot: Slot }) {
         <p className="run-record" aria-hidden="true"><Fit max={150} wrap={false} after={t.recordWord}>{t.record({ w, d, l, of })}</Fit></p>
         {now === 'perfect' && <p className="run-perfect" aria-hidden="true">{t.result.perfect}</p>}
         <p className="run-line" aria-hidden="true">
-          {over ? t.result.finish(run) : run.kind === 'nation' ? t.run.cup : t.run.match(Math.min(shown + 1, total), total)}
+          {over ? <Fit>{t.result.finish(run)}</Fit> : run.kind === 'nation' ? t.run.cup : t.run.match(Math.min(shown + 1, total), total)}
           {d > 0 && <> <span className="run-draws">{t.result.draws(d)}</span></>}
         </p>
       </div>
@@ -96,7 +96,7 @@ function Matches({ run, slot }: { run: Run; slot: Slot }) {
       <div className="run-foot">
         <button type="button" className={over ? 'btn btn-main btn-big' : 'btn btn-plain'} onClick={() => swap('result', slot)}>{over ? <Fit max={120}>{t.run.see}</Fit> : t.run.skip}</button>
       </div>
-      <p className="sr" role="status">{over ? `${run.perfect ? `${t.result.perfect}. ` : ''}${t.result.aloud(run)}` : ''}</p>
+      <p className="sr" role="status">{over ? t.result.aloud(run) : ''}</p>
     </main>
   )
 }

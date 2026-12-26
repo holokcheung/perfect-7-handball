@@ -1,5 +1,6 @@
 import type { Card, Pos } from '../engine/types'
 import { Fit } from './Fit'
+import { whole } from './whole'
 import { statsOf, useWords } from './words'
 
 /** Name, positions and numbers of one player. Used in the draft list and on the result. */
@@ -40,7 +41,7 @@ export function PlayerRow({ card, open, showNumbers, price, why, note, value }: 
         </span>
       )}
       {/* Nobody has to know a legend's name: a strip of tape under it says when he played and why he matters. */}
-      {card.decade && <span className="row-legend"><span><b>{t.era[card.decade]}</b> {fact(card)}</span></span>}
+      {card.decade && <span className="row-legend"><span><b>{t.era[card.decade]}</b> {whole(fact(card) ?? '')}</span></span>}
     </>
   )
 }

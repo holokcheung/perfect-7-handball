@@ -2,11 +2,24 @@ import { useLayoutEffect, useRef } from 'react'
 import { DECADES, type Mode, type Spin } from '../engine/types'
 import { HALF, NINE, WIDTH } from './court/geometry'
 import { teamsOf } from './data'
+import { isHan } from './han'
 import { reduced } from './motion'
 import type { Words } from './words'
 
 /** Space between two names on the tape, in metres. */
 const GAP = 1.5
+/** Height of the letters, in metres. The style sheet says the same. */
+const SIZE = 1.35
+
+type Cut = Partial<Record<'fontStretch' | 'letterSpacing', string>>
+/**
+ * How a name can be set, from the widest to the narrowest. Any narrower than 70% and Latin letters touch at the top, where
+ * the line bends: "Danemark, années 2010". Chinese letters keep their shape and give up the space between them.
+ */
+const LATIN: Cut[] = [100, 90, 80, 70].map((s) => ({ fontStretch: `${s}%` }))
+const CHINESE: Cut[] = [0.16, 0.1, 0.05, 0].map((gap) => ({ letterSpacing: `${gap}em` }))
+const cutsOf = (name: string) => (isHan(name) ? CHINESE : LATIN)
+const PLAIN: Cut = { fontStretch: '', letterSpacing: '' }
 
 export interface Reel {
   /** Teams that run past before the one that stays. None when only the decade changes. */
@@ -59,27 +72,30 @@ export function SpinTape({ reel, room = 20, onLand }: {
     if (!el || !line || !ruler || !line.getTotalLength) { land.current?.(); return }
     const roll = () => {
       const total = line.getTotalLength()
-      const width = (name: string, stretch: number) => {
+      const width = (name: string, cut: Cut) => {
         ruler.textContent = name
-        ruler.style.fontStretch = `${stretch}%`
+        Object.assign(ruler.style, PLAIN, cut)
         return ruler.getComputedTextLength()
       }
-      // A very long name gets narrower letters, so it never runs off the floor at the sidelines. The last one also has to
-      // fit with its longest decade, and "legends" is longer than "2000s".
-      const longest = reel.stops.reduce((a, b) => (width(b, 100) > width(a, 100) ? b : a))
+      // A very long name is set narrower and then smaller, so it never runs off the floor at the sidelines. The last one also
+      // has to fit with its longest decade, and "legends" is longer than "2000s".
+      const longest = reel.stops.reduce((a, b) => (width(b, cutsOf(b)[0]!) > width(a, cutsOf(a)[0]!) ? b : a))
       const wide = [...reel.passing, longest].map((name, i) => {
-        let stretch = 100
-        while (stretch > 50 && width(name, stretch) > room) stretch -= 10
-        texts[i]!.style.fontStretch = `${stretch}%`
-        return width(name, stretch)
+        const cuts = cutsOf(name)
+        const cut = cuts.find((c) => width(name, c) <= room) ?? cuts.at(-1)!
+        const wide = width(name, cut)
+        const size = Math.min(1, room / wide)
+        Object.assign(texts[i]!.style, PLAIN, cut, { fontSize: `${size * SIZE}px` })
+        return wide * size
       })
       // How far each name is behind the first one, from middle to middle.
       const behind = wide.map((_, i) => wide.slice(0, i).reduce((sum, w, j) => sum + w / 2 + GAP + wide[j + 1]! / 2, 0))
       const paths = texts.map((text) => text.querySelector('textPath')!)
       const { stops, passing, legends, delay, run, tick } = reel
       const way = behind.at(-1)!
+      // In per cent, because Chrome measures the line a little shorter for its letters than it says, and the name would hang to the right.
       const show = (gone: number, stop: number) => {
-        paths.forEach((p, i) => p.setAttribute('startOffset', String(total / 2 + gone * way - behind[i]!)))
+        paths.forEach((p, i) => p.setAttribute('startOffset', `${50 + (100 * (gone * way - behind[i]!)) / total}%`))
         // Once it stands still, half a name at the end of the tape would only look cut off.
         texts.forEach((x, i) => { x.style.opacity = gone < 1 || i === texts.length - 1 ? '1' : '0' })
         paths.at(-1)!.textContent = stops[stop]!

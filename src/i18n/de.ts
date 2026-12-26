@@ -21,6 +21,7 @@ const wins = (count: number) => n(count, 'Sieg', 'Siege')
 const draws = (count: number) => `${count} Unentschieden`
 const coins = (count: number) => n(count, 'Münze', 'Münzen')
 
+const perfect = 'Die perfekte Sieben'
 /** "8 Siege, 1 Unentschieden und 1 Niederlage" */
 const inWords = ({ w, d, l }: Outcome) => f.and([wins(w), ...(d ? [draws(d)] : []), n(l, 'Niederlage', 'Niederlagen')])
 
@@ -324,9 +325,9 @@ const de: Texts = {
     draws,
     headline: (o) => `${finish(o)}${o.d ? `, ${draws(o.d)}` : ''}`,
     recordAloud: inWords,
-    aloud: (o) => `${inWords(o)}. ${finish(o)}.`,
+    aloud: (o) => `${o.perfect ? `${perfect}. ` : ''}${inWords(o)}. ${finish(o)}.`,
     newBest: 'Neuer Rekord',
-    perfect: 'Die perfekte Sieben',
+    perfect,
     grade: (grade, ovr) => `Note ${grade}, Gesamtwert ${ovr}`,
 
     lines: 'Dein Team in Zahlen',
@@ -429,7 +430,7 @@ const de: Texts = {
     privacyLink: 'Datenschutz',
     supportLink: 'Hilfe und Kontakt',
     fonts: 'Schriften',
-    fonts1: 'Anybody und Familjen Grotesk, beide unter der SIL Open Font License.',
+    fonts1: 'Anybody, Familjen Grotesk und Noto Sans HK, alle unter der SIL Open Font License.',
   },
 
   notes,

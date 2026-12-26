@@ -46,7 +46,8 @@ export function MatchList({ run, upTo }: { run: Run; upTo?: number }) {
       </ol>
       <p className="key" aria-hidden="true">
         <span className="res-W">{columns.w.long}</span><span className="res-D">{columns.d.long}</span><span className="res-L">{columns.l.long}</span>
-        <span>{sides.home.short} {sides.home.long}, {sides.away.short} {sides.away.long}</span>
+        {/* One inside the other, so that home and away always stand in the same line. */}
+        <span>{sides.home.short} {sides.home.long} <span>{sides.away.short} {sides.away.long}</span></span>
       </p>
     </>
   ) : (

@@ -87,7 +87,7 @@ describe('the language', () => {
   it('is the chosen one from then on, whatever the device says', async () => {
     device('en')
     await open()
-    expect(within(menu()).getAllByRole('option').map((o) => o.textContent)).toEqual(['English', 'Deutsch', 'Français', 'Dansk'])
+    expect(within(menu()).getAllByRole('option').map((o) => o.textContent)).toEqual(['English', 'Deutsch', 'Français', 'Dansk', '繁體中文'])
     await choose('de')
     expect(screen.getByRole('button', { name: 'Draft starten' })).toBeTruthy()
     expect(document.documentElement.lang).toBe('de')
@@ -139,6 +139,16 @@ describe('the language', () => {
   it('is the last one asked for when two are loading at once', async () => {
     await Promise.all([use('de'), use('fr')])
     expect(current().lang).toBe('fr')
+  })
+
+  it('is Chinese on a device from Hong Kong, also with a save from before, and the page says so for the font', async () => {
+    device('zh-HK', 'en')
+    const settings = { kind: 'club', pool: 'now', style: 'budget' }
+    localStorage.setItem(KEY, JSON.stringify({ v: 1, settings }))
+    await open()
+    expect(menu().value).toBe('zh')
+    expect(document.documentElement.lang).toBe('zh-Hant-HK')
+    expect(screen.getByRole<HTMLInputElement>('radio', { name: /Clubs/ }).checked).toBe(true)
   })
 
   it('ignores a saved language the game does not speak', async () => {

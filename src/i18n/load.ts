@@ -12,8 +12,9 @@ const TEXTS: Record<Other, () => Promise<{ default: Texts }>> = {
   de: () => import('./de'),
   fr: () => import('./fr'),
   da: () => import('./da'),
+  zh: () => import('./zh'),
 }
-const NAMES = import.meta.glob<File>('../data/{de,fr,da}.json', { import: 'default' })
+const NAMES = import.meta.glob<File>('../data/{de,fr,da,zh}.json', { import: 'default' })
 
 export const loadTexts = async (lang: Other): Promise<Texts> => (await TEXTS[lang]()).default
 

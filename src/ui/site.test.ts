@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { LANGS } from '../i18n'
+import { HTML_LANG, LANGS } from '../i18n'
 import { page } from './Info'
 import { policy, siteTags } from './siteTags'
 
@@ -66,7 +66,7 @@ it('has a privacy and a support page in every language, with a way back to the g
   for (const lang of LANGS) for (const name of ['privacy', 'support'] as const) {
     const path = page(name, lang)
     const html = read(`public/${path}`)
-    expect(html, path).toContain(`<html lang="${lang}">`)
+    expect(html, path).toContain(`<html lang="${HTML_LANG[lang]}">`)
     // A placeholder that was forgotten.
     expect(html, path).not.toMatch(/\b[A-Z]+_[A-Z_]+\b|lorem|example\./i)
     // From /privacy.html and from /de/privacy.html this is the address the app itself has.
@@ -74,6 +74,20 @@ it('has a privacy and a support page in every language, with a way back to the g
     expect(back.length, path).toBeGreaterThan(0)
     expect(new Set(back), path).toEqual(new Set(['/']))
   }
+})
+
+// On a phone without a mail app a tap on a mailto link does nothing, and the text of a link is hard to select.
+it('shows the support address as plain text, next to the link that writes to it', () => {
+  const addresses = LANGS.map((lang) => {
+    const html = read(`public/${page('support', lang)}`)
+    const [, words, address] = /<b class="mail"([^>]*)>([^<]+@[^<]+)<\/b>/.exec(html) ?? []
+    expect(words, lang).toMatch(/data-copy="[^"]+" data-copied="[^"]+"/)
+    expect(html, lang).toContain(`<p class="mail-do"><a href="mailto:${address}`)
+    expect(html, lang).not.toMatch(/<a [^>]*>[^<]*@/)
+    expect(html, lang).toMatch(/\.mail \{[^}]*[^-]user-select: all/)
+    return address
+  })
+  expect(new Set(addresses).size).toBe(1)
 })
 
 it('uses one icon: every icon the page asks for is one of the pictures with the 7', () => {

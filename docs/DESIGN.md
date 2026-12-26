@@ -28,7 +28,7 @@ It takes the loop of the viral basketball game 82-0 and rebuilds it for handball
 
 1. All-time covers 2000 to today, because few people know older players. The great names from before 2000 stay in as rare legends.
 2. Free, with no ads and nothing to buy.
-3. Four languages in the first version: English, German, French and Danish.
+3. Four languages in the first version: English, German, French and Danish. Chinese for Hong Kong came later, as the fifth.
 4. The name is Handball Perfect 7.
 
 ## Choices the player makes
@@ -72,7 +72,7 @@ Players from before 2000 who changed the sport. Most people who play won't know 
 
 ## Languages
 
-English, German, French and Danish. The app starts in the device's language if it is one of the four, otherwise in English. A choice on the home screen overrides that and is remembered.
+English, German, French, Danish, and Traditional Chinese for Hong Kong. The app starts in the device's language if it is one of the five, otherwise in English. Every kind of Chinese on a device (zh-HK, zh-TW, zh-CN, yue) gets the one Chinese the game has. A choice on the home screen overrides that and is remembered.
 
 - Everything the player reads is translated: screens, notes on the result, player facts, country names, dates, shared text, privacy and support pages, and the App Store listing.
 - Written the way handball fans speak in that language, not word for word. German says Kreisläufer, Rückraum Mitte and Siebenmeter. Danish says streg, playmaker and straffekast. French says pivot, demi-centre and jet de sept mètres.
@@ -168,6 +168,7 @@ The idea: **the screen is a sports hall floor seen from above.** Indoor handball
 | Bench | `#E9F6F1` | quiet surface behind lists |
 
 - **Type:** *Anybody* (variable width) for display. Its width axis is the signature: the record is set ultra wide, player names go narrower as they get longer. *Familjen Grotesk* for everything else. Both are bundled, both cover Nordic and Balkan letters.
+- **Chinese type:** neither font has Chinese letters, so *Noto Sans HK* stands behind them, from Medium to Black in one file. `scripts/make-font.py` cuts it down to the letters the game uses, and only the Chinese game loads it. Run the script again after a change to a Chinese text; a test fails when a letter is missing. Figures and Latin names stay in our own fonts. Chinese has no width axis: a word opens up with space between its letters, then gets smaller, and is never stretched or squeezed. Nothing in Chinese is smaller than 12 px, and there is no gap between Chinese and figures. Lines break at marks where they can, never inside a player's name or between a figure and what it counts.
 - **Court lines are the structure.** The solid 6-metre arc and the dashed 9-metre arc are drawn to real proportions (court 20 m wide, goal 3 m, arcs 6 m and 9 m from the posts). Sheets and dividers borrow the same line weight. Nothing else is decorated.
 - **One memorable moment:** the spin. Tape lies on the 9-metre line, team names run along it, slow down, and the last one lands in the middle. On a legend spin the tape is ink and the letters are yellow.
 - **The lines tell how it went.** They are white while you play. A title turns them yellow. A perfect run turns the whole floor yellow and the lines ink. Going out before the medals switches the hall lights off: ink floor, dark goal area. The shared picture keeps the light on after a defeat.
@@ -193,7 +194,7 @@ The idea: **the screen is a sports hall floor seen from above.** Indoor handball
 
 ## Not in the first version
 
-Women's handball, live multiplayer, online leaderboards, accounts, more than four languages, Android. The data format does not block any of them.
+Women's handball, live multiplayer, online leaderboards, accounts, more than five languages, Android. The data format does not block any of them.
 
 ## Legal position
 

@@ -105,7 +105,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
           <div>
             <h1 className="result-record" tabIndex={-1}><span aria-hidden="true"><Fit max={145} wrap={false} after={t.recordWord}>{t.record(run)}</Fit></span><span className="sr">{r.recordAloud(run)}</span></h1>
             {run.perfect && <p className="result-perfect">{r.perfect}</p>}
-            <p className="result-finish">{r.finish(run)}{run.d > 0 && <span>{r.draws(run.d)}</span>}</p>
+            <p className="result-finish"><Fit>{r.finish(run)}</Fit>{run.d > 0 && <span className="result-draws">{r.draws(run.d)}</span>}</p>
             {best && !draft.mode.daily && <p className="new-best">{r.newBest}</p>}
           </div>
           <p className="grade"><span className="sr">{r.grade(rating.grade, rating.ovr)}</span>{reveal.done && <><b aria-hidden="true">{rating.grade}</b><span aria-hidden="true">{rating.ovr}</span></>}</p>

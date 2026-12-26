@@ -3,9 +3,10 @@ import { beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import { newDraft, pick, play, pool, rate, type Kind, type Pool } from '../engine'
 import { APP, capital, current, LANGS } from '../i18n'
 import en from '../i18n/en'
-import { loadTexts } from '../i18n/load'
+import { loadNames, loadTexts } from '../i18n/load'
 import { stretch } from '../i18n/stretch'
 import { data } from './data'
+import { isHan } from './han'
 import { drawShareImage } from './shareImage'
 import { wordsOf } from './words'
 
@@ -22,7 +23,9 @@ function spy() {
     font: '', textAlign: 'left',
     measureText: (text: string) => {
       const size = Number(/(\d+)px/.exec(c.font)![1])
-      return { width: text.length * size * (c.font.includes('Anybody') ? LETTER[c.font.split(' ')[0]!]! : 0.47) }
+      const latin = c.font.includes('Anybody') ? LETTER[c.font.split(' ')[0]!]! : 0.47
+      // A Chinese letter is a square, in every cut.
+      return { width: [...text].reduce((w, x) => w + size * (isHan(x) ? 1 : latin), 0) }
     },
     save: () => {}, restore: () => { at = { x: 0, y: 0, scale: 1 } },
     translate: (x: number, y: number) => { at = { ...at, x, y } }, scale: (scale: number) => { at = { ...at, scale } },
@@ -47,8 +50,14 @@ beforeEach(() => { texts.length = 0 })
 
 const english = wordsOf(current())
 const longer = wordsOf({ ...current(), t: stretch(current().t) })
+const zh = await loadTexts('zh')
+const names = await loadNames('zh')
+const chinese = wordsOf({ lang: 'zh', t: zh, names })
+const longerChinese = wordsOf({ lang: 'zh', t: stretch(zh), names })
 
-for (const [language, words] of [['English', english], ['a language that is a third longer', longer]] as const) {
+for (const [language, words] of [
+  ['English', english], ['a language that is a third longer', longer], ['Chinese', chinese], ['Chinese that is a third longer', longerChinese],
+] as const) {
   it(`keeps the name of the game and the dare apart, and everything on the picture, in ${language}`, async () => {
     for (const kind of ['nation', 'club'] as Kind[]) for (const from of ['alltime', 'now'] as Pool[]) for (const daily of [undefined, '2027-09-29']) {
       let d = newDraft({ kind, pool: from, style: 'memory', daily }, 'picture', data)

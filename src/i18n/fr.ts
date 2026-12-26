@@ -27,6 +27,7 @@ const first = (date: string) => date.replace(/(^|\s)1(?=\s)/, '$11er')
 const day = (iso: string) => first(f.day(iso))
 const date = (iso: string) => first(f.date(iso))
 
+const perfect = 'Un sept parfait'
 /** "8 victoires, 1 nul et aucune défaite" */
 const inWords = ({ w, d, l }: Outcome) => f.and([w ? n(w, 'victoire') : 'aucune victoire', ...(d ? [n(d, 'nul')] : []), l ? n(l, 'défaite') : 'aucune défaite'])
 
@@ -360,9 +361,9 @@ const fr: Texts = {
     draws: (count: number) => n(count, 'nul'),
     headline: (o: Outcome) => `${finish(o)}${o.d ? `, ${n(o.d, 'nul')}` : ''}`,
     recordAloud: inWords,
-    aloud: (o: Outcome) => `${inWords(o)}. ${finish(o)}.`,
+    aloud: (o: Outcome) => `${o.perfect ? `${perfect}. ` : ''}${inWords(o)}. ${finish(o)}.`,
     newBest: 'Nouveau record',
-    perfect: 'Un sept parfait',
+    perfect,
     grade: (grade: Grade, ovr: number) => `Mention ${grade}, note de l'équipe ${ovr}`,
 
     lines: 'Ton équipe en chiffres',
@@ -467,7 +468,7 @@ const fr: Texts = {
     privacyLink: 'Confidentialité',
     supportLink: 'Aide et contact',
     fonts: 'Polices',
-    fonts1: 'Anybody et Familjen Grotesk, toutes les deux sous licence SIL Open Font License.',
+    fonts1: 'Anybody, Familjen Grotesk et Noto Sans HK, toutes sous licence SIL Open Font License.',
   },
 
   notes,

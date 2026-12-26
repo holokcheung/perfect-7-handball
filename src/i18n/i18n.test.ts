@@ -20,6 +20,9 @@ describe('the language of the device', () => {
     expect(detect(['FR'])).toBe('fr')
     expect(detect(['en-US', 'de'])).toBe('en')
   })
+  it('is Chinese for every kind of Chinese', () => {
+    for (const code of ['zh-HK', 'zh-Hant', 'zh-Hant-HK', 'zh-TW', 'zh-CN', 'zh-Hans-CN', 'zh', 'yue', 'yue-Hant-HK']) expect(detect([code, 'en']), code).toBe('zh')
+  })
   it('is English when there is none', () => {
     expect(detect(['is', 'es-ES'])).toBe('en')
     expect(detect([])).toBe('en')
@@ -30,7 +33,7 @@ describe('the language of the device', () => {
 })
 
 it('names every language in itself', () => {
-  expect(LANGS.map((l) => LANG_NAME[l])).toEqual(['English', 'Deutsch', 'Français', 'Dansk'])
+  expect(LANGS.map((l) => LANG_NAME[l])).toEqual(['English', 'Deutsch', 'Français', 'Dansk', '繁體中文'])
 })
 
 describe.each(LANGS)('the catalogue %s', (lang) => {
@@ -43,7 +46,8 @@ describe.each(LANGS)('the catalogue %s', (lang) => {
     expect(Object.keys(t.notes).sort()).toEqual([...NOTE_IDS].sort())
     for (const id of NOTE_IDS) for (const [i, say] of t.notes[id].entries()) {
       const said = say(words)
-      expect(said, `${id} ${i}`).toMatch(/\S.{10,}/)
+      // A Chinese sentence says as much in half the letters.
+      expect(said, `${id} ${i}`).toMatch(lang === 'zh' ? /\S.{5,}/ : /\S.{10,}/)
       expect(said, `${id} ${i}`).not.toMatch(/undefined|\[object|NaN/)
       // Which players the English sentence names is what the others have to name too, in either wording.
       const named = (all: readonly ((n: NoteWords) => string)[], who: string) => all.some((s) => s(words).includes(who))
@@ -90,7 +94,7 @@ describe.each(LANGS)('the catalogue %s', (lang) => {
   it('takes the number of coins from the game', async () => {
     const t = await texts(lang)
     for (const say of [t.home.style.budget.hint, t.how.budget]) {
-      expect(say(90)).toMatch(/\b90 \p{L}/u)
+      expect(say(90)).toMatch(/\b90[ \u2009]?\p{L}/u)
       expect(say(90)).not.toContain('100')
     }
   })
@@ -102,6 +106,15 @@ describe.each(LANGS)('the catalogue %s', (lang) => {
     const said = [undefined, true, false].map((home) => t.matchAloud({ ...match, home }))
     for (const s of said) expect(s).toMatch(/THW Kiel.*31.30/)
     expect(new Set(said).size).toBe(3)
+  })
+
+  it('says a perfect run aloud with its own marks', async () => {
+    const { result } = await texts(lang)
+    const run = { w: 9, d: 0, l: 0, finish: 'champion' } as const
+    const said = result.aloud({ ...run, perfect: true })
+    expect(said.startsWith(result.perfect)).toBe(true)
+    expect(said.endsWith(result.aloud(run))).toBe(true)
+    if (lang === 'zh') expect(said).not.toMatch(/[.,]/)
   })
 
   it('writes dates and lists its own way', async () => {
@@ -117,11 +130,16 @@ describe('the record', () => {
   const said = async (w: number, d: number, l: number) => Promise.all(LANGS.map(async (lang) => {
     const t = await texts(lang)
     return `${t.record({ w, d, l })} ${t.recordWord}`.trim()
-  }))
+  })).then((all) => all.slice(0, LANGS.indexOf('zh')))
   it('is wins and losses, but wins out of matches in French', async () => {
     expect(await said(9, 0, 0)).toEqual(['9-0', '9:0 Siege', '9/9', '9-0 i sejre'])
     expect(await said(8, 1, 0)).toEqual(['8-0', '8:0 Siege', '8/9', '8-0 i sejre'])
     expect(await said(26, 3, 5)).toEqual(['26-5', '26:5 Siege', '26/34', '26-5 i sejre'])
+  })
+  it('has its figures in Chinese, too', async () => {
+    const { record } = await texts('zh')
+    expect(record({ w: 9, d: 0, l: 0 })).toBe('9-0')
+    expect(record({ w: 26, d: 3, l: 5 })).toBe('26-5')
   })
   it('never looks like the score of a match in a French sentence', async () => {
     const t = await texts('fr')
@@ -133,8 +151,8 @@ it('counts points in a table the way the country does', async () => {
   const row = { w: 28, d: 1, l: 5, pts: 57 }
   const said = (stage: 'group' | 'league') => Promise.all(LANGS.map(async (lang) => (await texts(lang)).result.points({ ...row, stage })))
   // A German league table has minus points too, the World Championship doesn't.
-  expect(await said('league')).toEqual(['57', '57:11', '57', '57'])
-  expect(await said('group')).toEqual(['57', '57', '57', '57'])
+  expect(await said('league')).toEqual(['57', '57:11', '57', '57', '57'])
+  expect(await said('group')).toEqual(['57', '57', '57', '57', '57'])
 })
 
 it('gives a German opponent his article', async () => {
@@ -149,8 +167,8 @@ describe('the notes about a match', () => {
   const GER: TeamWord = { id: 'GER', kind: 'nation', name: '' }
   const say = async (lang: (typeof LANGS)[number], id: NoteId, team: TeamWord, us: number, them: number) =>
     (await texts(lang)).notes[id][0]({ a: '', b: '', at: 'GK', main: 'GK', era: 'now', count: 0, team, us, them })
-  const germany = { en: 'Germany', de: 'Deutschland', fr: 'Allemagne', da: 'Tyskland' }
-  const all = (id: NoteId, us: number, them: number) => Promise.all(LANGS.map((lang) => say(lang, id, { ...GER, name: germany[lang] }, us, them)))
+  const germany = { en: 'Germany', de: 'Deutschland', fr: 'Allemagne', da: 'Tyskland', zh: '德國' }
+  const all = (id: NoteId, us: number, them: number, langs: readonly (typeof LANGS)[number][] = LANGS.filter((l) => l !== 'zh')) => Promise.all(langs.map((lang) => say(lang, id, { ...GER, name: germany[lang] }, us, them)))
 
   it('count the goals', async () => {
     expect(await all('match-goals', 28, 29)).toEqual([
@@ -159,6 +177,14 @@ describe('the notes about a match', () => {
     expect(await all('match-goals', 28, 30)).toEqual([
       'Two goals short against Germany', 'Gegen Deutschland haben zwei Tore gefehlt', "Défaite de deux buts contre l'Allemagne", 'Der manglede to mål mod Tyskland',
     ])
+  })
+
+  it('count them in Chinese, with the team', async () => {
+    for (const [them, by] of [[29, 1], [30, 2]] as const) for (const id of ['match-goals', 'match-title'] as const) {
+      const [said] = await all(id, 28, them, ['zh'])
+      expect(said).toContain('德國')
+      expect(said, id).toMatch(id === 'match-title' ? new RegExp(`28:${them}`) : new RegExp(`${by}\\s?球`))
+    }
   })
 
   it('write the score of a match the way the country does', async () => {
@@ -200,8 +226,8 @@ it('claims no more than is true', async () => {
   // Every honour was checked a second time, but mostly on Wikipedia, which is also where most of them come from.
   for (const lang of LANGS) expect((await texts(lang)).about.sources1.match(/Wikip[eé]dia/g), lang).toHaveLength(2)
   // The wheel skips a team without a player for the open spots, so the last spins of a day can differ.
-  const skips = { en: 'skips', de: 'überspringt', fr: 'saute', da: 'springer' }
-  for (const lang of LANGS) expect((await texts(lang)).how.daily1).toContain(skips[lang])
+  const skips = { en: /skips/, de: /überspringt/, fr: /saute/, da: /springer/, zh: /[跳略]過/ }
+  for (const lang of LANGS) expect((await texts(lang)).how.daily1).toMatch(skips[lang])
 })
 
 it('loads the texts and the names of a language side by side', async () => {
@@ -215,7 +241,7 @@ it('loads the texts and the names of a language side by side', async () => {
 })
 
 it('finds the names of teams and players in the other languages', async () => {
-  for (const lang of ['de', 'fr', 'da'] as const) {
+  for (const lang of ['de', 'fr', 'da', 'zh'] as const) {
     const names = await loadNames(lang)
     for (const x of Object.values({ ...names.teams, ...names.facts, ...names.players })) expect(x).toMatch(/\S/)
   }

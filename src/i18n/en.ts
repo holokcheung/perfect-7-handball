@@ -1,6 +1,6 @@
 /*
  * Every word the player sees, in English. This file also defines the type of the other languages: a text that is
- * missing in de.ts, fr.ts or da.ts is a type error.
+ * missing in de.ts, fr.ts, da.ts or zh.ts is a type error.
  *
  * For translators
  * - Write what a handball fan would say, not what the English says word for word. German uses du, French uses tu.
@@ -25,6 +25,7 @@ const f = formats(locale)
 
 const n = (count: number, one: string, many = one + 's') => `${count} ${count === 1 ? one : many}`
 
+const perfect = 'A perfect seven'
 /** "8 wins, 1 draw and 1 loss" */
 const inWords = ({ w, d, l }: Outcome) => f.and([n(w, 'win'), ...(d ? [n(d, 'draw')] : []), n(l, 'loss', 'losses')])
 
@@ -425,15 +426,15 @@ const en = {
     /** Big line under the record. Room: 26 letters. */
     finish,
     /** Above it when you won every match. Room: 22 letters. */
-    perfect: 'A perfect seven',
+    perfect,
     /** Next to it, in lighter type. The record itself only counts wins and losses. */
     draws: (count: number) => n(count, 'draw'),
     /** Both in one line, on the share picture: "Silver medal, 1 draw" */
     headline: (o: Outcome) => `${finish(o)}${o.d ? `, ${n(o.d, 'draw')}` : ''}`,
     /** Screen readers: "8 wins, 1 draw and 1 loss" */
     recordAloud: inWords,
-    /** Screen readers, once the last match is in. */
-    aloud: (o: Outcome) => `${inWords(o)}. ${finish(o)}.`,
+    /** Screen readers, once the last match is in: "A perfect seven. 9 wins and 0 losses. World champions." */
+    aloud: (o: Outcome) => `${o.perfect ? `${perfect}. ` : ''}${inWords(o)}. ${finish(o)}.`,
     /** The best result so far with these choices. */
     newBest: 'New best',
     /** Screen readers. Grades are S, A+, A, B+, B, C+, C, D in every language. */
@@ -567,7 +568,7 @@ const en = {
     privacyLink: 'Privacy policy',
     supportLink: 'Support and contact',
     fonts: 'Fonts',
-    fonts1: 'Anybody and Familjen Grotesk, both under the SIL Open Font License.',
+    fonts1: 'Anybody, Familjen Grotesk and Noto Sans HK, all under the SIL Open Font License.',
   },
 
   notes,

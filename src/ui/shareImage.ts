@@ -3,6 +3,7 @@ import { APP, capital } from '../i18n'
 import * as g from './court/geometry'
 import { inkOn } from './court/ink'
 import { team } from './data'
+import { HAN_FACE, HAN_FACES, isHan } from './han'
 import { mood, type Mood } from './mood'
 import type { Words } from './words'
 
@@ -18,23 +19,26 @@ const COLOR = { floor: '#8FD3C1', goal: '#F2643D', line: '#FFFFFF', tape: '#FFD4
 
 /** Canvas only knows the width axis by these names. Widest first. */
 const WIDTHS = ['ultra-expanded', 'extra-expanded', 'expanded', 'normal', 'semi-condensed', 'condensed', 'extra-condensed', 'ultra-condensed']
-const face = (width: string, weight: number, size: number) => `${width} ${weight} ${size}px Anybody, sans-serif`
+const face = (width: string, weight: number, size: number) => `${width} ${weight} ${size}px Anybody, ${HAN_FACES}, sans-serif`
+const SMALL = `600 30px "Familjen Grotesk", ${HAN_FACES}, sans-serif`
 
 type Ctx = CanvasRenderingContext2D
 
 /** Picks the widest cut that fits. Returns the width that is still missing as a scale below 1. */
 function fit(c: Ctx, text: string, weight: number, size: number, room: number, from = 'normal'): number {
-  for (const w of WIDTHS.slice(WIDTHS.indexOf(from))) {
+  // In a Chinese text only the figures have cuts. Before they get very narrow, all of it gets smaller.
+  for (const w of WIDTHS.slice(WIDTHS.indexOf(from), isHan(text) ? WIDTHS.indexOf('condensed') : undefined)) {
     c.font = face(w, weight, size)
     if (c.measureText(text).width <= room) return 1
   }
   return room / c.measureText(text).width
 }
 
+/** Latin letters may be squeezed a little when no cut is narrow enough. Chinese ones keep their shape and get smaller. */
 function print(c: Ctx, text: string, x: number, y: number, scale = 1) {
   c.save()
   c.translate(x, y)
-  c.scale(scale, 1)
+  c.scale(scale, isHan(text) ? scale : 1)
   c.fillText(text, 0, 0)
   c.restore()
 }
@@ -90,10 +94,16 @@ export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run,
   // Asking for the exact letters makes the browser fetch the extended Latin file too, for the Nordic and Balkan names.
   const score = t.record(run)
   const letters = names.join('') + '0123456789' + score + t.recordWord + t.result.headline(run)
+  const played = capital(words.played(draft), t.locale)
+  const how = mood(run)
+  const dare = t.share.dare[how === 'perfect' ? 'perfect' : how === 'won' ? 'beat' : 'better']
+  const chinese = [letters, played, dare, t.result.perfect].join('')
   await Promise.all([
     document.fonts.load('900 100px Anybody', letters),
     document.fonts.load('700 32px Anybody', letters),
     document.fonts.load('600 32px "Familjen Grotesk"', 'abc'),
+    // One file for all weights. Nobody needs it who has no Chinese on the picture.
+    ...(isHan(chinese) ? [document.fonts.load(`900 100px "${HAN_FACE}"`, chinese)] : []),
   ]).catch(() => { /* the fallback font will do */ })
   await document.fonts.ready
 
@@ -103,14 +113,12 @@ export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run,
   const c = canvas.getContext('2d')
   if (!c) return null
 
-  const how = mood(run)
   floor(c, how)
   c.fillStyle = INK
   c.textBaseline = 'alphabetic'
   c.textAlign = 'left'
   // What was played, along the top.
-  const played = capital(words.played(draft), t.locale)
-  c.font = '600 30px "Familjen Grotesk", sans-serif'
+  c.font = SMALL
   print(c, played, 54, 62, Math.min(1, (W - 2 * 54) / c.measureText(played).width))
 
   // The small word stands right behind the record, and the record gets the room that is left.
@@ -186,7 +194,6 @@ export async function drawShareImage(draft: Draft, rating: TeamRating, run: Run,
   // than that they stand one above the other.
   c.textBaseline = 'alphabetic'
   c.fillStyle = INK
-  const dare = t.share.dare[how === 'perfect' ? 'perfect' : how === 'won' ? 'beat' : 'better']
   c.font = face('normal', 800, 36)
   const wide = c.measureText(dare).width
   const beside = W - 2 * 54 - 30 - wide

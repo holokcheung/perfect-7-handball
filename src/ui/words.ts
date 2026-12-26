@@ -2,6 +2,7 @@ import { names } from '../engine'
 import { POSITIONS, type Card, type Draft, type Note, type Run, type TeamRating } from '../engine/types'
 import { capital, useLanguage, type EraWord, type Language, type PlayerWords, type StatKey, type TeamWord } from '../i18n'
 import { data as english, team } from './data'
+import { inOne } from './han'
 
 /*
  * Between the game's ids and the words of a language. Nothing here is a word itself: it looks up who and what a text
@@ -54,8 +55,8 @@ function words({ lang, t, names: known }: Language) {
     const say = texts[x.wording] ?? texts[0]
     const at = a ?? 'GK'
     return capital(say({
-      a: (a && surname[a]) ?? '',
-      b: (b && surname[b]) ?? '',
+      a: inOne((a && surname[a]) ?? ''),
+      b: inOne((b && surname[b]) ?? ''),
       at,
       main: card(picks[at])?.pos[0] ?? at,
       team: x.match ? teamWord(x.match.opponent.id, x.match.opponent.name) : teamWord(x.where?.teamId ?? ''),
