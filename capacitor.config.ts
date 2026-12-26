@@ -1,8 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
-  // Change this to your own reverse-domain id before the first App Store upload. It can't be changed later.
-  appId: 'com.example.handballperfect7',
+  // The app's permanent id at Apple: handball.win read backwards. After the first upload it can never change.
+  // The same id is in ios/App/App.xcodeproj/project.pbxproj, twice.
+  appId: 'win.handball.perfect7',
   appName: 'Perfect 7',
   webDir: 'dist',
   backgroundColor: '#8FD3C1',
