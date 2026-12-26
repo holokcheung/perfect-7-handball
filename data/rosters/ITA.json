@@ -1,0 +1,23 @@
+{
+ "team": "ITA",
+ "eras": {
+  "now": [
+   {"qid": "Q27653560", "name": "Domenico Ebner", "pos": ["GK"], "hand": "R", "ovr": 83, "sav": 83, "out": 80},
+   {"qid": "Q125401235", "name": "Pau Panitti", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 74, "out": 68},
+   {"qid": "Q94438174", "name": "Gianluca Dapiran", "pos": ["LW"], "hand": null, "ovr": 74, "att": 75, "ply": 59, "def": 69, "spd": 80, "src": "https://en.wikipedia.org/wiki/Italy_men's_national_handball_team"},
+   {"qid": "x-simon-sirot", "name": "Simon Sirot", "pos": ["LW"], "hand": null, "ovr": 68, "att": 69, "ply": 56, "def": 62, "spd": 80, "src": "https://www.oasport.it/2026/12/pallamano-italia-verso-i-mondiali-i-convocati-per-il-primo-raduno-non-mancano-gli-infortuni/"},
+   {"qid": "Q120492079", "name": "Leo Prantner", "pos": ["RW"], "hand": "L", "ovr": 81, "att": 84, "ply": 69, "def": 70, "spd": 88},
+   {"qid": "Q96674972", "name": "Nicolò D'Antino", "pos": ["RW"], "hand": null, "ovr": 74, "att": 75, "ply": 60, "def": 67, "spd": 84, "src": "https://en.wikipedia.org/wiki/Italy_men's_national_handball_team"},
+   {"qid": "Q119494316", "name": "Simone Mengon", "pos": ["LB", "CB"], "hand": "R", "ovr": 80, "att": 84, "ply": 75, "def": 72, "spd": 76},
+   {"qid": "Q131697055", "name": "Mikael Helmersson", "pos": ["LB"], "hand": "R", "ovr": 77, "att": 82, "ply": 69, "def": 69, "spd": 75},
+   {"qid": "Q110455453", "name": "Davide Bulzamini", "pos": ["LB"], "hand": null, "ovr": 76, "att": 79, "ply": 70, "def": 74, "spd": 72, "src": "https://en.wikipedia.org/wiki/Italy_men's_national_handball_team"},
+   {"qid": "x-christian-manojlovic", "name": "Christian Manojlovic", "pos": ["CB", "LB"], "hand": null, "ovr": 74, "att": 75, "ply": 75, "def": 68, "spd": 75, "src": "https://www.oasport.it/2026/12/pallamano-italia-verso-i-mondiali-i-convocati-per-il-primo-raduno-non-mancano-gli-infortuni/"},
+   {"qid": "Q94573767", "name": "Giacomo Savini", "pos": ["CB"], "hand": null, "ovr": 73, "att": 72, "ply": 76, "def": 66, "spd": 76},
+   {"qid": "Q111904782", "name": "Thomas Bortoli", "pos": ["RB"], "hand": null, "ovr": 76, "att": 80, "ply": 71, "def": 67, "spd": 73, "src": "https://en.wikipedia.org/wiki/Italy_men's_national_handball_team"},
+   {"qid": "x-davide-pugliese", "name": "Davide Pugliese", "pos": ["RB"], "hand": null, "ovr": 69, "att": 72, "ply": 64, "def": 65, "spd": 71, "src": "https://en.wikipedia.org/wiki/Italy_men's_national_handball_team"},
+   {"qid": "Q104761469", "name": "Andrea Parisini", "pos": ["PV"], "hand": null, "ovr": 81, "att": 83, "ply": 60, "def": 81, "spd": 71, "src": "https://en.wikipedia.org/wiki/Italy_men's_national_handball_team"},
+   {"qid": "x-valentino-dello-vicario", "name": "Valentino Dello Vicario", "pos": ["PV"], "hand": null, "ovr": 68, "att": 69, "ply": 54, "def": 69, "spd": 67, "src": "https://www.oasport.it/2026/12/pallamano-italia-verso-i-mondiali-i-convocati-per-il-primo-raduno-non-mancano-gli-infortuni/"},
+   {"qid": "x-roberto-conte", "name": "Roberto Conte", "pos": ["PV"], "hand": null, "ovr": 66, "att": 67, "ply": 53, "def": 67, "spd": 67, "src": "https://www.oasport.it/2026/12/pallamano-italia-verso-i-mondiali-i-convocati-per-il-primo-raduno-non-mancano-gli-infortuni/"}
+  ]
+ }
+}

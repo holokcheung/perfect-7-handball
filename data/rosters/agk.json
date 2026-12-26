@@ -1,0 +1,22 @@
+{
+  "team": "agk",
+  "eras": {
+    "2010s": [
+      { "qid": "Q544585", "name": "Kasper Hvidt", "pos": ["GK"], "hand": "R", "ovr": 87, "sav": 88, "out": 75, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q571262", "name": "Steinar Ege", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 75, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q463625", "name": "Guðjón Valur Sigurðsson", "pos": ["LW", "CB"], "hand": "R", "ovr": 91, "att": 94, "ply": 68, "def": 77, "spd": 94, "fact": "Danish champion 2012" },
+      { "qid": "Q2336594", "name": "Stefan Hundstrup", "pos": ["LW"], "hand": null, "ovr": 74, "att": 75, "ply": 56, "def": 64, "spd": 81, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q365077", "name": "Mikkel Hansen", "pos": ["LB"], "hand": "R", "ovr": 95, "att": 97, "ply": 92, "def": 64, "spd": 81, "fact": "World Player of the Year 2011" },
+      { "qid": "Q1806259", "name": "Lars T. Jørgensen", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 75, "ply": 76, "def": 94, "spd": 71, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q697878", "name": "Arnór Atlason", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 84, "ply": 86, "def": 76, "spd": 77, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q665251", "name": "Joachim Boldsen", "pos": ["CB", "LB"], "hand": "R", "ovr": 81, "att": 76, "ply": 86, "def": 82, "spd": 65, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q972105", "name": "Snorri Guðjónsson", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 85, "ply": 86, "def": 64, "spd": 76, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q2024999", "name": "Mads Mensah Larsen", "pos": ["CB", "LB"], "hand": "R", "ovr": 77, "att": 76, "ply": 76, "def": 77, "spd": 80, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q293018", "name": "Ólafur Stefánsson", "pos": ["RB"], "hand": "L", "ovr": 90, "att": 89, "ply": 97, "def": 70, "spd": 65, "fact": "Danish champion 2012" },
+      { "qid": "Q1140304", "name": "Cristian Malmagro", "pos": ["RB"], "hand": "L", "ovr": 79, "att": 78, "ply": 76, "def": 83, "spd": 73, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q581693", "name": "Niclas Ekberg", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 90, "ply": 62, "def": 65, "spd": 87, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q1364383", "name": "René Toft Hansen", "pos": ["PV"], "hand": "R", "ovr": 87, "att": 85, "ply": 64, "def": 92, "spd": 80, "fact": "Danish champion 2011 and 2012" },
+      { "qid": "Q1606339", "name": "Henrik Toft Hansen", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 82, "ply": 62, "def": 88, "spd": 75, "fact": "Danish champion 2012" }
+    ]
+  }
+}

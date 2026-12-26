@@ -1,0 +1,54 @@
+{
+  "team": "schaffhausen",
+  "eras": {
+    "2000s": [
+      {"qid": "Q72310396", "name": "Christian Meisterhans", "pos": ["GK"], "hand": null, "ovr": 79, "sav": 79, "out": 70, "fact": "At Schaffhausen from 1998 to 2006"},
+      {"qid": "Q1268202", "name": "Dušan Podpečan", "pos": ["GK"], "hand": "R", "ovr": 81, "sav": 81, "out": 72},
+      {"qid": "Q1891591", "name": "Manuel Liniger", "pos": ["LW"], "hand": "R", "ovr": 82, "att": 84, "ply": 66, "def": 70, "spd": 87, "fact": "902 goals for Switzerland"},
+      {"qid": "Q97356385", "name": "Michael Suter", "pos": ["RW"], "hand": null, "ovr": 74, "att": 75, "ply": 61, "def": 68, "spd": 80, "fact": "Later Switzerland's coach"},
+      {"qid": "Q1910246", "name": "Matthias Rauh", "pos": ["RW"], "hand": "L", "ovr": 73, "att": 74, "ply": 59, "def": 65, "spd": 80, "fact": "At Schaffhausen from 2005 to 2010"},
+      {"qid": "Q1075512", "name": "Cho Chi-hyo", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 88, "ply": 81, "def": 69, "spd": 81, "fact": "168 games for South Korea"},
+      {"qid": "Q1369506", "name": "Rareș Jurcă", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 84, "ply": 74, "def": 72, "spd": 74, "fact": "130 games for Romania"},
+      {"qid": "Q1788521", "name": "Krešimir Maraković", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 76, "ply": 80, "def": 69, "spd": 75},
+      {"qid": "Q690025", "name": "Mait Patrail", "pos": ["LB"], "hand": "R", "ovr": 79, "att": 84, "ply": 71, "def": 69, "spd": 73, "fact": "Swiss champion 2010 and 2011"},
+      {"qid": "Q15804788", "name": "David Graubner", "pos": ["LB"], "hand": "R", "ovr": 77, "att": 79, "ply": 70, "def": 77, "spd": 71, "fact": "128 games for Switzerland"},
+      {"qid": "Q1676004", "name": "Iwan Ursic", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 85, "ply": 63, "def": 88, "spd": 71, "fact": "195 games for Switzerland"},
+      {"qid": "Q358812", "name": "Artur Siódmiak", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 74, "ply": 58, "def": 96, "spd": 67, "fact": "World Championship silver 2007"},
+      {"qid": "Q72307721", "name": "Severin Brüngger", "pos": ["PV"], "hand": null, "ovr": 76, "att": 76, "ply": 59, "def": 81, "spd": 69, "fact": "Swiss Cup winner 1999"}
+    ],
+    "2010s": [
+      {"qid": "Q252109", "name": "Björgvin Páll Gústavsson", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 84, "out": 79, "fact": "EHF Cup finalist 2010"},
+      {"qid": "Q1341725", "name": "Nikola Marinovic", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 84, "out": 75, "fact": "At Schaffhausen from 2015 to 2018"},
+      {"qid": "Q15831351", "name": "Nikola Portner", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 82, "out": 75, "fact": "Moved to Montpellier in 2016"},
+      {"qid": "Q1891591", "name": "Manuel Liniger", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 81, "ply": 65, "def": 70, "spd": 81, "fact": "902 goals for Switzerland"},
+      {"qid": "Q17496434", "name": "Sebastian Frimmel", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 87, "ply": 65, "def": 69, "spd": 89, "fact": "Joined Schaffhausen in 2018"},
+      {"qid": "Q348713", "name": "Jan Filip", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 88, "ply": 68, "def": 66, "spd": 83, "fact": "EHF Cup finalist 2010"},
+      {"qid": "Q1726924", "name": "Markus Richwien", "pos": ["RW"], "hand": "L", "ovr": 78, "att": 79, "ply": 62, "def": 72, "spd": 81, "fact": "Joined Schaffhausen from Berlin in 2014"},
+      {"qid": "Q875467", "name": "Gábor Császár", "pos": ["CB", "LB"], "hand": "R", "ovr": 90, "att": 91, "ply": 92, "def": 71, "spd": 85, "fact": "At Schaffhausen from 2015 to 2021"},
+      {"qid": "Q2076479", "name": "Peter Kukučka", "pos": ["CB"], "hand": "R", "ovr": 83, "att": 80, "ply": 87, "def": 74, "spd": 78, "fact": "At Schaffhausen from 2009 to 2015"},
+      {"qid": "Q1079294", "name": "Christian Dissinger", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 86, "ply": 73, "def": 79, "spd": 73, "fact": "Played for Schaffhausen before joining Kiel"},
+      {"qid": "Q1450023", "name": "Marko Mamić", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 80, "ply": 72, "def": 90, "spd": 71, "fact": "At Schaffhausen from 2012 to 2015"},
+      {"qid": "Q1369506", "name": "Rareș Jurcă", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 86, "ply": 76, "def": 73, "spd": 74, "fact": "Five more seasons at Schaffhausen, 2010 to 2015"},
+      {"qid": "Q11779280", "name": "Michał Szyba", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 86, "ply": 76, "def": 74, "spd": 74, "fact": "World Championship bronze 2015"},
+      {"qid": "Q1676004", "name": "Iwan Ursic", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 83, "ply": 63, "def": 88, "spd": 67, "fact": "EHF Cup finalist 2010"},
+      {"qid": "Q13441412", "name": "Johan Koch", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 80, "ply": 61, "def": 80, "spd": 71}
+    ],
+    "2020s": [
+      {"qid": "Q1789236", "name": "Kristian Pilipović", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 85, "out": 77, "fact": "Austrian goalkeeper"},
+      {"qid": "Q20109636", "name": "Ignacio Biosca", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 82, "out": 73},
+      {"qid": "Q112269939", "name": "Samuel Zehnder", "pos": ["LW"], "hand": "R", "ovr": 82, "att": 86, "ply": 64, "def": 66, "spd": 85, "fact": "Moved to Lemgo in 2022"},
+      {"qid": "Q17496434", "name": "Sebastian Frimmel", "pos": ["LW"], "hand": "R", "ovr": 86, "att": 89, "ply": 66, "def": 71, "spd": 90, "fact": "At Schaffhausen from 2018 to 2021"},
+      {"qid": "Q60737383", "name": "Óðinn Þór Ríkharðsson", "pos": ["RW"], "hand": "L", "ovr": 89, "att": 94, "ply": 68, "def": 68, "spd": 91, "fact": "Icelandic wing, at Schaffhausen since 2022"},
+      {"qid": "Q96485881", "name": "Maximilian Gerbl", "pos": ["RW"], "hand": "L", "ovr": 74, "att": 75, "ply": 59, "def": 67, "spd": 81},
+      {"qid": "Q1690726", "name": "Joan Cañellas", "pos": ["LB", "CB"], "hand": "R", "ovr": 88, "att": 86, "ply": 88, "def": 87, "spd": 77, "fact": "World champion 2013"},
+      {"qid": "Q875467", "name": "Gábor Császár", "pos": ["CB", "LB"], "hand": "R", "ovr": 87, "att": 87, "ply": 91, "def": 68, "spd": 78, "fact": "At Schaffhausen from 2015 to 2021"},
+      {"qid": "Q123764832", "name": "Mehdi Ben Romdhane", "pos": ["CB"], "hand": "R", "ovr": 78, "att": 76, "ply": 81, "def": 71, "spd": 78, "fact": "Swiss international"},
+      {"qid": "Q110391892", "name": "Ariel Pietrasik", "pos": ["LB", "CB"], "hand": "R", "ovr": 83, "att": 88, "ply": 74, "def": 72, "spd": 77},
+      {"qid": "Q96486042", "name": "Luka Maros", "pos": ["LB"], "hand": null, "ovr": 78, "att": 80, "ply": 74, "def": 75, "spd": 74, "fact": "At Schaffhausen since 2015"},
+      {"qid": "Q3809941", "name": "Ángel Montoro", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 86, "ply": 81, "def": 64, "spd": 71, "fact": "World champion 2013"},
+      {"qid": "Q96486112", "name": "Dimitrij Küttel", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 78, "ply": 75, "def": 73, "spd": 73},
+      {"qid": "Q29051863", "name": "Lukas Herburger", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 77, "ply": 61, "def": 92, "spd": 73, "fact": "At Schaffhausen from 2018 to 2024"},
+      {"qid": "Q60041317", "name": "Lucas Meister", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 78, "ply": 61, "def": 85, "spd": 71, "fact": "Swiss international"}
+    ]
+  }
+}

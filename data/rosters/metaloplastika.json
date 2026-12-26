@@ -1,0 +1,23 @@
+{
+  "team": "metaloplastika",
+  "eras": {
+    "1980s": [
+      {"qid": "Q1938292", "name": "Mirko Bašić", "pos": ["GK"], "hand": "R", "ovr": 92, "sav": 93, "out": 85, "fact": "Goalkeeper of the Šabac Aliens, twice European Cup winners", "src": "https://en.wikipedia.org/wiki/RK_Metaloplastika", "legend": true},
+      {"qid": "Q226682", "name": "Zoran Đorđić", "pos": ["GK"], "hand": "R", "ovr": 78, "sav": 78, "out": 73, "fact": "At Metaloplastika 1986 to 1992"},
+      {"qid": "Q1288735", "name": "Mile Isaković", "pos": ["LW"], "hand": "R", "ovr": 94, "att": 96, "ply": 79, "def": 80, "spd": 93, "fact": "Metaloplastika's record scorer with 1,658 goals", "src": "https://fr.wikipedia.org/wiki/Mile_Isaković", "legend": true},
+      {"qid": "x-vladica-spasojevic", "name": "Vladica Spasojević", "pos": ["LW"], "hand": null, "ovr": 75, "att": 77, "ply": 61, "def": 69, "spd": 82, "fact": "European Cup winner 1985 and 1986", "src": "https://en.wikipedia.org/wiki/RK_Metaloplastika"},
+      {"qid": "Q722588", "name": "Veselin Vujović", "pos": ["LB"], "hand": "R", "ovr": 96, "att": 98, "ply": 89, "def": 89, "spd": 88, "fact": "Seven Yugoslav titles in a row and two European Cups", "src": "https://en.wikipedia.org/wiki/Veselin_Vujović", "legend": true},
+      {"qid": "x-miroslav-ignjatovic", "name": "Miroslav Ignjatović", "pos": ["LB"], "hand": null, "ovr": 76, "att": 78, "ply": 71, "def": 77, "spd": 72, "fact": "European Cup winner 1985 and 1986", "src": "https://en.wikipedia.org/wiki/RK_Metaloplastika"},
+      {"qid": "Q2253558", "name": "Zoran Mikulić", "pos": ["RB", "LB"], "hand": "L", "ovr": 80, "att": 82, "ply": 74, "def": 75, "spd": 78, "fact": "Olympic champion with Croatia 1996"},
+      {"qid": "Q207168", "name": "Zlatko Portner", "pos": ["CB"], "hand": "R", "ovr": 89, "att": 88, "ply": 92, "def": 81, "spd": 83, "fact": "European Cup winner 1985 and 1986, six Yugoslav titles", "src": "https://en.wikipedia.org/wiki/Zlatko_Portner", "legend": true},
+      {"qid": "x-pero-milosevic", "name": "Pero Milošević", "pos": ["CB"], "hand": null, "ovr": 75, "att": 73, "ply": 77, "def": 73, "spd": 73, "fact": "European Cup winner 1985 and 1986", "src": "https://en.wikipedia.org/wiki/RK_Metaloplastika"},
+      {"qid": "Q6986189", "name": "Nedeljko Jovanović", "pos": ["CB"], "hand": "R", "ovr": 76, "att": 76, "ply": 78, "def": 67, "spd": 78, "fact": "Runner-up for World Player of the Year 1999"},
+      {"qid": "Q1968797", "name": "Slobodan Kuzmanovski", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 89, "ply": 81, "def": 82, "spd": 79, "fact": "Olympic champion 1984", "src": "https://de.wikipedia.org/wiki/Slobodan_Kuzmanovski"},
+      {"qid": "Q938742", "name": "Jovica Cvetković", "pos": ["RB"], "hand": "L", "ovr": 86, "att": 89, "ply": 79, "def": 76, "spd": 79, "fact": "European Cup winner 1985"},
+      {"qid": "Q12804046", "name": "Tettey Banfro", "pos": ["RB"], "hand": "L", "ovr": 76, "att": 78, "ply": 68, "def": 71, "spd": 78, "fact": "At Metaloplastika 1987 to 1991"},
+      {"qid": "Q87987638", "name": "Jasmin Mrkonja", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 86, "ply": 69, "def": 74, "spd": 86, "fact": "European Cup winner 1985 and 1986"},
+      {"qid": "Q3000423", "name": "Veselin Vuković", "pos": ["PV"], "hand": "R", "ovr": 91, "att": 89, "ply": 73, "def": 93, "spd": 75, "fact": "Grew up in Šabac, European Cup winner 1985 and 1986", "src": "https://en.wikipedia.org/wiki/Veselin_Vuković", "legend": true},
+      {"qid": "x-dragan-tanasic", "name": "Dragan Tanasić", "pos": ["PV"], "hand": null, "ovr": 76, "att": 74, "ply": 58, "def": 82, "spd": 68, "fact": "European Cup winner 1985 and 1986", "src": "https://en.wikipedia.org/wiki/RK_Metaloplastika"}
+    ]
+  }
+}

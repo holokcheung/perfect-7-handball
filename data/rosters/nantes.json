@@ -1,0 +1,57 @@
+{
+  "team": "nantes",
+  "eras": {
+    "2010s": [
+      {"qid": "Q675310", "name": "Cyril Dumoulin", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 86, "out": 80, "fact": "World champion 2015"},
+      {"qid": "Q448891", "name": "Gorazd Škof", "pos": ["GK"], "hand": null, "ovr": 81, "sav": 82, "out": 75},
+      {"qid": "Q29176", "name": "Valero Rivera", "pos": ["LW"], "hand": "R", "ovr": 90, "att": 93, "ply": 68, "def": 70, "spd": 89, "fact": "World champion 2013"},
+      {"qid": "Q549828", "name": "Dominik Klein", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 85, "ply": 66, "def": 78, "spd": 87, "fact": "World champion 2007"},
+      {"qid": "Q525156", "name": "Alberto Entrerríos", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 88, "ply": 87, "def": 82, "spd": 66, "fact": "World champion 2005 and 2013"},
+      {"qid": "Q3351253", "name": "Olivier Nyokas", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 88, "ply": 77, "def": 70, "spd": 78},
+      {"qid": "Q1286634", "name": "Rock Feliho", "pos": ["LB"], "hand": "R", "ovr": 76, "att": 64, "ply": 68, "def": 90, "spd": 70},
+      {"qid": "Q3340199", "name": "Nicolas Claire", "pos": ["CB", "LB"], "hand": "R", "ovr": 83, "att": 82, "ply": 85, "def": 74, "spd": 82},
+      {"qid": "Q41798703", "name": "Romain Lagarde", "pos": ["CB", "LB"], "hand": "R", "ovr": 81, "att": 81, "ply": 81, "def": 74, "spd": 80},
+      {"qid": "Q462849", "name": "Kiril Lazarov", "pos": ["RB"], "hand": "L", "ovr": 89, "att": 94, "ply": 87, "def": 60, "spd": 70, "fact": "Top scorer at the 2009 World Championship"},
+      {"qid": "Q1290996", "name": "Eduardo Gurbindo", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 84, "ply": 82, "def": 80, "spd": 74, "fact": "European champion 2018"},
+      {"qid": "Q544312", "name": "Jorge Maqueda", "pos": ["RB"], "hand": null, "ovr": 85, "att": 87, "ply": 76, "def": 83, "spd": 77, "fact": "World champion 2013"},
+      {"qid": "Q20127364", "name": "David Balaguer", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 84, "ply": 62, "def": 72, "spd": 87, "fact": "European champion 2018"},
+      {"qid": "Q18744987", "name": "Nicolas Tournat", "pos": ["PV"], "hand": "R", "ovr": 86, "att": 88, "ply": 68, "def": 84, "spd": 64},
+      {"qid": "Q51885893", "name": "Dragan Pechmalbec", "pos": ["PV"], "hand": "R", "ovr": 81, "att": 81, "ply": 66, "def": 80, "spd": 64}
+    ],
+    "2020s": [
+      {"qid": "Q24033989", "name": "Emil Nielsen", "pos": ["GK"], "hand": "R", "ovr": 91, "sav": 92, "out": 82, "fact": "Olympic champion 2024"},
+      {"qid": "Q63117442", "name": "Viktor Gísli Hallgrímsson", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 86, "out": 80},
+      {"qid": "Q612658", "name": "Ivan Pešić", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 76, "fact": "World Championship silver 2025"},
+      {"qid": "Q29176", "name": "Valero Rivera", "pos": ["LW"], "hand": "R", "ovr": 86, "att": 90, "ply": 66, "def": 65, "spd": 82, "fact": "World champion 2013"},
+      {"qid": "Q131919173", "name": "Noam Leopold", "pos": ["LW"], "hand": "R", "ovr": 81, "att": 83, "ply": 60, "def": 66, "spd": 90},
+      {"qid": "Q110656437", "name": "Thibaud Briet", "pos": ["LB"], "hand": "R", "ovr": 85, "att": 85, "ply": 80, "def": 86, "spd": 82},
+      {"qid": "Q60748932", "name": "Alexandre Cavalcanti", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 82, "ply": 77, "def": 84, "spd": 74},
+      {"qid": "Q50137754", "name": "Aymeric Minne", "pos": ["CB"], "hand": "R", "ovr": 88, "att": 90, "ply": 87, "def": 72, "spd": 86, "fact": "World Championship bronze 2025"},
+      {"qid": "Q82071725", "name": "Rok Ovniček", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 79, "ply": 85, "def": 76, "spd": 81},
+      {"qid": "Q544312", "name": "Jorge Maqueda", "pos": ["RB"], "hand": null, "ovr": 82, "att": 83, "ply": 76, "def": 82, "spd": 71, "fact": "World champion 2013"},
+      {"qid": "Q109000823", "name": "Julien Bos", "pos": ["RB", "RW"], "hand": "L", "ovr": 84, "att": 87, "ply": 76, "def": 72, "spd": 85, "fact": "European champion 2024"},
+      {"qid": "Q42318929", "name": "Kauldi Odriozola", "pos": ["RW"], "hand": "L", "ovr": 85, "att": 87, "ply": 62, "def": 72, "spd": 91, "fact": "Olympic bronze 2024"},
+      {"qid": "Q20127364", "name": "David Balaguer", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 82, "ply": 62, "def": 70, "spd": 84, "fact": "European champion 2018"},
+      {"qid": "Q110656540", "name": "Théo Monar", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 84, "ply": 66, "def": 84, "spd": 72},
+      {"qid": "Q18744987", "name": "Nicolas Tournat", "pos": ["PV"], "hand": "R", "ovr": 88, "att": 90, "ply": 69, "def": 85, "spd": 65, "fact": "Olympic champion 2020"}
+    ],
+    "now": [
+      {"qid": "Q612658", "name": "Ivan Pešić", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 76, "fact": "World Championship silver 2025"},
+      {"qid": "Q134459667", "name": "Christoffer Bonde", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 74},
+      {"qid": "Q131919173", "name": "Noam Leopold", "pos": ["LW"], "hand": "R", "ovr": 83, "att": 85, "ply": 61, "def": 67, "spd": 91},
+      {"qid": "Q110656437", "name": "Thibaud Briet", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 87, "ply": 82, "def": 86, "spd": 82},
+      {"qid": "Q41798703", "name": "Romain Lagarde", "pos": ["LB", "CB"], "hand": "R", "ovr": 82, "att": 82, "ply": 83, "def": 75, "spd": 78, "fact": "Olympic champion 2020"},
+      {"qid": "Q117422408", "name": "Ihor Turchenko", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 85, "ply": 73, "def": 66, "spd": 74},
+      {"qid": "Q70876680", "name": "Ian Tarrafeta", "pos": ["CB"], "hand": "R", "ovr": 85, "att": 83, "ply": 88, "def": 76, "spd": 82, "fact": "Olympic bronze 2024"},
+      {"qid": "Q82071725", "name": "Rok Ovniček", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 79, "ply": 85, "def": 76, "spd": 80},
+      {"qid": "Q138503719", "name": "Victor Norlyk", "pos": ["CB"], "hand": null, "ovr": 78, "att": 77, "ply": 80, "def": 68, "spd": 81},
+      {"qid": "Q42573040", "name": "Imanol Garciandia", "pos": ["RB"], "hand": "L", "ovr": 85, "att": 88, "ply": 79, "def": 74, "spd": 72, "fact": "Olympic bronze 2024"},
+      {"qid": "Q65109820", "name": "Ayoub Abdi", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 80, "ply": 71, "def": 68, "spd": 74},
+      {"qid": "Q42318929", "name": "Kauldi Odriozola", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 88, "ply": 62, "def": 72, "spd": 91, "fact": "Olympic bronze 2024"},
+      {"qid": "x-luka-peric", "name": "Luka Perić", "pos": ["RW"], "hand": null, "ovr": 78, "att": 80, "ply": 60, "def": 66, "spd": 85, "src": "https://hbcnantes.com/actualites/luka-peric-au-hbc-nantes-jusquen-2029/"},
+      {"qid": "Q18744987", "name": "Nicolas Tournat", "pos": ["PV"], "hand": "R", "ovr": 87, "att": 89, "ply": 69, "def": 84, "spd": 63, "fact": "Olympic champion 2020"},
+      {"qid": "Q64513942", "name": "René Antonsen", "pos": ["PV"], "hand": "R", "ovr": 81, "att": 77, "ply": 64, "def": 88, "spd": 60},
+      {"qid": "Q6786390", "name": "Matej Gaber", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 77, "ply": 64, "def": 84, "spd": 56}
+    ]
+  }
+}

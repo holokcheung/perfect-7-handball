@@ -1,0 +1,22 @@
+{
+  "team": "vitrolles",
+  "eras": {
+    "1990s": [
+      { "qid": "Q1938292", "name": "Mirko Bašić", "pos": ["GK"], "hand": "R", "ovr": 88, "sav": 89, "out": 80, "fact": "Olympic champion 1984, Cup Winners' Cup winner 1993", "legend": true },
+      { "qid": "Q535306", "name": "Bruno Martini", "pos": ["GK"], "hand": null, "ovr": 86, "sav": 87, "out": 79, "fact": "French champion 1994 and 1996" },
+      { "qid": "Q226682", "name": "Zoran Đorđić", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 81, "out": 75, "fact": "French champion 1994" },
+      { "qid": "Q1288735", "name": "Mile Isaković", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 86, "ply": 74, "def": 76, "spd": 86, "fact": "Cup Winners' Cup winner 1993" },
+      { "qid": "Q2679908", "name": "Éric Quintin", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 85, "ply": 68, "def": 78, "spd": 92, "fact": "French champion 1994 and 1996" },
+      { "qid": "Q3590945", "name": "Éric Amalou", "pos": ["LW"], "hand": "R", "ovr": 76, "att": 78, "ply": 62, "def": 70, "spd": 85, "fact": "French champion 1996" },
+      { "qid": "Q1272452", "name": "Frédéric Volle", "pos": ["LB"], "hand": "R", "ovr": 90, "att": 94, "ply": 85, "def": 83, "spd": 80, "fact": "Cup Winners' Cup winner 1993, a first for any French club", "legend": true },
+      { "qid": "Q3351207", "name": "Olivier Maurelli", "pos": ["LB"], "hand": "R", "ovr": 75, "att": 77, "ply": 72, "def": 72, "spd": 74, "fact": "Cup Winners' Cup winner 1993" },
+      { "qid": "Q248576", "name": "Jackson Richardson", "pos": ["CB"], "hand": "R", "ovr": 94, "att": 91, "ply": 97, "def": 96, "spd": 92, "fact": "World Player of the Year 1995 while at Vitrolles", "legend": true },
+      { "qid": "Q2679904", "name": "Laurent Munier", "pos": ["RB", "CB"], "hand": "L", "ovr": 84, "att": 86, "ply": 83, "def": 80, "spd": 78, "fact": "French champion 1994 and 1996" },
+      { "qid": "Q1968797", "name": "Slobodan Kuzmanovski", "pos": ["RB"], "hand": "L", "ovr": 83, "att": 87, "ply": 77, "def": 78, "spd": 72, "fact": "French champion 1994 and 1996" },
+      { "qid": "Q2679567", "name": "Thierry Perreux", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 86, "ply": 68, "def": 74, "spd": 90, "fact": "French champion 1994 and 1996" },
+      { "qid": "Q19630063", "name": "Philippe Julia", "pos": ["RW"], "hand": "L", "ovr": 76, "att": 78, "ply": 62, "def": 70, "spd": 85, "fact": "French champion 1996" },
+      { "qid": "Q1275620", "name": "Philippe Gardent", "pos": ["PV"], "hand": "R", "ovr": 88, "att": 88, "ply": 72, "def": 89, "spd": 73, "fact": "Captain of Vitrolles, French champion 1994 and 1996", "legend": true },
+      { "qid": "Q106211804", "name": "Hassen Bouaouli", "pos": ["PV"], "hand": null, "ovr": 76, "att": 77, "ply": 60, "def": 78, "spd": 68, "fact": "Cup Winners' Cup winner 1993", "src": "https://fr.wikipedia.org/wiki/Hassen_Bouaouli" }
+    ]
+  }
+}

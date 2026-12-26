@@ -1,0 +1,54 @@
+{
+ "team": "URS",
+ "eras": {
+  "1970s": [
+   {"qid": "Q2613941", "name": "Mykhaylo Ishchenko", "pos": ["GK"], "hand": null, "ovr": 90, "sav": 91, "out": 79, "fact": "Olympic champion 1976"},
+   {"qid": "Q2349868", "name": "Mykola Tomyn", "pos": ["GK"], "hand": null, "ovr": 84, "sav": 85, "out": 75, "fact": "Olympic champion 1976", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1976_Summer_Olympics_–_Men's_tournament"},
+   {"qid": "Q4795505", "name": "Vasily Ilyin", "pos": ["LW"], "hand": null, "ovr": 84, "att": 85, "ply": 66, "def": 79, "spd": 88, "fact": "Olympic champion 1976", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1976_Summer_Olympics_–_Men's_tournament"},
+   {"qid": "Q2332484", "name": "Anatoli Fedyukin", "pos": ["RW"], "hand": null, "ovr": 87, "att": 88, "ply": 68, "def": 80, "spd": 90, "fact": "Olympic champion 1976"},
+   {"qid": "Q646387", "name": "Vladimir Kravtsov", "pos": ["RW"], "hand": "L", "ovr": 85, "att": 87, "ply": 65, "def": 75, "spd": 90, "fact": "Olympic champion 1976", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1976_Summer_Olympics_–_Men's_tournament"},
+   {"qid": "Q4223758", "name": "Yuri Klimov", "pos": ["LB", "CB"], "hand": null, "ovr": 89, "att": 92, "ply": 84, "def": 82, "spd": 76, "fact": "Olympic champion 1976", "src": "https://de.wikipedia.org/wiki/Juri_Michailowitsch_Klimow"},
+   {"qid": "Q430671", "name": "Yevgeni Chernyshov", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 90, "ply": 78, "def": 82, "spd": 75, "fact": "Olympic champion 1976", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1976_Summer_Olympics_–_Men's_tournament"},
+   {"qid": "Q2067860", "name": "Aleksandr Anpilogov", "pos": ["LB", "RB"], "hand": "R", "ovr": 89, "att": 90, "ply": 85, "def": 82, "spd": 78, "fact": "Olympic champion 1976"},
+   {"qid": "Q2035883", "name": "Vladimir Maksimov", "pos": ["CB"], "hand": "R", "ovr": 92, "att": 91, "ply": 93, "def": 84, "spd": 83, "fact": "Olympic champion 1976 as a player and 2000 as a coach", "src": "https://en.wikipedia.org/wiki/Vladimir_Maksimov_(handballer)", "legend": true},
+   {"qid": "Q4134114", "name": "Valery Gassy", "pos": ["CB"], "hand": null, "ovr": 87, "att": 89, "ply": 86, "def": 75, "spd": 80, "fact": "Olympic champion 1976", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1976_Summer_Olympics_–_Men's_tournament"},
+   {"qid": "Q3208506", "name": "Vladimir Belov", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 83, "ply": 85, "def": 78, "spd": 82, "fact": "World Championship silver 1978"},
+   {"qid": "Q2612757", "name": "Serhiy Kushniryuk", "pos": ["PV"], "hand": null, "ovr": 86, "att": 87, "ply": 64, "def": 86, "spd": 72, "fact": "Olympic champion 1976"},
+   {"qid": "Q2986264", "name": "Yury Kidyayev", "pos": ["PV"], "hand": null, "ovr": 85, "att": 85, "ply": 62, "def": 87, "spd": 70, "fact": "Olympic champion 1976", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1976_Summer_Olympics_–_Men's_tournament"},
+   {"qid": "Q2353823", "name": "Oleksandr Rezanov", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 81, "ply": 60, "def": 85, "spd": 68, "fact": "Olympic champion 1976"}
+  ],
+  "1980s": [
+   {"qid": "Q502113", "name": "Andrey Lavrov", "pos": ["GK"], "hand": "R", "ovr": 92, "sav": 93, "out": 85, "fact": "Olympic champion 1988", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1988_Summer_Olympics_–_Men's_team_squads"},
+   {"qid": "Q2613941", "name": "Mykhaylo Ishchenko", "pos": ["GK"], "hand": null, "ovr": 89, "sav": 90, "out": 79, "fact": "World champion 1982"},
+   {"qid": "Q2989809", "name": "Aleksandr Karshakevich", "pos": ["LW"], "hand": "R", "ovr": 91, "att": 93, "ply": 70, "def": 80, "spd": 93, "fact": "World champion 1982 and Olympic champion 1988 as a left wing", "src": "https://fr.wikipedia.org/wiki/Alexandre_Karchakevitch", "legend": true},
+   {"qid": "Q328383", "name": "Valery Gopin", "pos": ["LW"], "hand": null, "ovr": 87, "att": 89, "ply": 64, "def": 74, "spd": 91, "fact": "Olympic champion 1988", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1988_Summer_Olympics_–_Men's_team_squads"},
+   {"qid": "Q347226", "name": "Yuri Shevtsov", "pos": ["RW"], "hand": "L", "ovr": 91, "att": 92, "ply": 72, "def": 83, "spd": 92, "fact": "World champion 1982, Olympic champion 1988", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1988_Summer_Olympics_–_Men's_team_squads"},
+   {"qid": "Q2782788", "name": "Konstantin Sharovarov", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 85, "ply": 65, "def": 75, "spd": 88, "fact": "Olympic champion 1988", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1988_Summer_Olympics_–_Men's_team_squads"},
+   {"qid": "Q2067860", "name": "Aleksandr Anpilogov", "pos": ["LB", "RB"], "hand": "R", "ovr": 89, "att": 89, "ply": 85, "def": 83, "spd": 77, "fact": "World champion 1982"},
+   {"qid": "Q2025824", "name": "Mikhail Vasilyev", "pos": ["LB"], "hand": null, "ovr": 88, "att": 90, "ply": 80, "def": 85, "spd": 76, "fact": "World champion 1982, Olympic champion 1988", "src": "https://de.wikipedia.org/wiki/Michail_Anatoljewitsch_Wassiljew"},
+   {"qid": "Q2026534", "name": "Vyacheslav Atavin", "pos": ["LB", "LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 74, "def": 78, "spd": 76, "fact": "Olympic champion 1988"},
+   {"qid": "Q3208506", "name": "Vladimir Belov", "pos": ["CB"], "hand": "R", "ovr": 93, "att": 92, "ply": 94, "def": 82, "spd": 84, "fact": "World champion 1982 and the tournament's best player", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1982", "legend": true},
+   {"qid": "Q2502728", "name": "Voldemaras Novickis", "pos": ["CB"], "hand": "R", "ovr": 89, "att": 87, "ply": 91, "def": 84, "spd": 80, "fact": "World champion 1982, Olympic champion 1988", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1988_Summer_Olympics_–_Men's_team_squads"},
+   {"qid": "Q1238341", "name": "Aleksandr Tuchkin", "pos": ["RB"], "hand": "L", "ovr": 94, "att": 97, "ply": 83, "def": 78, "spd": 82, "fact": "Olympic champion 1988 and 2000, the second time aged 36", "src": "https://en.wikipedia.org/wiki/Aleksandr_Tuchkin", "legend": true},
+   {"qid": "Q4401974", "name": "Aleksandr Rymanov", "pos": ["PV"], "hand": "R", "ovr": 88, "att": 87, "ply": 66, "def": 90, "spd": 72, "fact": "World champion 1982, Olympic champion 1988", "src": "https://en.wikipedia.org/wiki/Aleksandr_Rymanov", "legend": true},
+   {"qid": "Q2783183", "name": "Yuri Nesterov", "pos": ["PV"], "hand": "R", "ovr": 87, "att": 88, "ply": 64, "def": 88, "spd": 70, "fact": "Olympic champion 1988", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1988_Summer_Olympics_–_Men's_team_squads"}
+  ],
+  "1990s": [
+   {"qid": "Q502113", "name": "Andrey Lavrov", "pos": ["GK"], "hand": "R", "ovr": 95, "sav": 96, "out": 88, "fact": "Olympic champion 1988 and 1992, best goalkeeper both times", "src": "https://fr.wikipedia.org/wiki/Andreï_Lavrov", "legend": true},
+   {"qid": "Q2656235", "name": "Igor Chumak", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 76, "fact": "Olympic champion 1988 and 1992"},
+   {"qid": "Q328383", "name": "Valery Gopin", "pos": ["LW"], "hand": null, "ovr": 91, "att": 94, "ply": 66, "def": 75, "spd": 92, "fact": "Olympic champion 1988 and 1992"},
+   {"qid": "Q2989809", "name": "Aleksandr Karshakevich", "pos": ["LW"], "hand": "R", "ovr": 87, "att": 88, "ply": 70, "def": 79, "spd": 89, "fact": "World Championship silver 1990", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1990"},
+   {"qid": "Q2025771", "name": "Yuri Gavrilov", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 83, "ply": 62, "def": 73, "spd": 87, "fact": "Olympic champion 1992"},
+   {"qid": "Q2782788", "name": "Konstantin Sharovarov", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 85, "ply": 65, "def": 75, "spd": 88, "fact": "World Championship silver 1990", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1990"},
+   {"qid": "Q1987752", "name": "Mikhail Yakimovich", "pos": ["LB"], "hand": "R", "ovr": 93, "att": 95, "ply": 86, "def": 87, "spd": 81, "fact": "Olympic champion 1992, five European Cups with three clubs", "src": "https://de.wikipedia.org/wiki/Michail_Iwanowitsch_Jakimowitsch", "legend": true},
+   {"qid": "Q2468853", "name": "Vasily Kudinov", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 92, "ply": 80, "def": 78, "spd": 79, "fact": "Olympic champion 1992"},
+   {"qid": "Q1386086", "name": "Vyacheslav Gorpishin", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 74, "ply": 73, "def": 93, "spd": 74, "fact": "Olympic champion 1992"},
+   {"qid": "Q375867", "name": "Talant Dujshebaev", "pos": ["CB"], "hand": "R", "ovr": 94, "att": 95, "ply": 95, "def": 79, "spd": 88, "fact": "Olympic champion 1992 and the tournament's top scorer", "src": "https://en.wikipedia.org/wiki/Talant_Dujshebaev", "legend": true},
+   {"qid": "Q2025641", "name": "Oleg Kiselyov", "pos": ["CB", "LB"], "hand": "R", "ovr": 86, "att": 85, "ply": 87, "def": 80, "spd": 80, "fact": "Olympic champion 1992"},
+   {"qid": "Q1238341", "name": "Aleksandr Tuchkin", "pos": ["RB"], "hand": "L", "ovr": 94, "att": 97, "ply": 83, "def": 78, "spd": 81, "fact": "World Championship silver 1990"},
+   {"qid": "Q2679911", "name": "Igor Vasilyev", "pos": ["RB"], "hand": null, "ovr": 79, "att": 81, "ply": 74, "def": 76, "spd": 76, "fact": "Olympic champion 1992"},
+   {"qid": "Q2679594", "name": "Oleg Grebnev", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 84, "ply": 62, "def": 86, "spd": 70, "fact": "Olympic champion 1992"},
+   {"qid": "Q2783183", "name": "Yuri Nesterov", "pos": ["PV"], "hand": "R", "ovr": 87, "att": 88, "ply": 65, "def": 87, "spd": 69, "fact": "World Championship silver 1990", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1990"}
+  ]
+ }
+}

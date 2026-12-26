@@ -1,0 +1,67 @@
+{
+ "team": "dinamo",
+ "eras": {
+  "1970s": [
+   {"qid": "Q966667", "name": "Cornel Penu", "pos": ["GK"], "hand": null, "ovr": 93, "sav": 94, "out": 82, "fact": "World champion 1970 and 1974", "src": "https://de.wikipedia.org/wiki/Cornel_Penu"},
+   {"qid": "Q3772681", "name": "Adrian Cosma", "pos": ["RW"], "hand": null, "ovr": 82, "att": 83, "ply": 64, "def": 76, "spd": 86, "fact": "World champion 1974", "src": "https://de.wikipedia.org/wiki/Adrian_Cosma"},
+   {"qid": "Q3774089", "name": "Cornel Durău", "pos": ["RW"], "hand": null, "ovr": 80, "att": 81, "ply": 62, "def": 74, "spd": 85, "src": "https://en.wikipedia.org/wiki/Cornel_Durău"},
+   {"qid": "Q3774070", "name": "Marin Dan", "pos": ["LB"], "hand": null, "ovr": 80, "att": 83, "ply": 73, "def": 77, "spd": 74, "fact": "World champion 1974"},
+   {"qid": "Q3774064", "name": "Mircea Grabovschi", "pos": ["LB"], "hand": null, "ovr": 84, "att": 88, "ply": 75, "def": 77, "spd": 74, "fact": "World champion 1974", "src": "https://de.wikipedia.org/wiki/Mircea_Grabovschi"},
+   {"qid": "Q3772288", "name": "Gheorghe Covaciu", "pos": ["RB", "RW"], "hand": null, "ovr": 75, "att": 78, "ply": 67, "def": 72, "spd": 77, "src": "https://de.wikipedia.org/wiki/Gheorghe_Covaciu"},
+   {"qid": "Q1366257", "name": "Ghiță Licu", "pos": ["PV"], "hand": null, "ovr": 85, "att": 85, "ply": 63, "def": 87, "spd": 68, "fact": "World champion 1970 and 1974", "src": "https://fr.wikipedia.org/wiki/Dinamo_Bucarest_(handball)"},
+   {"qid": "Q3774097", "name": "Valentin Samungi", "pos": ["PV"], "hand": null, "ovr": 78, "att": 72, "ply": 57, "def": 88, "spd": 66, "fact": "World champion 1970", "src": "https://fr.wikipedia.org/wiki/Dinamo_Bucarest_(handball)"},
+   {"qid": "Q717784", "name": "Vasile Oprea", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 78, "ply": 58, "def": 78, "spd": 68}
+  ],
+  "2010s": [
+   {"qid": "Q18921876", "name": "Saeid Heidarirad", "pos": ["GK"], "hand": null, "ovr": 76, "sav": 77, "out": 70},
+   {"qid": "Q27049388", "name": "Darius Makaria", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 74, "out": 67},
+   {"qid": "Q16642493", "name": "Hugo Descat", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 87, "ply": 63, "def": 69, "spd": 89},
+   {"qid": "Q27663392", "name": "Andrei Negru", "pos": ["LW"], "hand": null, "ovr": 72, "att": 73, "ply": 58, "def": 66, "spd": 81},
+   {"qid": "Q19662727", "name": "Muhamed Zulfić", "pos": ["RW"], "hand": null, "ovr": 74, "att": 75, "ply": 60, "def": 68, "spd": 81},
+   {"qid": "Q4730354", "name": "Allahkaram Esteki", "pos": ["LB"], "hand": null, "ovr": 78, "att": 82, "ply": 73, "def": 69, "spd": 73},
+   {"qid": "Q17517050", "name": "Ibrahim Diaw", "pos": ["LB"], "hand": null, "ovr": 74, "att": 68, "ply": 66, "def": 88, "spd": 67},
+   {"qid": "Q27049390", "name": "Vitaly Komogorov", "pos": ["LB"], "hand": null, "ovr": 73, "att": 76, "ply": 67, "def": 70, "spd": 70},
+   {"qid": "Q3192357", "name": "Kamel Alouini", "pos": ["CB"], "hand": null, "ovr": 77, "att": 76, "ply": 79, "def": 70, "spd": 75},
+   {"qid": "Q7402673", "name": "Sajjad Esteki", "pos": ["CB", "LB"], "hand": "R", "ovr": 76, "att": 76, "ply": 78, "def": 68, "spd": 75},
+   {"qid": "Q3383581", "name": "Pierre-Yves Ragot", "pos": ["CB", "LB"], "hand": null, "ovr": 74, "att": 72, "ply": 75, "def": 76, "spd": 71},
+   {"qid": "Q26705124", "name": "Jakov Vranković", "pos": ["RB"], "hand": "L", "ovr": 75, "att": 78, "ply": 70, "def": 70, "spd": 73},
+   {"qid": "Q19662637", "name": "Alireza Mousavi", "pos": ["PV"], "hand": null, "ovr": 76, "att": 76, "ply": 57, "def": 79, "spd": 66},
+   {"qid": "Q2644109", "name": "Gustav Rydergård", "pos": ["PV"], "hand": "R", "ovr": 74, "att": 73, "ply": 57, "def": 78, "spd": 65}
+  ],
+  "2020s": [
+   {"qid": "Q29077983", "name": "Vladimir Cupara", "pos": ["GK"], "hand": "R", "ovr": 83, "sav": 84, "out": 77},
+   {"qid": "Q58582524", "name": "Khalifa Ghedbane", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 72},
+   {"qid": "Q27663392", "name": "Andrei Negru", "pos": ["LW"], "hand": null, "ovr": 75, "att": 76, "ply": 60, "def": 69, "spd": 83},
+   {"qid": "Q96761938", "name": "Andrii Akimenko", "pos": ["RW"], "hand": null, "ovr": 77, "att": 78, "ply": 61, "def": 70, "spd": 84},
+   {"qid": "Q9368123", "name": "Valentin Ghionea", "pos": ["RW"], "hand": null, "ovr": 78, "att": 82, "ply": 61, "def": 67, "spd": 77},
+   {"qid": "Q26260153", "name": "Haniel Langaro", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 91, "ply": 80, "def": 78, "spd": 76},
+   {"qid": "Q19518612", "name": "Ali Zein", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 84, "ply": 82, "def": 86, "spd": 76},
+   {"qid": "Q16218107", "name": "Luka Cindrić", "pos": ["CB"], "hand": "R", "ovr": 88, "att": 87, "ply": 92, "def": 70, "spd": 87},
+   {"qid": "Q60558384", "name": "Haukur Þrastarson", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 82, "ply": 88, "def": 70, "spd": 82},
+   {"qid": "Q60662536", "name": "Lazar Kukić", "pos": ["CB"], "hand": "R", "ovr": 83, "att": 83, "ply": 86, "def": 73, "spd": 80},
+   {"qid": "Q4957495", "name": "Branko Vujović", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 89, "ply": 79, "def": 72, "spd": 79},
+   {"qid": "Q51847063", "name": "Stanislav Kašpárek", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 85, "ply": 77, "def": 71, "spd": 76},
+   {"qid": "Q1290996", "name": "Eduardo Gurbindo", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 80, "ply": 81, "def": 79, "spd": 70},
+   {"qid": "Q559450", "name": "Cédric Sorhaindo", "pos": ["PV"], "hand": null, "ovr": 84, "att": 80, "ply": 65, "def": 93, "spd": 67},
+   {"qid": "Q81723482", "name": "Miklós Rosta", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 84, "ply": 60, "def": 83, "spd": 72}
+  ],
+  "now": [
+   {"qid": "Q27049326", "name": "Ionuț Iancu", "pos": ["GK"], "hand": null, "ovr": 79, "sav": 79, "out": 75},
+   {"qid": "Q104451526", "name": "Samir Bellahcene", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 80},
+   {"qid": "x-mads-emil-lenbroch", "name": "Mads Emil Lenbroch", "pos": ["LW"], "hand": null, "ovr": 76, "att": 77, "ply": 61, "def": 69, "spd": 84, "src": "https://en.wikipedia.org/wiki/CS_Dinamo_București_(men's_handball)"},
+   {"qid": "x-alex-pascual-garcia", "name": "Alex Pascual García", "pos": ["LW"], "hand": null, "ovr": 74, "att": 75, "ply": 60, "def": 68, "spd": 82, "src": "https://en.wikipedia.org/wiki/CS_Dinamo_București_(men's_handball)"},
+   {"qid": "x-ionut-nistor", "name": "Ionuț Nistor", "pos": ["RW"], "hand": null, "ovr": 74, "att": 75, "ply": 60, "def": 68, "spd": 81, "src": "https://en.wikipedia.org/wiki/CS_Dinamo_București_(men's_handball)"},
+   {"qid": "Q96761938", "name": "Andrii Akimenko", "pos": ["RW"], "hand": null, "ovr": 76, "att": 77, "ply": 61, "def": 70, "spd": 83},
+   {"qid": "Q26260153", "name": "Haniel Langaro", "pos": ["LB"], "hand": "R", "ovr": 86, "att": 90, "ply": 80, "def": 78, "spd": 74},
+   {"qid": "Q126042523", "name": "Andrej Pergel", "pos": ["LB"], "hand": null, "ovr": 77, "att": 81, "ply": 71, "def": 71, "spd": 74},
+   {"qid": "x-andrei-buzle", "name": "Andrei Buzle", "pos": ["LB"], "hand": null, "ovr": 76, "att": 80, "ply": 70, "def": 70, "spd": 73, "src": "https://en.wikipedia.org/wiki/CS_Dinamo_București_(men's_handball)"},
+   {"qid": "x-robert-militaru", "name": "Robert Militaru", "pos": ["LB"], "hand": null, "ovr": 74, "att": 69, "ply": 69, "def": 88, "spd": 69, "src": "https://en.wikipedia.org/wiki/CS_Dinamo_București_(men's_handball)"},
+   {"qid": "Q83406652", "name": "Miguel Martins", "pos": ["CB"], "hand": "R", "ovr": 85, "att": 85, "ply": 87, "def": 74, "spd": 83},
+   {"qid": "Q137946439", "name": "Andraž Makuc", "pos": ["CB"], "hand": null, "ovr": 75, "att": 75, "ply": 77, "def": 68, "spd": 76},
+   {"qid": "Q4957495", "name": "Branko Vujović", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 89, "ply": 79, "def": 72, "spd": 79},
+   {"qid": "x-vinicios-carvalho", "name": "Vinícios Carvalho", "pos": ["RB"], "hand": null, "ovr": 77, "att": 80, "ply": 72, "def": 70, "spd": 75, "src": "https://en.wikipedia.org/wiki/CS_Dinamo_București_(men's_handball)"},
+   {"qid": "Q105305830", "name": "Victor Iturriza", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 85, "ply": 61, "def": 83, "spd": 65},
+   {"qid": "Q124541042", "name": "Călin Dedu", "pos": ["PV"], "hand": null, "ovr": 78, "att": 80, "ply": 58, "def": 78, "spd": 66}
+  ]
+ }
+}

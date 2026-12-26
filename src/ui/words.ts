@@ -1,0 +1,92 @@
+import { names } from '../engine'
+import { POSITIONS, type Card, type Draft, type Note, type Run, type TeamRating } from '../engine/types'
+import { capital, useLanguage, type EraWord, type Language, type PlayerWords, type StatKey, type TeamWord } from '../i18n'
+import { data as english, team } from './data'
+
+/*
+ * Between the game's ids and the words of a language. Nothing here is a word itself: it looks up who and what a text
+ * is about, and the catalogue in src/i18n writes the sentence.
+ */
+
+const OUTFIELD: StatKey[] = ['att', 'ply', 'def', 'spd']
+const KEEPER: StatKey[] = ['sav', 'out']
+export const statsOf = (c: Card) => (c.pos[0] === 'GK' ? KEEPER : OUTFIELD)
+
+/** The decade a card stands for. A legend has his own, the era of the others says it. */
+export const eraOf = (c: Card): EraWord => c.decade ?? c.era
+
+const SQUARE = { W: '🟩', D: '🟨', L: '🟥' }
+
+/** The best player of a finished seven. The first position wins a tie. */
+const star = (rating: TeamRating) => POSITIONS.reduce((a, b) => (rating.players[b] > rating.players[a] ? b : a))
+
+function words({ lang, t, names: known }: Language) {
+  /**
+   * The game's data with every player spelled the way this language does it. It is swapped here, before anybody reads it, so
+   * the engine's surnames, the sorting and every screen follow without knowing about it.
+   */
+  const data = { ...english, cards: english.cards.map((c) => ({ ...c, name: known.players[c.personId] ?? c.name })) }
+  const cards = new Map(data.cards.map((c) => [c.id, c]))
+  const card = (id: string | undefined): Card | undefined => (id === undefined ? undefined : cards.get(id))
+
+  /** A team's name in this language. `fallback` helps with teams that are only opponents. */
+  const teamName = (id: string, fallback?: string) => known.teams[id] ?? fallback ?? team(id)?.name ?? id
+  const teamWord = (id: string, fallback?: string): TeamWord => ({ id, kind: team(id)?.kind ?? 'nation', name: teamName(id, fallback) })
+  const fact = (c: Card) => (c.fact === undefined ? undefined : known.facts[c.fact] ?? c.fact)
+
+  /** A player for a screen reader. Numbers and coins are only given when the player may see them. */
+  const player = (c: Card, show: { numbers?: boolean; coins?: boolean; ovr?: number; as?: PlayerWords['as'] }): string => t.player({
+    name: c.name,
+    pos: c.pos,
+    as: show.as,
+    legend: c.decade && { decade: c.decade, fact: fact(c) ?? '' },
+    numbers: show.numbers ? { ovr: show.ovr ?? c.ovr, stats: statsOf(c).map((key) => ({ key, value: c[key] })) } : undefined,
+    coins: show.coins ? c.price : undefined,
+  })
+
+  /** What stands under a disc on the court, and what the notes call him. */
+  const surnames = (picks: Draft['picks']) => names(picks, data)
+
+  const note = (x: Note, picks: Draft['picks']): string => {
+    const surname = surnames(picks)
+    const [a, b] = x.who
+    const texts = t.notes[x.id]
+    const say = texts[x.wording] ?? texts[0]
+    const at = a ?? 'GK'
+    return capital(say({
+      a: (a && surname[a]) ?? '',
+      b: (b && surname[b]) ?? '',
+      at,
+      main: card(picks[at])?.pos[0] ?? at,
+      team: x.match ? teamWord(x.match.opponent.id, x.match.opponent.name) : teamWord(x.where?.teamId ?? ''),
+      era: x.where?.era ?? 'now',
+      count: x.count ?? 0,
+      us: x.match?.us ?? 0,
+      them: x.match?.them ?? 0,
+    }), t.locale)
+  }
+
+  /** At most six lines: how it went, the matches (a season in three rows), the grade, the link. */
+  const shareText = (draft: Draft, rating: TeamRating, run: Run, url: string): string => {
+    const said = { ...run, daily: draft.mode.daily, grade: rating.grade, star: surnames(draft.picks)[star(rating)] ?? '' }
+    const squares = run.matches.map((m) => SQUARE[m.result])
+    // Twelve squares are as many as fit in one line of a chat on a phone.
+    const rows = [0, 12, 24].map((from) => squares.slice(from, from + 12)).filter((row) => row.length)
+    return [t.share.first(said), ...rows.map((r) => r.join('')), t.share.last(said), url].filter(Boolean).join('\n')
+  }
+
+  /** What was played: "Daily draw, Wednesday 13 January" or "National teams, all time, open". */
+  const played = ({ mode }: Draft) => (mode.daily ? t.daily.heading(mode.daily) : t.mode(mode))
+
+  return { lang, t, data, card, surnames, teamName, teamWord, fact, player, note, shareText, played }
+}
+export type Words = ReturnType<typeof words>
+
+const made = new WeakMap<Language, Words>()
+/** The words of a language. Made once, so a component can use them as a dependency. */
+export function wordsOf(language: Language): Words {
+  let w = made.get(language)
+  if (!w) made.set(language, (w = words(language)))
+  return w
+}
+export const useWords = () => wordsOf(useLanguage())

@@ -1,0 +1,71 @@
+{
+  "team": "berlin",
+  "eras": {
+    "2000s": [
+      {"qid": "Q871697", "name": "Silvio Heinevetter", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 85, "out": 84, "fact": "In Berlin's goal from 2009 to 2020"},
+      {"qid": "Q1783056", "name": "Petr Štochl", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 80, "out": 69, "fact": "In Berlin's goal from 2006 to 2018"},
+      {"qid": "Q1115852", "name": "Konrad Wilczynski", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 68, "def": 68, "spd": 86, "fact": "Bundesliga top scorer 2008"},
+      {"qid": "Q1930555", "name": "Michał Kubisztal", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 83, "ply": 70, "def": 74, "spd": 71},
+      {"qid": "Q432839", "name": "Stian Vatne", "pos": ["LB", "RB"], "hand": "R", "ovr": 75, "att": 75, "ply": 71, "def": 79, "spd": 66},
+      {"qid": "Q1079136", "name": "Christian Caillat", "pos": ["LB"], "hand": "R", "ovr": 71, "att": 72, "ply": 65, "def": 71, "spd": 66},
+      {"qid": "Q791053", "name": "Bartłomiej Jaszka", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 77, "ply": 83, "def": 71, "spd": 80, "fact": "At Berlin from 2007 to 2016"},
+      {"qid": "Q725587", "name": "Kjetil Strand", "pos": ["CB"], "hand": "R", "ovr": 79, "att": 83, "ply": 78, "def": 62, "spd": 72, "fact": "19 goals for Norway in one match at Euro 2006"},
+      {"qid": "Q1532477", "name": "Mark Bult", "pos": ["RB"], "hand": "L", "ovr": 76, "att": 78, "ply": 70, "def": 72, "spd": 70},
+      {"qid": "Q2203090", "name": "Rúnar Kárason", "pos": ["RB"], "hand": "L", "ovr": 75, "att": 79, "ply": 67, "def": 65, "spd": 70},
+      {"qid": "Q1726924", "name": "Markus Richwien", "pos": ["RW"], "hand": "L", "ovr": 77, "att": 77, "ply": 62, "def": 70, "spd": 83, "fact": "Berlin's right wing from 2006 to 2014"},
+      {"qid": "Q774978", "name": "Torsten Laen", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 82, "ply": 66, "def": 83, "spd": 70},
+      {"qid": "Q1584052", "name": "Hany El-Fakharany", "pos": ["PV"], "hand": "R", "ovr": 75, "att": 76, "ply": 58, "def": 77, "spd": 64}
+    ],
+    "2010s": [
+      {"qid": "Q871697", "name": "Silvio Heinevetter", "pos": ["GK"], "hand": "R", "ovr": 88, "sav": 88, "out": 86, "fact": "German Cup winner 2014"},
+      {"qid": "Q1783056", "name": "Petr Štochl", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 82, "out": 70, "fact": "German Cup winner 2014"},
+      {"qid": "Q595752", "name": "Ivan Ninčević", "pos": ["LW"], "hand": "R", "ovr": 86, "att": 88, "ply": 68, "def": 74, "spd": 88},
+      {"qid": "Q14623934", "name": "Bjarki Már Elísson", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 87, "ply": 66, "def": 72, "spd": 88, "fact": "Four seasons in Berlin before Lemgo"},
+      {"qid": "Q506686", "name": "Mattias Zachrisson", "pos": ["RW"], "hand": "L", "ovr": 87, "att": 87, "ply": 70, "def": 80, "spd": 89, "fact": "Berlin's right wing from 2013 to 2020"},
+      {"qid": "Q707444", "name": "Hans Lindberg", "pos": ["RW"], "hand": "L", "ovr": 89, "att": 93, "ply": 69, "def": 72, "spd": 87, "fact": "Joined Berlin in 2016"},
+      {"qid": "Q14506324", "name": "Paul Drux", "pos": ["LB", "CB"], "hand": "R", "ovr": 86, "att": 85, "ply": 84, "def": 84, "spd": 82, "fact": "At Berlin from 2012 to 2024, his only club"},
+      {"qid": "Q342661", "name": "Iker Romero", "pos": ["LB", "CB"], "hand": "R", "ovr": 88, "att": 87, "ply": 90, "def": 79, "spd": 78, "fact": "Reached the 2012 Champions League Final Four"},
+      {"qid": "Q118153", "name": "Petar Nenadić", "pos": ["CB"], "hand": "R", "ovr": 89, "att": 93, "ply": 87, "def": 69, "spd": 84, "fact": "Bundesliga top scorer 2016 with 229 goals"},
+      {"qid": "Q791053", "name": "Bartłomiej Jaszka", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 79, "ply": 85, "def": 72, "spd": 81},
+      {"qid": "Q14902854", "name": "Fabian Wiede", "pos": ["RB", "CB"], "hand": "L", "ovr": 87, "att": 87, "ply": 89, "def": 77, "spd": 80, "fact": "In Berlin's first team since 2012"},
+      {"qid": "Q621816", "name": "Alexander Petersson", "pos": ["RB", "RW"], "hand": "L", "ovr": 88, "att": 87, "ply": 80, "def": 89, "spd": 89, "fact": "Reached the 2012 Champions League Final Four"},
+      {"qid": "Q116394", "name": "Konstantin Igropulo", "pos": ["RB"], "hand": "L", "ovr": 86, "att": 90, "ply": 81, "def": 74, "spd": 78},
+      {"qid": "Q774978", "name": "Torsten Laen", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 82, "ply": 66, "def": 84, "spd": 70, "fact": "Reached the 2012 Champions League Final Four"},
+      {"qid": "Q6007696", "name": "Jesper Nielsen", "pos": ["PV"], "hand": null, "ovr": 83, "att": 80, "ply": 64, "def": 89, "spd": 72, "fact": "German Cup winner 2014"}
+    ],
+    "2020s": [
+      {"qid": "Q56877108", "name": "Dejan Milosavljev", "pos": ["GK"], "hand": null, "ovr": 92, "sav": 92, "out": 83, "fact": "German champion 2025"},
+      {"qid": "Q23007775", "name": "Viktor Kireyev", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 80, "out": 72},
+      {"qid": "Q113878145", "name": "Tim Freihöfer", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 87, "ply": 66, "def": 70, "spd": 88, "fact": "German champion 2025"},
+      {"qid": "Q18129100", "name": "Miloš Vujović", "pos": ["LW"], "hand": null, "ovr": 84, "att": 86, "ply": 65, "def": 72, "spd": 87},
+      {"qid": "Q707444", "name": "Hans Lindberg", "pos": ["RW"], "hand": "L", "ovr": 91, "att": 95, "ply": 69, "def": 71, "spd": 86, "fact": "Bundesliga top scorer 2022 with 242 goals"},
+      {"qid": "Q114853686", "name": "Hákun West Av Teigum", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 86, "ply": 67, "def": 71, "spd": 91, "fact": "Faroese wing, German champion 2025"},
+      {"qid": "Q15733322", "name": "Lasse Andersson", "pos": ["LB"], "hand": "R", "ovr": 89, "att": 91, "ply": 83, "def": 84, "spd": 83, "fact": "Best player at the 2026 German Cup Final Four"},
+      {"qid": "Q14506324", "name": "Paul Drux", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 82, "ply": 83, "def": 84, "spd": 79, "fact": "At Berlin from 2012 to 2024, his only club"},
+      {"qid": "Q30033135", "name": "Jacob Holm", "pos": ["CB", "LB"], "hand": "R", "ovr": 86, "att": 87, "ply": 85, "def": 77, "spd": 86},
+      {"qid": "Q116058561", "name": "Nils Lichtlein", "pos": ["CB", "RB"], "hand": "L", "ovr": 84, "att": 82, "ply": 86, "def": 75, "spd": 84, "fact": "German champion 2025"},
+      {"qid": "Q104840470", "name": "Mathias Gidsel", "pos": ["RB", "CB"], "hand": "L", "ovr": 98, "att": 99, "ply": 96, "def": 84, "spd": 96, "fact": "World Player of the Year 2023, 2024 and 2025"},
+      {"qid": "Q14902854", "name": "Fabian Wiede", "pos": ["RB", "CB"], "hand": "L", "ovr": 85, "att": 83, "ply": 89, "def": 78, "spd": 77, "fact": "More than ten years with one club"},
+      {"qid": "Q16081935", "name": "Mijajlo Marsenić", "pos": ["PV"], "hand": "R", "ovr": 86, "att": 86, "ply": 66, "def": 87, "spd": 70, "fact": "German champion 2025"},
+      {"qid": "Q5617221", "name": "Max Darj", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 80, "ply": 67, "def": 93, "spd": 73, "fact": "Captain of Berlin after Paul Drux"}
+    ],
+    "now": [
+      {"qid": "Q499872", "name": "Andreas Palicka", "pos": ["GK"], "hand": "R", "ovr": 86, "sav": 86, "out": 84, "fact": "European champion 2022"},
+      {"qid": "Q123476280", "name": "Lasse Ludwig", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 80, "out": 71},
+      {"qid": "Q3809936", "name": "Aitor Ariño", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 84, "ply": 69, "def": 79, "spd": 87},
+      {"qid": "Q113878145", "name": "Tim Freihöfer", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 67, "def": 71, "spd": 88},
+      {"qid": "Q120492079", "name": "Leo Prantner", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 85, "ply": 64, "def": 69, "spd": 88, "fact": "Right wing for Italy"},
+      {"qid": "Q114853686", "name": "Hákun West Av Teigum", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 88, "ply": 67, "def": 71, "spd": 93, "fact": "Faroese international"},
+      {"qid": "Q126415934", "name": "Matthes Langhoff", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 81, "ply": 80, "def": 84, "spd": 79},
+      {"qid": "Q141329661", "name": "Aymeric Zaepfel", "pos": ["LB", "CB"], "hand": "R", "ovr": 78, "att": 80, "ply": 76, "def": 72, "spd": 77, "fact": "Joined Berlin from Pays d'Aix in 2026"},
+      {"qid": "Q58464174", "name": "Frederik Simak", "pos": ["LB", "PV"], "hand": "R", "ovr": 77, "att": 74, "ply": 69, "def": 85, "spd": 71, "fact": "Returned to Berlin in 2026"},
+      {"qid": "x-lauro-pichiri", "name": "Lauro Pichiri", "pos": ["LB"], "hand": null, "ovr": 71, "att": 74, "ply": 65, "def": 67, "spd": 70, "fact": "Born in 2004, 2.00 m tall", "src": "https://de.wikipedia.org/wiki/Füchse_Berlin"},
+      {"qid": "Q109399073", "name": "Tobias Grøndahl", "pos": ["CB"], "hand": "R", "ovr": 89, "att": 89, "ply": 90, "def": 72, "spd": 90},
+      {"qid": "Q116058561", "name": "Nils Lichtlein", "pos": ["CB", "RB"], "hand": "L", "ovr": 86, "att": 83, "ply": 88, "def": 77, "spd": 85, "fact": "Contract with Berlin until 2030"},
+      {"qid": "Q104840470", "name": "Mathias Gidsel", "pos": ["RB", "CB"], "hand": "L", "ovr": 98, "att": 99, "ply": 96, "def": 84, "spd": 96, "fact": "317 Bundesliga goals in the 2025/26 season"},
+      {"qid": "Q14902854", "name": "Fabian Wiede", "pos": ["RB", "CB"], "hand": "L", "ovr": 82, "att": 79, "ply": 87, "def": 76, "spd": 73, "fact": "In Berlin's first team since 2012"},
+      {"qid": "Q16081935", "name": "Mijajlo Marsenić", "pos": ["PV"], "hand": "R", "ovr": 87, "att": 87, "ply": 66, "def": 88, "spd": 69, "fact": "At Berlin since 2018"},
+      {"qid": "Q5617221", "name": "Max Darj", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 77, "ply": 66, "def": 90, "spd": 69, "fact": "Captain of Berlin"}
+    ]
+  }
+}

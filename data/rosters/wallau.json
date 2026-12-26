@@ -1,0 +1,37 @@
+{
+  "team": "wallau",
+  "eras": {
+    "1990s": [
+      {"qid": "Q2075765", "name": "Peter Hofmann", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 84, "out": 77, "fact": "German champion 1992 and 1993"},
+      {"qid": "Q226682", "name": "Zoran Đorđić", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 86, "out": 79},
+      {"qid": "Q60053770", "name": "Markus Becker", "pos": ["GK"], "hand": null, "ovr": 76, "sav": 77, "out": 71, "fact": "German champion 1992 and 1993"},
+      {"qid": "Q51140377", "name": "Martin Baumann", "pos": ["LW", "LB"], "hand": "R", "ovr": 79, "att": 80, "ply": 65, "def": 71, "spd": 82, "fact": "German champion 1992 and 1993"},
+      {"qid": "Q16007234", "name": "Carsten Bengs", "pos": ["LW"], "hand": "R", "ovr": 77, "att": 78, "ply": 61, "def": 67, "spd": 83},
+      {"qid": "Q1601613", "name": "Stephan Schöne", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 84, "ply": 76, "def": 79, "spd": 74, "fact": "German champion 1992 and 1993"},
+      {"qid": "Q1272452", "name": "Frédéric Volle", "pos": ["LB"], "hand": "R", "ovr": 90, "att": 92, "ply": 84, "def": 83, "spd": 82, "fact": "First Frenchman to score 1,000 goals for his country", "src": "https://de.wikipedia.org/wiki/Frédéric_Volle", "legend": true},
+      {"qid": "Q871640", "name": "Mikael Källman", "pos": ["CB"], "hand": null, "ovr": 92, "att": 94, "ply": 92, "def": 75, "spd": 86, "fact": "German Player of the Year 1992, the first foreign winner", "src": "https://de.wikipedia.org/wiki/Mikael_Källman", "legend": true},
+      {"qid": "Q569388", "name": "Markus Baur", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 82, "ply": 87, "def": 75, "spd": 78},
+      {"qid": "Q6755966", "name": "Marc Wiltberger", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 78, "ply": 87, "def": 73, "spd": 78},
+      {"qid": "Q68186", "name": "Martin Schwalb", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 90, "ply": 82, "def": 76, "spd": 79, "fact": "Bundesliga top scorer and German Player of the Year 1996", "src": "https://de.wikipedia.org/wiki/Martin_Schwalb", "legend": true},
+      {"qid": "Q1933150", "name": "Mike Fuhrig", "pos": ["PV", "CB"], "hand": "R", "ovr": 83, "att": 78, "ply": 77, "def": 88, "spd": 72, "fact": "German champion 1992 and 1993"},
+      {"qid": "Q1227776", "name": "Dirk Beuchler", "pos": ["PV"], "hand": null, "ovr": 77, "att": 78, "ply": 59, "def": 80, "spd": 72, "fact": "German champion 1992 and 1993"},
+      {"qid": "Q951984", "name": "Dmitri Torgovanov", "pos": ["PV"], "hand": "R", "ovr": 86, "att": 87, "ply": 65, "def": 84, "spd": 72, "fact": "World champion 1997"}
+    ],
+    "2000s": [
+      {"qid": "Q226682", "name": "Zoran Đorđić", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 79},
+      {"qid": "Q549828", "name": "Dominik Klein", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 80, "ply": 64, "def": 71, "spd": 86, "fact": "World champion 2007"},
+      {"qid": "Q16007234", "name": "Carsten Bengs", "pos": ["LW"], "hand": "R", "ovr": 76, "att": 77, "ply": 61, "def": 67, "spd": 82},
+      {"qid": "Q4502478", "name": "Einar Örn Jónsson", "pos": ["RW"], "hand": "L", "ovr": 81, "att": 82, "ply": 63, "def": 71, "spd": 87},
+      {"qid": "Q1900414", "name": "Mark Schmetz", "pos": ["RW"], "hand": "L", "ovr": 78, "att": 79, "ply": 61, "def": 69, "spd": 84},
+      {"qid": "Q707435", "name": "Pascal Hens", "pos": ["LB"], "hand": "R", "ovr": 85, "att": 88, "ply": 76, "def": 77, "spd": 83, "fact": "World champion 2007"},
+      {"qid": "Q264473", "name": "Jan-Olaf Immel", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 86, "ply": 75, "def": 80, "spd": 75, "fact": "European champion 2004"},
+      {"qid": "Q835230", "name": "Nenad Peruničić", "pos": ["LB"], "hand": "R", "ovr": 86, "att": 89, "ply": 80, "def": 77, "spd": 70},
+      {"qid": "Q360534", "name": "Igor Lavrov", "pos": ["CB"], "hand": "R", "ovr": 86, "att": 86, "ply": 87, "def": 77, "spd": 82, "fact": "Olympic champion 2000"},
+      {"qid": "Q1460527", "name": "Steffen Weber", "pos": ["CB", "LB"], "hand": "R", "ovr": 78, "att": 78, "ply": 81, "def": 69, "spd": 76},
+      {"qid": "Q1081617", "name": "Christian Rose", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 79, "ply": 70, "def": 71, "spd": 76},
+      {"qid": "Q500139", "name": "Andreas Rastner", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 76, "ply": 59, "def": 80, "spd": 70},
+      {"qid": "Q1933150", "name": "Mike Fuhrig", "pos": ["PV", "CB"], "hand": "R", "ovr": 80, "att": 74, "ply": 75, "def": 87, "spd": 68, "fact": "German champion 1992 and 1993"},
+      {"qid": "Q911408", "name": "Jens Tiedtke", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 79, "ply": 60, "def": 80, "spd": 68}
+    ]
+  }
+}

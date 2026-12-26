@@ -1,0 +1,72 @@
+{
+  "team": "melsungen",
+  "eras": {
+    "2000s": [
+      {"qid": "Q1898843", "name": "Mario Kelentrić", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 82, "out": 73, "fact": "Five years in Melsungen's goal"},
+      {"qid": "Q226682", "name": "Zoran Đorđić", "pos": ["GK"], "hand": "R", "ovr": 79, "sav": 79, "out": 69},
+      {"qid": "Q1675903", "name": "Ivan Brouka", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 81, "ply": 63, "def": 69, "spd": 84, "fact": "At Melsungen from 2005 to 2011"},
+      {"qid": "Q1162898", "name": "Daniel Tellander", "pos": ["LW"], "hand": "R", "ovr": 74, "att": 74, "ply": 59, "def": 68, "spd": 81},
+      {"qid": "Q688184", "name": "Savvas Karypidis", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 88, "ply": 66, "def": 67, "spd": 88, "fact": "At Melsungen from 2007 to 2013"},
+      {"qid": "Q359000", "name": "Nenad Vučković", "pos": ["CB", "LB"], "hand": "R", "ovr": 83, "att": 82, "ply": 86, "def": 74, "spd": 78, "fact": "At Melsungen from 2008 to 2017"},
+      {"qid": "Q1292459", "name": "Franck Junillon", "pos": ["CB", "LB"], "hand": "R", "ovr": 82, "att": 77, "ply": 79, "def": 89, "spd": 72, "fact": "World champion 2009"},
+      {"qid": "Q2079997", "name": "Petr Házl", "pos": ["CB"], "hand": "R", "ovr": 75, "att": 74, "ply": 78, "def": 67, "spd": 67},
+      {"qid": "Q2314707", "name": "Spyros Balomenos", "pos": ["LB"], "hand": "R", "ovr": 77, "att": 81, "ply": 70, "def": 70, "spd": 73},
+      {"qid": "Q1546712", "name": "Grigorios Sanikis", "pos": ["LB"], "hand": "R", "ovr": 74, "att": 74, "ply": 69, "def": 78, "spd": 68},
+      {"qid": "Q576657", "name": "Alexandros Vasilakis", "pos": ["RB"], "hand": "L", "ovr": 78, "att": 82, "ply": 72, "def": 68, "spd": 74, "fact": "Joined Melsungen in 2009"},
+      {"qid": "Q1162978", "name": "Daniel Valo", "pos": ["RB"], "hand": "L", "ovr": 74, "att": 77, "ply": 70, "def": 66, "spd": 71},
+      {"qid": "Q1678682", "name": "Thomas Klitgaard", "pos": ["PV"], "hand": "R", "ovr": 75, "att": 73, "ply": 58, "def": 82, "spd": 64}
+    ],
+    "2010s": [
+      {"qid": "Q580500", "name": "Johan Sjöstrand", "pos": ["GK"], "hand": "R", "ovr": 87, "sav": 87, "out": 77, "fact": "At Melsungen from 2015 to 2020"},
+      {"qid": "Q18128090", "name": "Nebojša Simić", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 85, "out": 79, "fact": "Joined Melsungen in 2017"},
+      {"qid": "Q1926779", "name": "Michael Allendorf", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 86, "ply": 67, "def": 71, "spd": 86, "fact": "At Melsungen from 2010 to 2022"},
+      {"qid": "Q14901676", "name": "Jeffrey Boomhouwer", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 80, "ply": 61, "def": 70, "spd": 84},
+      {"qid": "Q1698410", "name": "Johannes Sellin", "pos": ["RW"], "hand": "L", "ovr": 85, "att": 88, "ply": 66, "def": 68, "spd": 87, "fact": "European champion 2016"},
+      {"qid": "Q2437974", "name": "Tobias Reichmann", "pos": ["RW", "RB"], "hand": "L", "ovr": 87, "att": 90, "ply": 66, "def": 71, "spd": 90, "fact": "European champion 2016"},
+      {"qid": "Q359000", "name": "Nenad Vučković", "pos": ["CB", "LB"], "hand": "R", "ovr": 84, "att": 82, "ply": 88, "def": 74, "spd": 76, "fact": "At Melsungen from 2008 to 2017"},
+      {"qid": "Q1796162", "name": "Patrik Fahlgren", "pos": ["CB"], "hand": "R", "ovr": 83, "att": 82, "ply": 86, "def": 71, "spd": 80, "fact": "At Melsungen from 2011 to 2017"},
+      {"qid": "Q454973", "name": "Momir Rnić", "pos": ["LB", "CB"], "hand": "R", "ovr": 83, "att": 86, "ply": 80, "def": 72, "spd": 75},
+      {"qid": "Q1712779", "name": "Julius Kühn", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 95, "ply": 74, "def": 73, "spd": 77, "fact": "European champion 2016"},
+      {"qid": "Q1417637", "name": "Finn Lemke", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 75, "ply": 69, "def": 95, "spd": 66, "fact": "2.10 m tall, European champion 2016"},
+      {"qid": "Q834569", "name": "Michael Müller", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 84, "ply": 77, "def": 80, "spd": 74, "fact": "Twin brother Philipp played left back"},
+      {"qid": "Q2087081", "name": "Philipp Müller", "pos": ["LB"], "hand": "R", "ovr": 79, "att": 79, "ply": 71, "def": 84, "spd": 72, "fact": "Twin brother Michael played right back"},
+      {"qid": "Q1517658", "name": "Marino Marić", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 87, "ply": 64, "def": 83, "spd": 76, "fact": "Euro silver 2020"},
+      {"qid": "Q1403415", "name": "Felix Danner", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 74, "ply": 59, "def": 90, "spd": 67, "fact": "At Melsungen from 2009 to 2021"}
+    ],
+    "2020s": [
+      {"qid": "Q18128090", "name": "Nebojša Simić", "pos": ["GK"], "hand": "R", "ovr": 89, "sav": 89, "out": 82, "fact": "At Melsungen since 2017"},
+      {"qid": "Q871697", "name": "Silvio Heinevetter", "pos": ["GK"], "hand": "R", "ovr": 81, "sav": 81, "out": 82, "fact": "At Melsungen from 2020 to 2022"},
+      {"qid": "Q31200231", "name": "David Mandić", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 87, "ply": 67, "def": 71, "spd": 88},
+      {"qid": "Q1926779", "name": "Michael Allendorf", "pos": ["LW"], "hand": "R", "ovr": 77, "att": 78, "ply": 65, "def": 68, "spd": 77, "fact": "At Melsungen from 2010 to 2022"},
+      {"qid": "Q23788236", "name": "Timo Kastening", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 88, "ply": 67, "def": 75, "spd": 91, "fact": "Captain of Melsungen"},
+      {"qid": "Q1712779", "name": "Julius Kühn", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 89, "ply": 70, "def": 70, "spd": 71},
+      {"qid": "Q60677412", "name": "Elvar Örn Jónsson", "pos": ["LB", "CB"], "hand": "R", "ovr": 86, "att": 85, "ply": 85, "def": 85, "spd": 83, "fact": "At Melsungen from 2021 to 2025"},
+      {"qid": "Q109853943", "name": "Agustín Casado", "pos": ["CB", "LB"], "hand": "R", "ovr": 86, "att": 86, "ply": 87, "def": 73, "spd": 87},
+      {"qid": "Q30108508", "name": "Erik Balenciaga", "pos": ["CB"], "hand": "R", "ovr": 83, "att": 82, "ply": 86, "def": 70, "spd": 84},
+      {"qid": "Q1260466", "name": "Kai Häfner", "pos": ["RB", "RW"], "hand": "L", "ovr": 86, "att": 87, "ply": 85, "def": 78, "spd": 80, "fact": "European champion 2016, Olympic silver 2024"},
+      {"qid": "Q21031990", "name": "Ivan Martinović", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 91, "ply": 82, "def": 72, "spd": 81, "fact": "At Melsungen from 2022 to 2024"},
+      {"qid": "Q4993074", "name": "Dainis Krištopāns", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 91, "ply": 81, "def": 78, "spd": 68, "fact": "Latvian right back, 2.15 m tall"},
+      {"qid": "Q28408350", "name": "Arnar Freyr Arnarsson", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 80, "ply": 61, "def": 88, "spd": 72, "fact": "At Melsungen from 2020 to 2026"},
+      {"qid": "Q61054217", "name": "Adrián Sipos", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 76, "ply": 61, "def": 93, "spd": 71},
+      {"qid": "Q23771461", "name": "Rogério Moraes", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 86, "ply": 62, "def": 82, "spd": 71, "fact": "Brazilian pivot"}
+    ],
+    "now": [
+      {"qid": "Q18128090", "name": "Nebojša Simić", "pos": ["GK"], "hand": "R", "ovr": 87, "sav": 87, "out": 81, "fact": "At Melsungen since 2017"},
+      {"qid": "Q120800208", "name": "Kristóf Palasics", "pos": ["GK"], "hand": null, "ovr": 85, "sav": 85, "out": 77, "fact": "Played for Hungary at the 2025 World Championship"},
+      {"qid": "Q31200231", "name": "David Mandić", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 86, "ply": 67, "def": 71, "spd": 86},
+      {"qid": "x-dariel-garcia-rivera", "name": "Dariel García Rivera", "pos": ["LW"], "hand": null, "ovr": 78, "att": 80, "ply": 62, "def": 70, "spd": 82, "fact": "Cuban wing, 1.96 m tall", "src": "https://de.wikipedia.org/wiki/MT_Melsungen"},
+      {"qid": "Q23788236", "name": "Timo Kastening", "pos": ["RW"], "hand": "L", "ovr": 85, "att": 87, "ply": 66, "def": 74, "spd": 89, "fact": "Captain of Melsungen"},
+      {"qid": "Q113718233", "name": "Dimitri Ignatow", "pos": ["RW"], "hand": "L", "ovr": 78, "att": 80, "ply": 61, "def": 68, "spd": 87},
+      {"qid": "Q28779476", "name": "Johannes Golla", "pos": ["PV"], "hand": "R", "ovr": 91, "att": 91, "ply": 72, "def": 93, "spd": 80, "fact": "Best pivot at Euro 2022 and 2026"},
+      {"qid": "Q61054217", "name": "Adrián Sipos", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 74, "ply": 60, "def": 91, "spd": 68},
+      {"qid": "Q101166481", "name": "Rubén Marchán", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 76, "ply": 59, "def": 80, "spd": 68},
+      {"qid": "Q27978219", "name": "Daniel Dujshebaev", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 89, "ply": 85, "def": 86, "spd": 81, "fact": "Son of Talant, brother of Alex Dujshebaev"},
+      {"qid": "Q107510984", "name": "Aaron Mensing", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 88, "ply": 76, "def": 80, "spd": 73},
+      {"qid": "Q141555430", "name": "Reynir Þór Stefánsson", "pos": ["LB", "CB"], "hand": null, "ovr": 77, "att": 80, "ply": 75, "def": 69, "spd": 79, "fact": "Born in Reykjavík in 2005"},
+      {"qid": "Q30108508", "name": "Erik Balenciaga", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 81, "ply": 85, "def": 70, "spd": 82},
+      {"qid": "Q28125308", "name": "Olle Forsell Schefvert", "pos": ["LB", "CB"], "hand": "R", "ovr": 80, "att": 75, "ply": 75, "def": 89, "spd": 77},
+      {"qid": "Q4993074", "name": "Dainis Krištopāns", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 88, "ply": 80, "def": 76, "spd": 64, "fact": "Latvian right back, 2.15 m tall"},
+      {"qid": "Q124741708", "name": "Nikolaj Enderleit", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 79, "ply": 75, "def": 70, "spd": 76}
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "team": "EGY",
+ "eras": {
+  "2000s": [
+   {"qid": "Q4992941", "name": "Mohamed Bakir El-Nakib", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 84, "out": 75, "fact": "Fourth at the 2001 World Championship"},
+   {"qid": "Q27969781", "name": "Mohamed Sharaf El-Din", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 68, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q88460992", "name": "Hazem Mabrouk Awaad", "pos": ["LW"], "hand": null, "ovr": 78, "att": 80, "ply": 62, "def": 71, "spd": 84, "fact": "Fourth at the 2001 World Championship", "src": "https://de.wikipedia.org/wiki/Hazem_Awaad"},
+   {"qid": "Q27969780", "name": "Mohamed Keshk", "pos": ["LW"], "hand": null, "ovr": 72, "att": 73, "ply": 58, "def": 67, "spd": 80, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q27969790", "name": "Sherif Moemen", "pos": ["RW"], "hand": null, "ovr": 78, "att": 80, "ply": 60, "def": 70, "spd": 84, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q27969193", "name": "Mohamed Abdel Salam", "pos": ["LB"], "hand": null, "ovr": 77, "att": 80, "ply": 71, "def": 72, "spd": 72, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q27969191", "name": "Hussein Mabrouk", "pos": ["LB"], "hand": null, "ovr": 73, "att": 76, "ply": 67, "def": 70, "spd": 72, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q1639064", "name": "Hussein Zaky", "pos": ["CB", "LB"], "hand": "R", "ovr": 86, "att": 87, "ply": 87, "def": 74, "spd": 82, "fact": "Best centre back at the 2001 World Championship", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_2001"},
+   {"qid": "Q27969190", "name": "Hassan Yousry", "pos": ["CB"], "hand": null, "ovr": 75, "att": 74, "ply": 77, "def": 69, "spd": 74, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q18921300", "name": "Ahmed El-Ahmar", "pos": ["RB"], "hand": "L", "ovr": 83, "att": 87, "ply": 79, "def": 68, "spd": 76, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q27969388", "name": "Saber Hussein", "pos": ["RB"], "hand": null, "ovr": 76, "att": 79, "ply": 71, "def": 71, "spd": 72, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q72758978", "name": "Gohar Nabil", "pos": ["LW"], "hand": null, "ovr": 85, "att": 87, "ply": 64, "def": 76, "spd": 84, "fact": "Fourth at the 2001 World Championship", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_2001"},
+   {"qid": "Q19661091", "name": "Marwan Ragab", "pos": ["PV"], "hand": null, "ovr": 80, "att": 80, "ply": 58, "def": 83, "spd": 68, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q1584052", "name": "Hany El-Fakharany", "pos": ["PV", "CB"], "hand": "R", "ovr": 75, "att": 76, "ply": 64, "def": 77, "spd": 68, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_–_Men's_team_rosters"}
+  ],
+  "2010s": [
+   {"qid": "Q18921855", "name": "Karim Handawy", "pos": ["GK"], "hand": "R", "ovr": 83, "sav": 84, "out": 77},
+   {"qid": "Q4992941", "name": "Mohamed Bakir El-Nakib", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 73},
+   {"qid": "Q18977953", "name": "Omar El-Wakil", "pos": ["LW"], "hand": null, "ovr": 80, "att": 82, "ply": 62, "def": 70, "spd": 86, "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q27068537", "name": "Mohammad Sanad", "pos": ["RW"], "hand": "L", "ovr": 83, "att": 86, "ply": 64, "def": 71, "spd": 87, "src": "https://en.wikipedia.org/wiki/2017_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18921327", "name": "Mohamed Amer", "pos": ["RW"], "hand": null, "ovr": 76, "att": 78, "ply": 60, "def": 69, "spd": 82, "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q19518612", "name": "Ali Zein", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 85, "ply": 80, "def": 86, "spd": 77},
+   {"qid": "Q18921637", "name": "Yehia El-Deraa", "pos": ["LB", "CB"], "hand": "R", "ovr": 83, "att": 85, "ply": 81, "def": 75, "spd": 79, "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18921951", "name": "Islam Hassan", "pos": ["CB"], "hand": "R", "ovr": 79, "att": 77, "ply": 82, "def": 75, "spd": 75},
+   {"qid": "Q19567801", "name": "Mohamed Hashem", "pos": ["CB"], "hand": null, "ovr": 77, "att": 76, "ply": 79, "def": 71, "spd": 75, "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18921300", "name": "Ahmed El-Ahmar", "pos": ["RB"], "hand": "L", "ovr": 89, "att": 92, "ply": 87, "def": 68, "spd": 76, "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q28528696", "name": "Yahia Omar", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 84, "ply": 75, "def": 69, "spd": 77, "src": "https://en.wikipedia.org/wiki/2019_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18921287", "name": "Mamdouh Abouebaid", "pos": ["RB"], "hand": null, "ovr": 76, "att": 80, "ply": 71, "def": 69, "spd": 73, "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q26260162", "name": "Mohamed Mamdouh Shebib", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 81, "ply": 59, "def": 90, "spd": 72},
+   {"qid": "Q18977952", "name": "Ibrahim El-Masry", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 74, "ply": 57, "def": 86, "spd": 69, "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"}
+  ],
+  "2020s": [
+   {"qid": "Q18921855", "name": "Karim Handawy", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 77, "fact": "Fourth at the 2020 Olympics"},
+   {"qid": "Q60890752", "name": "Mohamed El-Tayar", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 84, "out": 76, "fact": "Fourth at the 2020 Olympics", "src": "https://en.wikipedia.org/wiki/Handball_at_the_2020_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q18977953", "name": "Omar El-Wakil", "pos": ["LW"], "hand": null, "ovr": 82, "att": 84, "ply": 62, "def": 70, "spd": 86, "fact": "Fourth at the 2020 Olympics", "src": "https://en.wikipedia.org/wiki/Handball_at_the_2020_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q113612036", "name": "Ahmed Nafea", "pos": ["LW"], "hand": "R", "ovr": 77, "att": 78, "ply": 60, "def": 69, "spd": 85, "src": "https://en.wikipedia.org/wiki/2021_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q27068537", "name": "Mohammad Sanad", "pos": ["RW"], "hand": "L", "ovr": 85, "att": 88, "ply": 65, "def": 72, "spd": 87, "fact": "Fourth at the 2020 Olympics", "src": "https://en.wikipedia.org/wiki/Handball_at_the_2020_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q61054614", "name": "Akram Yosri", "pos": ["RW"], "hand": null, "ovr": 79, "att": 80, "ply": 62, "def": 72, "spd": 86, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18921637", "name": "Yehia El-Deraa", "pos": ["LB", "CB"], "hand": "R", "ovr": 87, "att": 88, "ply": 87, "def": 76, "spd": 80, "fact": "Fourth at the 2020 Olympics", "src": "https://en.wikipedia.org/wiki/Handball_at_the_2020_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q19518612", "name": "Ali Zein", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 84, "ply": 82, "def": 87, "spd": 75, "fact": "Fourth at the 2020 Olympics"},
+   {"qid": "Q66712103", "name": "Ahmed Hesham", "pos": ["LB", "CB"], "hand": "R", "ovr": 82, "att": 84, "ply": 79, "def": 76, "spd": 81},
+   {"qid": "Q66760768", "name": "Hassan Kaddah", "pos": ["LB"], "hand": "R", "ovr": 77, "att": 79, "ply": 72, "def": 76, "spd": 74},
+   {"qid": "Q107654539", "name": "Seif El-Deraa", "pos": ["CB", "LB"], "hand": "R", "ovr": 80, "att": 80, "ply": 82, "def": 73, "spd": 82},
+   {"qid": "Q28528696", "name": "Yahia Omar", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 92, "ply": 83, "def": 73, "spd": 80, "fact": "Fourth at the 2020 Olympics", "src": "https://en.wikipedia.org/wiki/Handball_at_the_2020_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q18921300", "name": "Ahmed El-Ahmar", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 86, "ply": 85, "def": 66, "spd": 69, "fact": "Fourth at the 2020 Olympics", "src": "https://en.wikipedia.org/wiki/Handball_at_the_2020_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q26260162", "name": "Mohamed Mamdouh Shebib", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 83, "ply": 59, "def": 92, "spd": 71, "fact": "Fourth at the 2020 Olympics"},
+   {"qid": "Q18977952", "name": "Ibrahim El-Masry", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 75, "ply": 57, "def": 87, "spd": 68, "fact": "Fourth at the 2020 Olympics", "src": "https://en.wikipedia.org/wiki/Handball_at_the_2020_Summer_Olympics_–_Men's_team_rosters"}
+  ],
+  "now": [
+   {"qid": "Q113608014", "name": "Mohamed Aly", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 84, "out": 77, "fact": "African champion 2026", "src": "https://www.ihf.info/sites/default/files/competitions/1d232f24-5a01-4492-a8bb-d7356ecde2a6/pdf/56OMR.PDF"},
+   {"qid": "Q60890752", "name": "Mohamed El-Tayar", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 82, "out": 75, "fact": "African champion 2026"},
+   {"qid": "x-abdelrahman-homayed", "name": "Abdelrahman Homayed", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 77, "out": 72, "fact": "African champion 2026", "src": "https://www.ihf.info/sites/default/files/competitions/1d232f24-5a01-4492-a8bb-d7356ecde2a6/pdf/EGY.PDF"},
+   {"qid": "Q113612036", "name": "Ahmed Nafea", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 80, "ply": 60, "def": 69, "spd": 86, "fact": "African champion 2026", "src": "https://www.ihf.info/sites/default/files/competitions/1d232f24-5a01-4492-a8bb-d7356ecde2a6/pdf/56OMR.PDF"},
+   {"qid": "Q134960095", "name": "Belal Massoud", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 79, "ply": 59, "def": 68, "spd": 88},
+   {"qid": "Q27068537", "name": "Mohammad Sanad", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 84, "ply": 64, "def": 71, "spd": 83},
+   {"qid": "x-mohamed-emad", "name": "Mohamed Emad", "pos": ["RW"], "hand": null, "ovr": 76, "att": 78, "ply": 60, "def": 68, "spd": 82, "fact": "African champion 2026", "src": "https://www.ihf.info/sites/default/files/competitions/1d232f24-5a01-4492-a8bb-d7356ecde2a6/pdf/56OMR.PDF"},
+   {"qid": "Q19518612", "name": "Ali Zein", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 81, "ply": 81, "def": 86, "spd": 72, "fact": "African champion 2026"},
+   {"qid": "Q66712103", "name": "Ahmed Hesham", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 86, "ply": 81, "def": 77, "spd": 81, "fact": "African champion 2026"},
+   {"qid": "Q18921637", "name": "Yehia El-Deraa", "pos": ["LB", "CB"], "hand": "R", "ovr": 88, "att": 89, "ply": 88, "def": 79, "spd": 82, "fact": "African champion 2026"},
+   {"qid": "Q107654539", "name": "Seif El-Deraa", "pos": ["CB", "LB"], "hand": "R", "ovr": 81, "att": 81, "ply": 82, "def": 74, "spd": 82, "fact": "African champion 2026"},
+   {"qid": "Q28528696", "name": "Yahia Omar", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 90, "ply": 82, "def": 74, "spd": 80, "fact": "African champion 2026"},
+   {"qid": "Q113612103", "name": "Mohab Abdelhak", "pos": ["RB"], "hand": "L", "ovr": 79, "att": 82, "ply": 74, "def": 68, "spd": 78, "fact": "African champion 2026", "src": "https://www.ihf.info/sites/default/files/competitions/1d232f24-5a01-4492-a8bb-d7356ecde2a6/pdf/56OMR.PDF"},
+   {"qid": "Q107654497", "name": "Ahmed Adel", "pos": ["PV"], "hand": null, "ovr": 82, "att": 83, "ply": 60, "def": 83, "spd": 75, "fact": "African champion 2026", "src": "https://en.wikipedia.org/wiki/Egypt_men's_national_handball_team"},
+   {"qid": "Q18977952", "name": "Ibrahim El-Masry", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 75, "ply": 56, "def": 87, "spd": 64, "fact": "African champion 2026"},
+   {"qid": "x-yasser-saifeldeen", "name": "Yasser Saifeldeen", "pos": ["PV"], "hand": null, "ovr": 73, "att": 73, "ply": 56, "def": 76, "spd": 68, "fact": "African champion 2026", "src": "https://www.ihf.info/sites/default/files/competitions/1d232f24-5a01-4492-a8bb-d7356ecde2a6/pdf/EGY.PDF"}
+  ]
+ }
+}

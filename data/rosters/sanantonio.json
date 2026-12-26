@@ -1,0 +1,21 @@
+{
+  "team": "sanantonio",
+  "eras": {
+    "2000s": [
+      {"qid": "Q187369", "name": "Tomas Svensson", "pos": ["GK"], "hand": "R", "ovr": 89, "sav": 89, "out": 82, "fact": "Swedish Player of the Year 2006"},
+      {"qid": "Q544585", "name": "Kasper Hvidt", "pos": ["GK"], "hand": "R", "ovr": 88, "sav": 88, "out": 79, "fact": "European champion 2008"},
+      {"qid": "Q2148633", "name": "Ricardo Andorinho", "pos": ["LW"], "hand": "R", "ovr": 82, "att": 85, "ply": 63, "def": 68, "spd": 88, "fact": "528 goals for Portugal"},
+      {"qid": "Q1653405", "name": "Javier Ortigosa", "pos": ["LW"], "hand": "R", "ovr": 75, "att": 77, "ply": 58, "def": 68, "spd": 83},
+      {"qid": "Q1987752", "name": "Mikhail Yakimovich", "pos": ["LB"], "hand": "R", "ovr": 90, "att": 93, "ply": 86, "def": 83, "spd": 75, "fact": "Olympic champion 1992"},
+      {"qid": "Q725204", "name": "Kristian Kjelling", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 92, "ply": 78, "def": 77, "spd": 79},
+      {"qid": "Q694479", "name": "Demetrio Lozano", "pos": ["LB"], "hand": "R", "ovr": 86, "att": 89, "ply": 80, "def": 82, "spd": 76, "fact": "World champion 2005"},
+      {"qid": "Q310526", "name": "Ivano Balić", "pos": ["CB"], "hand": "R", "ovr": 96, "att": 93, "ply": 98, "def": 82, "spd": 88, "fact": "World Player of the Year 2006"},
+      {"qid": "Q248576", "name": "Jackson Richardson", "pos": ["CB"], "hand": "R", "ovr": 91, "att": 84, "ply": 94, "def": 93, "spd": 83, "fact": "World Player of the Year 1995"},
+      {"qid": "Q721526", "name": "Mateo Garralda", "pos": ["RB"], "hand": "L", "ovr": 90, "att": 91, "ply": 86, "def": 89, "spd": 74, "fact": "Best right back at the 2005 World Championship"},
+      {"qid": "Q324198", "name": "Renato Vugrinec", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 87, "ply": 80, "def": 76, "spd": 75},
+      {"qid": "Q523037", "name": "Albert Rocas", "pos": ["RW"], "hand": "L", "ovr": 88, "att": 90, "ply": 68, "def": 74, "spd": 92, "fact": "World champion 2005"},
+      {"qid": "Q687518", "name": "Juan Pérez", "pos": ["PV"], "hand": "R", "ovr": 86, "att": 86, "ply": 65, "def": 89, "spd": 68, "fact": "World champion 2005"},
+      {"qid": "Q358823", "name": "Ratko Nikolić", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 77, "ply": 60, "def": 84, "spd": 68}
+    ]
+  }
+}

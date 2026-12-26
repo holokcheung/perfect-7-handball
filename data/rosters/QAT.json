@@ -1,0 +1,57 @@
+{
+ "team": "QAT",
+ "eras": {
+  "2010s": [
+   {"qid": "Q356925", "name": "Danijel Šarić", "pos": ["GK"], "hand": "R", "ovr": 89, "sav": 89, "out": 81, "fact": "World Championship silver 2015"},
+   {"qid": "Q1537848", "name": "Goran Stojanović", "pos": ["GK"], "hand": "R", "ovr": 81, "sav": 82, "out": 73, "fact": "World Championship silver 2015"},
+   {"qid": "Q18918691", "name": "Hamad Madadi", "pos": ["LW"], "hand": null, "ovr": 79, "att": 82, "ply": 60, "def": 67, "spd": 85, "fact": "World Championship silver 2015", "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18918690", "name": "Abdulrazzaq Murad", "pos": ["LW"], "hand": null, "ovr": 74, "att": 76, "ply": 59, "def": 68, "spd": 81, "fact": "World Championship silver 2015", "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18915426", "name": "Eldar Memišević", "pos": ["RW"], "hand": null, "ovr": 79, "att": 81, "ply": 62, "def": 68, "spd": 86, "fact": "World Championship silver 2015", "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18918686", "name": "Abdulla Al-Karbi", "pos": ["RW"], "hand": null, "ovr": 73, "att": 75, "ply": 58, "def": 66, "spd": 80, "fact": "World Championship silver 2015", "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18915163", "name": "Rafael Capote", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 92, "ply": 79, "def": 80, "spd": 78, "fact": "World Championship silver 2015"},
+   {"qid": "Q575075", "name": "Bertrand Roiné", "pos": ["LB"], "hand": "R", "ovr": 81, "att": 80, "ply": 76, "def": 87, "spd": 72, "fact": "World Championship silver 2015"},
+   {"qid": "Q48038670", "name": "Frankis Carol", "pos": ["LB"], "hand": null, "ovr": 84, "att": 88, "ply": 77, "def": 72, "spd": 79},
+   {"qid": "Q18918692", "name": "Kamalaldin Mallash", "pos": ["CB"], "hand": null, "ovr": 79, "att": 78, "ply": 82, "def": 69, "spd": 76, "fact": "World Championship silver 2015", "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q393396", "name": "Žarko Marković", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 93, "ply": 81, "def": 71, "spd": 77, "fact": "World Championship silver 2015"},
+   {"qid": "Q18918693", "name": "Hadi Hamdoon", "pos": ["PV"], "hand": null, "ovr": 75, "att": 77, "ply": 60, "def": 74, "spd": 70, "fact": "World Championship silver 2015", "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q2911086", "name": "Borja Vidal", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 84, "ply": 60, "def": 88, "spd": 70, "fact": "World Championship silver 2015", "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18918854", "name": "Youssef Benali", "pos": ["PV"], "hand": "R", "ovr": 81, "att": 83, "ply": 60, "def": 79, "spd": 73, "fact": "World Championship silver 2015", "src": "https://en.wikipedia.org/wiki/2015_World_Men's_Handball_Championship_squads"}
+  ],
+  "2020s": [
+   {"qid": "Q356925", "name": "Danijel Šarić", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 84, "out": 79},
+   {"qid": "Q63098659", "name": "Anadin Suljaković", "pos": ["GK"], "hand": "R", "ovr": 78, "sav": 78, "out": 73, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q61413208", "name": "Rasheed Yusuff", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 74, "out": 67, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q28528630", "name": "Ahmad Madadi", "pos": ["LW"], "hand": "R", "ovr": 81, "att": 84, "ply": 63, "def": 68, "spd": 86, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q63098741", "name": "Hamdi Ayed", "pos": ["LW"], "hand": null, "ovr": 74, "att": 75, "ply": 59, "def": 69, "spd": 81, "src": "https://en.wikipedia.org/wiki/2021_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q63098692", "name": "Allaedine Berrached", "pos": ["RW"], "hand": null, "ovr": 75, "att": 77, "ply": 60, "def": 68, "spd": 82, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18915426", "name": "Eldar Memišević", "pos": ["RW"], "hand": null, "ovr": 76, "att": 78, "ply": 62, "def": 69, "spd": 81, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18915163", "name": "Rafael Capote", "pos": ["LB"], "hand": "R", "ovr": 85, "att": 88, "ply": 79, "def": 78, "spd": 71},
+   {"qid": "Q48038670", "name": "Frankis Carol", "pos": ["LB"], "hand": null, "ovr": 82, "att": 86, "ply": 77, "def": 70, "spd": 74},
+   {"qid": "Q18918839", "name": "Ameen Zakkar", "pos": ["LB"], "hand": null, "ovr": 74, "att": 77, "ply": 69, "def": 70, "spd": 71, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q63098736", "name": "Moustafa Heiba", "pos": ["CB"], "hand": null, "ovr": 76, "att": 77, "ply": 77, "def": 67, "spd": 77, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q28528628", "name": "Abdelrahman Abdalla", "pos": ["CB"], "hand": null, "ovr": 74, "att": 74, "ply": 76, "def": 67, "spd": 74, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "x-amine-guehis", "name": "Amine Guehis", "pos": ["RB"], "hand": null, "ovr": 78, "att": 83, "ply": 71, "def": 69, "spd": 74, "src": "https://en.wikipedia.org/wiki/2021_World_Men's_Handball_Championship_squads"},
+   {"qid": "x-jovan-gacevic", "name": "Jovan Gačević", "pos": ["RB"], "hand": null, "ovr": 79, "att": 84, "ply": 73, "def": 66, "spd": 74, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q18918854", "name": "Youssef Benali", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 81, "ply": 60, "def": 78, "spd": 68, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"},
+   {"qid": "x-yassine-sami", "name": "Yassine Sami", "pos": ["PV"], "hand": null, "ovr": 73, "att": 72, "ply": 56, "def": 77, "spd": 66, "src": "https://en.wikipedia.org/wiki/2023_World_Men's_Handball_Championship_squads"}
+  ],
+  "now": [
+   {"qid": "Q63098659", "name": "Anadin Suljaković", "pos": ["GK"], "hand": "R", "ovr": 79, "sav": 79, "out": 74},
+   {"qid": "Q131914544", "name": "Bilal Lepenica", "pos": ["GK"], "hand": null, "ovr": 74, "sav": 75, "out": 68, "src": "https://www.raya.com/2026/12/09/%D8%B9%D9%86%D8%A7%D8%A8%D9%8A-%D8%A7%D9%84%D9%8A%D8%AF-%D9%8A%D8%AC%D9%87%D8%B2-22-%D9%84%D8%A7%D8%B9%D8%A8%D8%A7-%D9%84%D9%84%D9%85%D9%88%D9%86%D8%AF%D9%8A%D8%A7%D9%84/amp"},
+   {"qid": "x-ahmed-abdelrahem", "name": "Ahmed Abdelrahem", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 73, "out": 68, "src": "https://www.ihf.info/sites/default/files/competitions/132b2c37-514f-4c56-8470-892afa0983aa/pdf/QAT.PDF"},
+   {"qid": "Q28528630", "name": "Ahmad Madadi", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 83, "ply": 63, "def": 67, "spd": 84},
+   {"qid": "Q18918690", "name": "Abdulrazzaq Murad", "pos": ["LW"], "hand": null, "ovr": 73, "att": 75, "ply": 59, "def": 67, "spd": 78},
+   {"qid": "Q63098741", "name": "Hamdi Ayed", "pos": ["LW"], "hand": null, "ovr": 74, "att": 76, "ply": 59, "def": 68, "spd": 79},
+   {"qid": "Q63098692", "name": "Allaedine Berrached", "pos": ["RW"], "hand": null, "ovr": 74, "att": 76, "ply": 60, "def": 68, "spd": 80},
+   {"qid": "Q18915426", "name": "Eldar Memišević", "pos": ["RW"], "hand": null, "ovr": 74, "att": 76, "ply": 62, "def": 68, "spd": 78},
+   {"qid": "Q26260149", "name": "Nasreddine Megdich", "pos": ["RW"], "hand": null, "ovr": 73, "att": 75, "ply": 60, "def": 68, "spd": 77},
+   {"qid": "Q18915163", "name": "Rafael Capote", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 82, "ply": 78, "def": 77, "spd": 63},
+   {"qid": "x-amine-guehis", "name": "Amine Guehis", "pos": ["LB", "PV"], "hand": null, "ovr": 78, "att": 83, "ply": 71, "def": 69, "spd": 74, "src": "https://www.ihf.info/sites/default/files/competitions/132b2c37-514f-4c56-8470-892afa0983aa/pdf/QAT.PDF"},
+   {"qid": "x-wael-mzoughi", "name": "Wael Mzoughi", "pos": ["LB"], "hand": null, "ovr": 71, "att": 73, "ply": 67, "def": 68, "spd": 70, "src": "https://www.ihf.info/sites/default/files/competitions/132b2c37-514f-4c56-8470-892afa0983aa/pdf/QAT.PDF"},
+   {"qid": "Q28528628", "name": "Abdelrahman Abdalla", "pos": ["CB"], "hand": null, "ovr": 74, "att": 74, "ply": 76, "def": 67, "spd": 73},
+   {"qid": "x-mohamed-rayen-blagui", "name": "Mohamed Rayen Blagui", "pos": ["CB"], "hand": null, "ovr": 71, "att": 71, "ply": 72, "def": 67, "spd": 73, "src": "https://www.ihf.info/sites/default/files/competitions/132b2c37-514f-4c56-8470-892afa0983aa/pdf/QAT.PDF"},
+   {"qid": "x-firas-zemzemi", "name": "Firas Zemzemi", "pos": ["RB"], "hand": null, "ovr": 70, "att": 72, "ply": 65, "def": 65, "spd": 74, "src": "https://www.ihf.info/sites/default/files/competitions/132b2c37-514f-4c56-8470-892afa0983aa/pdf/QAT.PDF"},
+   {"qid": "Q18918839", "name": "Ameen Zakkar", "pos": ["PV", "LB"], "hand": null, "ovr": 74, "att": 75, "ply": 65, "def": 75, "spd": 68, "src": "https://www.ihf.info/sites/default/files/competitions/132b2c37-514f-4c56-8470-892afa0983aa/pdf/QAT.PDF"}
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "team": "essen",
+  "eras": {
+    "1980s": [
+      {"qid": "Q1763529", "name": "Stefan Hecker", "pos": ["GK"], "hand": null, "ovr": 88, "sav": 89, "out": 79, "fact": "21 years in Essen's goal, German Player of the Year 1990", "src": "https://de.wikipedia.org/wiki/Stefan_Hecker", "legend": true},
+      {"qid": "Q323091", "name": "Jochen Fraatz", "pos": ["LW"], "hand": "R", "ovr": 92, "att": 95, "ply": 69, "def": 71, "spd": 92, "fact": "Three German titles, Bundesliga top scorer 1991 and 1992", "src": "https://de.wikipedia.org/wiki/Jochen_Fraatz", "legend": true},
+      {"qid": "Q325912", "name": "Thomas Happe", "pos": ["LW"], "hand": null, "ovr": 82, "att": 74, "ply": 69, "def": 91, "spd": 82, "fact": "Olympic silver 1984", "src": "https://de.wikipedia.org/wiki/Thomas_Happe"},
+      {"qid": "Q1715625", "name": "Jörn-Uwe Lommel", "pos": ["RW"], "hand": "R", "ovr": 81, "att": 82, "ply": 65, "def": 71, "spd": 84, "fact": "German champion 1986"},
+      {"qid": "Q1244439", "name": "Reinhard van der Heusen", "pos": ["RW", "RB"], "hand": "L", "ovr": 76, "att": 77, "ply": 63, "def": 69, "spd": 78, "fact": "German champion 1986 and 1987"},
+      {"qid": "Q96323679", "name": "Peter Quarti", "pos": ["RW"], "hand": "L", "ovr": 76, "att": 77, "ply": 61, "def": 67, "spd": 82, "fact": "German champion 1987"},
+      {"qid": "Q549425", "name": "Alfreð Gíslason", "pos": ["LB"], "hand": "R", "ovr": 89, "att": 91, "ply": 84, "def": 85, "spd": 78, "fact": "Two German titles with Essen, six more as Kiel's coach", "src": "https://en.wikipedia.org/wiki/Alfreð_Gíslason", "legend": true},
+      {"qid": "Q4993962", "name": "Erik Veje Rasmussen", "pos": ["LB"], "hand": "R", "ovr": 86, "att": 88, "ply": 82, "def": 79, "spd": 80, "fact": "German champion 1989"},
+      {"qid": "Q325838", "name": "Thomas Springel", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 83, "ply": 72, "def": 78, "spd": 75, "fact": "Olympic silver 1984", "src": "https://de.wikipedia.org/wiki/Thomas_Springel"},
+      {"qid": "Q68186", "name": "Martin Schwalb", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 89, "ply": 81, "def": 75, "spd": 80, "fact": "German champion 1989"},
+      {"qid": "Q318988", "name": "Dirk Rauin", "pos": ["PV"], "hand": null, "ovr": 79, "att": 79, "ply": 61, "def": 82, "spd": 70, "fact": "German champion 1986", "src": "https://de.wikipedia.org/wiki/Dirk_Rauin"}
+    ],
+    "1990s": [
+      {"qid": "Q1763529", "name": "Stefan Hecker", "pos": ["GK"], "hand": null, "ovr": 86, "sav": 87, "out": 79, "fact": "City Cup winner 1994", "src": "https://de.wikipedia.org/wiki/Stefan_Hecker"},
+      {"qid": "Q323091", "name": "Jochen Fraatz", "pos": ["LW"], "hand": "R", "ovr": 91, "att": 94, "ply": 68, "def": 70, "spd": 89, "fact": "Bundesliga top scorer 1991 and 1992"},
+      {"qid": "Q2336818", "name": "Stefan Krebietke", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 79, "ply": 65, "def": 69, "spd": 82},
+      {"qid": "Q96323679", "name": "Peter Quarti", "pos": ["RW"], "hand": "L", "ovr": 79, "att": 80, "ply": 63, "def": 69, "spd": 83, "fact": "City Cup winner 1994"},
+      {"qid": "Q42927390", "name": "Frank Harting", "pos": ["RW"], "hand": "L", "ovr": 75, "att": 76, "ply": 61, "def": 67, "spd": 79, "fact": "City Cup winner 1994"},
+      {"qid": "Q1238341", "name": "Aleksandr Tuchkin", "pos": ["RB"], "hand": "L", "ovr": 93, "att": 96, "ply": 82, "def": 79, "spd": 80, "fact": "Olympic champion 1988, German Cup winner 1991 and 1992", "src": "https://de.wikipedia.org/wiki/Alexander_Arkadjewitsch_Tutschkin", "legend": true},
+      {"qid": "Q4404572", "name": "Patrekur Jóhannesson", "pos": ["CB", "LB"], "hand": "R", "ovr": 85, "att": 85, "ply": 83, "def": 87, "spd": 78},
+      {"qid": "Q2096316", "name": "Piotr Przybecki", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 87, "ply": 76, "def": 79, "spd": 76},
+      {"qid": "Q17321688", "name": "Frank Arens", "pos": ["CB", "LB"], "hand": "R", "ovr": 76, "att": 75, "ply": 79, "def": 73, "spd": 75, "fact": "City Cup winner 1994"},
+      {"qid": "Q2254042", "name": "Bruno Gudelj", "pos": ["CB"], "hand": "R", "ovr": 83, "att": 83, "ply": 86, "def": 75, "spd": 72, "fact": "Olympic champion 1996"},
+      {"qid": "Q6986189", "name": "Nedeljko Jovanović", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 86, "ply": 84, "def": 73, "spd": 78},
+      {"qid": "Q88637", "name": "Michael Roth", "pos": ["CB"], "hand": null, "ovr": 81, "att": 81, "ply": 84, "def": 72, "spd": 76, "fact": "City Cup winner 1994", "src": "https://de.wikipedia.org/wiki/Michael_Roth_(Handballspieler)"},
+      {"qid": "Q318771", "name": "Mark Dragunski", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 84, "ply": 63, "def": 82, "spd": 66, "fact": "City Cup winner 1994"},
+      {"qid": "Q1885345", "name": "Maik Handschke", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 78, "ply": 61, "def": 82, "spd": 70}
+    ],
+    "2000s": [
+      {"qid": "Q1688099", "name": "Jesper Larsson", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 83, "out": 77, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q1077908", "name": "Chrischa Hannawald", "pos": ["GK"], "hand": "R", "ovr": 79, "sav": 80, "out": 73, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q463625", "name": "Guðjón Valur Sigurðsson", "pos": ["LW", "CB"], "hand": "R", "ovr": 87, "att": 88, "ply": 73, "def": 77, "spd": 93, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q2336818", "name": "Stefan Krebietke", "pos": ["LW"], "hand": "R", "ovr": 75, "att": 76, "ply": 65, "def": 67, "spd": 78},
+      {"qid": "Q1416941", "name": "Jan Thomas Lauritzen", "pos": ["RW", "RB"], "hand": "L", "ovr": 82, "att": 82, "ply": 69, "def": 81, "spd": 82},
+      {"qid": "Q1900414", "name": "Mark Schmetz", "pos": ["RW"], "hand": "L", "ovr": 79, "att": 80, "ply": 61, "def": 69, "spd": 84, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q694511", "name": "Oleg Velyky", "pos": ["CB", "LB"], "hand": "R", "ovr": 89, "att": 90, "ply": 89, "def": 77, "spd": 84, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q4404572", "name": "Patrekur Jóhannesson", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 85, "ply": 80, "def": 87, "spd": 76},
+      {"qid": "Q876942", "name": "Viktor Szilágyi", "pos": ["CB", "LB"], "hand": "R", "ovr": 85, "att": 84, "ply": 88, "def": 73, "spd": 80, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q658747", "name": "Michael Haaß", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 74, "ply": 80, "def": 79, "spd": 74, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q241276", "name": "Patrick Cazal", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 90, "ply": 78, "def": 79, "spd": 78, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q15857546", "name": "Evars Klešniks", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 85, "ply": 74, "def": 79, "spd": 76, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q951984", "name": "Dmitri Torgovanov", "pos": ["PV"], "hand": "R", "ovr": 88, "att": 89, "ply": 65, "def": 86, "spd": 70, "fact": "EHF Cup winner 2005"},
+      {"qid": "Q551180", "name": "Oliver Roggisch", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 64, "ply": 59, "def": 92, "spd": 60, "fact": "EHF Cup winner 2005"}
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "team": "ARG",
+  "eras": {
+    "2000s": [
+      {"qid":"Q1910908","name":"Matías Schulz","pos":["GK"],"hand":null,"ovr":82,"sav":83,"out":77},
+      {"qid":"Q3069463","name":"Fernando Gabriel García","pos":["GK"],"hand":null,"ovr":76,"sav":77,"out":72},
+      {"qid":"Q5212247","name":"Damián Migueles","pos":["LW","RB"],"hand":"L","ovr":75,"att":78,"ply":60,"def":66,"spd":82},
+      {"qid":"Q19519227","name":"Agustín Vidal","pos":["LB"],"hand":"R","ovr":72,"att":73,"ply":66,"def":74,"spd":73},
+      {"qid":"Q3073757","name":"Sebastián Simonet","pos":["CB"],"hand":null,"ovr":77,"att":75,"ply":80,"def":74,"spd":77,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"x-gonzalo-viscovich","name":"Gonzalo Viscovich","pos":["CB"],"hand":null,"ovr":74,"att":73,"ply":77,"def":72,"spd":74,"src":"https://en.wikipedia.org/wiki/2009_World_Men%27s_Handball_Championship_squads"},
+      {"qid":"Q1351313","name":"Eric Gull","pos":["RB","CB"],"hand":"L","ovr":86,"att":89,"ply":80,"def":75,"spd":75,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q6525982","name":"Leonardo Facundo Querín","pos":["RB"],"hand":"R","ovr":74,"att":73,"ply":68,"def":81,"spd":71,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q4760219","name":"Andrés Kogovsek","pos":["RW"],"hand":null,"ovr":79,"att":82,"ply":62,"def":67,"spd":83,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q5441047","name":"Federico Pizarro","pos":["RW","RB"],"hand":"L","ovr":78,"att":81,"ply":62,"def":66,"spd":84,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"x-facundo-torres","name":"Facundo Torres","pos":["RW"],"hand":null,"ovr":75,"att":77,"ply":58,"def":67,"spd":83,"src":"https://en.wikipedia.org/wiki/2009_World_Men%27s_Handball_Championship_squads"},
+      {"qid":"Q5582221","name":"Gonzalo Carou","pos":["PV"],"hand":"R","ovr":78,"att":78,"ply":60,"def":80,"spd":73},
+      {"qid":"Q18921586","name":"Sergio Crevatín","pos":["PV"],"hand":"R","ovr":74,"att":74,"ply":59,"def":76,"spd":71},
+      {"qid":"Q7121761","name":"Pablo Sebastián Portela","pos":["PV"],"hand":"R","ovr":72,"att":67,"ply":57,"def":80,"spd":68,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"}
+    ],
+    "2010s": [
+      {"qid":"Q1910908","name":"Matías Schulz","pos":["GK"],"hand":null,"ovr":84,"sav":85,"out":78},
+      {"qid":"Q3069463","name":"Fernando Gabriel García","pos":["GK"],"hand":null,"ovr":77,"sav":78,"out":73,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q26978772","name":"Leonel Maciel","pos":["GK"],"hand":null,"ovr":79,"sav":80,"out":76,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q5441008","name":"Federico Gastón Fernández","pos":["LW"],"hand":"R","ovr":84,"att":86,"ply":62,"def":70,"spd":91},
+      {"qid":"Q19519306","name":"Adrián Portela","pos":["LW"],"hand":"R","ovr":71,"att":71,"ply":58,"def":70,"spd":81},
+      {"qid":"Q16269105","name":"Pablo Simonet","pos":["LB","CB"],"hand":"R","ovr":82,"att":84,"ply":79,"def":79,"spd":83},
+      {"qid":"Q18921722","name":"Juan Pablo Fernández","pos":["LB","CB"],"hand":"R","ovr":74,"att":73,"ply":74,"def":77,"spd":73,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q1220572","name":"Diego Simonet","pos":["CB"],"hand":null,"ovr":89,"att":88,"ply":92,"def":75,"spd":89},
+      {"qid":"Q3073757","name":"Sebastián Simonet","pos":["CB"],"hand":null,"ovr":81,"att":79,"ply":85,"def":77,"spd":78,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q373377","name":"Federico Matías Vieyra","pos":["RB"],"hand":"L","ovr":81,"att":84,"ply":76,"def":75,"spd":77},
+      {"qid":"Q6525982","name":"Leonardo Facundo Querín","pos":["RB"],"hand":"R","ovr":72,"att":69,"ply":66,"def":83,"spd":67,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q5441047","name":"Federico Pizarro","pos":["RW","RB"],"hand":"L","ovr":84,"att":87,"ply":66,"def":68,"spd":86,"fact":"Argentina's record scorer","src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q28377769","name":"Lucas Moscariello","pos":["PV"],"hand":"R","ovr":78,"att":80,"ply":60,"def":77,"spd":75},
+      {"qid":"Q5582221","name":"Gonzalo Carou","pos":["PV"],"hand":"R","ovr":79,"att":78,"ply":62,"def":82,"spd":69,"fact":"Played at 11 World Championships","src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q7121761","name":"Pablo Sebastián Portela","pos":["PV"],"hand":"R","ovr":72,"att":65,"ply":58,"def":82,"spd":65,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"}
+    ],
+    "2020s": [
+      {"qid":"Q26978772","name":"Leonel Maciel","pos":["GK"],"hand":null,"ovr":85,"sav":86,"out":80,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q56043252","name":"Juan Bar","pos":["GK"],"hand":null,"ovr":76,"sav":77,"out":73,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q56046804","name":"Ignacio Pizarro","pos":["LW"],"hand":"R","ovr":80,"att":82,"ply":62,"def":69,"spd":88,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q5441008","name":"Federico Gastón Fernández","pos":["LW"],"hand":"R","ovr":80,"att":83,"ply":62,"def":67,"spd":84,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q85770695","name":"James Parker","pos":["LB"],"hand":"R","ovr":77,"att":80,"ply":70,"def":73,"spd":77},
+      {"qid":"Q42710674","name":"Nicolás Bonanno","pos":["LB"],"hand":"R","ovr":73,"att":70,"ply":66,"def":83,"spd":71,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q1220572","name":"Diego Simonet","pos":["CB"],"hand":null,"ovr":88,"att":87,"ply":92,"def":73,"spd":84},
+      {"qid":"Q16269105","name":"Pablo Simonet","pos":["CB","LB"],"hand":"R","ovr":82,"att":83,"ply":82,"def":78,"spd":80},
+      {"qid":"Q107986988","name":"Pedro Martínez Camí","pos":["CB","LB"],"hand":null,"ovr":78,"att":79,"ply":78,"def":76,"spd":79,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"x-andres-moyano","name":"Andrés Moyano","pos":["RB"],"hand":null,"ovr":77,"att":80,"ply":71,"def":74,"spd":75,"src":"https://en.wikipedia.org/wiki/Handball_at_the_2024_Summer_Olympics_%E2%80%93_Men%27s_team_rosters"},
+      {"qid":"Q56046820","name":"Santiago Baronetto","pos":["RW"],"hand":null,"ovr":74,"att":76,"ply":57,"def":67,"spd":82,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q5441047","name":"Federico Pizarro","pos":["RW","RB"],"hand":"L","ovr":81,"att":85,"ply":67,"def":66,"spd":80,"fact":"Argentina's record scorer","src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q61457225","name":"Ramiro Martínez","pos":["RW"],"hand":null,"ovr":79,"att":81,"ply":61,"def":69,"spd":88,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q28377769","name":"Lucas Moscariello","pos":["PV"],"hand":"R","ovr":80,"att":82,"ply":62,"def":79,"spd":75},
+      {"qid":"Q56046894","name":"Gastón Mouriño","pos":["PV"],"hand":null,"ovr":77,"att":78,"ply":60,"def":78,"spd":71,"src":"https://de.wikipedia.org/wiki/Argentinische_M%C3%A4nner-Handballnationalmannschaft"}
+    ],
+    "now": [
+      {"qid":"Q56043252","name":"Juan Bar","pos":["GK"],"hand":null,"ovr":76,"sav":77,"out":73},
+      {"qid":"x-agustin-forlino","name":"Agustín Forlino","pos":["GK"],"hand":null,"ovr":72,"sav":73,"out":70,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"},
+      {"qid":"x-francisco-lombardi","name":"Francisco Lombardi","pos":["LW"],"hand":null,"ovr":75,"att":76,"ply":60,"def":68,"spd":86,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"},
+      {"qid":"x-tomas-canete","name":"Tomás Cañete","pos":["LB"],"hand":null,"ovr":73,"att":74,"ply":68,"def":75,"spd":73,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"},
+      {"qid":"Q107986988","name":"Pedro Martínez Camí","pos":["LB","CB"],"hand":null,"ovr":79,"att":80,"ply":79,"def":77,"spd":78,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"},
+      {"qid":"Q116033179","name":"Nicolás Bono","pos":["CB"],"hand":"R","ovr":78,"att":77,"ply":82,"def":69,"spd":83},
+      {"qid":"Q28377772","name":"Julián Souto Cueto","pos":["LB","CB"],"hand":null,"ovr":74,"att":73,"ply":77,"def":72,"spd":74},
+      {"qid":"x-martin-jung","name":"Martín Jung","pos":["CB"],"hand":null,"ovr":74,"att":73,"ply":77,"def":71,"spd":78,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"},
+      {"qid":"x-agustin-unzner","name":"Agustín Unzner","pos":["RB"],"hand":null,"ovr":70,"att":72,"ply":66,"def":71,"spd":73,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"},
+      {"qid":"x-juan-saco","name":"Juan Saco","pos":["RW","RB"],"hand":null,"ovr":75,"att":77,"ply":70,"def":70,"spd":80,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"},
+      {"qid":"Q61457225","name":"Ramiro Martínez","pos":["RW"],"hand":null,"ovr":79,"att":81,"ply":61,"def":69,"spd":87},
+      {"qid":"Q18921504","name":"Facundo Cangiani","pos":["RW"],"hand":null,"ovr":74,"att":75,"ply":58,"def":68,"spd":82},
+      {"qid":"Q28377769","name":"Lucas Moscariello","pos":["PV"],"hand":"R","ovr":78,"att":80,"ply":62,"def":78,"spd":71},
+      {"qid":"x-guillermo-fischer","name":"Guillermo Fischer","pos":["PV","LB"],"hand":null,"ovr":75,"att":74,"ply":62,"def":81,"spd":69,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"},
+      {"qid":"x-pablo-minguez","name":"Pablo Mínguez","pos":["PV"],"hand":null,"ovr":71,"att":71,"ply":58,"def":74,"spd":68,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/ARG.PDF"}
+    ]
+  }
+}

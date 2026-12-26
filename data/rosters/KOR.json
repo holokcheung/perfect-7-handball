@@ -1,0 +1,45 @@
+{
+ "team": "KOR",
+ "eras": {
+  "1980s": [
+   {"qid": "Q562756", "name": "Kang Jae-won", "pos": ["RB", "CB", "RW"], "hand": "L", "ovr": 95, "att": 97, "ply": 89, "def": 78, "spd": 92, "fact": "World Player of the Year 1989, 49 goals at the 1988 Olympics", "src": "https://de.wikipedia.org/wiki/Kang_Jae-won", "legend": true}
+  ],
+  "1990s": [
+   {"qid": "Q495197", "name": "Yoon Kyung-shin", "pos": ["RB"], "hand": "L", "ovr": 93, "att": 97, "ply": 79, "def": 79, "spd": 80, "fact": "Top scorer at the 1995 and 1997 World Championships", "legend": true},
+   {"qid": "Q1075512", "name": "Cho Chi-hyo", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 91, "ply": 83, "def": 72, "spd": 87, "fact": "Best right back at the 1992 Olympics with 45 goals", "src": "https://en.wikipedia.org/wiki/Cho_Chi-hyo", "legend": true}
+  ],
+  "2000s": [
+   {"qid": "Q5646636", "name": "Han Kyung-tai", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 73, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q6362187", "name": "Kang Il-koo", "pos": ["GK"], "hand": null, "ovr": 79, "sav": 80, "out": 72, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q6515259", "name": "Lee Tea-young", "pos": ["LW"], "hand": null, "ovr": 77, "att": 79, "ply": 60, "def": 67, "spd": 87, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q6409501", "name": "Kim Tea-wan", "pos": ["LW"], "hand": null, "ovr": 74, "att": 75, "ply": 59, "def": 66, "spd": 85, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q6191333", "name": "Ji Seung-hyun", "pos": ["RW"], "hand": null, "ovr": 73, "att": 74, "ply": 59, "def": 65, "spd": 84, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q8055198", "name": "Yoon Kyung-min", "pos": ["LB"], "hand": null, "ovr": 79, "att": 82, "ply": 74, "def": 70, "spd": 80, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q7124072", "name": "Paek Won-chul", "pos": ["CB", "LB"], "hand": null, "ovr": 84, "att": 84, "ply": 86, "def": 69, "spd": 87, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2000_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q11522461", "name": "Lee Jae-woo", "pos": ["CB", "RB"], "hand": null, "ovr": 79, "att": 80, "ply": 80, "def": 67, "spd": 82, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q6180301", "name": "Jeong Yi-kyeong", "pos": ["CB"], "hand": null, "ovr": 76, "att": 75, "ply": 79, "def": 67, "spd": 80, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q495197", "name": "Yoon Kyung-shin", "pos": ["RB"], "hand": "L", "ovr": 94, "att": 97, "ply": 80, "def": 79, "spd": 76, "fact": "World Player of the Year 2001"},
+   {"qid": "Q1075512", "name": "Cho Chi-hyo", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 87, "ply": 82, "def": 70, "spd": 83, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2000_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q6312666", "name": "Jung Su-young", "pos": ["RW", "RB"], "hand": null, "ovr": 74, "att": 76, "ply": 64, "def": 65, "spd": 83, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q7137676", "name": "Park Chan-yong", "pos": ["PV"], "hand": null, "ovr": 75, "att": 75, "ply": 57, "def": 77, "spd": 70, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q7137901", "name": "Park Min-chul", "pos": ["PV"], "hand": null, "ovr": 73, "att": 73, "ply": 56, "def": 74, "spd": 70, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_–_Men's_team_rosters"}
+  ],
+  "2010s": [
+   {"qid": "Q6513239", "name": "Lee Chang-woo", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 71, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2012_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q7137673", "name": "Park Chan-young", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 72, "src": "https://en.wikipedia.org/wiki/2013_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q6548677", "name": "Lim Duk-jun", "pos": ["LW", "LB"], "hand": null, "ovr": 74, "att": 75, "ply": 62, "def": 66, "spd": 83, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2012_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q3178562", "name": "Jeong Han", "pos": ["LW"], "hand": null, "ovr": 74, "att": 76, "ply": 59, "def": 65, "spd": 84, "src": "https://en.wikipedia.org/wiki/2013_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q8059906", "name": "Yu Dong-geun", "pos": ["RW"], "hand": null, "ovr": 72, "att": 73, "ply": 58, "def": 64, "spd": 84, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2012_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q11990769", "name": "Na Seung-do", "pos": ["RW"], "hand": null, "ovr": 71, "att": 72, "ply": 57, "def": 64, "spd": 82, "src": "https://en.wikipedia.org/wiki/2013_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q6180301", "name": "Jeong Yi-kyeong", "pos": ["CB"], "hand": null, "ovr": 80, "att": 80, "ply": 83, "def": 68, "spd": 81, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2012_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q5381795", "name": "Eom Hyo-won", "pos": ["CB", "RB"], "hand": null, "ovr": 75, "att": 76, "ply": 76, "def": 66, "spd": 79, "src": "https://en.wikipedia.org/wiki/2013_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q7124072", "name": "Paek Won-chul", "pos": ["LB", "CB"], "hand": null, "ovr": 80, "att": 79, "ply": 82, "def": 68, "spd": 77, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2012_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q6424152", "name": "Ko Kyung-soo", "pos": ["LB", "CB"], "hand": null, "ovr": 74, "att": 75, "ply": 73, "def": 68, "spd": 76, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2012_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q11522461", "name": "Lee Jae-woo", "pos": ["RB", "LB"], "hand": null, "ovr": 79, "att": 82, "ply": 77, "def": 66, "spd": 77, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2012_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q6312666", "name": "Jung Su-young", "pos": ["RB", "RW"], "hand": null, "ovr": 77, "att": 80, "ply": 71, "def": 66, "spd": 81, "src": "https://en.wikipedia.org/wiki/Handball_at_the_2012_Summer_Olympics_–_Men's_team_rosters"},
+   {"qid": "Q495197", "name": "Yoon Kyung-shin", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 87, "ply": 78, "def": 73, "spd": 65, "fact": "World Player of the Year 2001"},
+   {"qid": "Q7137847", "name": "Park Jung-geu", "pos": ["PV"], "hand": null, "ovr": 78, "att": 78, "ply": 58, "def": 80, "spd": 70, "src": "https://en.wikipedia.org/wiki/2013_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q7137676", "name": "Park Chan-yong", "pos": ["PV"], "hand": null, "ovr": 74, "att": 72, "ply": 56, "def": 79, "spd": 66, "src": "https://en.wikipedia.org/wiki/2013_World_Men's_Handball_Championship_squads"}
+  ]
+ }
+}

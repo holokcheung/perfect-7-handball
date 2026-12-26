@@ -1,0 +1,50 @@
+{
+ "team": "BLR",
+ "eras": {
+  "1990s": [
+   {"qid": "Q114355768", "name": "Ihar Papruha", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 69, "src": "https://de.wikipedia.org/wiki/Ihar_Papruha"},
+   {"qid": "Q2782788", "name": "Konstantin Sharovarov", "pos": ["RW"], "hand": "L", "ovr": 83, "att": 85, "ply": 65, "def": 74, "spd": 86, "src": "https://fr.wikipedia.org/wiki/Équipe_de_Biélorussie_masculine_de_handball"},
+   {"qid": "Q1987752", "name": "Mikhail Yakimovich", "pos": ["LB"], "hand": "R", "ovr": 94, "att": 95, "ply": 86, "def": 88, "spd": 81},
+   {"qid": "Q1502396", "name": "Gennady Chalepo", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 86, "ply": 74, "def": 73, "spd": 75, "fact": "42 goals at the 1995 World Championship", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1995"},
+   {"qid": "Q110493828", "name": "Juryj Karpuk", "pos": ["LB"], "hand": "R", "ovr": 76, "att": 79, "ply": 71, "def": 73, "spd": 73, "src": "https://de.wikipedia.org/wiki/Juryj_Karpuk"},
+   {"qid": "Q17352947", "name": "Andrej Paraščanka", "pos": ["CB"], "hand": "R", "ovr": 83, "att": 82, "ply": 86, "def": 71, "spd": 79, "fact": "59 assists at the 1995 World Championship", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1995"},
+   {"qid": "Q503053", "name": "Andrej Sinjak", "pos": ["CB", "LW"], "hand": "R", "ovr": 75, "att": 75, "ply": 77, "def": 67, "spd": 77, "src": "https://de.wikipedia.org/wiki/Andrej_Sinjak"},
+   {"qid": "Q1238341", "name": "Aleksandr Tuchkin", "pos": ["RB"], "hand": "L", "ovr": 93, "att": 96, "ply": 83, "def": 78, "spd": 79},
+   {"qid": "Q472406", "name": "Andrej Klimovets", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 86, "ply": 61, "def": 82, "spd": 69, "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1995"},
+   {"qid": "Q2026513", "name": "Andrey Barbashinsky", "pos": ["PV"], "hand": "R", "ovr": 81, "att": 82, "ply": 59, "def": 81, "spd": 68}
+  ],
+  "2010s": [
+   {"qid": "Q19571625", "name": "Ivan Matskevich", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 81, "out": 74},
+   {"qid": "Q22280246", "name": "Viachaslau Saldatsenka", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 72},
+   {"qid": "Q1675903", "name": "Ivan Brouka", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 82, "ply": 66, "def": 71, "spd": 84},
+   {"qid": "Q22668161", "name": "Andrei Yurynok", "pos": ["LW"], "hand": "R", "ovr": 77, "att": 78, "ply": 62, "def": 70, "spd": 85},
+   {"qid": "Q17150440", "name": "Maksim Baranau", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 81, "ply": 63, "def": 72, "spd": 85},
+   {"qid": "Q72111198", "name": "Mikita Vailupau", "pos": ["RW"], "hand": "L", "ovr": 79, "att": 82, "ply": 60, "def": 65, "spd": 84},
+   {"qid": "Q709991", "name": "Siarhei Rutenka", "pos": ["LB", "PV"], "hand": "R", "ovr": 91, "att": 95, "ply": 84, "def": 84, "spd": 76},
+   {"qid": "Q22278737", "name": "Uladzislau Kulesh", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 88, "ply": 74, "def": 73, "spd": 73},
+   {"qid": "Q15891064", "name": "Barys Pukhouski", "pos": ["CB"], "hand": "R", "ovr": 83, "att": 82, "ply": 86, "def": 71, "spd": 78},
+   {"qid": "Q11695764", "name": "Dzmitry Nikulenkau", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 76, "ply": 79, "def": 73, "spd": 74},
+   {"qid": "Q17198718", "name": "Siarhei Shylovich", "pos": ["RB"], "hand": "L", "ovr": 79, "att": 82, "ply": 74, "def": 71, "spd": 73},
+   {"qid": "Q28075068", "name": "Artur Karvatski", "pos": ["RB"], "hand": "L", "ovr": 74, "att": 78, "ply": 68, "def": 66, "spd": 71},
+   {"qid": "Q22278520", "name": "Artsem Karalek", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 86, "ply": 65, "def": 85, "spd": 72},
+   {"qid": "Q15916185", "name": "Maxim Babichev", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 78, "ply": 59, "def": 77, "spd": 66},
+   {"qid": "Q17198808", "name": "Aliaksandr Tsitou", "pos": ["PV"], "hand": null, "ovr": 76, "att": 70, "ply": 57, "def": 86, "spd": 65}
+  ],
+  "2020s": [
+   {"qid": "Q19571625", "name": "Ivan Matskevich", "pos": ["GK"], "hand": "R", "ovr": 79, "sav": 80, "out": 74},
+   {"qid": "Q22280246", "name": "Viachaslau Saldatsenka", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 80, "out": 75},
+   {"qid": "Q22668161", "name": "Andrei Yurynok", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 80, "ply": 63, "def": 71, "spd": 85},
+   {"qid": "Q72111198", "name": "Mikita Vailupau", "pos": ["RW"], "hand": "L", "ovr": 83, "att": 86, "ply": 62, "def": 67, "spd": 85},
+   {"qid": "Q17150440", "name": "Maksim Baranau", "pos": ["RW"], "hand": "L", "ovr": 78, "att": 79, "ply": 63, "def": 72, "spd": 81},
+   {"qid": "Q22278737", "name": "Uladzislau Kulesh", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 91, "ply": 80, "def": 76, "spd": 72},
+   {"qid": "Q28075070", "name": "Vadim Gayduchenko", "pos": ["LB", "CB"], "hand": "R", "ovr": 77, "att": 79, "ply": 75, "def": 74, "spd": 72},
+   {"qid": "Q15891064", "name": "Barys Pukhouski", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 79, "ply": 85, "def": 70, "spd": 74},
+   {"qid": "Q28075067", "name": "Aliaksandr Padshyvalau", "pos": ["CB"], "hand": "R", "ovr": 75, "att": 74, "ply": 77, "def": 70, "spd": 75},
+   {"qid": "Q17198718", "name": "Siarhei Shylovich", "pos": ["RB"], "hand": "L", "ovr": 76, "att": 79, "ply": 72, "def": 71, "spd": 69},
+   {"qid": "Q53870885", "name": "Mikalai Aliokhin", "pos": ["RB"], "hand": null, "ovr": 71, "att": 74, "ply": 66, "def": 67, "spd": 70},
+   {"qid": "Q22278520", "name": "Artsem Karalek", "pos": ["PV"], "hand": "R", "ovr": 90, "att": 91, "ply": 69, "def": 89, "spd": 72},
+   {"qid": "Q28075072", "name": "Viachaslau Bokhan", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 73, "ply": 57, "def": 84, "spd": 67},
+   {"qid": "Q9929349", "name": "Viachaslau Shumak", "pos": ["PV"], "hand": null, "ovr": 73, "att": 70, "ply": 56, "def": 80, "spd": 64}
+  ]
+ }
+}

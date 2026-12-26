@@ -1,0 +1,54 @@
+{
+  "team": "leon",
+  "eras": {
+    "1990s": [
+      {"qid":"Q525033","name":"José Javier Hombrados","pos":["GK"],"hand":null,"ovr":86,"sav":87,"out":81},
+      {"qid":"Q261693","name":"Juanín García","pos":["LW"],"hand":"R","ovr":84,"att":86,"ply":60,"def":68,"spd":90},
+      {"qid":"Q694479","name":"Demetrio Lozano","pos":["LB"],"hand":"R","ovr":86,"att":87,"ply":78,"def":82,"spd":78,"fact":"World champion 2005"},
+      {"qid":"Q525156","name":"Alberto Entrerríos","pos":["LB","CB"],"hand":"R","ovr":83,"att":83,"ply":78,"def":84,"spd":76,"fact":"World champion 2005 and 2013"},
+      {"qid":"Q5949495","name":"Juan Francisco Alemany","pos":["LB"],"hand":"R","ovr":80,"att":81,"ply":72,"def":77,"spd":72},
+      {"qid":"Q5992672","name":"Manuel Colón","pos":["LB"],"hand":null,"ovr":75,"att":75,"ply":68,"def":78,"spd":72},
+      {"qid":"Q5941622","name":"José Luis Pérez Canca","pos":["CB"],"hand":"R","ovr":79,"att":77,"ply":82,"def":74,"spd":76},
+      {"qid":"Q1968797","name":"Slobodan Kuzmanovski","pos":["RB"],"hand":"L","ovr":84,"att":86,"ply":77,"def":74,"spd":70,"fact":"Olympic champion 1984"},
+      {"qid":"Q42890557","name":"Juan José Panadero","pos":["RB"],"hand":"L","ovr":71,"att":72,"ply":65,"def":70,"spd":70},
+      {"qid":"Q1406698","name":"Fernando Hernández","pos":["RW"],"hand":"L","ovr":84,"att":87,"ply":60,"def":68,"spd":86},
+      {"qid":"Q939828","name":"Dragan Škrbić","pos":["PV"],"hand":"R","ovr":89,"att":89,"ply":72,"def":88,"spd":72},
+      {"qid":"Q687518","name":"Juan Pérez","pos":["PV"],"hand":"R","ovr":85,"att":84,"ply":65,"def":86,"spd":70,"fact":"World champion 2005"},
+      {"qid":"Q673998","name":"Rubén Garabaya","pos":["PV"],"hand":"R","ovr":76,"att":74,"ply":60,"def":81,"spd":68,"fact":"World champion 2005"}
+    ],
+    "2000s": [
+      {"qid":"Q544585","name":"Kasper Hvidt","pos":["GK"],"hand":null,"ovr":89,"sav":90,"out":81,"fact":"Spanish champion 2001"},
+      {"qid":"Q595286","name":"Mirko Alilović","pos":["GK"],"hand":null,"ovr":84,"sav":85,"out":77},
+      {"qid":"Q261693","name":"Juanín García","pos":["LW"],"hand":"R","ovr":92,"att":95,"ply":65,"def":68,"spd":94,"fact":"León's record scorer with 1,057 goals"},
+      {"qid":"Q358644","name":"Martin Straňovský","pos":["LW"],"hand":"R","ovr":84,"att":85,"ply":68,"def":72,"spd":88},
+      {"qid":"Q725204","name":"Kristian Kjelling","pos":["LB"],"hand":"R","ovr":89,"att":92,"ply":82,"def":78,"spd":78},
+      {"qid":"Q1281948","name":"Viran Morros","pos":["LB"],"hand":"R","ovr":79,"att":72,"ply":72,"def":91,"spd":76,"fact":"World champion 2013"},
+      {"qid":"Q704927","name":"Raúl Entrerríos","pos":["CB","LB"],"hand":"R","ovr":86,"att":84,"ply":89,"def":82,"spd":80,"fact":"World champion 2013"},
+      {"qid":"Q1162515","name":"Daniel Sarmiento","pos":["CB"],"hand":"R","ovr":83,"att":80,"ply":87,"def":74,"spd":82,"fact":"World champion 2013"},
+      {"qid":"Q725973","name":"Petar Metličić","pos":["RB"],"hand":"L","ovr":91,"att":94,"ply":86,"def":80,"spd":72,"fact":"Olympic champion 2004"},
+      {"qid":"Q721526","name":"Mateo Garralda","pos":["RB"],"hand":"L","ovr":85,"att":84,"ply":84,"def":88,"spd":68,"fact":"World champion 2005"},
+      {"qid":"Q360751","name":"Balázs Laluska","pos":["RB"],"hand":"L","ovr":82,"att":86,"ply":74,"def":70,"spd":72},
+      {"qid":"Q742420","name":"Denis Krivoshlykov","pos":["RW"],"hand":"L","ovr":89,"att":91,"ply":66,"def":76,"spd":91,"fact":"World champion 1997"},
+      {"qid":"Q2148685","name":"Ricardo Costa","pos":["RW"],"hand":"L","ovr":82,"att":85,"ply":62,"def":68,"spd":86},
+      {"qid":"Q660667","name":"Julen Aguinagalde","pos":["PV"],"hand":"R","ovr":87,"att":88,"ply":66,"def":82,"spd":78,"fact":"World champion 2013"},
+      {"qid":"Q538397","name":"Sigfús Sigurðsson","pos":["PV"],"hand":"R","ovr":83,"att":81,"ply":60,"def":88,"spd":64}
+    ],
+    "2010s": [
+      {"qid":"Q705214","name":"Venio Losert","pos":["GK"],"hand":null,"ovr":85,"sav":86,"out":79,"fact":"Olympic champion 1996 and 2004"},
+      {"qid":"Q29077983","name":"Vladimir Cupara","pos":["GK"],"hand":null,"ovr":83,"sav":84,"out":77},
+      {"qid":"Q261693","name":"Juanín García","pos":["LW"],"hand":"R","ovr":80,"att":84,"ply":64,"def":60,"spd":78,"fact":"León's record scorer with 1,057 goals"},
+      {"qid":"Q5442037","name":"Felipe Borges","pos":["LW"],"hand":"R","ovr":83,"att":84,"ply":66,"def":72,"spd":88},
+      {"qid":"Q16319508","name":"Iosu Goñi Leoz","pos":["LB","CB"],"hand":"R","ovr":79,"att":78,"ply":78,"def":82,"spd":76},
+      {"qid":"Q1933597","name":"Mikel Aguirrezabalaga","pos":["LB"],"hand":"R","ovr":77,"att":77,"ply":72,"def":81,"spd":72},
+      {"qid":"Q1043206","name":"Carlos Ruesga","pos":["CB","LB"],"hand":"R","ovr":86,"att":86,"ply":88,"def":72,"spd":82,"fact":"World champion 2013"},
+      {"qid":"Q3012387","name":"Dalibor Čutura","pos":["CB","LB"],"hand":"R","ovr":84,"att":83,"ply":85,"def":83,"spd":72},
+      {"qid":"Q3073757","name":"Sebastián Simonet","pos":["CB"],"hand":null,"ovr":79,"att":77,"ply":83,"def":74,"spd":76},
+      {"qid":"Q174316","name":"Denis Buntić","pos":["RB"],"hand":"L","ovr":88,"att":90,"ply":85,"def":78,"spd":72},
+      {"qid":"Q3809941","name":"Ángel Montoro","pos":["RB"],"hand":"L","ovr":82,"att":86,"ply":75,"def":68,"spd":74,"fact":"World champion 2013"},
+      {"qid":"Q373377","name":"Federico Matías Vieyra","pos":["RB"],"hand":"L","ovr":80,"att":82,"ply":75,"def":74,"spd":76},
+      {"qid":"Q742420","name":"Denis Krivoshlykov","pos":["RW"],"hand":"L","ovr":83,"att":85,"ply":64,"def":74,"spd":80,"fact":"World champion 1997"},
+      {"qid":"Q5582221","name":"Gonzalo Carou","pos":["PV"],"hand":"R","ovr":79,"att":77,"ply":60,"def":83,"spd":68},
+      {"qid":"Q1710334","name":"Juan Andreu","pos":["PV"],"hand":"R","ovr":81,"att":81,"ply":62,"def":82,"spd":72}
+    ]
+  }
+}

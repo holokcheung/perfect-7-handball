@@ -1,0 +1,69 @@
+{
+  "team": "grosswallstadt",
+  "eras": {
+    "1970s": [
+      {"qid": "Q877840", "name": "Manfred Hofmann", "pos": ["GK"], "hand": null, "ovr": 91, "sav": 92, "out": 83, "fact": "German Player of the Year 1979, won two European Cups", "src": "https://de.wikipedia.org/wiki/Manfred_Hofmann_(Handballspieler)", "legend": true},
+      {"qid": "Q877860", "name": "Kurt Klühspies", "pos": ["RB"], "hand": "L", "ovr": 89, "att": 91, "ply": 84, "def": 83, "spd": 80, "fact": "1,532 goals for the club, European Cup winner 1979 and 1980", "src": "https://de.wikipedia.org/wiki/Kurt_Klühspies", "legend": true}
+    ],
+    "1980s": [
+      {"qid": "Q877840", "name": "Manfred Hofmann", "pos": ["GK"], "hand": null, "ovr": 89, "sav": 90, "out": 81, "fact": "European Cup winner 1979 and 1980", "src": "https://de.wikipedia.org/wiki/Manfred_Hofmann_(Handballspieler)"},
+      {"qid": "Q325892", "name": "Siegfried Roch", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 84, "out": 77, "fact": "German champion 1984 and 1990"},
+      {"qid": "Q106242385", "name": "Markus Hönnige", "pos": ["LW", "CB"], "hand": "R", "ovr": 78, "att": 78, "ply": 65, "def": 71, "spd": 83, "fact": "German champion 1990"},
+      {"qid": "Q47657788", "name": "Hans-Jürgen Müller", "pos": ["RW"], "hand": "L", "ovr": 78, "att": 79, "ply": 63, "def": 69, "spd": 83, "fact": "45 caps"},
+      {"qid": "Q1889361", "name": "Manfred Freisler", "pos": ["LB"], "hand": null, "ovr": 85, "att": 87, "ply": 76, "def": 83, "spd": 76, "fact": "European Cup winner 1979 and 1980", "src": "https://de.wikipedia.org/wiki/Manfred_Freisler"},
+      {"qid": "Q1696236", "name": "Péter Kovács", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 92, "ply": 82, "def": 75, "spd": 72, "fact": "World record scorer until 2018, German champion 1990", "src": "https://de.wikipedia.org/wiki/Péter_Kovács_(Handballspieler)", "legend": true},
+      {"qid": "Q325870", "name": "Michael Paul", "pos": ["LB"], "hand": "R", "ovr": 79, "att": 81, "ply": 72, "def": 79, "spd": 74, "fact": "Olympic silver 1984", "src": "https://de.wikipedia.org/wiki/Michael_Paul_(Handballspieler)"},
+      {"qid": "Q1734781", "name": "Peter Meisinger", "pos": ["CB"], "hand": null, "ovr": 85, "att": 86, "ply": 86, "def": 77, "spd": 78, "fact": "896 goals for the club"},
+      {"qid": "Q88637", "name": "Michael Roth", "pos": ["CB"], "hand": null, "ovr": 83, "att": 83, "ply": 86, "def": 73, "spd": 78, "fact": "German champion 1990"},
+      {"qid": "Q877860", "name": "Kurt Klühspies", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 89, "ply": 84, "def": 81, "spd": 76, "fact": "European Cup winner 1979 and 1980", "src": "https://de.wikipedia.org/wiki/Kurt_Kl%C3%BChspies"},
+      {"qid": "Q68186", "name": "Martin Schwalb", "pos": ["RB"], "hand": "L", "ovr": 85, "att": 87, "ply": 78, "def": 73, "spd": 80, "fact": "Olympic silver 1984"},
+      {"qid": "Q119062", "name": "Ulrich Roth", "pos": ["PV"], "hand": null, "ovr": 86, "att": 87, "ply": 69, "def": 85, "spd": 72, "fact": "German champion 1990"},
+      {"qid": "Q106381746", "name": "Ulrich Gnau", "pos": ["PV"], "hand": null, "ovr": 78, "att": 76, "ply": 61, "def": 84, "spd": 70, "fact": "European Cup winner 1979 and 1980", "src": "https://de.wikipedia.org/wiki/Ulrich_Gnau"}
+    ],
+    "1990s": [
+      {"qid": "Q325892", "name": "Siegfried Roch", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 77, "fact": "Club record player with 533 games"},
+      {"qid": "Q836210", "name": "Christian Ramota", "pos": ["GK"], "hand": null, "ovr": 79, "sav": 80, "out": 73, "fact": "City Cup winner 2000"},
+      {"qid": "Q2371221", "name": "Sven Lakenmacher", "pos": ["LW", "CB"], "hand": "R", "ovr": 81, "att": 82, "ply": 71, "def": 71, "spd": 83},
+      {"qid": "Q15782258", "name": "Alexander Mierzwa", "pos": ["LW"], "hand": "R", "ovr": 76, "att": 77, "ply": 61, "def": 67, "spd": 82},
+      {"qid": "Q824078", "name": "Bernd Roos", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 86, "ply": 65, "def": 67, "spd": 86, "fact": "500 goals in 130 Germany caps"},
+      {"qid": "Q2285447", "name": "Sigurður Bjarnason", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 86, "ply": 78, "def": 79, "spd": 78},
+      {"qid": "Q248576", "name": "Jackson Richardson", "pos": ["CB"], "hand": "R", "ovr": 94, "att": 86, "ply": 95, "def": 97, "spd": 90, "fact": "World Player of the Year 1995, City Cup winner 2000", "src": "https://de.wikipedia.org/wiki/Jackson_Richardson", "legend": true},
+      {"qid": "Q1594671", "name": "Heiko Karrer", "pos": ["CB"], "hand": "R", "ovr": 76, "att": 74, "ply": 80, "def": 71, "spd": 75},
+      {"qid": "Q496931", "name": "Andreas Dörhöfer", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 87, "ply": 76, "def": 73, "spd": 76, "fact": "Bundesliga top scorer 1990 and 1993"},
+      {"qid": "Q999129", "name": "Jörg Kunze", "pos": ["RB", "CB"], "hand": "L", "ovr": 78, "att": 79, "ply": 76, "def": 75, "spd": 74},
+      {"qid": "Q976930", "name": "Nenad Kljaić", "pos": ["PV"], "hand": null, "ovr": 86, "att": 84, "ply": 67, "def": 92, "spd": 70, "fact": "Olympic champion 1996"}
+    ],
+    "2000s": [
+      {"qid": "Q580925", "name": "Mattias Andersson", "pos": ["GK"], "hand": "R", "ovr": 86, "sav": 87, "out": 83},
+      {"qid": "Q472389", "name": "Carsten Lichtlein", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 81, "out": 75, "fact": "World champion 2007"},
+      {"qid": "Q549828", "name": "Dominik Klein", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 80, "ply": 64, "def": 71, "spd": 86, "fact": "World champion 2007"},
+      {"qid": "Q499098", "name": "Andreas Kunz", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 79, "ply": 61, "def": 69, "spd": 84},
+      {"qid": "Q621816", "name": "Alexander Petersson", "pos": ["RW", "RB"], "hand": "L", "ovr": 86, "att": 86, "ply": 77, "def": 89, "spd": 88, "fact": "Olympic silver 2008"},
+      {"qid": "Q1929434", "name": "Michael Spatz", "pos": ["RW"], "hand": "L", "ovr": 79, "att": 81, "ply": 61, "def": 67, "spd": 82},
+      {"qid": "Q824078", "name": "Bernd Roos", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 82, "ply": 63, "def": 65, "spd": 80, "fact": "City Cup winner 2000"},
+      {"qid": "Q970788", "name": "Tonči Valčić", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 85, "ply": 78, "def": 79, "spd": 76, "fact": "World champion 2003"},
+      {"qid": "Q264473", "name": "Jan-Olaf Immel", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 84, "ply": 74, "def": 77, "spd": 74, "fact": "European champion 2004"},
+      {"qid": "Q665251", "name": "Joachim Boldsen", "pos": ["CB", "LB"], "hand": "R", "ovr": 82, "att": 82, "ply": 82, "def": 85, "spd": 74, "fact": "City Cup winner 2000"},
+      {"qid": "Q972105", "name": "Snorri Guðjónsson", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 83, "ply": 88, "def": 65, "spd": 80, "fact": "Olympic silver 2008"},
+      {"qid": "Q1305875", "name": "Einar Hólmgeirsson", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 86, "ply": 70, "def": 77, "spd": 78},
+      {"qid": "Q911408", "name": "Jens Tiedtke", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 81, "ply": 61, "def": 82, "spd": 68},
+      {"qid": "Q2476947", "name": "Ulrich Wolf", "pos": ["PV"], "hand": "R", "ovr": 75, "att": 75, "ply": 59, "def": 78, "spd": 68}
+    ],
+    "2010s": [
+      {"qid": "Q580925", "name": "Mattias Andersson", "pos": ["GK"], "hand": "R", "ovr": 87, "sav": 88, "out": 84, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q1903822", "name": "Martin Galia", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 83, "out": 77},
+      {"qid": "Q499098", "name": "Andreas Kunz", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 79, "ply": 61, "def": 69, "spd": 83, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q1000173", "name": "Maximilian Holst", "pos": ["LW", "CB"], "hand": "R", "ovr": 79, "att": 80, "ply": 65, "def": 69, "spd": 84},
+      {"qid": "Q1929434", "name": "Michael Spatz", "pos": ["RW"], "hand": "L", "ovr": 79, "att": 81, "ply": 61, "def": 67, "spd": 82, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q2336745", "name": "Stefan Kneer", "pos": ["LB"], "hand": "R", "ovr": 81, "att": 82, "ply": 74, "def": 85, "spd": 74, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q1142639", "name": "Csaba Szücs", "pos": ["LB"], "hand": "R", "ovr": 78, "att": 79, "ply": 70, "def": 83, "spd": 74, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q834380", "name": "Oliver Köhrmann", "pos": ["CB"], "hand": "R", "ovr": 79, "att": 78, "ply": 83, "def": 67, "spd": 74, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q1521581", "name": "Steffen Weinhold", "pos": ["RB", "CB"], "hand": "L", "ovr": 83, "att": 83, "ply": 80, "def": 81, "spd": 80, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q2203090", "name": "Rúnar Kárason", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 84, "ply": 70, "def": 71, "spd": 74},
+      {"qid": "Q911408", "name": "Jens Tiedtke", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 81, "ply": 61, "def": 82, "spd": 68, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q1397102", "name": "Sverre Andreas Jakobsson", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 70, "ply": 58, "def": 93, "spd": 64, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q630322", "name": "Joakim Larsson", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 80, "ply": 61, "def": 83, "spd": 72, "fact": "EHF Cup finalist 2011"},
+      {"qid": "Q15820808", "name": "Jannik Kohlbacher", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 81, "ply": 61, "def": 75, "spd": 72, "fact": "Olympic silver 2024"}
+    ]
+  }
+}

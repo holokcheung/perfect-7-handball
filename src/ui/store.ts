@@ -1,0 +1,84 @@
+import { useSyncExternalStore } from 'react'
+import { bestKey, compareRuns, dailySeed, newDraft, play, rate } from '../engine'
+import type { Draft, Run } from '../engine/types'
+import { current, detect, use, type Lang } from '../i18n'
+import { data } from './data'
+import type { Slot } from './router'
+import { dailyMode, freeMode, KEY, load, store, type Save, type Settings } from './storage'
+
+let save: Save | null = null
+const listeners = new Set<() => void>()
+
+const get = (): Save => (save ??= load())
+
+function set(next: Save) {
+  save = next
+  store(next)
+  listeners.forEach((l) => l())
+}
+
+/** Forget what is in memory and read the disk again. */
+export function reload() {
+  save = null
+  listeners.forEach((l) => l())
+}
+// Another tab saved something. Otherwise the older copy in this tab would overwrite it, or play the daily draw again.
+window.addEventListener('storage', (e) => {
+  if (e.key !== KEY && e.key !== null) return
+  reload()
+  const { lang } = get()
+  if (lang && lang !== current().lang) void use(lang).catch(() => { /* this tab stays as it is */ })
+})
+
+export const useSave = () => useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb) }, get)
+
+export const today = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+const randomSeed = () => Array.from(crypto.getRandomValues(new Uint32Array(2)), (n) => n.toString(36)).join('')
+
+/** Before the first paint: the language chosen earlier, otherwise the one of the device. English is always there. */
+export const startLanguage = () => use(get().lang ?? detect(navigator.languages)).catch(() => { /* English it is */ })
+
+/** Switches at once and remembers it. Fails when the language can't be loaded. */
+export async function setLanguage(lang: Lang) {
+  await use(lang)
+  // Unless another one was chosen while this one was loading.
+  if (current().lang === lang) set({ ...get(), lang })
+}
+
+export const setSettings = (settings: Settings) => set({ ...get(), settings })
+
+export const setDraft = (slot: Slot, draft: Draft) => set({ ...get(), drafts: { ...get().drafts, [slot]: draft } })
+
+/** The result of a daily draw, if it has been played. */
+export const dailyResult = (s: Save, date: string): Run | undefined => s.best[bestKey(dailyMode(date))]
+
+export const startFree = (settings: Settings) => setDraft('free', newDraft(freeMode(settings), randomSeed(), data))
+
+/** Starts today's daily draw. There is one go a day. */
+export function startDaily() {
+  const date = today()
+  if (!dailyResult(get(), date)) setDraft('daily', newDraft(dailyMode(date), dailySeed(date), data))
+}
+
+/** The best list keeps scores, not the league tables behind them. */
+const slim = (run: Run): Run => ({ ...run, tables: [] })
+
+/** Files a completed draft and its result, and works out whether it beats an earlier one. */
+export function finish(slot: Slot, draft: Draft) {
+  const s = get()
+  const run = play(draft, data)
+  const key = bestKey(draft.mode)
+  const before = s.best[key]
+  // The first result is the best one too, but there is nothing to celebrate yet.
+  const best = !!before && compareRuns(run, before) > 0
+  const drafts = { ...s.drafts }
+  delete drafts[slot]
+  set({
+    ...s,
+    drafts,
+    finished: { ...s.finished, [slot]: { draft, run, rating: rate(draft.picks, data, run), best } },
+    best: best || !before ? { ...s.best, [key]: slim(run) } : s.best,
+  })
+}

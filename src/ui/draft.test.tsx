@@ -1,0 +1,837 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { StrictMode } from 'react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { Card, GameData, Pos, Team } from '../engine/types'
+
+// A tiny game: two nations and two clubs with one squad each, so the tests don't depend on the real player lists.
+vi.mock('../data/game.json', () => {
+  const teams: Team[] = [
+    { id: 'AAA', kind: 'nation', name: 'Aland', short: 'AAA', colors: ['#C8102E', '#FFFFFF'] },
+    { id: 'BBB', kind: 'nation', name: 'Bergen', short: 'BBB', colors: ['#FFFFFF', '#111111'] },
+    { id: 'ccc', kind: 'club', name: 'Cadiz', short: 'CCC', colors: ['#FFD100', '#111111'] },
+    { id: 'ddd', kind: 'club', name: 'Dover', short: 'DDD', colors: ['#003DA5', '#FFFFFF'] },
+  ]
+  const squad: [string, Pos[], number][] = [
+    ['Keeper', ['GK'], 90], ['Second Keeper', ['GK'], 80], ['Leftwing', ['LW'], 88], ['Leftback', ['LB', 'CB'], 95],
+    ['Centre', ['CB', 'LB'], 87], ['Rightback', ['RB'], 86], ['Rightwing', ['RW'], 85], ['Pivot', ['PV'], 84],
+  ]
+  const cards: Card[] = teams.flatMap((t) => squad.map(([name, pos, ovr], i): Card => {
+    const gk = pos[0] === 'GK'
+    return {
+      id: `${t.id}:2010s:${t.id}${i}`, personId: `${t.id}${i}`, name: `${t.name} ${name}`, teamId: t.id, era: '2010s', pos, hand: null, ovr,
+      att: gk ? 0 : ovr, ply: gk ? 0 : 71, def: gk ? 0 : 72, spd: gk ? 0 : 73, sav: gk ? ovr : 0, out: gk ? 74 : 0, price: ovr - 78,
+      ...(i === 3 && { fact: 'Olympic champion 2012' }),
+    }
+  }))
+  const wc = [...'ABCDEFGH'].map((id) => ({
+    id, teams: [90, 82, 76, 65].map((strength, i) => ({ id: `${id}${i}`, name: `Team ${id}${i}`, short: `${id}${i}`, strength })),
+  }))
+  const league = Array.from({ length: 17 }, (_, i) => ({ id: `L${i}`, name: `Club ${i}`, short: `L${i}`, strength: 70 + i }))
+  return { default: { teams, cards, wc, league } as unknown as GameData }
+})
+
+// jsdom has no share sheet and can't draw the picture. Each test says what the phone answers.
+const phone = vi.hoisted(() => ({ share: vi.fn(), isNative: false }))
+vi.mock('../native', async (original) => ({
+  ...(await original<typeof import('../native')>()),
+  share: phone.share,
+  get isNative() { return phone.isNative },
+}))
+vi.mock('./shareImage', () => ({ drawShareImage: async () => new Blob(['picture']) }))
+
+const { App } = await import('./App')
+const { reload } = await import('./store')
+const { data } = await import('./data')
+const { rate, reserve } = await import('../engine')
+const { COINS } = await import('../engine/tuning')
+
+const list = () => within(screen.getByRole('list', { name: /^Players/ }))
+const rows = () => list().getAllByRole('button')
+const court = (name: RegExp) => screen.getByRole('button', { name })
+const saved = () => JSON.parse(localStorage.getItem('perfect-seven')!)
+
+/** Where a row's main position comes in the order of positions. */
+const order = (label: string) => ['goalkeeper', 'left wing', 'left back', 'centre back', 'right back', 'right wing', 'pivot'].indexOf(label.split(', ')[1]!)
+
+/** The first tap after a spin only skips the animation. */
+const skipSpin = () => { act(() => { document.body.click() }) }
+const begin = () => { render(<App />); fireEvent.click(screen.getByRole('button', { name: 'Start draft' })); skipSpin() }
+/** Close the app and open it again at an address. */
+const reopen = (at = '#/') => { cleanup(); location.hash = at; reload(); render(<App />) }
+/** Takes the first player on the list who can still be placed. */
+const pickFirst = () => {
+  fireEvent.click(rows()[0]!)
+  fireEvent.click(screen.getAllByRole('button', { name: /^Place at|^Place in/ })[0]!)
+}
+
+/** jsdom can't measure the names on the tape. With made-up lengths the spin really runs. */
+const withTape = (test: () => void) => {
+  const svg = SVGElement.prototype as unknown as Record<string, () => number>
+  svg.getTotalLength = () => 40
+  svg.getComputedTextLength = () => 10
+  try { test() } finally {
+    delete svg.getTotalLength
+    delete svg.getComputedTextLength
+  }
+}
+
+const finishDraft = () => { while (location.hash.startsWith('#/draft')) { pickFirst(); if (location.hash.startsWith('#/draft')) skipSpin() } }
+/** From the line-up to the matches. */
+const kickOff = () => fireEvent.click(screen.getByRole('button', { name: /^Play the/ }))
+const toResult = () => { kickOff(); fireEvent.click(screen.getByRole('button', { name: /^Skip|^See your result/ })) }
+const startDaily = () => { fireEvent.click(screen.getByRole('button', { name: "Play today's draw" })); skipSpin() }
+/** What another tab does: it saves, and the browser tells this one. */
+const otherTab = (save: unknown) => act(() => {
+  localStorage.setItem('perfect-seven', JSON.stringify(save))
+  window.dispatchEvent(new StorageEvent('storage', { key: 'perfect-seven' }))
+})
+
+beforeEach(() => {
+  phone.share.mockReset().mockResolvedValue('unsupported')
+  phone.isNative = false
+  localStorage.clear()
+  location.hash = '#/'
+  reload()
+  window.scrollTo = () => {}
+})
+afterEach(() => { cleanup(); vi.useRealTimers() })
+
+describe('home', () => {
+  it('asks for 34-0 when clubs are chosen', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Can you go 9-0?')
+    fireEvent.click(screen.getByRole('radio', { name: 'Clubs' }))
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Can you go 34-0?')
+    expect(saved().settings.kind).toBe('club')
+  })
+})
+
+describe('privacy and support', () => {
+  it('open inside the game, lead to each other, and close to where they were opened', async () => {
+    reopen('#/about')
+    fireEvent.click(screen.getByRole('link', { name: 'Privacy policy' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Privacy policy' })
+    expect(await within(sheet).findByRole('heading', { name: 'What stays on your device' })).toBeTruthy()
+    // The way back to the game is the cross. The page's own link would load the app a second time.
+    expect(within(sheet).queryByText('Back to the game')).toBeNull()
+    expect(within(sheet).getByRole('link', { name: 'support page' }).getAttribute('href')).toBe('#/support')
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }))
+    expect(await screen.findByRole('link', { name: 'Support and contact' })).toBeTruthy()
+    expect(location.hash).toBe('#/about')
+  })
+})
+
+describe('draft', () => {
+  it('hides the list during the spin and shows it after a tap', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    expect(screen.getByText('Round 1 of 7')).toBeTruthy()
+    // jsdom can't measure the 9 m line, so the tape lands straight away there. Skipping must do no harm.
+    skipSpin()
+    expect(rows().length).toBe(8)
+  })
+
+  it('lights the open spots of a selected player and places him from the button', () => {
+    begin()
+    fireEvent.click(rows()[0]!)
+    expect(screen.getByText('Olympic champion 2012')).toBeTruthy()
+    expect(document.querySelectorAll('.is-lit').length).toBe(2)
+    expect(saved().drafts.free.round).toBe(1)
+    fireEvent.click(screen.getByRole('button', { name: /^Place at centre back/ }))
+    skipSpin()
+    expect(screen.getByText('Round 2 of 7')).toBeTruthy()
+    expect(saved().drafts.free.picks.CB).toMatch(/3$/)
+  })
+
+  it('names the only position when there is just one', () => {
+    begin()
+    fireEvent.click(list().getByRole('button', { name: /Pivot, pivot/ }))
+    expect(screen.getAllByRole('button', { name: /^Place at/ }).map((b) => b.textContent)).toEqual(['Place at pivot'])
+  })
+
+  it('places him with a tap on a lit spot too, and moves him later', () => {
+    begin()
+    fireEvent.click(rows()[0]!)
+    fireEvent.click(court(/^Place .* at left back$/))
+    skipSpin()
+    fireEvent.click(court(/^Left back: .*Select to move him$/))
+    // The lit spot and the button below say the same thing. Both work, this takes the button.
+    fireEvent.click(screen.getByText('Move to centre back'))
+    expect(Object.keys(saved().drafts.free.picks)).toEqual(['CB'])
+  })
+
+  it('filters by position from the court', () => {
+    begin()
+    fireEvent.click(court(/^Goalkeeper: open/))
+    expect(rows().length).toBe(2)
+    fireEvent.click(court(/^Goalkeeper: open/))
+    expect(rows().length).toBe(8)
+  })
+
+  it('shows no ratings or facts in Blind', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Blind' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    expect(document.querySelectorAll('.row-stats, .row-ovr').length).toBe(0)
+    fireEvent.click(list().getByRole('button', { name: /Leftback/ }))
+    expect(screen.queryByText('Olympic champion 2012')).toBeNull()
+    expect(document.querySelector('main')!.textContent).not.toMatch(/\b9[05]\b/)
+  })
+
+  it('leaves no trace of a rating anywhere in the page in Blind', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Blind' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    const numbers = new Set(data.cards.flatMap((c) => [c.ovr, c.att, c.ply, c.def, c.spd, c.sav, c.out]).filter(Boolean))
+    // Text, labels and every other attribute.
+    const leaks = () => (document.body.innerHTML.match(/(?<![\d.])\d\d(?![\d.])/g) ?? []).filter((n) => numbers.has(Number(n)))
+    for (let i = 0; i < 6; i++) {
+      expect(leaks()).toEqual([])
+      // Sorted by position and name: the better goalkeeper isn't given away by being on top.
+      const names = rows().map((r) => r.getAttribute('aria-label')!)
+      expect(names).toEqual([...names].sort((a, b) => order(a) - order(b) || a.localeCompare(b, 'en')))
+      fireEvent.click(rows()[0]!)
+      expect(leaks()).toEqual([])
+      fireEvent.click(screen.getAllByRole('button', { name: /^Place at|^Place in/ })[0]!)
+      skipSpin()
+    }
+  })
+
+  it('keeps the position on the disc of a player in Blind, because a team mark can look the same', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Blind' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    const discs = () => [...document.querySelectorAll('.disc')].map((x) => x.textContent)
+    const empty = discs()
+    expect(empty).toEqual(['GK', 'LW', 'LB', 'CB', 'RB', 'RW', 'PV'])
+    pickFirst()
+    skipSpin()
+    expect(document.querySelectorAll('.is-filled').length).toBe(1)
+    expect(discs()).toEqual(empty)
+  })
+
+  it('shows coins and prices in budget mode', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Budget' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    expect(screen.getByText(`${COINS} coins`)).toBeTruthy()
+    fireEvent.click(rows()[0]!)
+    fireEvent.click(screen.getByRole('button', { name: 'Place at left back' }))
+    expect(screen.getByText(`${COINS - 17} coins`)).toBeTruthy()
+  })
+
+  it('survives a reload in the middle', async () => {
+    begin()
+    pickFirst()
+    cleanup()
+    location.hash = '#/'
+    reload()
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Continue draft' }))
+    expect(await screen.findByText('Round 2 of 7')).toBeTruthy()
+  })
+
+  it('plays the matches after the seventh pick and files the result', () => {
+    begin()
+    for (let i = 0; i < 7; i++) { pickFirst(); if (i < 6) skipSpin() }
+    expect(location.hash).toBe('#/run')
+    kickOff()
+    fireEvent.click(screen.getByRole('button', { name: /^Skip|^See your result/ }))
+    expect(location.hash).toBe('#/result')
+    expect(screen.getByRole('button', { name: 'Share' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Your seven' })).toBeTruthy()
+    expect(saved().drafts.free).toBeUndefined()
+    expect(Object.keys(saved().best).length).toBe(1)
+  })
+})
+
+describe('saved data', () => {
+  it('drops a draft with players who are no longer in the game', () => {
+    begin()
+    pickFirst()
+    const s = saved()
+    s.drafts.free.picks = { GK: 'AAA:2010s:gone' }
+    localStorage.setItem('perfect-seven', JSON.stringify(s))
+    cleanup()
+    location.hash = '#/draft'
+    reload()
+    render(<App />)
+    expect(screen.getByRole('button', { name: 'Start draft' })).toBeTruthy()
+  })
+
+  it('starts clean when the save is unreadable', () => {
+    localStorage.setItem('perfect-seven', '{nonsense')
+    reload()
+    render(<App />)
+    expect(screen.getByRole('button', { name: 'Start draft' })).toBeTruthy()
+  })
+
+  it('drops a draft that new player data left with nobody to pick', () => {
+    begin()
+    pickFirst()
+    const s = saved()
+    // The team is still in the game, but this decade was taken out.
+    s.drafts.free.spin = { teamId: 'AAA', era: '1970s' }
+    localStorage.setItem('perfect-seven', JSON.stringify(s))
+    reopen('#/draft')
+    expect(screen.getByRole('button', { name: 'Start draft' })).toBeTruthy()
+  })
+
+  it('takes over what another tab saved instead of overwriting it', () => {
+    begin()
+    pickFirst()
+    const elsewhere = saved()
+    cleanup()
+    localStorage.clear()
+    reopen()
+    otherTab(elsewhere)
+    expect(screen.getByRole('button', { name: 'Continue draft' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('radio', { name: 'Clubs' }))
+    expect(saved().drafts.free.round).toBe(2)
+  })
+
+  it('keeps a finished result as it was when ratings and opponents change later', () => {
+    begin()
+    finishDraft()
+    toResult()
+    const before = document.querySelector('.result')!.textContent
+    const strengths = data.wc.map((g) => g.teams.map((t) => t.strength))
+    const ratings = data.cards.map((c) => c.ovr)
+    try {
+      data.wc.forEach((g) => g.teams.forEach((t) => { t.strength = t.strength > 80 ? 10 : 200 }))
+      data.cards.forEach((c) => { c.ovr -= 20 })
+      reopen('#/result')
+      const seen = (text: string | null) => text!.replace(/Your seven(?=Goalkeeper).*?(?=Matches)/, '')
+      expect(seen(document.querySelector('.result')!.textContent)).toBe(seen(before))
+    } finally {
+      data.wc.forEach((g, i) => g.teams.forEach((t, j) => { t.strength = strengths[i]![j]! }))
+      data.cards.forEach((c, i) => { c.ovr = ratings[i]! })
+    }
+  })
+})
+
+describe('a damaged save', () => {
+  /** What is left of a save after somebody, or an old version, broke one thing in it. */
+  const after = (part: 'drafts' | 'finished', breaks: (x: Record<string, any>) => void) => {
+    begin()
+    if (part === 'finished') { finishDraft(); reopen(); fireEvent.click(screen.getByRole('button', { name: 'Start draft' })); skipSpin() }
+    pickFirst()
+    const s = saved()
+    breaks(s[part].free)
+    localStorage.setItem('perfect-seven', JSON.stringify(s))
+    reopen(part === 'drafts' ? '#/draft' : '#/result')
+  }
+
+  it.each([
+    ['a spin in the history', (d: any) => { d.history[0] = null }],
+    ['a decade in the history', (d: any) => { d.history[0].era = '1890s' }],
+    ['the order of the picks', (d: any) => { d.order = [7] }],
+    ['the coins', (d: any) => { d.coins = 'many' }],
+    ['the rerolls', (d: any) => { d.rerolls = {} }],
+    ['the choices', (d: any) => { d.mode.style = 'upside-down' }],
+    ['the day of its draw', (d: any) => { d.mode.daily = 'yesterday' }],
+  ])('drops only the draft without %s', (_, breaks) => {
+    after('drafts', breaks)
+    expect(screen.getByRole('button', { name: 'Start draft' })).toBeTruthy()
+  })
+
+  it.each([
+    ['a match', (f: any) => { f.run.matches[0] = null }],
+    ['an opponent', (f: any) => { delete f.run.matches[0].opponent }],
+    ['the score of a match', (f: any) => { f.run.matches[0].us = '31' }],
+    ['a row of a table', (f: any) => { f.run.tables[0].rows[0] = null }],
+    ['a line of the team', (f: any) => { delete f.rating.lines.pace }],
+    ['the rating of a player', (f: any) => { delete f.rating.players.GK }],
+    ['the place in the league', (f: any) => { f.run.finish = 'league'; delete f.run.place }],
+  ])('drops only the result without %s', (_, breaks) => {
+    after('finished', breaks)
+    expect(saved().drafts.free.round).toBe(2)
+    expect(document.querySelector('.home')).toBeTruthy()
+  })
+})
+
+describe('the daily draw', () => {
+  it('can be played once, even when the finished draft can no longer be shown', () => {
+    render(<App />)
+    startDaily()
+    finishDraft()
+    reopen()
+    expect(screen.getByText(/^Done: /)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: "Play today's draw" })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'See result' }))
+    expect(location.hash).toBe('#/result/daily')
+
+    const s = saved()
+    delete s.finished.daily
+    localStorage.setItem('perfect-seven', JSON.stringify(s))
+    reopen()
+    expect(screen.getByText(/^Done: /)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: "Play today's draw" })).toBeNull()
+  })
+
+  it('is over in this tab too once another tab has finished it', () => {
+    render(<App />)
+    startDaily()
+    const halfway = saved()
+    finishDraft()
+    const done = saved()
+    localStorage.setItem('perfect-seven', JSON.stringify(halfway))
+    reopen('#/draft/daily')
+    expect(screen.getByText('Round 1 of 7')).toBeTruthy()
+    otherTab(done)
+    expect(screen.queryByText('Round 1 of 7')).toBeNull()
+    expect(screen.getByText(/^Done: /)).toBeTruthy()
+  })
+
+  it('offers the new draw when the app comes back the next morning', () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2027, 0, 13, 22) })
+    render(<App />)
+    startDaily()
+    finishDraft()
+    reopen()
+    expect(screen.getByText('Wednesday 13 January')).toBeTruthy()
+    vi.setSystemTime(new Date(2027, 0, 14, 8))
+    act(() => { document.dispatchEvent(new Event('visibilitychange')) })
+    expect(screen.getByText('Thursday 14 January')).toBeTruthy()
+    startDaily()
+    expect(saved().drafts.daily.mode.daily).toBe('2027-01-14')
+  })
+
+  it('never throws away another draft you are in the middle of', () => {
+    begin()
+    pickFirst()
+    const { seed } = saved().drafts.free
+    reopen()
+    startDaily()
+    finishDraft()
+    toResult()
+    fireEvent.click(screen.getByRole('button', { name: 'Continue draft' }))
+    expect(location.hash).toBe('#/draft')
+    expect(saved().drafts.free).toMatchObject({ seed, round: 2 })
+  })
+})
+
+describe('the matches', () => {
+  /** Timers of the app. jsdom sends its own events with timers of 0 ms, so those go first. */
+  const leftRunning = () => { act(() => { vi.advanceTimersByTime(0) }); return vi.getTimerCount() }
+  const toMatches = () => {
+    render(<StrictMode><App /></StrictMode>)
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    finishDraft()
+  }
+
+  it('come in one at a time, also in strict mode, and stop when you leave', () => {
+    vi.useFakeTimers()
+    toMatches()
+    const played = () => document.querySelectorAll('.match:not(.is-next)').length
+    kickOff()
+    // The whole way to the final is there from the start.
+    expect(document.querySelectorAll('.match').length).toBe(9)
+    expect(played()).toBe(0)
+    act(() => { vi.advanceTimersByTime(470) })
+    expect(played()).toBe(1)
+    act(() => { vi.advanceTimersByTime(470) })
+    expect(played()).toBe(2)
+    fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
+    expect(leftRunning()).toBe(0)
+  })
+
+  it('of a season keep the newest one in sight above the button, on a small screen too', () => {
+    vi.useFakeTimers()
+    // jsdom has no layout, so it has no scrolling either.
+    const seen: Element[] = []
+    Element.prototype.scrollIntoView = function () { seen.push(this) }
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Clubs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    finishDraft()
+    kickOff()
+    for (let n = 1; n <= 34; n++) {
+      act(() => { vi.advanceTimersByTime(210) })
+      expect(seen.at(-1), `match ${n}`).toBe(document.querySelectorAll('.cell')[n - 1])
+    }
+    delete (Element.prototype as Partial<Element>).scrollIntoView
+  })
+
+  it('leave no spin running when you go back in the middle of one', () => {
+    vi.useFakeTimers()
+    // jsdom can't measure a path, and without a length the tape doesn't move.
+    const svg = SVGElement.prototype as unknown as Record<string, () => number>
+    svg.getTotalLength = () => 40
+    svg.getComputedTextLength = () => 10
+    render(<StrictMode><App /></StrictMode>)
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    act(() => { vi.advanceTimersByTime(200) })
+    expect(document.querySelector('.spin-tape')).toBeTruthy()
+    // Home has a tape of its own. It may run there, but not in this count.
+    delete svg.getTotalLength
+    delete svg.getComputedTextLength
+    act(() => { location.hash = '#/'; window.dispatchEvent(new HashChangeEvent('hashchange')) })
+    expect(leftRunning()).toBe(0)
+    fireEvent.click(screen.getByRole('radio', { name: 'Clubs' }))
+    expect((screen.getByRole('radio', { name: 'Clubs' }) as HTMLInputElement).checked).toBe(true)
+  })
+
+  it('files a finished seven once, however often its last button is hit', () => {
+    begin()
+    for (let i = 0; i < 6; i++) { pickFirst(); skipSpin() }
+    fireEvent.click(rows()[0]!)
+    const last = screen.getAllByRole('button', { name: /^Place at|^Place in/ })[0]!
+    fireEvent.click(last)
+    const once = saved()
+    fireEvent.click(last)
+    expect(saved()).toEqual(once)
+  })
+})
+
+describe('the result', () => {
+  it('only says what won it when you won', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Clubs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    finishDraft()
+    const s = saved()
+    expect(s.finished.free.run.matches.length).toBe(34)
+    toResult()
+    expect(document.querySelectorAll('.result .grid .cell').length).toBe(34)
+    for (const [place, title] of [[1, 'What won it'], [9, 'What worked']] as const) {
+      s.finished.free.run = { ...s.finished.free.run, place, perfect: false }
+      localStorage.setItem('perfect-seven', JSON.stringify(s))
+      reopen('#/result')
+      expect(screen.getAllByRole('heading').map((h) => h.textContent)).toContain(title)
+    }
+  })
+
+  it('is kinder about the weak spots the better it went', () => {
+    begin()
+    finishDraft()
+    const s = saved()
+    s.finished.free.rating.notes = [{ id: 'def-nobody', good: false, who: [], wording: 0 }, { id: 'pace-slow', good: false, who: [], wording: 0 }]
+    const lost = { perfect: false, finish: 'quarter-final' }
+    for (const [how, title, notes] of [[lost, 'What cost you', 2], [{ perfect: false, finish: 'champion' }, 'Where it was close', 2], [{ perfect: true, finish: 'champion' }, 'If we have to be picky', 1]] as const) {
+      Object.assign(s.finished.free.run, how)
+      localStorage.setItem('perfect-seven', JSON.stringify(s))
+      reopen('#/result')
+      expect(within(screen.getByRole('heading', { name: title }).closest('section')!).getAllByRole('listitem').length, title).toBe(notes)
+    }
+  })
+
+  it('names the match that got away, and opens again with it', () => {
+    begin()
+    finishDraft()
+    const s = saved()
+    const match = { n: 7, stage: 'quarter', opponent: { id: 'A0', name: 'Team A0', short: 'A0' }, us: 28, them: 29, result: 'L' }
+    const said = (note: object) => {
+      s.finished.free.rating.notes = [{ good: false, who: [], wording: 0, ...note }]
+      s.finished.free.run.perfect = false
+      localStorage.setItem('perfect-seven', JSON.stringify(s))
+      reopen('#/result')
+      return screen.queryAllByRole('listitem').map((li) => li.textContent)
+    }
+    expect(said({ id: 'match-goals', match })).toContain('One goal short against Team A0')
+    expect(said({ id: 'match-shootout', match: { ...match, decidedBy: 'shoot-out' } })).toContain('Lost the shoot-out against Team A0')
+    // Without its match there is nothing to say, so the result is dropped like any other broken one.
+    said({ id: 'match-goals' })
+    expect(document.querySelector('.result')).toBeNull()
+  })
+
+  it('turns the ratings of a Blind draft over one by one, but only the first time', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Blind' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    finishDraft()
+    vi.useFakeTimers()
+    toResult()
+    const open = () => [...document.querySelectorAll('.result .disc')].filter((x) => /^\d/.test(x.textContent!)).length
+    expect(open()).toBe(0)
+    act(() => { vi.advanceTimersByTime(700) })
+    act(() => { vi.advanceTimersByTime(200) })
+    expect(open()).toBe(2)
+    act(() => { window.dispatchEvent(new Event('pointerdown')) })
+    expect(open()).toBe(7)
+    reopen('#/result')
+    expect(open()).toBe(7)
+  })
+
+  it('closes the share sheet with back, like any other screen', async () => {
+    begin()
+    finishDraft()
+    toResult()
+    URL.createObjectURL = () => 'blob:x'
+    URL.revokeObjectURL = () => {}
+    await act(async () => screen.getByRole('button', { name: 'Share' }).click())
+    expect(location.hash).toBe('#/share')
+    expect(document.querySelector('.result dialog')).toBeTruthy()
+    act(() => { location.hash = '#/result'; window.dispatchEvent(new HashChangeEvent('hashchange')) })
+    expect(document.querySelector('dialog')).toBeNull()
+  })
+
+  it('opens the share sheet once for two quick taps', async () => {
+    let answer = (_: string) => {}
+    phone.share.mockImplementation(() => new Promise((done) => { answer = done }))
+    begin()
+    finishDraft()
+    toResult()
+    const button = screen.getByRole('button', { name: 'Share' })
+    await act(async () => { button.click(); button.click() })
+    expect(phone.share).toHaveBeenCalledTimes(1)
+    await act(async () => answer('cancelled'))
+    expect(document.querySelector('dialog')).toBeNull()
+    await act(async () => button.click())
+    expect(phone.share).toHaveBeenCalledTimes(2)
+  })
+
+  it('offers to save the picture on the web only, because the iPhone app has no downloads', async () => {
+    begin()
+    finishDraft()
+    toResult()
+    URL.createObjectURL = () => 'blob:x'
+    URL.revokeObjectURL = () => {}
+    await act(async () => screen.getByRole('button', { name: 'Share' }).click())
+    expect(screen.getByText('Save image')).toBeTruthy()
+    phone.isNative = true
+    reopen('#/result')
+    await act(async () => screen.getByRole('button', { name: 'Share' }).click())
+    expect(screen.getByText('Copy text')).toBeTruthy()
+    expect(screen.queryByText('Save image')).toBeNull()
+  })
+
+  it('reads out the same rating it shows for a player out of position', () => {
+    begin()
+    // The left back also plays centre back, where he is worth two points less.
+    fireEvent.click(list().getByRole('button', { name: /Leftback/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Place at centre back/ }))
+    skipSpin()
+    finishDraft()
+    toResult()
+    const { draft } = saved().finished.free
+    expect(rate(draft.picks, data).players.CB).toBe(93)
+    const row = [...document.querySelectorAll('.seven .row')].find((r) => /Leftback/.test(r.textContent!) && /Centre back:/.test(r.textContent!))!
+    expect(row.querySelector('.row-ovr')!.textContent).toBe('93')
+    expect(row.querySelector('.sr')!.textContent).toContain('overall 93')
+  })
+})
+
+/** One tap of a finger at a place on the glass. The keyboard and screen readers click without one. */
+const tap = (el: Element, x = 195, y = 760) => fireEvent.click(el, { detail: 1, clientX: x, clientY: y })
+
+describe('a double tap', () => {
+  it('on the last button of the matches keeps the result on the screen', () => {
+    begin()
+    finishDraft()
+    kickOff()
+    tap(screen.getByRole('button', { name: /^Skip|^See your result/ }), 290)
+    tap(screen.getByRole('button', { name: 'Play again' }), 292, 762)
+    expect(location.hash).toBe('#/result')
+    expect(saved().drafts.free).toBeUndefined()
+  })
+
+  it('on a player leaves him selected', () => {
+    begin()
+    skipSpin()
+    const row = rows()[0]!
+    tap(row)
+    tap(row, 197, 762)
+    expect(row.getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('on a player low in the list selects him and does not place him', () => {
+    begin()
+    tap(rows()[0]!, 100, 805)
+    tap(screen.getByRole('button', { name: /^Place at centre back/ }), 101, 806)
+    expect(saved().drafts.free.round).toBe(1)
+    expect(document.querySelectorAll('.is-lit').length).toBe(2)
+  })
+
+  it('on the seventh Place button does not run on into the matches', () => {
+    begin()
+    for (let i = 0; i < 6; i++) { pickFirst(); skipSpin() }
+    fireEvent.click(rows()[0]!)
+    tap(screen.getAllByRole('button', { name: /^Place at|^Place in/ })[0]!)
+    expect(location.hash).toBe('#/run')
+    tap(document.querySelector('.run-foot button')!)
+    expect(screen.getByRole('button', { name: /^Play the/ })).toBeTruthy()
+  })
+
+  it('is two taps when it hits two places, or takes its time', async () => {
+    begin()
+    const [first, second] = rows()
+    tap(first!, 100, 500)
+    tap(second!, 100, 560)
+    expect(second!.getAttribute('aria-pressed')).toBe('true')
+    await new Promise((r) => setTimeout(r, 520))
+    tap(second!, 100, 560)
+    expect(second!.getAttribute('aria-pressed')).toBe('false')
+  })
+})
+
+describe('a third tap', () => {
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+  const pressed = () => rows()[0]!.getAttribute('aria-pressed')
+
+  it('right behind a double tap does not count either, but nobody who keeps tapping waits for long', async () => {
+    begin()
+    tap(rows()[0]!)
+    await wait(350)
+    tap(rows()[0]!)
+    // More than half a second after the first, but it still belongs to it.
+    await wait(200)
+    tap(rows()[0]!)
+    expect(pressed()).toBe('true')
+    // The fourth counts, however fast they come.
+    await wait(200)
+    tap(rows()[0]!)
+    expect(pressed()).toBe('false')
+  })
+})
+
+describe('Enter held down', () => {
+  const press = (el: Element, repeat = false) => fireEvent.keyDown(el, { key: 'Enter', repeat })
+
+  it('selects a player and stops there', () => {
+    begin()
+    // True means the browser goes on and presses the button.
+    expect(press(rows()[0]!)).toBe(true)
+    fireEvent.click(rows()[0]!)
+    const place = screen.getAllByRole('button', { name: /^Place at|^Place in/ })[0]!
+    expect(document.activeElement).toBe(place)
+    expect(press(place, true)).toBe(false)
+    expect(press(place)).toBe(true)
+  })
+
+  it('does not run on into the next spin', () => {
+    begin()
+    withTape(() => {
+      pickFirst()
+      const spinning = () => document.querySelector('.draft')!.classList.contains('is-spinning')
+      expect(spinning()).toBe(true)
+      press(document.activeElement!, true)
+      expect(spinning()).toBe(true)
+      press(document.activeElement!)
+      expect(spinning()).toBe(false)
+    })
+  })
+})
+
+describe('a half-done draft', () => {
+  const half = () => { begin(); pickFirst(); skipSpin(); reopen('#/') }
+
+  it('is only thrown away after a question', () => {
+    half()
+    const before = saved().drafts.free
+    fireEvent.click(screen.getByRole('button', { name: 'Start a new draft' }))
+    expect(screen.getByText('You are in round 2. A new draft deletes that one.')).toBeTruthy()
+    expect(saved().drafts.free).toEqual(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Keep my draft' }))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Continue draft' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start a new draft' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start a new one' }))
+    expect(saved().drafts.free.round).toBe(1)
+    expect(saved().drafts.free.seed).not.toBe(before.seed)
+  })
+
+  it('does not stand in the way of the choices: the big button plays what they say', async () => {
+    half()
+    fireEvent.click(screen.getByRole('radio', { name: 'Clubs' }))
+    expect(document.querySelector('.start .btn-main')!.textContent).toBe('Start draft')
+    fireEvent.click(screen.getByRole('button', { name: 'Continue draft' }))
+    expect(saved().drafts.free.mode.kind).toBe('nation')
+    expect(await screen.findByText('Round 2 of 7')).toBeTruthy()
+  })
+})
+
+describe('the spin', () => {
+  it('leaves the old list in its place, out of reach, until the new team is there', () => {
+    begin()
+    withTape(() => {
+      const before = list().getAllByRole('button').length
+      pickFirst()
+      const players = document.querySelector('.players')!
+      expect(players.hasAttribute('inert')).toBe(true)
+      expect(players.querySelectorAll('button.row').length).toBe(before)
+      skipSpin()
+      expect(players.hasAttribute('inert')).toBe(false)
+    })
+  })
+
+  it('takes the keyboard along: from the row to his button, back with Escape, and on to the next list', () => {
+    begin()
+    const row = rows()[0]!
+    fireEvent.click(row)
+    expect(document.activeElement!.textContent).toMatch(/^Place at/)
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(document.activeElement).toBe(row)
+    pickFirst()
+    skipSpin()
+    expect(document.activeElement).toBe(rows()[0])
+  })
+})
+
+describe('out of position', () => {
+  it('shows what he is worth there before he is placed, and again on his disc', () => {
+    begin()
+    fireEvent.click(rows()[0]!)
+    // Aland Leftback, 95, who can also play in the centre.
+    expect([...document.querySelectorAll('.is-lit .disc')].map((x) => x.textContent)).toEqual(['95', '93'])
+    expect(screen.getAllByRole('button', { name: /^Place at/ }).map((b) => b.textContent)).toEqual(['Place at left back', 'Place at centre back 2 points less'])
+    fireEvent.click(screen.getByRole('button', { name: /^Place at centre back/ }))
+    skipSpin()
+    expect(document.querySelector('.spot-CB .disc')!.textContent).toBe('93')
+  })
+})
+
+describe('moving a player', () => {
+  it('puts the whole list back, because the position that was filtered may be taken now', () => {
+    begin()
+    fireEvent.click(rows()[0]!)
+    fireEvent.click(court(/^Place .* at left back$/))
+    skipSpin()
+    fireEvent.click(court(/^Centre back: open/))
+    fireEvent.click(court(/^Left back: .*Select to move him$/))
+    fireEvent.click(screen.getByText('Move to centre back'))
+    expect((screen.getByLabelText('Show') as HTMLSelectElement).value).toBe('all')
+  })
+})
+
+describe('a new best', () => {
+  it('is only news when there was a result to beat', () => {
+    begin()
+    finishDraft()
+    const first = saved()
+    expect(first.finished.free.best).toBe(false)
+    expect(Object.keys(first.best)).toEqual(['best:nation:alltime:open'])
+    toResult()
+    expect(screen.queryByText('New best')).toBeNull()
+
+    // Make the old one so bad that any other beats it.
+    Object.values(first.best as Record<string, { w: number; l: number; finish: string; matches: { us: number }[] }>).forEach((run) => { run.w = 0; run.l = 9; run.finish = 'group'; run.matches.forEach((m) => { m.us = 0 }) })
+    localStorage.setItem('perfect-seven', JSON.stringify(first))
+    reopen()
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    finishDraft()
+    expect(saved().finished.free.best).toBe(true)
+  })
+})
+
+describe('budget', () => {
+  it('says how much to keep, as the rules count it', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: 'Budget' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    const keep = reserve(saved().drafts.free, data)
+    // Six open positions at 2 coins, the cheapest player in this game, would be 12. Only a goalkeeper costs that.
+    expect(keep).toBeGreaterThan(12)
+    expect(screen.getByText(`keep ${keep} for the rest`)).toBeTruthy()
+  })
+})

@@ -1,0 +1,72 @@
+{
+  "team": "kielce",
+  "eras": {
+    "2000s": [
+      {"qid": "Q11738032", "name": "Kazimierz Kotliński", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 70, "fact": "Polish champion 2009"},
+      {"qid": "Q11833564", "name": "Rafał Bernacki", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 71, "fact": "Polish champion 1998, 1999 and 2003", "src": "https://pl.wikipedia.org/wiki/Rafa%C5%82_Bernacki_(pi%C5%82karz_r%C4%99czny)"},
+      {"qid": "Q9377017", "name": "Wojciech Zydroń", "pos": ["LW"], "hand": null, "ovr": 79, "att": 81, "ply": 63, "def": 69, "spd": 86, "fact": "Polish champion 2003", "src": "https://pl.wikipedia.org/wiki/Wojciech_Zydro%C5%84"},
+      {"qid": "Q9311026", "name": "Robert Nowakowski", "pos": ["LW"], "hand": null, "ovr": 81, "att": 86, "ply": 65, "def": 67, "spd": 82, "fact": "709 goals in 162 games for Poland", "src": "https://pl.wikipedia.org/wiki/Robert_Nowakowski"},
+      {"qid": "Q456146", "name": "Mateusz Jachlewski", "pos": ["LW", "CB"], "hand": null, "ovr": 78, "att": 78, "ply": 67, "def": 74, "spd": 88, "fact": "Polish champion 2009"},
+      {"qid": "Q707451", "name": "Karol Bielecki", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 90, "ply": 69, "def": 65, "spd": 76, "fact": "Polish champion 2003"},
+      {"qid": "Q785198", "name": "Paweł Podsiadło", "pos": ["LB"], "hand": null, "ovr": 77, "att": 80, "ply": 70, "def": 71, "spd": 75, "fact": "Polish champion 2009"},
+      {"qid": "Q455828", "name": "Tomasz Rosiński", "pos": ["CB"], "hand": null, "ovr": 77, "att": 77, "ply": 80, "def": 65, "spd": 79, "fact": "Polish champion 2009"},
+      {"qid": "Q11695764", "name": "Dzmitry Nikulenkau", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 77, "ply": 78, "def": 71, "spd": 76},
+      {"qid": "Q772217", "name": "Henrik Knudsen", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 79, "ply": 84, "def": 73, "spd": 78, "fact": "Polish champion 2009"},
+      {"qid": "Q6786702", "name": "Mateusz Zaremba", "pos": ["RB"], "hand": "L", "ovr": 74, "att": 77, "ply": 68, "def": 69, "spd": 74, "fact": "Polish champion 2009"},
+      {"qid": "Q456094", "name": "Patryk Kuchczyński", "pos": ["RW"], "hand": "L", "ovr": 81, "att": 82, "ply": 64, "def": 73, "spd": 88, "fact": "World Championship silver 2007"},
+      {"qid": "Q456062", "name": "Paweł Piwko", "pos": ["RW"], "hand": null, "ovr": 74, "att": 76, "ply": 60, "def": 67, "spd": 82, "fact": "Polish champion 2009", "src": "https://pl.wikipedia.org/wiki/Pawe%C5%82_Piwko"},
+      {"qid": "Q455873", "name": "Daniel Żółtak", "pos": ["PV"], "hand": null, "ovr": 77, "att": 76, "ply": 59, "def": 83, "spd": 66, "fact": "World Championship bronze 2009"},
+      {"qid": "Q2096254", "name": "Piotr Grabarczyk", "pos": ["PV"], "hand": null, "ovr": 73, "att": 63, "ply": 57, "def": 89, "spd": 67, "fact": "Polish champion 2009"}
+    ],
+    "2010s": [
+      {"qid": "Q722719", "name": "Sławomir Szmal", "pos": ["GK"], "hand": "R", "ovr": 91, "sav": 92, "out": 84, "fact": "Champions League winner 2016"},
+      {"qid": "Q1497223", "name": "Marin Šego", "pos": ["GK"], "hand": null, "ovr": 84, "sav": 85, "out": 74, "fact": "Champions League winner 2016"},
+      {"qid": "Q595476", "name": "Manuel Štrlek", "pos": ["LW"], "hand": "R", "ovr": 90, "att": 92, "ply": 69, "def": 74, "spd": 91, "fact": "Champions League winner 2016"},
+      {"qid": "Q456146", "name": "Mateusz Jachlewski", "pos": ["LW", "CB"], "hand": null, "ovr": 79, "att": 78, "ply": 68, "def": 78, "spd": 87, "fact": "Champions League winner 2016"},
+      {"qid": "Q707451", "name": "Karol Bielecki", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 95, "ply": 77, "def": 63, "spd": 67, "fact": "Champions League winner 2016"},
+      {"qid": "Q917666", "name": "Michał Jurecki", "pos": ["LB"], "hand": "R", "ovr": 91, "att": 91, "ply": 84, "def": 88, "spd": 77, "fact": "Champions League winner 2016"},
+      {"qid": "Q725881", "name": "Uroš Zorman", "pos": ["CB"], "hand": "R", "ovr": 87, "att": 80, "ply": 93, "def": 75, "spd": 74, "fact": "Champions League winner 2016"},
+      {"qid": "Q475860", "name": "Grzegorz Tkaczyk", "pos": ["CB", "LB"], "hand": "R", "ovr": 86, "att": 84, "ply": 89, "def": 72, "spd": 76, "fact": "Champions League winner 2016"},
+      {"qid": "Q16218107", "name": "Luka Cindrić", "pos": ["CB"], "hand": "R", "ovr": 90, "att": 89, "ply": 92, "def": 71, "spd": 92},
+      {"qid": "Q551245", "name": "Krzysztof Lijewski", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 87, "ply": 84, "def": 85, "spd": 76, "fact": "Champions League winner 2016"},
+      {"qid": "Q2641289", "name": "Alex Dujshebaev", "pos": ["RB"], "hand": "L", "ovr": 90, "att": 90, "ply": 91, "def": 81, "spd": 86, "fact": "European champion 2018 and 2020"},
+      {"qid": "Q529074", "name": "Ivan Čupić", "pos": ["RW", "RB"], "hand": "L", "ovr": 89, "att": 92, "ply": 73, "def": 71, "spd": 88, "fact": "Champions League winner 2016"},
+      {"qid": "Q2437974", "name": "Tobias Reichmann", "pos": ["RW", "RB"], "hand": "L", "ovr": 86, "att": 88, "ply": 65, "def": 73, "spd": 90, "fact": "European champion 2016"},
+      {"qid": "Q660667", "name": "Julen Aguinagalde", "pos": ["PV"], "hand": "R", "ovr": 93, "att": 97, "ply": 74, "def": 83, "spd": 73, "fact": "Champions League winner 2016"},
+      {"qid": "Q22278520", "name": "Artsem Karalek", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 85, "ply": 66, "def": 87, "spd": 77}
+    ],
+    "2020s": [
+      {"qid": "Q2652573", "name": "Andreas Wolff", "pos": ["GK"], "hand": null, "ovr": 91, "sav": 92, "out": 84, "fact": "European champion 2016"},
+      {"qid": "Q28672061", "name": "Mateusz Kornecki", "pos": ["GK"], "hand": "R", "ovr": 77, "sav": 78, "out": 71},
+      {"qid": "Q42342454", "name": "Dylan Nahi", "pos": ["LW"], "hand": "R", "ovr": 88, "att": 90, "ply": 66, "def": 81, "spd": 96, "fact": "European champion 2024"},
+      {"qid": "Q20015037", "name": "Ángel Fernández", "pos": ["LW"], "hand": "R", "ovr": 83, "att": 85, "ply": 65, "def": 73, "spd": 88, "fact": "European champion 2018 and 2020"},
+      {"qid": "Q30231547", "name": "Szymon Sićko", "pos": ["LB"], "hand": "R", "ovr": 86, "att": 90, "ply": 78, "def": 79, "spd": 74},
+      {"qid": "Q27978219", "name": "Daniel Dujshebaev", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 88, "ply": 83, "def": 81, "spd": 82, "fact": "European champion 2020"},
+      {"qid": "Q16319482", "name": "Igor Karačić", "pos": ["CB", "LB"], "hand": "R", "ovr": 88, "att": 85, "ply": 92, "def": 73, "spd": 82},
+      {"qid": "Q59782082", "name": "Michał Olejniczak", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 78, "ply": 82, "def": 85, "spd": 80},
+      {"qid": "Q116462980", "name": "Aleks Vlah", "pos": ["CB", "LB"], "hand": "R", "ovr": 87, "att": 89, "ply": 87, "def": 69, "spd": 82},
+      {"qid": "Q2641289", "name": "Alex Dujshebaev", "pos": ["RB"], "hand": "L", "ovr": 92, "att": 92, "ply": 93, "def": 83, "spd": 86, "fact": "European champion 2018 and 2020"},
+      {"qid": "Q22093592", "name": "Nedim Remili", "pos": ["RB", "CB"], "hand": "L", "ovr": 90, "att": 90, "ply": 90, "def": 73, "spd": 85, "fact": "Olympic champion 2020"},
+      {"qid": "Q28057596", "name": "Arkadiusz Moryto", "pos": ["RW"], "hand": "L", "ovr": 88, "att": 91, "ply": 67, "def": 73, "spd": 91},
+      {"qid": "Q60538422", "name": "Sigvaldi Guðjónsson", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 86, "ply": 63, "def": 75, "spd": 90},
+      {"qid": "Q22278520", "name": "Artsem Karalek", "pos": ["PV"], "hand": "R", "ovr": 91, "att": 92, "ply": 70, "def": 90, "spd": 79},
+      {"qid": "Q18744987", "name": "Nicolas Tournat", "pos": ["PV"], "hand": "R", "ovr": 88, "att": 90, "ply": 67, "def": 86, "spd": 70, "fact": "Olympic champion 2020"}
+    ],
+    "now": [
+      {"qid": "Q56877108", "name": "Dejan Milosavljev", "pos": ["GK"], "hand": null, "ovr": 91, "sav": 92, "out": 82},
+      {"qid": "Q22569945", "name": "Adam Morawski", "pos": ["GK"], "hand": "R", "ovr": 81, "sav": 82, "out": 77},
+      {"qid": "Q42342454", "name": "Dylan Nahi", "pos": ["LW"], "hand": "R", "ovr": 88, "att": 90, "ply": 66, "def": 81, "spd": 95, "fact": "European champion 2024"},
+      {"qid": "Q60439516", "name": "Piotr Jarosiewicz", "pos": ["LW"], "hand": null, "ovr": 76, "att": 76, "ply": 62, "def": 73, "spd": 85},
+      {"qid": "Q30231547", "name": "Szymon Sićko", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 88, "ply": 77, "def": 77, "spd": 71},
+      {"qid": "Q116462980", "name": "Aleks Vlah", "pos": ["CB", "LB"], "hand": "R", "ovr": 87, "att": 89, "ply": 87, "def": 69, "spd": 82},
+      {"qid": "Q110391896", "name": "Piotr Jędraszczyk", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 81, "ply": 81, "def": 65, "spd": 88},
+      {"qid": "Q59782082", "name": "Michał Olejniczak", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 79, "ply": 83, "def": 86, "spd": 80},
+      {"qid": "Q109000823", "name": "Julien Bos", "pos": ["RB", "RW"], "hand": "L", "ovr": 85, "att": 88, "ply": 77, "def": 69, "spd": 87, "fact": "European champion 2024"},
+      {"qid": "Q124213532", "name": "Luka Lovre Klarica", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 83, "ply": 75, "def": 67, "spd": 80},
+      {"qid": "Q28057596", "name": "Arkadiusz Moryto", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 89, "ply": 67, "def": 72, "spd": 88},
+      {"qid": "Q21285606", "name": "Benoît Kounkoud", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 84, "ply": 64, "def": 77, "spd": 92, "fact": "European champion 2024"},
+      {"qid": "Q22278520", "name": "Artsem Karalek", "pos": ["PV"], "hand": "R", "ovr": 89, "att": 90, "ply": 69, "def": 89, "spd": 76},
+      {"qid": "Q110656540", "name": "Théo Monar", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 85, "ply": 64, "def": 86, "spd": 79}
+    ]
+  }
+}

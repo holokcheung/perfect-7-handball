@@ -1,0 +1,592 @@
+:root {
+  --floor: #8FD3C1;
+  --goal: #F2643D;
+  --ink: #2A1036;
+  /* The ring around what has the focus. Dark places set it to the colour of the lines. */
+  --focus: var(--ink);
+  --line: #FFFFFF;
+  --tape: #FFD447;
+  --bench: #E9F6F1;
+  /* A draw: neither the white of a win nor the ink of a defeat. */
+  --draw: #C9E8DF;
+  /* What the floor, the goal area and the lines are painted with. A mood changes these three. */
+  --page: var(--floor);
+  --area: var(--goal);
+  --lines: var(--line);
+  /* Ink at about 70 per cent. Only for text on bench and white, where it still reads at 6 to 1. */
+  --ink-quiet: #63556E;
+  --w: 3px;
+  --top: env(safe-area-inset-top, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --left: env(safe-area-inset-left, 0px);
+  --pad: 16px;
+  --display: 'Anybody', 'Arial Black', sans-serif;
+  --text: 'Familjen Grotesk', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* No rubber band: the draft is a fixed screen and shouldn't bounce like a web page in the iPhone app. */
+@supports (font: -apple-system-body) {
+  @media (pointer: coarse) { html { font: -apple-system-body; } }
+}
+html { background: var(--floor); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior-y: none; }
+body {
+  margin: 0;
+  background: var(--floor);
+  color: var(--ink);
+  font: 500 17px/1.35 var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, select, input { font: inherit; color: inherit; }
+button { touch-action: manipulation; }
+h1:focus, h2:focus { outline: none; }
+:focus-visible { outline: var(--w) solid var(--focus); outline-offset: 2px; }
+
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Text that gives up width before it wraps */
+.fit { display: block; width: 100%; min-width: 0; }
+.fit-in { display: inline-block; white-space: nowrap; transform-origin: 0 50%; }
+.fit-after { display: inline-block; }
+
+/* Buttons. The main one is a little goal area: straight on top, two quarter circles below. */
+.btn {
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--line);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.btn-main { border: 0; background: var(--goal); border-radius: 0 0 48px 48px; box-shadow: inset 0 0 0 var(--w) var(--line); }
+.btn-big { min-height: 64px; width: 100%; border-radius: 0 0 64px 64px; font: 800 22px/1 var(--display); font-stretch: 120%; }
+.btn:active:not(:disabled) { background: var(--tape); }
+.btn:disabled { color: var(--ink-quiet); border-color: currentColor; background: transparent; cursor: default; }
+.btn svg { vertical-align: -6px; }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; flex: none; }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { background: var(--tape); }
+}
+
+/* On a white bar the button needs no line of its own. */
+.confirm .btn-main, .result-actions .btn-main, .share-btns .btn-main { box-shadow: none; }
+
+/* The floor */
+.court { position: absolute; top: var(--goal-y); left: calc(50% - var(--m) * 10); width: calc(var(--m) * 20); }
+.court-lines { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.goal-area { fill: var(--area); transition: fill .7s; }
+.lines { fill: none; stroke: var(--lines); transition: stroke .7s; }
+.bar-base, .bar-stripe { fill: none; }
+.bar-base { stroke: var(--ink); }
+.bar-stripe { stroke: var(--line); }
+[data-mood='won'] { --lines: var(--tape); }
+[data-mood='perfect'] { --page: var(--tape); --lines: var(--ink); }
+[data-mood='out'] { --page: var(--ink); --area: #4A2358; --lines: #6E5A79; --focus: var(--line); color: var(--line); }
+/* The page scrolls under the clock and the Dynamic Island, and nothing should be read through them. */
+.home::before, .run::before, .result-floor::before { content: ''; position: fixed; z-index: 4; top: 0; left: 0; right: 0; height: var(--top); background: var(--page); pointer-events: none; }
+
+/* Players on the floor */
+.spot { position: absolute; top: calc(var(--m) * var(--y) - var(--disc) / 2); left: calc(var(--m) * var(--x)); width: calc(var(--m) * 6.2); transform: translateX(-50%); }
+.spot-PV { width: calc(var(--m) * 4.7); }
+/* 3.9 m is where the goal area begins at the height of a wing's name. */
+.spot-LW, .spot-RW { width: calc(var(--m) * 3.9); transform: none; --edge: max(4px, calc(var(--m) * 1.65 - var(--disc) / 2)); }
+.spot-LW { left: 0; }
+.spot-RW { left: auto; right: 0; }
+.spot-in, .spot-look { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: center; }
+button.spot-in { cursor: pointer; min-height: 60px; }
+.spot-LW .spot-in { align-items: flex-start; text-align: left; padding-left: var(--edge); }
+.spot-RW .spot-in { align-items: flex-end; text-align: right; padding-right: var(--edge); }
+.spot-LW .spot-look { align-items: flex-start; text-align: left; }
+.spot-RW .spot-look { align-items: flex-end; text-align: right; }
+.spot-RW .fit-in { transform-origin: 100% 50%; }
+.spot-in:focus-visible { outline: none; }
+.spot-in:focus-visible .disc { outline: var(--w) solid var(--ink); outline-offset: 2px; }
+.disc {
+  display: grid; place-items: center; flex: none;
+  width: var(--disc); height: var(--disc);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--line);
+  font: 800 calc(var(--disc) * .36)/1 var(--display);
+}
+.is-filled .disc { background: var(--main); border: calc(var(--disc) * .1) solid var(--second); color: var(--on-main); font-size: calc(var(--disc) * .43); }
+.disc.is-word { font-size: calc(var(--disc) * .31); font-stretch: 75%; }
+.spot-name { display: block; width: 100%; margin-top: 2px; font: 700 16px/16px var(--display); }
+.spot-empty { display: block; font: 500 14px/14px var(--display); }
+/* The 9 m line starts under the wings' names. It makes room for them. */
+.spot-LW .fit-in, .spot-RW .fit-in { background: var(--page); }
+/* A legend's name lies on floor tape, like his line in the list. */
+.is-legend .fit-in, .spot-LW.is-legend .fit-in, .spot-RW.is-legend .fit-in { padding: 1px 4px; background: var(--tape); color: var(--ink); }
+[data-mood='perfect'] .is-legend .fit-in { background: var(--line); }
+.is-lit .disc:not(.is-word) { font-size: calc(var(--disc) * .43); }
+.is-lit .disc { background: var(--tape); color: var(--ink); border: 0; box-shadow: 0 0 0 var(--w) var(--ink); animation: lit .18s ease-out; }
+.is-fresh .disc { animation: drop .25s ease-in; }
+.is-selected .disc, .is-marked .disc { box-shadow: 0 0 0 var(--w) var(--ink); }
+@keyframes lit { from { transform: scale(.8); } }
+@keyframes drop { from { transform: scale(1.6); opacity: 0; } 70% { box-shadow: 0 0 0 0 var(--ink); } 85% { box-shadow: 0 0 0 6px var(--ink); } }
+
+/* Top bar, level with the goal */
+.bar { position: relative; z-index: 2; display: flex; align-items: center; height: calc(44px + var(--top)); padding: var(--top) calc(var(--pad) + var(--right)) 0 calc(4px + var(--left)); }
+.bar-title { font: 600 16px/1.1 var(--text); }
+.bar-end { margin-left: auto; text-align: right; line-height: 1.1; font-weight: 600; font-size: 15px; }
+.bar-end > * { display: block; }
+/* The goal stands in the middle of this bar. A longer text breaks before it gets there. */
+.draft .bar-end { max-width: calc(50% - var(--m) * 1.7); text-wrap: balance; }
+.bar-end span { font-size: 14px; }
+.result .bar-end { flex: none; padding-left: 12px; font: 900 16px/1 var(--display); }
+
+/* Home */
+.home {
+  --m: min(8.6vw, 60px);
+  --goal-y: calc(var(--top) + 46px);
+  position: relative;
+  min-height: 100vh; min-height: 100dvh;
+  padding: 0 calc(var(--pad) + var(--right)) calc(24px + var(--bottom)) calc(var(--pad) + var(--left));
+  overflow: hidden;
+}
+.home > *:not(.court) { position: relative; }
+/* Level with the goal, like the bar on the draft: the name of the game on one side of it, the language on the other. */
+.home > .home-bar { position: absolute; z-index: 1; top: var(--top); left: calc(var(--pad) + var(--left)); right: calc(var(--pad) + var(--right)); display: flex; align-items: center; justify-content: space-between; height: 44px; }
+.brand { font: 900 19px/1 var(--display); font-stretch: 100%; }
+.brand span { display: block; font-size: 15px; font-weight: 700; }
+.home-top { min-height: calc(var(--goal-y) + var(--m) * 6.2); padding-top: calc(var(--goal-y) + 24px); }
+/* Without players the short 4 m line is only a speck under the big number, and the 7 m mark one in the text. */
+.court-home .midcourt, .court-home .four, .court-home .mark-seven, .court-run .four, .court-run .midcourt, .court-lineup .midcourt { display: none; }
+.failed { margin: 0 auto 8px; padding: 8px 12px; max-width: 27em; background: var(--line); font-weight: 600; line-height: 1.25; text-align: center; }
+.ask { display: flex; flex-direction: column; align-items: center; font-family: var(--display); }
+.ask-small { font-size: 26px; line-height: 1; font-weight: 800; font-stretch: 100%; }
+/* As wide as the goal area is where the figure ends. */
+.ask-big { width: min(100%, calc(var(--m) * 11.2)); font-size: min(28.5vw, 190px); line-height: .98; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; text-align: center; }
+.ask-big .fit-after { padding-left: .04em; font-stretch: 75%; }
+/* The figure stands in the middle of the goal, and the question mark next to it. */
+.fit-after.is-hung { position: absolute; }
+/* Pulled up into the space under the figure. Otherwise the g of "Siege?" stands on the line on a small phone. */
+.ask-big + .ask-small { margin-top: -.3em; }
+/* The sentence sits between the goal area and the tape on the 9 m line, and the choices start below that. */
+.lead { display: grid; align-items: center; width: fit-content; max-width: min(27em, calc(var(--m) * 9.6)); min-height: calc(var(--m) * 1.8); margin: 0 auto; padding-bottom: 8px; text-align: center; text-wrap: balance; font-weight: 600; line-height: 1.2; }
+.choices { display: grid; gap: 10px; margin-top: calc(var(--m) * 2.2); }
+.segments { display: flex; background: var(--line); border: var(--w) solid var(--line); }
+.segment { position: relative; flex: 1; display: grid; place-items: center; min-height: 44px; cursor: pointer; font-weight: 700; text-align: center; }
+.segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.segment span { padding: 4px 6px; line-height: 1.1; display: grid; place-items: center; width: 100%; height: 100%; pointer-events: none; }
+.segment input:checked + span { background: var(--ink); color: var(--line); }
+.segment input:focus-visible + span { outline: var(--w) solid var(--ink); outline-offset: 4px; }
+.hint { margin-top: -4px; font-size: 16px; line-height: 1.25; }
+.start { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; justify-items: center; }
+.start-note { text-align: center; text-wrap: balance; font-size: 16px; line-height: 1.25; }
+.start-note a { display: grid; place-items: center; min-height: 44px; color: inherit; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.daily { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin-top: 14px; padding: 12px var(--pad); background: var(--bench); font-size: 16px; line-height: 1.25; }
+.daily .btn { max-width: 9.5em; }
+.daily h2 { font: 800 22px/1 var(--display); font-stretch: 110%; }
+.daily-date { font-weight: 700; margin-top: 4px; }
+.home-links { display: flex; justify-content: center; gap: 28px; margin-top: 12px; }
+.home-links a { display: grid; place-items: center; min-height: 44px; color: inherit; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+/* Draft */
+.draft {
+  --m: 5vw;
+  --disc: clamp(44px, calc(var(--m) * 2.26), 96px);
+  --goal-y: calc(var(--top) + 50px);
+  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh;
+  overflow: hidden;
+}
+.draft-floor { position: relative; flex: none; height: calc(var(--goal-y) + var(--m) * 11.4 + var(--disc) / 2 + 34px); }
+.panel { position: relative; z-index: 3; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bench); border-top: var(--w) solid var(--line); }
+.spin { flex: none; }
+.spin-tape-strip { height: 48px; background: var(--tape); font-family: var(--display); overflow: hidden; }
+.is-spinning .spin-tape-strip { background: transparent; }
+.is-legends .spin-in { background: var(--ink); color: var(--tape); }
+/* The old list waits, out of reach, until the wheel stops. */
+.is-spinning .players, .is-spinning .rerolls, .is-spinning .tools { opacity: .4; }
+.spin-in { display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); background: var(--tape); animation: lay .16s ease-out; }
+.spin-team { flex: 1; min-width: 0; font-size: 28px; line-height: 1.1; font-weight: 900; }
+.spin-era { flex: none; font-size: 24px; line-height: 1; font-weight: 700; font-stretch: 80%; }
+@keyframes lay { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+.rerolls { display: flex; gap: 8px; padding: 8px calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); }
+.reroll { flex: 1; min-height: 44px; padding: 4px 8px; font-size: 16px; }
+.reroll span { display: inline-block; margin-left: 3px; font-weight: 500; }
+.reroll-legends { padding: 4px; font-size: 15px; }
+.reroll-legends span { display: block; margin: 0; }
+.tools { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: 0 calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); }
+.pick-list { position: relative; display: flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 16px; }
+.pick-list select { appearance: none; -webkit-appearance: none; min-height: 44px; margin: 0; padding: 0 22px 0 0; border: 0; border-radius: 0; background: transparent; font-weight: 700; cursor: pointer; field-sizing: content; }
+.pick-list + .pick-list select { text-align-last: right; }
+.pick-list svg { position: absolute; right: 0; pointer-events: none; }
+.players { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: var(--bottom); }
+.players li { border-top: var(--w) solid var(--line); }
+.row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 58px; padding: 7px calc(var(--pad) + var(--right)) 7px calc(var(--pad) + var(--left)); border: 0; background: transparent; text-align: left; }
+button.row { cursor: pointer; }
+button.row:focus-visible { outline-offset: -3px; }
+.row[aria-pressed='true'] { --focus: var(--line); background: var(--ink); color: var(--line); }
+.row.is-shut { color: var(--ink-quiet); }
+.row-who { flex: 1; min-width: 0; }
+.row-name { display: block; font: 700 17px/1.12 var(--display); }
+.row.is-shut .row-name { font-weight: 500; }
+.row-pos { display: flex; flex-wrap: wrap; gap: 0 7px; margin-top: 2px; font-size: 14px; line-height: 1.15; font-weight: 600; }
+.pos-shut { color: var(--ink-quiet); font-weight: 500; }
+.row-stats { display: flex; flex: none; }
+.stat { display: grid; justify-items: center; min-width: 37px; padding: 0 2px; line-height: 1.1; }
+.stat b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat small { font-size: 12px; color: var(--ink-quiet); }
+.row[aria-pressed='true'] .stat small, .row[aria-pressed='true'] .pos-shut { color: #CFC4D6; }
+.row-end { flex: none; display: flex; flex-direction: column; align-items: flex-end; min-width: 34px; gap: 2px; }
+.row-ovr { font: 800 23px/1 var(--display); font-stretch: 90%; }
+.is-shut .row-ovr { font-weight: 500; }
+.coin { display: grid; place-items: center; min-width: 30px; height: 20px; padding: 0 7px; border-radius: 10px; background: var(--line); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1; }
+/* A strip of floor tape: the only yellow in the list, and only legends have it. */
+.row:has(.row-legend) { flex-wrap: wrap; row-gap: 5px; padding-bottom: 10px; }
+/* Always a line of its own. In Blind there are no numbers, and a short line would push in next to the name. */
+.row-legend { flex: 0 0 100%; }
+.row-legend > span { display: inline-block; padding: 3px 8px; background: var(--tape); color: var(--ink); font-weight: 600; line-height: 1.2; }
+.row-legend b { margin-right: 4px; font-weight: 700; }
+.legends-say { text-wrap: balance; padding: 8px calc(var(--pad) + var(--right)) 10px calc(var(--pad) + var(--left)); line-height: 1.25; font-weight: 600; }
+.none { display: grid; gap: 12px; justify-items: start; padding: 18px var(--pad); font-weight: 600; }
+/* The name with the cross at its end, then the buttons. */
+.confirm { position: relative; flex: none; padding: 10px calc(var(--pad) + var(--right)) calc(12px + var(--bottom)) calc(var(--pad) + var(--left)); background: var(--line); }
+.confirm-fact { display: flex; flex-wrap: wrap; gap: 0 10px; min-height: 24px; padding-right: 40px; font-size: 16px; line-height: 1.25; }
+.confirm-fact .fact { flex-basis: 100%; }
+.confirm-x { position: absolute; top: 0; right: calc(4px + var(--right)); }
+.confirm-btns { display: flex; gap: 8px; margin-top: 8px; }
+.confirm-btns .btn { flex: 1; min-height: 52px; padding: 6px 10px; font-size: 16px; border-radius: 0 0 52px 52px; }
+.confirm-btns small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; }
+.is-blind .row-name { font-size: 24px; }
+
+.spin-tape { position: absolute; inset: 0; z-index: 1; }
+.spin-tape path { fill: none; stroke: var(--tape); stroke-width: 1.75; }
+.spin-tape text { font: 900 1.35px var(--display); font-stretch: 100%; fill: var(--ink); }
+.spin-tape text { transition: opacity .2s; }
+.spin-tape .spin-ruler { visibility: hidden; }
+.spin-tape.is-legends path { stroke: var(--ink); }
+.spin-tape.is-legends text { fill: var(--tape); }
+
+/* The line-up: the seven walk out one by one, goalkeeper first, and their names open up. */
+.lineup {
+  --m: min(5vw, calc((100dvh - var(--top) - var(--bottom) - 250px) / 13.4));
+  --disc: clamp(44px, calc(var(--m) * 2.26), 96px);
+  --goal-y: calc(var(--top) + max(var(--m) * 1.3, 24px));
+  position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow: clip;
+}
+.lineup-say { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: calc(var(--goal-y) + var(--m) * 11.4 + var(--disc) / 2 + 40px) calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); text-align: center; }
+.lineup-say h1 { width: 100%; max-width: 6em; margin: 0 auto; font: 900 min(21vw, 13vh, 110px)/.9 var(--display); letter-spacing: -.02em; }
+.lineup-say p { margin-top: 6px; font-weight: 600; text-wrap: balance; }
+.court-lineup .disc { animation: walk-on .45s calc(var(--i) * .25s) ease-out both; }
+.court-lineup .spot-name { animation: lay .3s calc(var(--i) * .25s + .2s) ease-out both; }
+@keyframes walk-on { from { transform: scale(0); } 60% { transform: scale(1.18); } }
+
+/* The run */
+.run {
+  --m: min(8.6vw, 60px);
+  --goal-y: calc(var(--top) + 46px);
+  position: relative; display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100dvh;
+  overflow: clip;
+  background: var(--page);
+  transition: background-color .7s, color .7s;
+}
+.run > *:not(.court, .run-foot) { position: relative; }
+.run-top { min-height: calc(var(--goal-y) + var(--m) * 6.3); padding: calc(var(--goal-y) + 22px) var(--pad) 0; text-align: center; }
+.run-record { font: 900 min(31vw, 200px)/.92 var(--display); letter-spacing: -.02em; }
+.run-club .run-record { font-size: min(24vw, 200px); line-height: 1.16; }
+/* The goal area is 9 m wide where this line stands. */
+.run-line { min-height: 28px; max-width: calc(var(--m) * 9); margin: 6px auto 0; font: 800 20px/1.1 var(--display); text-wrap: balance; }
+/* With draws behind it the first line is filled, not balanced: "Spiel 20 von 34", then "3 Unentschieden". */
+.run-line:has(.run-draws) { text-wrap: wrap; }
+.run-draws { font-weight: 600; white-space: nowrap; }
+.run-perfect { margin-top: 2px; font: 900 24px/1.1 var(--display); }
+/* 8:0 Siege */
+.run-record, .result-record { white-space: nowrap; }
+.run-record .fit-after, .result-record .fit-after { padding-left: .3em; font-size: max(16px, .2em); font-weight: 800; letter-spacing: 0; }
+.run[data-mood='out'] .run-line, .run[data-mood='won'] .run-line { font-size: 23px; }
+.run-list { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 calc(var(--pad) + var(--right)) 0 calc(var(--pad) + var(--left)); }
+/* On a tall screen the nine rows share the room that is left. */
+.run-nation .run-list { display: flex; }
+.run-list ol { background: var(--page); transition: background-color .7s; }
+.run-nation .matches { flex: 1; min-width: 0; display: flex; flex-direction: column; max-height: 500px; }
+.run-nation .match { flex: 34 0 auto; }
+.run-nation :is(.match-quarter, .match-semi, .match-bronze) { flex-grow: 40; }
+.run-nation .match-final { flex-grow: 66; }
+/* Always in reach, however long the list is. */
+.run-foot { position: sticky; z-index: 3; bottom: 0; display: flex; justify-content: center; width: 100%; max-width: 560px; margin: 0 auto; padding: 12px calc(var(--pad) + var(--right)) calc(12px + var(--bottom)) calc(var(--pad) + var(--left)); }
+.run .run-foot { background: var(--page); transition: background-color .7s; }
+.run-foot .btn-plain { min-width: 160px; }
+
+/* The higher the stakes, the higher the row. */
+.match { display: grid; grid-template-columns: 6.6em minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 34px; margin-bottom: 2px; padding: 2px 10px; scroll-margin-bottom: 110px; background: var(--line); color: var(--ink); line-height: 1.15; }
+.match-quarter, .match-semi, .match-bronze { min-height: 40px; }
+/* Its big score must not cover the opponent: the word in front gives way first. */
+.match-final { grid-template-columns: minmax(auto, 6.6em) minmax(min-content, 1fr) auto; min-height: 66px; }
+.match-stage { font-size: 15px; }
+.match-who { font-weight: 700; hyphens: auto; }
+.match-who small { font-weight: 500; font-size: 14px; }
+.match-score { font: 800 18px/1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.match-final .match-score { font-size: 34px; }
+.match-final .match-who { font-size: 20px; }
+.match.is-next { background: var(--page); box-shadow: inset 0 0 0 2px var(--lines); color: inherit; }
+.match.is-now { background: var(--bench); box-shadow: none; color: var(--ink); }
+.match.res-D { background: var(--draw); }
+.match.res-L { background: var(--ink); color: var(--line); }
+.match-final.res-W { background: var(--tape); }
+.run[data-mood='perfect'] .match-final { background: var(--ink); color: var(--tape); }
+.run[data-mood='perfect'] .match { animation: flash .5s ease-out; }
+@keyframes flash { from { background: var(--goal); } }
+/* With the lights out a defeat can't be as dark as the floor, and the one that ended it all stands out. */
+.run[data-mood='out'] .match.res-L { background: var(--area); }
+.run[data-mood='out'] .match.res-L.is-last { background: var(--goal); color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.cell { display: grid; place-content: center; justify-items: center; min-height: 42px; scroll-margin-bottom: 110px; background: var(--line); color: var(--ink); line-height: 1.05; }
+.cell.is-next { background: var(--page); box-shadow: inset 0 0 0 2px var(--lines); }
+.cell.res-D { background: var(--draw); }
+.cell.res-L { background: var(--ink); color: var(--line); }
+.cell-who { font-size: 13px; font-weight: 600; }
+.cell-who small { font-size: 12px; font-weight: 500; }
+.key { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 14px; font-weight: 600; }
+.key span { padding: 3px 8px; }
+.key .res-W { background: var(--line); }
+.key .res-D { background: var(--draw); }
+.key .res-L { background: var(--ink); color: var(--line); }
+.cell-score { font: 700 15px/1.05 var(--display); font-stretch: 80%; }
+
+/* Result */
+.result {
+  --m: 5vw;
+  --disc: clamp(44px, calc(var(--m) * 2.26), 96px);
+  position: relative;
+  overflow: clip;
+}
+.result-floor { position: relative; background: var(--page); }
+.result-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px var(--pad) 0; }
+.result-record { font: 900 min(25vw, 150px)/.92 var(--display); letter-spacing: -.02em; }
+.result-top > div { flex: 1; min-width: 0; }
+.result-perfect { font: 900 25px/1.1 var(--display); }
+.result-finish { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 4px; font: 800 21px/1.15 var(--display); }
+.result-finish span { font-weight: 600; }
+.new-best { display: inline-block; margin-top: 6px; padding: 2px 10px; background: var(--tape); color: var(--ink); font-weight: 700; }
+[data-mood='perfect'] .new-best { background: var(--line); }
+.grade { flex: none; display: grid; place-content: center; justify-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--tape); color: var(--ink); line-height: 1; }
+[data-mood='perfect'] .grade { background: var(--ink); color: var(--tape); }
+/* In Blind the grade waits until all seven have shown what they are worth, and so do the numbers below. */
+.is-veiled .grade { background: transparent; box-shadow: inset 0 0 0 var(--w) var(--lines); }
+.is-veiled .result-panel :is(.team-lines, .notes, .row-stats, .row-end) { visibility: hidden; }
+.grade b { font: 900 38px/1 var(--display); }
+.grade span:last-child { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.court-result { position: relative; top: auto; left: auto; width: 100%; margin-top: calc(var(--m) + 14px); height: calc(var(--m) * 11.4 + var(--disc) / 2 + 40px); }
+.result-panel { position: relative; z-index: 1; display: grid; gap: 28px; padding: 22px calc(var(--pad) + var(--right)) calc(100px + var(--bottom)) calc(var(--pad) + var(--left)); background: var(--bench); border-top: var(--w) solid var(--line); }
+.result-panel > * { min-width: 0; }
+.result-panel h2, .tables summary { font: 800 21px/1.1 var(--display); }
+.result-panel h2 { margin-bottom: 10px; }
+/* The longest word decides where all five bars start. */
+.team-lines { display: grid; grid-template-columns: fit-content(60%) 1fr; gap: 8px 12px; }
+.team-lines > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; }
+.team-lines dd { display: flex; align-items: center; gap: 10px; }
+.team-lines b { width: 1.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.meter { flex: 1; height: 12px; background: var(--line); }
+.meter span { display: block; height: 100%; background: var(--ink); }
+.notes { display: grid; gap: 8px; }
+.notes li { display: flex; gap: 10px; }
+.notes svg { flex: none; margin-top: 1px; }
+/* In the middle of the first line, also when the iPhone is set to large text. */
+@supports (height: 1lh) { .notes svg { height: 1lh; margin-top: 0; } }
+.seven .row { padding-left: 0; padding-right: 0; border-top: var(--w) solid var(--line); }
+.seven .row { position: relative; }
+/* North Macedonia is one word in German and Danish, and would run into the numbers. */
+.seven .row-pos { overflow-wrap: anywhere; }
+.tables summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+.tables summary::after { content: ''; width: 9px; height: 9px; margin: -4px 0 0 12px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.tables[open] summary::after { transform: rotate(225deg); margin-top: 6px; }
+.tables summary::-webkit-details-marker { display: none; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
+th, td { padding: 5px 2px; border-top: 2px solid var(--line); text-align: right; font-weight: 500; }
+thead th:nth-child(2), tbody th { text-align: left; padding-left: 6px; }
+/* Nothing sticks out on a narrow phone. */
+tbody th { hyphens: auto; overflow-wrap: anywhere; }
+abbr { text-decoration: none; }
+.is-you th, .is-you td { background: var(--tape); font-weight: 700; }
+.change { justify-self: start; }
+.result-actions { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 10px calc(var(--pad) + var(--right)) calc(10px + var(--bottom)) calc(var(--pad) + var(--left)); background: var(--line); }
+.result-actions .btn { flex: 1; min-height: 52px; }
+/* The picture is still being drawn. */
+.btn.is-busy { color: var(--ink-quiet); cursor: progress; }
+.result-actions .btn-main { border-radius: 0 0 52px 52px; }
+
+/* Sheets */
+.sheet { width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--line); color: var(--ink); overflow: hidden; }
+.sheet::backdrop { background: rgb(42 16 54 / .55); }
+.sheet-in { display: flex; flex-direction: column; height: 100%; }
+.sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--top) + 10px) calc(6px + var(--right)) 10px calc(var(--pad) + var(--left)); border-bottom: var(--w) solid var(--floor); }
+.sheet-head h2 { font: 900 26px/1 var(--display); font-stretch: 110%; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px calc(var(--pad) + var(--right)) calc(28px + var(--bottom)) calc(var(--pad) + var(--left)); }
+.sheet-body h3 { margin-top: 20px; font: 800 clamp(19px, 1.12em, 24px)/1.2 var(--display); }
+.sheet-body p, .sheet-body li, .sheet-body dl { margin-top: 8px; max-width: 34em; }
+.page ul { list-style: disc; padding-left: 1.2em; }
+.page a { display: inline-block; padding: 11px 0; margin: -11px 0; color: inherit; font-weight: 700; text-underline-offset: 4px; }
+/* What is written to be read follows the text size set on the iPhone. The game itself has to fit the court. */
+.sheet-body, .notes, .row-legend > span, .legends-say, .share-text { font-size: clamp(var(--least, 17px), 1rem, 28px); }
+.row-legend > span { --least: 15px; }
+.legends-say { --least: 16px; }
+.pages a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.sheet-body .pages li { margin-top: 0; }
+.steps { counter-reset: s; }
+.steps li { display: flex; gap: 12px; counter-increment: s; }
+.steps li::before { content: counter(s); flex: none; display: grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; background: var(--floor); font-weight: 700; line-height: 1; }
+dt { font-weight: 700; }
+.sheet-body dd { margin-bottom: 8px; }
+.share-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 56vh; margin: 12px auto 0; }
+.share-text { white-space: pre-line; overflow-wrap: anywhere; }
+.share-btns { display: flex; gap: 8px; margin-top: 14px; max-width: 34em; }
+.share-btns .btn { flex: 1; min-height: 52px; }
+.share-btns .btn-main { border-radius: 0 0 52px 52px; }
+.share-said { min-height: 1.4em; font-weight: 700; }
+.share-text { padding-top: 10px; border-top: 2px solid var(--floor); }
+
+.broken { display: grid; gap: 16px; align-content: center; justify-items: start; min-height: 100vh; max-width: 480px; margin: 0 auto; padding: var(--pad); }
+.broken h1 { font: 900 34px/1.05 var(--display); }
+
+/* Small phones */
+@media (max-width: 359px) {
+  .brand { font-size: 16px; }
+  .brand span { font-size: 13px; }
+  .lead { font-size: 15px; align-items: start; padding-top: 2px; }
+  .daily { grid-template-columns: 1fr; justify-items: start; }
+  .daily .btn { max-width: none; }
+  .hint { font-size: 15px; }
+  .stat { min-width: 31px; padding: 0 1px; }
+  .stat small { font-size: 11px; }
+  .row { gap: 4px; }
+  .row-name { font-size: 16px; }
+  .bar-title { font-size: 15px; }
+  .bar-end span { font-size: 13px; }
+  .run-line, .run[data-mood='out'] .run-line, .run[data-mood='won'] .run-line { font-size: 17px; }
+  .run-perfect { font-size: 20px; }
+  .run[data-mood='perfect'] .run-line { font-size: 15px; }
+  .match { grid-template-columns: 98px minmax(0, 1fr) auto; }
+  /* The big score of the final takes its room from the word in front. */
+  .match-final { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .match-final .match-who { font-size: 18px; }
+  .match-final .match-score { font-size: 30px; }
+  .is-blind .row-name { font-size: 21px; }
+  .tools select { font-size: 15px; }
+  /* The longest title is one word: Privatlivspolitik. */
+  .sheet-head h2 { font-stretch: 90%; }
+}
+/* Smaller still, or a normal phone zoomed in: what stands side by side goes below each other. */
+@media (max-width: 299px) {
+  .choice:last-of-type .segments, .share-btns, .confirm-btns, .rerolls { display: grid; grid-template-columns: 1fr; }
+  .result-top { flex-direction: column; align-items: flex-start; }
+  .row-stats { display: none; }
+  .tools select { font-size: 14px; }
+  /* Three lines of text and the tape don't both fit between the goal area and the choices. */
+  .home .spin-tape { display: none; }
+  .ask-small { font-size: 21px; }
+}
+/* Low phones: the court gives way, and the bar lies over the rerolls and menus, so the list stays where it is. */
+@media (max-height: 700px) and (max-width: 599px) {
+  .draft { --m: min(5vw, 3dvh); --goal-y: calc(var(--top) + 46px); }
+  .spin-tape-strip { height: 42px; }
+  .rerolls { padding-top: 6px; }
+  .confirm { position: absolute; z-index: 1; top: 42px; left: 0; right: 0; min-height: 94px; padding-top: 8px; padding-bottom: 8px; border-bottom: var(--w) solid var(--floor); }
+  /* On a legend spin there are no menus to cover, and the chosen player moves out from under the bar. */
+  .spin + .players { scroll-padding-top: 46px; }
+  .confirm-fact { flex-wrap: nowrap; white-space: nowrap; }
+  .confirm-fact strong { overflow: hidden; text-overflow: ellipsis; }
+  .confirm-fact .fact { display: none; }
+  .confirm-x { top: -2px; }
+  .confirm-btns { margin-top: 6px; }
+  .confirm-btns .btn { min-height: 48px; padding: 4px; border-radius: 0 0 26px 26px; }
+  /* 34 matches and what their colours mean, all above the button. */
+  .run .cell { min-height: 34px; }
+  .run .key { gap: 2px 6px; margin-top: 6px; }
+  .run .key span { padding: 1px 8px; }
+}
+
+/* Side by side: desktop, and phones on their side */
+@media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
+  .draft, .result { --panel: clamp(320px, 42vw, 600px); --m: min(calc((100vw - var(--panel)) / 20), calc((100dvh - 64px) / 13.9), 48px); --disc: clamp(36px, calc(var(--m) * 2.26), 96px); }
+  .draft { flex-direction: row; --goal-y: calc(var(--top) + 64px); }
+  .draft-floor { flex: 1; height: auto; overflow: hidden; }
+  .panel { flex: none; width: var(--panel); border-top: 0; border-left: var(--w) solid var(--line); }
+  .spot-name { margin-top: 4px; }
+  .result { display: grid; grid-template-columns: minmax(0, 1fr) var(--panel); }
+  .result-record { font-size: min(9vw, 17vh); }
+  .court-result { width: calc(var(--m) * 20); margin-left: auto; margin-right: auto; }
+  .result-panel { grid-column: 2; border-top: 0; border-left: var(--w) solid var(--line); min-height: 100vh; }
+  .result-actions { left: auto; width: calc(var(--panel) - var(--w)); }
+}
+/* Phones on their side: the page scrolls, and the court is as big as the lower edge allows. */
+@media (min-width: 640px) and (max-height: 599px) {
+  .home { --m: max(28px, 5.6vh); }
+  .run { --m: max(24px, 5.6vh); }
+  .lead { font-size: 15px; }
+  .choices { grid-template-columns: 1fr 1fr 1.15fr; gap: 10px; }
+  .hint { grid-column: 1 / -1; text-align: center; }
+  .ask-big { font-size: calc(var(--m) * 3.3); line-height: 1; }
+  .run-record, .run-club .run-record { font-size: calc(var(--m) * 3.1); line-height: 1; }
+  .ask-small { font-size: 20px; }
+  .run-line, .run[data-mood='out'] .run-line, .run[data-mood='won'] .run-line, .run-perfect { font-size: 17px; }
+  .start { max-width: 420px; margin-left: auto; margin-right: auto; }
+  .lineup { --m: calc((100dvh - var(--bottom) - 130px) / 13.4); --disc: clamp(32px, calc(var(--m) * 2.26), 96px); }
+  .lineup-say { display: block; padding-top: calc(var(--goal-y) + var(--m) * 11.4 + var(--disc) / 2 + 22px); }
+  .lineup-say h1, .lineup-say p { display: inline; font: 600 16px/1.2 var(--text); }
+  /* The panel is no wider than a small phone, and needs the same room for the final's score and a long country. */
+  .match-final { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .seven .stat { min-width: 31px; padding: 0 1px; }
+  .seven .stat small { font-size: 11px; }
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  :root { --pad: 24px; }
+  .spot-name { font-size: 20px; line-height: 20px; }
+  .spot-empty { font-size: 17px; line-height: 17px; }
+  .spin-tape-strip { height: 68px; }
+  .spin-team { font-size: 40px; }
+  .spin-era { font-size: 32px; }
+  .stat { min-width: 46px; }
+  .row { min-height: 64px; }
+  .row-name { font-size: 19px; }
+  .sheet { width: 560px; margin-left: auto; }
+  .bar { padding-left: 12px; }
+  .bar-title { font-size: 19px; }
+
+  .home, .run { --m: min(5vw, 5.6vh, 64px); --goal-y: calc(var(--m) * 1.2); }
+  .home-bar { height: calc(var(--goal-y) - var(--top)); }
+  .brand { font-size: 22px; }
+  .brand span { display: inline; font-size: 1em; }
+  .ask-small { font-size: calc(var(--m) * .62); }
+  .home-top { width: 100%; padding-top: calc(var(--goal-y) + var(--m) * .5); }
+  .ask-big { font-size: calc(var(--m) * 4.1); line-height: 1; }
+  .home { display: grid; justify-items: center; align-content: start; }
+  .lead { font-size: 19px; }
+  .hint { grid-column: 1 / -1; margin-top: -10px; text-align: center; }
+  .choices { grid-template-columns: repeat(3, 1fr); gap: 24px; width: min(1080px, 100%, calc(var(--m) * 20 - 48px)); margin-top: calc(var(--m) * 2.2); }
+  .start { width: 380px; margin-top: 24px; }
+  .daily { grid-template-columns: 1fr auto; align-items: center; width: min(720px, 100%); }
+  /* One line is enough here, and the court takes what is left above it. */
+  .lineup { --m: min(5vw, calc((100dvh - 230px) / 13.9)); }
+  .lineup-say h1 { max-width: none; font-size: 56px; line-height: 1; }
+  .run-top { padding-top: calc(var(--goal-y) + var(--m) * .6); }
+  /* The goal area gets narrower on the way down: 11.2 m where the record stands, 9 m for the line below it. */
+  .run-record { padding: 0 calc(50% - var(--m) * 5.6); font-size: calc(var(--m) * 4.1); line-height: .95; }
+  .run-club .run-record { font-size: calc(var(--m) * 3.7); line-height: 1.05; }
+  .run-line { margin-top: 0; }
+  .grid { grid-template-columns: repeat(7, 1fr); }
+  .run-club .run-list { max-width: 720px; }
+  /* The court takes what the record above it leaves, whatever the window. 20 m wide, 13.3 m and a name high. */
+  .result-floor { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+  .result-top { width: 100%; max-width: 860px; margin: 0 auto; padding: 4px 24px 0; }
+  .result-court { flex: 1; min-height: 0; container-type: size; }
+  .court-result { --m: min(100cqw / 20, (100cqh - 54px) / 13.3); --disc: clamp(36px, calc(var(--m) * 2.26), 96px); margin-top: calc(var(--m) * 1.1); }
+  .result-panel .grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,73 @@
+{
+  "team": "MKD",
+  "eras": {
+    "2000s": [
+      {"qid": "Q893854", "name": "Borko Ristovski", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 75, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/MKD-R.pdf"},
+      {"qid": "Q3376323", "name": "Petar Angelov", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 81, "out": 73},
+      {"qid": "Q7615644", "name": "Stevče Aluševski", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 66, "def": 70, "spd": 85, "fact": "245 games for Macedonia"},
+      {"qid": "Q7938672", "name": "Vladimir Temelkov", "pos": ["RW"], "hand": "L", "ovr": 77, "att": 80, "ply": 60, "def": 66, "spd": 84, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/MKD-R.pdf"},
+      {"qid": "Q5575617", "name": "Goce Georgievski", "pos": ["RW"], "hand": "L", "ovr": 72, "att": 75, "ply": 58, "def": 62, "spd": 83},
+      {"qid": "Q7166284", "name": "Pepi Manaskov", "pos": ["LB"], "hand": "R", "ovr": 81, "att": 85, "ply": 73, "def": 72, "spd": 73},
+      {"qid": "Q3381751", "name": "Filip Lazarov", "pos": ["LB"], "hand": "R", "ovr": 75, "att": 78, "ply": 70, "def": 70, "spd": 73, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/MKD-R.pdf"},
+      {"qid": "Q4957388", "name": "Branislav Angelovski", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 81, "ply": 84, "def": 72, "spd": 77, "src": "https://de.wikipedia.org/wiki/Branislav_Angelovski"},
+      {"qid": "Q3574677", "name": "Naumče Mojsovski", "pos": ["CB"], "hand": "R", "ovr": 79, "att": 78, "ply": 82, "def": 73, "spd": 76},
+      {"qid": "Q5448498", "name": "Filip Mirkulovski", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 76, "ply": 81, "def": 71, "spd": 77},
+      {"qid": "Q462849", "name": "Kiril Lazarov", "pos": ["RB"], "hand": "L", "ovr": 91, "att": 96, "ply": 83, "def": 67, "spd": 83, "fact": "Record 92 goals at the 2009 World Championship"},
+      {"qid": "Q1512842", "name": "Vlatko Mitkov", "pos": ["RB"], "hand": "L", "ovr": 74, "att": 76, "ply": 71, "def": 72, "spd": 72, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/MKD-R.pdf"},
+      {"qid": "Q7279967", "name": "Vančo Dimovski", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 80, "ply": 61, "def": 78, "spd": 68, "src": "https://archive.ihf.info/files/PDF/wch09cro/exchange/croatia/pdf/MKD-R.pdf"},
+      {"qid": "Q6351221", "name": "Stojanče Stoilov", "pos": ["PV"], "hand": "R", "ovr": 74, "att": 75, "ply": 58, "def": 78, "spd": 66}
+    ],
+    "2010s": [
+      {"qid": "Q893854", "name": "Borko Ristovski", "pos": ["GK"], "hand": null, "ovr": 86, "sav": 87, "out": 79, "src": "https://en.wikipedia.org/wiki/2014_European_Men's_Handball_Championship_squads"},
+      {"qid": "Q6351641", "name": "Nikola Mitrevski", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 83, "out": 77, "src": "https://en.wikipedia.org/wiki/Nikola_Mitrevski"},
+      {"qid": "Q3914712", "name": "Dejan Manaskov", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 66, "def": 68, "spd": 90},
+      {"qid": "Q7615644", "name": "Stevče Aluševski", "pos": ["LW"], "hand": "R", "ovr": 82, "att": 84, "ply": 65, "def": 69, "spd": 82},
+      {"qid": "Q5575617", "name": "Goce Georgievski", "pos": ["RW"], "hand": "L", "ovr": 81, "att": 83, "ply": 63, "def": 69, "spd": 85},
+      {"qid": "Q21066763", "name": "Filip Kuzmanovski", "pos": ["LB"], "hand": "R", "ovr": 78, "att": 82, "ply": 73, "def": 70, "spd": 76},
+      {"qid": "Q17353038", "name": "Filip Taleski", "pos": ["LB"], "hand": "R", "ovr": 77, "att": 80, "ply": 72, "def": 76, "spd": 74},
+      {"qid": "Q3381751", "name": "Filip Lazarov", "pos": ["LB"], "hand": "R", "ovr": 78, "att": 81, "ply": 73, "def": 73, "spd": 73, "src": "https://en.wikipedia.org/wiki/Template:Macedonia_squad_2012_European_Men's_Handball_Championship"},
+      {"qid": "Q5448498", "name": "Filip Mirkulovski", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 80, "ply": 86, "def": 74, "spd": 79},
+      {"qid": "Q3574677", "name": "Naumče Mojsovski", "pos": ["CB"], "hand": "R", "ovr": 79, "att": 77, "ply": 83, "def": 73, "spd": 73},
+      {"qid": "Q15473690", "name": "Nemanja Pribak", "pos": ["CB"], "hand": "R", "ovr": 78, "att": 77, "ply": 81, "def": 72, "spd": 76},
+      {"qid": "Q462849", "name": "Kiril Lazarov", "pos": ["RB"], "hand": "L", "ovr": 93, "att": 97, "ply": 86, "def": 64, "spd": 78, "fact": "Top scorer at Euro 2012"},
+      {"qid": "Q324198", "name": "Renato Vugrinec", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 83, "ply": 79, "def": 71, "spd": 70},
+      {"qid": "Q6351221", "name": "Stojanče Stoilov", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 86, "ply": 65, "def": 87, "spd": 70},
+      {"qid": "Q16321233", "name": "Žarko Peševski", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 81, "ply": 61, "def": 80, "spd": 70}
+    ],
+    "2020s": [
+      {"qid": "Q6351641", "name": "Nikola Mitrevski", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 79, "src": "https://en.wikipedia.org/wiki/2020_European_Men's_Handball_Championship_squads"},
+      {"qid": "Q893854", "name": "Borko Ristovski", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 77, "src": "https://en.wikipedia.org/wiki/2020_European_Men's_Handball_Championship_squads"},
+      {"qid": "Q21623140", "name": "Martin Tomovski", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 71},
+      {"qid": "Q3914712", "name": "Dejan Manaskov", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 87, "ply": 66, "def": 68, "spd": 88},
+      {"qid": "Q12905842", "name": "Goce Ojleski", "pos": ["LW"], "hand": "R", "ovr": 76, "att": 79, "ply": 60, "def": 66, "spd": 82, "src": "https://en.wikipedia.org/wiki/North_Macedonia_men's_national_handball_team"},
+      {"qid": "Q5575617", "name": "Goce Georgievski", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 82, "ply": 63, "def": 69, "spd": 82},
+      {"qid": "Q23770134", "name": "Tomislav Jagurinovski", "pos": ["RW", "RB"], "hand": null, "ovr": 73, "att": 75, "ply": 66, "def": 64, "spd": 80},
+      {"qid": "Q21066763", "name": "Filip Kuzmanovski", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 87, "ply": 79, "def": 73, "spd": 77},
+      {"qid": "Q17353038", "name": "Filip Taleski", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 82, "ply": 75, "def": 81, "spd": 74},
+      {"qid": "Q5448498", "name": "Filip Mirkulovski", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 74, "ply": 83, "def": 70, "spd": 70},
+      {"qid": "Q123029615", "name": "Marko Mitev", "pos": ["CB"], "hand": null, "ovr": 73, "att": 74, "ply": 75, "def": 66, "spd": 78},
+      {"qid": "Q462849", "name": "Kiril Lazarov", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 92, "ply": 86, "def": 60, "spd": 68},
+      {"qid": "Q48472884", "name": "Martin Serafimov", "pos": ["RB"], "hand": null, "ovr": 76, "att": 79, "ply": 71, "def": 69, "spd": 77},
+      {"qid": "Q6351221", "name": "Stojanče Stoilov", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 85, "ply": 66, "def": 88, "spd": 67},
+      {"qid": "Q16321233", "name": "Žarko Peševski", "pos": ["PV"], "hand": "R", "ovr": 81, "att": 83, "ply": 63, "def": 82, "spd": 69}
+    ],
+    "now": [
+      {"qid": "Q21623140", "name": "Martin Tomovski", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 72},
+      {"qid": "x-ivan-galevski", "name": "Ivan Galevski", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 74, "out": 67, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "Q22004079", "name": "Ivan Džonov", "pos": ["LW", "LB"], "hand": null, "ovr": 75, "att": 78, "ply": 64, "def": 69, "spd": 79, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "x-petar-atanasijevikj", "name": "Petar Atanasijevikj", "pos": ["LW"], "hand": null, "ovr": 69, "att": 71, "ply": 55, "def": 60, "spd": 82, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "Q20744936", "name": "Nikola Kosteski", "pos": ["RW"], "hand": "L", "ovr": 74, "att": 77, "ply": 58, "def": 62, "spd": 82},
+      {"qid": "x-aleksandar-petkovski", "name": "Aleksandar Petkovski", "pos": ["RW"], "hand": null, "ovr": 71, "att": 74, "ply": 56, "def": 60, "spd": 82, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "Q21066763", "name": "Filip Kuzmanovski", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 87, "ply": 78, "def": 72, "spd": 76},
+      {"qid": "Q96761927", "name": "Dmytro Horiha", "pos": ["LB"], "hand": "R", "ovr": 76, "att": 80, "ply": 71, "def": 72, "spd": 73, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "x-pavle-atanasijevikj", "name": "Pavle Atanasijevikj", "pos": ["LB", "CB"], "hand": null, "ovr": 65, "att": 66, "ply": 68, "def": 60, "spd": 74, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "Q123029615", "name": "Marko Mitev", "pos": ["CB"], "hand": null, "ovr": 77, "att": 78, "ply": 80, "def": 66, "spd": 78},
+      {"qid": "x-damjan-mitev", "name": "Damjan Mitev", "pos": ["CB"], "hand": null, "ovr": 66, "att": 67, "ply": 69, "def": 60, "spd": 75, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "Q23770134", "name": "Tomislav Jagurinovski", "pos": ["RB", "RW"], "hand": null, "ovr": 75, "att": 78, "ply": 69, "def": 65, "spd": 79},
+      {"qid": "x-martin-velkovski", "name": "Martin Velkovski", "pos": ["RB"], "hand": null, "ovr": 74, "att": 77, "ply": 70, "def": 66, "spd": 74, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "Q33129044", "name": "Milan Lazarevski", "pos": ["PV"], "hand": null, "ovr": 75, "att": 76, "ply": 57, "def": 79, "spd": 67},
+      {"qid": "x-marko-stojkovikj", "name": "Marko Stojkovikj", "pos": ["PV"], "hand": null, "ovr": 67, "att": 68, "ply": 54, "def": 71, "spd": 68, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"},
+      {"qid": "x-valentin-karasmanakis", "name": "Valentin Karasmanakis", "pos": ["PV"], "hand": null, "ovr": 67, "att": 68, "ply": 54, "def": 71, "spd": 68, "src": "https://kurir.mk/sport/rakomet/lazarov-go-objavi-spisokot-na-rakometari-za-pretstojnoto-sp-otpadnaa-mitrevski-i-peshevski-serafimov-rezerva/"}
+    ]
+  }
+}

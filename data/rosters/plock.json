@@ -1,0 +1,72 @@
+{
+  "team": "plock",
+  "eras": {
+    "2000s": [
+      {"qid": "Q722719", "name": "Sławomir Szmal", "pos": ["GK"], "hand": "R", "ovr": 87, "sav": 88, "out": 78},
+      {"qid": "Q456074", "name": "Marcin Wichary", "pos": ["GK"], "hand": null, "ovr": 79, "sav": 80, "out": 72},
+      {"qid": "Q14459865", "name": "Andrzej Marszałek", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 71, "src": "https://pl.wikipedia.org/wiki/Andrzej_Marsza%C5%82ek"},
+      {"qid": "Q4679995", "name": "Adam Wiśniewski", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 80, "ply": 64, "def": 75, "spd": 86},
+      {"qid": "Q353998", "name": "Lars Møller Madsen", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 82, "ply": 75, "def": 77, "spd": 72, "fact": "European champion 2008"},
+      {"qid": "Q1158469", "name": "Damian Wleklak", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 76, "ply": 82, "def": 83, "spd": 73, "fact": "World Championship silver 2007"},
+      {"qid": "Q3417319", "name": "Rafał Kuptel", "pos": ["CB"], "hand": "R", "ovr": 78, "att": 77, "ply": 78, "def": 77, "spd": 72, "fact": "World Championship silver 2007"},
+      {"qid": "Q2586460", "name": "Vitaliy Nat", "pos": ["LW", "CB"], "hand": null, "ovr": 76, "att": 77, "ply": 80, "def": 73, "spd": 84},
+      {"qid": "Q666543", "name": "Marcin Lijewski", "pos": ["RB"], "hand": "L", "ovr": 85, "att": 87, "ply": 80, "def": 77, "spd": 78},
+      {"qid": "Q21994286", "name": "Vitali Titov", "pos": ["RB"], "hand": null, "ovr": 79, "att": 83, "ply": 73, "def": 67, "spd": 76, "fact": "Polish champion 2004, 2005 and 2006", "src": "https://pl.wikipedia.org/wiki/Witalij_Titow_(pi%C5%82karz_r%C4%99czny)"},
+      {"qid": "Q1041797", "name": "Mariusz Jurasik", "pos": ["RW", "RB"], "hand": "L", "ovr": 83, "att": 84, "ply": 75, "def": 75, "spd": 86},
+      {"qid": "Q9166194", "name": "Bartosz Wuszter", "pos": ["PV"], "hand": null, "ovr": 78, "att": 81, "ply": 58, "def": 75, "spd": 67, "src": "https://pl.wikipedia.org/wiki/Bartosz_Wuszter"},
+      {"qid": "Q8067741", "name": "Zbigniew Kwiatkowski", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 68, "ply": 58, "def": 89, "spd": 67, "fact": "World Championship silver 2007"}
+    ],
+    "2010s": [
+      {"qid": "Q16508901", "name": "Rodrigo Corrales", "pos": ["GK"], "hand": "R", "ovr": 86, "sav": 87, "out": 82},
+      {"qid": "Q456074", "name": "Marcin Wichary", "pos": ["GK"], "hand": null, "ovr": 81, "sav": 82, "out": 73, "fact": "World Championship bronze 2015"},
+      {"qid": "Q22569945", "name": "Adam Morawski", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 83, "out": 77},
+      {"qid": "Q252422", "name": "Ivan Nikčević", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 86, "ply": 65, "def": 71, "spd": 88, "fact": "Euro silver 2012"},
+      {"qid": "Q4679995", "name": "Adam Wiśniewski", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 80, "ply": 65, "def": 77, "spd": 84, "fact": "World Championship bronze 2015"},
+      {"qid": "Q17285718", "name": "Dan Racoțea", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 84, "ply": 73, "def": 67, "spd": 76},
+      {"qid": "Q15812281", "name": "Gilberto Duarte", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 84, "ply": 80, "def": 83, "spd": 80},
+      {"qid": "Q118153", "name": "Petar Nenadić", "pos": ["CB"], "hand": "R", "ovr": 86, "att": 88, "ply": 85, "def": 67, "spd": 82, "fact": "Euro silver 2012"},
+      {"qid": "Q15806179", "name": "Dmitry Zhitnikov", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 82, "ply": 87, "def": 70, "spd": 82},
+      {"qid": "Q3809941", "name": "Ángel Montoro", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 84, "ply": 78, "def": 75, "spd": 74, "fact": "World champion 2013"},
+      {"qid": "Q18919376", "name": "José Toledo", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 86, "ply": 75, "def": 66, "spd": 77},
+      {"qid": "Q9368123", "name": "Valentin Ghionea", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 87, "ply": 64, "def": 69, "spd": 86},
+      {"qid": "Q14459626", "name": "Michał Daszek", "pos": ["RW", "RB"], "hand": "L", "ovr": 82, "att": 83, "ply": 73, "def": 73, "spd": 86, "fact": "World Championship bronze 2015"},
+      {"qid": "Q946012", "name": "Kamil Syprzak", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 86, "ply": 61, "def": 78, "spd": 67},
+      {"qid": "Q10382348", "name": "Tiago Rocha", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 87, "ply": 62, "def": 79, "spd": 69}
+    ],
+    "2020s": [
+      {"qid": "Q595286", "name": "Mirko Alilović", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 86, "out": 78},
+      {"qid": "Q63117442", "name": "Viktor Gísli Hallgrímsson", "pos": ["GK"], "hand": "R", "ovr": 86, "sav": 87, "out": 81},
+      {"qid": "Q27884295", "name": "Lovro Mihić", "pos": ["LW"], "hand": "R", "ovr": 82, "att": 84, "ply": 63, "def": 71, "spd": 89},
+      {"qid": "Q11828921", "name": "Przemysław Krajewski", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 79, "ply": 65, "def": 77, "spd": 82, "fact": "World Championship bronze 2015"},
+      {"qid": "Q61321696", "name": "Sergei Kosorotov", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 93, "ply": 79, "def": 71, "spd": 82},
+      {"qid": "Q61054308", "name": "Zoltán Szita", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 85, "ply": 80, "def": 72, "spd": 76},
+      {"qid": "Q6874706", "name": "Mirsad Terzić", "pos": ["LB", "CB"], "hand": "R", "ovr": 77, "att": 66, "ply": 70, "def": 91, "spd": 62},
+      {"qid": "Q115442360", "name": "Gergő Fazekas", "pos": ["CB"], "hand": null, "ovr": 85, "att": 85, "ply": 85, "def": 71, "spd": 88},
+      {"qid": "Q23761908", "name": "Miha Zarabec", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 79, "ply": 88, "def": 73, "spd": 90, "fact": "World Championship bronze 2017"},
+      {"qid": "Q16320495", "name": "Niko Mindegía", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 77, "ply": 86, "def": 71, "spd": 82},
+      {"qid": "Q23900297", "name": "Melvyn Richardson", "pos": ["RB"], "hand": "L", "ovr": 89, "att": 92, "ply": 87, "def": 65, "spd": 84, "fact": "Olympic champion 2020"},
+      {"qid": "Q14459626", "name": "Michał Daszek", "pos": ["RW", "RB"], "hand": "L", "ovr": 81, "att": 82, "ply": 74, "def": 74, "spd": 83, "fact": "World Championship bronze 2015"},
+      {"qid": "Q105519096", "name": "Gonzalo Pérez Arce", "pos": ["RW"], "hand": "L", "ovr": 78, "att": 80, "ply": 61, "def": 69, "spd": 87},
+      {"qid": "Q57783658", "name": "Abel Serdio", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 84, "ply": 65, "def": 86, "spd": 71, "fact": "Olympic bronze 2024"},
+      {"qid": "Q61064120", "name": "Leon Šušnja", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 70, "ply": 60, "def": 93, "spd": 67, "fact": "World Championship silver 2025"}
+    ],
+    "now": [
+      {"qid": "Q595286", "name": "Mirko Alilović", "pos": ["GK"], "hand": "R", "ovr": 83, "sav": 84, "out": 77},
+      {"qid": "Q105305040", "name": "Miljan Vujović", "pos": ["GK"], "hand": null, "ovr": 76, "sav": 77, "out": 72},
+      {"qid": "Q27884295", "name": "Lovro Mihić", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 82, "ply": 63, "def": 70, "spd": 86},
+      {"qid": "Q138736909", "name": "Frederik Bjerre", "pos": ["LW"], "hand": null, "ovr": 79, "att": 81, "ply": 62, "def": 69, "spd": 88},
+      {"qid": "Q61321696", "name": "Sergei Kosorotov", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 93, "ply": 79, "def": 71, "spd": 82},
+      {"qid": "Q61054308", "name": "Zoltán Szita", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 85, "ply": 80, "def": 72, "spd": 76},
+      {"qid": "Q115442360", "name": "Gergő Fazekas", "pos": ["CB"], "hand": null, "ovr": 86, "att": 86, "ply": 86, "def": 71, "spd": 88},
+      {"qid": "Q23761908", "name": "Miha Zarabec", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 77, "ply": 87, "def": 71, "spd": 86, "fact": "World Championship bronze 2017"},
+      {"qid": "Q108151058", "name": "Mitja Janc", "pos": ["CB"], "hand": null, "ovr": 82, "att": 82, "ply": 82, "def": 69, "spd": 87},
+      {"qid": "Q23900297", "name": "Melvyn Richardson", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 91, "ply": 87, "def": 65, "spd": 83, "fact": "Olympic champion 2020"},
+      {"qid": "Q116221806", "name": "Zoran Ilić", "pos": ["RB", "RW"], "hand": "L", "ovr": 81, "att": 83, "ply": 77, "def": 72, "spd": 80},
+      {"qid": "Q14459626", "name": "Michał Daszek", "pos": ["RW", "RB"], "hand": "L", "ovr": 79, "att": 80, "ply": 74, "def": 73, "spd": 80, "fact": "World Championship bronze 2015"},
+      {"qid": "Q131171130", "name": "Jakub Szyszko", "pos": ["RW"], "hand": null, "ovr": 73, "att": 75, "ply": 59, "def": 67, "spd": 82},
+      {"qid": "Q22084502", "name": "Bence Bánhidi", "pos": ["PV"], "hand": "R", "ovr": 88, "att": 91, "ply": 64, "def": 81, "spd": 68},
+      {"qid": "Q57783658", "name": "Abel Serdio", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 84, "ply": 65, "def": 86, "spd": 70, "fact": "Olympic bronze 2024"},
+      {"qid": "Q61064120", "name": "Leon Šušnja", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 70, "ply": 60, "def": 93, "spd": 66, "fact": "World Championship silver 2025"}
+    ]
+  }
+}

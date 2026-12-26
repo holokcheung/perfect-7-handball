@@ -1,0 +1,39 @@
+{
+  "team": "kolding",
+  "eras": {
+    "2000s": [
+      { "qid": "Q200625", "name": "Fredrik Ohlander", "pos": ["GK"], "hand": "R", "ovr": 81, "sav": 82, "out": 74 },
+      { "qid": "Q2288868", "name": "Sindre Walstad", "pos": ["GK"], "hand": "R", "ovr": 79, "sav": 80, "out": 72 },
+      { "qid": "Q4945375", "name": "Boris Schnuchel", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 80, "ply": 61, "def": 71, "spd": 85 },
+      { "qid": "Q1092850", "name": "Lasse Boesen", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 85, "ply": 76, "def": 77, "spd": 74 },
+      { "qid": "Q491215", "name": "Anders Oechsler", "pos": ["LB", "CB"], "hand": "R", "ovr": 77, "att": 77, "ply": 75, "def": 77, "spd": 73 },
+      { "qid": "Q1565607", "name": "Henrik Møllgaard", "pos": ["LB", "CB"], "hand": "R", "ovr": 77, "att": 75, "ply": 71, "def": 84, "spd": 76 },
+      { "qid": "Q832587", "name": "Bo Spellerberg", "pos": ["CB", "LB"], "hand": "R", "ovr": 83, "att": 80, "ply": 87, "def": 75, "spd": 77, "fact": "Danish champion 2003, 2005, 2006 and 2009" },
+      { "qid": "Q359123", "name": "Sebastian Seifert", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 81, "ply": 82, "def": 72, "spd": 79 },
+      { "qid": "Q1375840", "name": "Kasper Søndergaard", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 83, "ply": 76, "def": 73, "spd": 79, "fact": "Danish champion 2009" },
+      { "qid": "Q721526", "name": "Mateo Garralda", "pos": ["RB"], "hand": "L", "ovr": 83, "att": 81, "ply": 82, "def": 88, "spd": 63, "fact": "Danish champion 2009" },
+      { "qid": "Q353186", "name": "Christian Hjermind", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 86, "ply": 63, "def": 65, "spd": 81, "fact": "Danish champion 2005 and 2006" },
+      { "qid": "Q96312535", "name": "Bilal Šuman", "pos": ["RW"], "hand": null, "ovr": 76, "att": 77, "ply": 61, "def": 69, "spd": 79 },
+      { "qid": "Q721541", "name": "Jesper Nøddesbo", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 83, "ply": 63, "def": 84, "spd": 74, "fact": "Danish champion 2005 and 2006" },
+      { "qid": "Q4499753", "name": "Tomas Sivertsson", "pos": ["PV"], "hand": null, "ovr": 82, "att": 82, "ply": 64, "def": 84, "spd": 66 },
+      { "qid": "Q1364383", "name": "René Toft Hansen", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 77, "ply": 60, "def": 87, "spd": 76, "fact": "Danish champion 2009" }
+    ],
+    "2010s": [
+      { "qid": "Q544585", "name": "Kasper Hvidt", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 73, "fact": "Danish champion 2014 and 2015" },
+      { "qid": "Q1892053", "name": "Marcus Cleverly", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 73 },
+      { "qid": "Q553830", "name": "Lars Christiansen", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 90, "ply": 66, "def": 63, "spd": 81 },
+      { "qid": "Q16634710", "name": "Magnus Landin", "pos": ["LW"], "hand": "R", "ovr": 82, "att": 81, "ply": 62, "def": 79, "spd": 88, "fact": "Danish champion 2015" },
+      { "qid": "Q1806259", "name": "Lars T. Jørgensen", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 73, "ply": 74, "def": 91, "spd": 67, "fact": "Danish champion 2014 and 2015" },
+      { "qid": "Q15733322", "name": "Lasse Andersson", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 86, "ply": 74, "def": 72, "spd": 79, "fact": "Danish champion 2014 and 2015" },
+      { "qid": "Q1092850", "name": "Lasse Boesen", "pos": ["LB"], "hand": "R", "ovr": 78, "att": 78, "ply": 75, "def": 79, "spd": 67, "fact": "Danish champion 2014 and 2015" },
+      { "qid": "Q832587", "name": "Bo Spellerberg", "pos": ["CB", "LB"], "hand": "R", "ovr": 84, "att": 80, "ply": 89, "def": 78, "spd": 73, "fact": "Danish champion 2014 and 2015" },
+      { "qid": "Q909538", "name": "Lukas Karlsson", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 82, "ply": 82, "def": 74, "spd": 77, "fact": "Danish champion 2014 and 2015" },
+      { "qid": "Q583102", "name": "Kim Andersson", "pos": ["RB"], "hand": "L", "ovr": 90, "att": 92, "ply": 90, "def": 83, "spd": 73, "fact": "Danish champion 2014 and 2015" },
+      { "qid": "Q116394", "name": "Konstantin Igropulo", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 88, "ply": 81, "def": 70, "spd": 71 },
+      { "qid": "Q523037", "name": "Albert Rocas", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 89, "ply": 62, "def": 71, "spd": 89, "fact": "Danish champion 2014" },
+      { "qid": "Q10286855", "name": "Fábio Chiuffa", "pos": ["RW"], "hand": "L", "ovr": 78, "att": 80, "ply": 57, "def": 67, "spd": 85 },
+      { "qid": "Q774978", "name": "Torsten Laen", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 79, "ply": 63, "def": 83, "spd": 66, "fact": "Danish champion 2014 and 2015" },
+      { "qid": "Q12306799", "name": "Cyril Viudes", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 76, "ply": 58, "def": 80, "spd": 68, "fact": "Danish champion 2014 and 2015" }
+    ]
+  }
+}

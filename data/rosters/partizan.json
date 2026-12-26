@@ -1,0 +1,66 @@
+{
+  "team": "partizan",
+  "eras": {
+    "1990s": [
+      {"qid": "Q226682", "name": "Zoran Đorđić", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 83, "out": 75},
+      {"qid": "Q609485", "name": "Goran Stojanović", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 74},
+      {"qid": "Q661064", "name": "Nenad Puljezević", "pos": ["GK"], "hand": "R", "ovr": 79, "sav": 80, "out": 72},
+      {"qid": "Q1564734", "name": "Petar Kapisoda", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 81, "ply": 61, "def": 67, "spd": 86},
+      {"qid": "Q101128895", "name": "Nikola Adžić", "pos": ["LW"], "hand": "R", "ovr": 74, "att": 77, "ply": 59, "def": 64, "spd": 81},
+      {"qid": "Q129602", "name": "Vladan Matić", "pos": ["RW", "LW"], "hand": "L", "ovr": 81, "att": 83, "ply": 70, "def": 70, "spd": 85},
+      {"qid": "Q1275629", "name": "Mladen Bojinović", "pos": ["LB", "CB"], "hand": "R", "ovr": 81, "att": 85, "ply": 78, "def": 71, "spd": 77},
+      {"qid": "Q13566337", "name": "Branko Kokir", "pos": ["LB", "CB"], "hand": "R", "ovr": 80, "att": 83, "ply": 78, "def": 75, "spd": 75},
+      {"qid": "Q6986189", "name": "Nedeljko Jovanović", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 84, "ply": 85, "def": 73, "spd": 81},
+      {"qid": "Q105977758", "name": "Predrag Peruničić", "pos": ["CB"], "hand": "R", "ovr": 78, "att": 78, "ply": 81, "def": 72, "spd": 74},
+      {"qid": "Q17322658", "name": "Jovan Kovačević", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 77, "ply": 80, "def": 70, "spd": 76},
+      {"qid": "Q22005857", "name": "Aleksandar Knežević", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 85, "ply": 76, "def": 73, "spd": 74},
+      {"qid": "Q12749033", "name": "Blažo Lisičić", "pos": ["RB"], "hand": "L", "ovr": 78, "att": 81, "ply": 72, "def": 72, "spd": 74},
+      {"qid": "Q101077360", "name": "Dragan Momić", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 78, "ply": 61, "def": 81, "spd": 66},
+      {"qid": "Q2271110", "name": "Senjanin Maglajlija", "pos": ["PV"], "hand": null, "ovr": 72, "att": 73, "ply": 58, "def": 76, "spd": 66}
+    ],
+    "2000s": [
+      {"qid": "Q352769", "name": "Dane Šijan", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 81, "out": 73},
+      {"qid": "Q5304868", "name": "Dragan Marjanac", "pos": ["GK"], "hand": "R", "ovr": 76, "sav": 77, "out": 70},
+      {"qid": "Q1564734", "name": "Petar Kapisoda", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 82, "ply": 61, "def": 69, "spd": 85},
+      {"qid": "Q104591246", "name": "Dragan Sudžum", "pos": ["LW"], "hand": "R", "ovr": 74, "att": 76, "ply": 60, "def": 65, "spd": 82},
+      {"qid": "Q129602", "name": "Vladan Matić", "pos": ["RW", "LW"], "hand": "L", "ovr": 81, "att": 83, "ply": 71, "def": 70, "spd": 83},
+      {"qid": "Q65195720", "name": "Vladimir Mandić", "pos": ["LB"], "hand": "R", "ovr": 77, "att": 80, "ply": 72, "def": 73, "spd": 75},
+      {"qid": "Q6096156", "name": "Ivan Đurković", "pos": ["LB"], "hand": null, "ovr": 73, "att": 76, "ply": 68, "def": 69, "spd": 74},
+      {"qid": "Q18351050", "name": "Ilija Abutović", "pos": ["LB"], "hand": "R", "ovr": 71, "att": 66, "ply": 65, "def": 82, "spd": 70},
+      {"qid": "Q2501180", "name": "Uroš Mitrović", "pos": ["CB"], "hand": null, "ovr": 77, "att": 77, "ply": 80, "def": 71, "spd": 77},
+      {"qid": "Q105977758", "name": "Predrag Peruničić", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 77, "ply": 81, "def": 71, "spd": 71},
+      {"qid": "Q1675620", "name": "Ivan Stanković", "pos": ["RB"], "hand": null, "ovr": 78, "att": 80, "ply": 74, "def": 73, "spd": 75},
+      {"qid": "Q17122153", "name": "Aleksandar Stanojević", "pos": ["RB"], "hand": "L", "ovr": 73, "att": 76, "ply": 67, "def": 68, "spd": 74},
+      {"qid": "Q2132810", "name": "Ratko Đurković", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 80, "ply": 61, "def": 82, "spd": 70},
+      {"qid": "Q455500", "name": "Alem Toskić", "pos": ["PV"], "hand": null, "ovr": 78, "att": 77, "ply": 64, "def": 81, "spd": 73}
+    ],
+    "2010s": [
+      {"qid": "Q56877108", "name": "Dejan Milosavljev", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 76},
+      {"qid": "Q15622335", "name": "Strahinja Milić", "pos": ["GK"], "hand": "R", "ovr": 78, "sav": 79, "out": 71},
+      {"qid": "Q3000318", "name": "Mihailo Radovanović", "pos": ["GK"], "hand": null, "ovr": 72, "sav": 73, "out": 67},
+      {"qid": "Q3000325", "name": "Nemanja Ilić", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 82, "ply": 61, "def": 65, "spd": 88},
+      {"qid": "Q21931898", "name": "Vanja Ilić", "pos": ["LW"], "hand": "R", "ovr": 75, "att": 78, "ply": 60, "def": 62, "spd": 86},
+      {"qid": "Q13392785", "name": "Bogdan Radivojević", "pos": ["RW"], "hand": "L", "ovr": 77, "att": 79, "ply": 60, "def": 66, "spd": 87},
+      {"qid": "Q3314478", "name": "Miloš Kostadinović", "pos": ["RW"], "hand": "L", "ovr": 76, "att": 79, "ply": 60, "def": 65, "spd": 83, "fact": "Euro silver 2012"},
+      {"qid": "Q96337715", "name": "Stevan Sretenović", "pos": ["LB"], "hand": "R", "ovr": 73, "att": 77, "ply": 66, "def": 68, "spd": 74},
+      {"qid": "Q93777093", "name": "Aleksandar Glendža", "pos": ["LB"], "hand": null, "ovr": 70, "att": 73, "ply": 65, "def": 68, "spd": 72},
+      {"qid": "Q60662536", "name": "Lazar Kukić", "pos": ["CB"], "hand": "R", "ovr": 75, "att": 75, "ply": 77, "def": 68, "spd": 81},
+      {"qid": "Q123784469", "name": "Savo Mešter", "pos": ["CB", "LB"], "hand": "R", "ovr": 72, "att": 73, "ply": 74, "def": 66, "spd": 74},
+      {"qid": "Q8079860", "name": "Đorđe Golubović", "pos": ["RB"], "hand": null, "ovr": 70, "att": 73, "ply": 64, "def": 65, "spd": 75},
+      {"qid": "Q16081935", "name": "Mijajlo Marsenić", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 77, "ply": 64, "def": 79, "spd": 72},
+      {"qid": "Q123904842", "name": "Ivan Popović", "pos": ["PV"], "hand": "R", "ovr": 70, "att": 71, "ply": 57, "def": 74, "spd": 66}
+    ],
+    "2020s": [
+      {"qid": "Q18921876", "name": "Saeid Heidarirad", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 72},
+      {"qid": "Q123999439", "name": "Andrej Trnavac", "pos": ["GK"], "hand": "R", "ovr": 75, "sav": 76, "out": 70},
+      {"qid": "Q123980436", "name": "Mladen Šotić", "pos": ["LW"], "hand": "R", "ovr": 76, "att": 79, "ply": 60, "def": 65, "spd": 83},
+      {"qid": "Q94554", "name": "Petar Đorđić", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 89, "ply": 79, "def": 70, "spd": 72},
+      {"qid": "Q18129102", "name": "Stevan Vujović", "pos": ["LB"], "hand": "R", "ovr": 75, "att": 78, "ply": 69, "def": 73, "spd": 72},
+      {"qid": "Q24005349", "name": "Nemanja Obradović", "pos": ["CB", "LB"], "hand": "R", "ovr": 76, "att": 76, "ply": 79, "def": 70, "spd": 75},
+      {"qid": "Q124000517", "name": "Veljko Popović", "pos": ["CB"], "hand": "R", "ovr": 74, "att": 75, "ply": 76, "def": 66, "spd": 77},
+      {"qid": "Q54861114", "name": "Nikola Crnoglavac", "pos": ["RB"], "hand": "L", "ovr": 76, "att": 80, "ply": 70, "def": 69, "spd": 73},
+      {"qid": "Q124000224", "name": "Uroš Kojadinović", "pos": ["RB", "RW"], "hand": "L", "ovr": 75, "att": 79, "ply": 69, "def": 64, "spd": 80},
+      {"qid": "Q142886566", "name": "Ivan Mićić", "pos": ["PV"], "hand": null, "ovr": 74, "att": 76, "ply": 58, "def": 76, "spd": 70}
+    ]
+  }
+}

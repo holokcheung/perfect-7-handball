@@ -1,0 +1,200 @@
+# Perfect 7 Handball: design
+
+The owner chose the name on 25 December 2026. On the home screen the app is called "Perfect 7". A handball draft game for the web and iPhone. Written 25 December 2026.
+
+## What it is
+
+You spin a team, pick one of its players, and place him on the court. Seven rounds, seven positions. Then your seven plays, and you find out how good it really is.
+
+It takes the loop of the viral basketball game 82-0 and rebuilds it for handball. It does not copy that game's name, look, text or code.
+
+**Why now:** the men's World Championship runs 13 to 31 January 2027 in Germany.
+
+**Who it's for:** handball fans who get a link from a friend, on a phone. Second: anyone who likes the 82-0 type of game and knows a little handball.
+
+**Success:** a new player finishes a first game in under three minutes, wants a second go, and shares the result.
+
+**Failure, even if it works:** facts that make a handball fan laugh at us, results that feel random, or a site that feels like an advert.
+
+## What the user asked for
+
+- A handball version of better-82-0.com.
+- National teams and clubs (PSG was the example).
+- All-time players, and current squads too.
+- Line up your best seven, then get the players and the team rated.
+- A website and an iPhone app on the App Store.
+
+**The owner's decisions, 25 December 2026.** These are settled.
+
+1. All-time covers 2000 to today, because few people know older players. The great names from before 2000 stay in as rare legends.
+2. Free, with no ads and nothing to buy.
+3. Four languages in the first version: English, German, French and Danish.
+4. The name is Perfect 7 Handball.
+
+## Choices the player makes
+
+| Choice | Options |
+|---|---|
+| Competition | **National teams** play the World Championship. **Clubs** play a league season. |
+| Players | **All time** (spin a team and a decade since 2000, with rare legends) or **Today's squads** (spin a team) |
+| Style | **Open**: ratings shown. **Blind**: ratings hidden until the end. **Budget**: every player has a price. |
+
+**Daily draw:** one draft a day, the same spins for everyone, except that the wheel skips a team with nobody for the open positions, so the last spins can differ. National teams, all time, open. One result per day is kept as the daily result.
+
+## The perfect record
+
+- **National teams: 9-0.** The 2027 champion plays nine matches: three in the preliminary round, three in the main round, then quarter-final, semi-final and final.
+- **Clubs: 34-0.** An 18-team league, home and away. It has been done once in the Bundesliga: THW Kiel, 2011/12, 34 wins from 34.
+
+## Draft rules
+
+1. Seven positions: goalkeeper (GK), left wing (LW), left back (LB), centre back (CB), right back (RB), right wing (RW), pivot (PV).
+2. Each round spins a team, plus a decade in all-time mode. The pool is every player on that card.
+3. Pick one player and put him in an open position he can play. Players list one to three positions, main position first.
+4. The same person can only be drafted once, whichever team or decade he comes from.
+5. A spin is only allowed if at least one undrafted player fits an open position (and, in Budget, can be afforded).
+6. **Rerolls per game.** All time: one for the team, one for the decade. Today's squads: two for the team. A reroll keeps the other wheel where it is, and must change the wheel it rerolls. If a wheel has nowhere else to go, its reroll is disabled.
+7. **Budget:** 70 coins for seven players. Prices rise steeply with rating. At every pick the player must keep enough to fill the remaining positions at the lowest price in the game. Unaffordable players are shown but disabled.
+8. A placed player can be moved to another open position he can play until the seventh pick. Placing the seventh player ends the draft.
+9. The draft survives a reload.
+
+## Legends
+
+Players from before 2000 who changed the sport. Most people who play won't know them, so the game has to introduce them.
+
+- In all-time drafts every spin has a seeded one in eight chance of being a **legend spin**. The wheel lands on "Legends" and a team, and offers three to eight of its greats. About six drafts in ten see at least one.
+- **Every legend has a line that says why he was great**, such as "World Player of the Century". It is always visible in the list, in every style, Blind included. Nobody has to know the name already.
+- This is the only place where the Soviet Union, Yugoslavia, East Germany and clubs whose great days were before 2000 appear.
+- Rerolling the team on a legend spin gives another team's legends. Rerolling the decade leaves the legends for one of that team's decades since 2000, and has no button if the team has none. Rerolling the decade on a normal spin never gives legends.
+- A player with a legend card and a card from the 2000s is one person and can only be drafted once.
+- Legends look special: tape yellow, used nowhere else in the list.
+- Never in Today's squads.
+
+## Languages
+
+English, German, French and Danish. The app starts in the device's language if it is one of the four, otherwise in English. A choice on the home screen overrides that and is remembered.
+
+- Everything the player reads is translated: screens, notes on the result, player facts, country names, dates, shared text, privacy and support pages, and the App Store listing.
+- Written the way handball fans speak in that language, not word for word. German says Kreisläufer, Rückraum Mitte and Siebenmeter. Danish says streg, playmaker and straffekast. French says pivot, demi-centre and jet de sept mètres.
+- German and French address the player informally (du, tu).
+- The engine returns ids and numbers, never sentences. All words live in `src/i18n`.
+- Each language writes the record its own way: 9-0 in English, 9:0 Siege in German, 9-0 i sejre in Danish. French says 9/9, wins out of matches, because a French fan reads 9-0 as a score.
+
+## Ratings
+
+Every player has 0 to 99 ratings.
+
+- Outfield: **attack**, **playmaking**, **defence**, **pace**, and an overall.
+- Goalkeeper: **saves**, **outlet** (long passes that start fast breaks), and an overall.
+
+Ratings are our opinion. The app says so.
+
+### Team rating
+
+- The overall is a weighted average by position. Goalkeeper 20%, centre back 17%, left back 15%, right back 15%, pivot 13%, wings 10% each.
+- Playing outside your main position costs 2 points on that player's overall.
+- Five team lines are shown: goalkeeping, defence, attack, playmaking, pace.
+- **Defence** is built from the best defenders in the middle (backs and pivot), because that is where matches are won.
+- **Weak spots cost you.** Any team line under its threshold pulls the overall down, and it hurts more the further under it is. Seven scorers who can't defend lose to a balanced side.
+- **Played together:** two players from the same team and decade add a small bonus, capped.
+- **Left hand on the right side:** a left-handed right back or right wing is normal and adds nothing. A right-hander there costs a little. Unknown hand costs nothing.
+
+### Grade
+
+S, A+, A, B+, B, C+, C, D from the overall.
+
+### Notes on the result
+
+- Up to three on what was good and three on what wasn't, the most telling first.
+- A player out of position is only named when he is weak there, under 84. A 94 who loses two points is no reason for a defeat.
+- Many players of small teams are amateurs. When the result finds fault with somebody rated 72 or less, it names his position and not him: "This seven is thinnest on the right wing."
+- When all that can be said against the seven is general (the weakest man, someone out of position), a note on the match itself comes first, if there was a close one: lost by one or two goals, in extra time or in the shoot-out, or only drawn. Out in a group, it only names a match in which a win would have been enough for the next round. After a club season it is there when one match was the only one not won, or when a win in it would have made you champion. It is always true for that run (`matchNote.ts`).
+
+### Match simulation
+
+- Each match compares your overall with the opponent's. The expected goal difference grows with the rating gap, and there is a random part, so the better team usually wins but not always.
+- Scores look like handball: about 25 to 38 goals a side. Group and league matches can be drawn. Knockout matches go to extra time and then a seven-metre shoot-out.
+- Everything is seeded. The same seed and the same seven always give the same result, on every device.
+
+### World Championship run
+
+- Uses the real 2027 draw. You take the place of the weakest team in a random group.
+- Top three of each group go through to the main round, with points against the other two qualifiers carried over, then three matches against the qualifiers from the paired group (A with B, C with D, E with F, G with H).
+- Top two of each main-round group reach the quarter-finals: I1 v III2, III1 v I2, II1 v IV2, IV1 v II2. Then semi-finals and final.
+- All other matches are simulated too, so tables are complete.
+- If you go out, the run ends there. "6-2, out in the quarter-final" is a real result.
+- The two semi-final losers play for bronze.
+
+### Club season
+
+- 34 matches, home and away, against 17 clubs from the current-squad club list, using their current strength. Small home advantage.
+- Final table with your team in it.
+
+### Balance targets
+
+Measured over at least 5,000 games with `npm run balance`.
+
+| Drafter | World Championship 9-0 | Typical result | Club 34-0 | Typical result |
+|---|---|---|---|---|
+| Random legal picks | under 1% | out in the main round | 0% | mid-table, 15 to 20 wins |
+| Highest overall that fits | 8 to 15% | semi-final | 1 to 3% | 27 to 30 wins |
+| Smart (balance, saves spots) | 18 to 30% | final | 3 to 8% | 29 to 32 wins |
+
+Budget and today's squads can be harder than this, never easier by more than a few points.
+
+In Budget a smart drafter goes 9-0 in about 1% of games, and 34-0 is next to impossible. The coins have to hurt: someone who always buys the best player finds him too expensive in about half of all spins in all-time drafts, and in three of ten with today's squads. A 98 costs 36 of the 70 coins, a 90 costs 16, an 85 costs 9 and an 80 costs 5, so one star costs as much as four good starters.
+
+## Screens
+
+1. **Home.** The court, the question "Can you go 9-0?" (it changes to 34-0 with clubs), the choices, one big start button, the daily draw, best results. An example spin runs once along the 9-metre line, and again when the competition or the players change. It never loops: motion that doesn't stop pulls the eye off the choices. The big button always plays what the choices say. A half-done draft is offered next to it and only thrown away after a question.
+2. **Draft.** Court with seven positions, the spin, the player list. On a phone the court is on top and the list is below, both visible without scrolling the page. On a wide screen they sit side by side.
+3. **The run.** First the line-up: your seven walk out one by one, and you start the tournament or the season yourself. Then the matches come in one by one with scores. In the World Championship the whole way to the final is there from the start, and what isn't played is only outlined. The later the round, the higher the row, and the final counts up on both sides. Can be skipped at any time.
+4. **Result.** Record, how far you got, grade, your seven with every player's ratings, team lines, what won it and what cost you, and share. Then play again. After a Blind draft the ratings turn over here, the worst first and the grade last. A tap shows them all. Who won the title didn't pay for his weak spot, so a champion never reads "What cost you": it says where it was close, or, after a perfect run, what a very picky fan would say.
+5. **How to play** and **About** (ratings are our opinion, unofficial, data sources, privacy).
+
+Sharing gives an image of the court with the seven names and record, and a dare for whoever gets it, plus text. On iPhone it uses the system share sheet.
+
+## Look
+
+The idea: **the screen is a sports hall floor seen from above.** Indoor handball is played on coloured vinyl floors where the goal area is a different colour from the court. That is our whole visual world. The court is not an illustration inside a card. It is the page.
+
+| Name | Hex | Use |
+|---|---|---|
+| Floor | `#8FD3C1` | mint court floor, the page background |
+| Goal area | `#F2643D` | the 6-metre zone, primary buttons |
+| Ink | `#2A1036` | deep aubergine, all text and court numbers |
+| Line | `#FFFFFF` | court lines, sheets |
+| Tape | `#FFD447` | selection, highlights, the spin |
+| Bench | `#E9F6F1` | quiet surface behind lists |
+
+- **Type:** *Anybody* (variable width) for display. Its width axis is the signature: the record is set ultra wide, player names go narrower as they get longer. *Familjen Grotesk* for everything else. Both are bundled, both cover Nordic and Balkan letters.
+- **Court lines are the structure.** The solid 6-metre arc and the dashed 9-metre arc are drawn to real proportions (court 20 m wide, goal 3 m, arcs 6 m and 9 m from the posts). Sheets and dividers borrow the same line weight. Nothing else is decorated.
+- **One memorable moment:** the spin. Tape lies on the 9-metre line, team names run along it, slow down, and the last one lands in the middle. On a legend spin the tape is ink and the letters are yellow.
+- **The lines tell how it went.** They are white while you play. A title turns them yellow. A perfect run turns the whole floor yellow and the lines ink. Going out before the medals switches the hall lights off: ink floor, dark goal area. The shared picture keeps the light on after a defeat.
+- Corners are square or fully round like court markings, never an in-between card radius. No drop shadows, no gradients, no glass.
+- Sentence case everywhere. No small all-caps labels, no dots between metadata, no arrows in button text.
+- Position markers are discs in the team's two colours with the player's name under them. The disc shows his rating, or his position while ratings are hidden. On the court and in the notes he goes by his surname, or by his whole name if two of the seven share one. What counts as a surname is settled in `src/engine/names.ts`: Toft Hansen, Pérez de Vargas and Ben Salah stay together, Yoon Kyung-shin stays whole because the family name comes first, and so does any name that can't be shortened safely. The shared picture and the lists have the full name. A name never runs across the goal-area line. No crests, no photos, no kit designs.
+- A match won is white, a draw a light floor green (`#C9E8DF`), a defeat ink.
+- Reduced motion: no spin, no counting, results appear at once.
+- On the iPhone, whatever is written to be read follows the text size set there. The court doesn't, because seven players have to fit on it.
+
+## Tech
+
+- Vite, React and TypeScript. No backend, no accounts, no analytics, no ads, no network requests at runtime.
+- Capacitor wraps the same build into the iPhone app, with haptics, the share sheet and safe areas.
+- `src/engine`: pure TypeScript rules, no text. `src/data`: generated from `data/`. `src/i18n`: all words. `src/ui`: screens.
+- Saves in local storage under one versioned key.
+
+### Ways considered
+
+1. **One web app wrapped with Capacitor (chosen).** One codebase, both places, updated together. The risk is Apple seeing it as a wrapped website, so the game is fully bundled, works offline and uses native features.
+2. **Native SwiftUI app plus a separate website.** Best iPhone feel, but everything is built and fixed twice.
+3. **React Native for both.** One codebase, but the web version is weaker, and the web link is how this game spreads.
+
+## Not in the first version
+
+Women's handball, live multiplayer, online leaderboards, accounts, more than four languages, Android. The data format does not block any of them.
+
+## Legal position
+
+Real names are used as facts. No crests, logos, tournament emblems, photos or kits. The app says it is unofficial. Using real players' names in a commercial app still carries some risk, more so if the app is paid, so the release notes say so plainly.

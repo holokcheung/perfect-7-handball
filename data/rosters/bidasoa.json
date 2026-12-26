@@ -1,0 +1,33 @@
+{
+  "team": "bidasoa",
+  "eras": {
+    "1990s": [
+      {"qid":"Q187369","name":"Tomas Svensson","pos":["GK"],"hand":"R","ovr":93,"sav":94,"out":89,"fact":"Champions League winner 1995 as Bidasoa's goalkeeper","legend":true},
+      {"qid":"Q2092721","name":"Jordi Nuñez","pos":["GK"],"hand":null,"ovr":85,"sav":86,"out":79},
+      {"qid":"Q5859253","name":"Fernando Bolea","pos":["LW"],"hand":"R","ovr":80,"att":82,"ply":60,"def":68,"spd":87},
+      {"qid":"Q328497","name":"Bogdan Wenta","pos":["LB","CB"],"hand":"R","ovr":90,"att":91,"ply":87,"def":80,"spd":74,"fact":"Spanish Cup winner 1991 with Bidasoa, later Poland's coach","legend":true},
+      {"qid":"Q549425","name":"Alfreð Gíslason","pos":["LB"],"hand":"R","ovr":87,"att":90,"ply":80,"def":76,"spd":72,"fact":"Later coached Germany"},
+      {"qid":"Q835230","name":"Nenad Peruničić","pos":["LB"],"hand":"R","ovr":91,"att":95,"ply":80,"def":74,"spd":74,"fact":"Champions League winner 1995, 14 goals in the two-leg final","legend":true},
+      {"qid":"Q2092777","name":"Jesús Olalla","pos":["CB"],"hand":"R","ovr":83,"att":81,"ply":87,"def":76,"spd":78},
+      {"qid":"Q2025641","name":"Oleg Kiselyov","pos":["CB","LB"],"hand":"R","ovr":88,"att":88,"ply":89,"def":80,"spd":80,"fact":"Olympic champion 1992, Champions League winner 1995","legend":true},
+      {"qid":"Q16739396","name":"Igor Butulija","pos":["RB"],"hand":"L","ovr":82,"att":85,"ply":74,"def":72,"spd":74},
+      {"qid":"Q113225411","name":"Iñaki Ordoñez","pos":["RB"],"hand":"L","ovr":73,"att":75,"ply":66,"def":70,"spd":72},
+      {"qid":"Q2256539","name":"Aitor Etxaburu","pos":["PV"],"hand":"R","ovr":85,"att":83,"ply":64,"def":90,"spd":72,"fact":"Won the Champions Cup with Bidasoa in 1995"}
+    ],
+    "2020s": [
+      {"qid":"Q744310","name":"José Manuel Sierra","pos":["GK"],"hand":null,"ovr":79,"sav":80,"out":77},
+      {"qid":"Q110392526","name":"Jakub Skrzyniarz","pos":["GK"],"hand":null,"ovr":81,"sav":82,"out":76},
+      {"qid":"Q26978772","name":"Leonel Maciel","pos":["GK"],"hand":null,"ovr":83,"sav":84,"out":77},
+      {"qid":"Q377826","name":"Adrián Crowley","pos":["LW"],"hand":"R","ovr":78,"att":79,"ply":62,"def":68,"spd":85},
+      {"qid":"x-eneko-furundarena","name":"Eneko Furundarena","pos":["LB"],"hand":null,"ovr":77,"att":78,"ply":72,"def":76,"spd":74,"src":"https://es.wikipedia.org/wiki/Club_Deportivo_Bidasoa"},
+      {"qid":"Q116778293","name":"Jon Azkue Saizar","pos":["CB"],"hand":"R","ovr":78,"att":76,"ply":82,"def":74,"spd":75},
+      {"qid":"x-gorka-nieto","name":"Gorka Nieto","pos":["CB"],"hand":null,"ovr":77,"att":76,"ply":80,"def":72,"spd":76,"src":"https://es.wikipedia.org/wiki/Club_Deportivo_Bidasoa"},
+      {"qid":"Q18127720","name":"Rodrigo Salinas Muñoz","pos":["RB"],"hand":"L","ovr":82,"att":85,"ply":77,"def":72,"spd":74},
+      {"qid":"Q28147817","name":"Donát Bartók","pos":["RB"],"hand":null,"ovr":78,"att":80,"ply":74,"def":72,"spd":74},
+      {"qid":"Q42318929","name":"Kauldi Odriozola","pos":["RW"],"hand":"L","ovr":83,"att":85,"ply":62,"def":72,"spd":89},
+      {"qid":"x-inaki-cavero","name":"Iñaki Cavero","pos":["RW"],"hand":null,"ovr":75,"att":76,"ply":58,"def":68,"spd":82,"src":"https://es.wikipedia.org/wiki/Club_Deportivo_Bidasoa"},
+      {"qid":"Q660667","name":"Julen Aguinagalde","pos":["PV"],"hand":"R","ovr":85,"att":86,"ply":68,"def":80,"spd":68,"fact":"World champion 2013"},
+      {"qid":"Q19661955","name":"Esteban Salinas","pos":["PV"],"hand":"R","ovr":80,"att":80,"ply":60,"def":81,"spd":68}
+    ]
+  }
+}

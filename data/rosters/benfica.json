@@ -1,0 +1,56 @@
+{
+  "team": "benfica",
+  "eras": {
+    "2010s": [
+      {"qid":"Q893854","name":"Borko Ristovski","pos":["GK"],"hand":null,"ovr":86,"sav":87,"out":80},
+      {"qid":"Q6351641","name":"Nikola Mitrevski","pos":["GK"],"hand":null,"ovr":82,"sav":83,"out":77},
+      {"qid":"Q9093373","name":"Vicente Álamo","pos":["GK"],"hand":null,"ovr":78,"sav":79,"out":74},
+      {"qid":"Q83411344","name":"Fábio Vidrago","pos":["LW"],"hand":null,"ovr":78,"att":79,"ply":60,"def":69,"spd":88},
+      {"qid":"Q60748932","name":"Alexandre Cavalcanti","pos":["LB"],"hand":"R","ovr":81,"att":82,"ply":75,"def":84,"spd":76},
+      {"qid":"Q17198435","name":"Arthur Patrianova","pos":["LB"],"hand":null,"ovr":78,"att":82,"ply":71,"def":73,"spd":75},
+      {"qid":"Q5041897","name":"Carlos Carneiro","pos":["CB"],"hand":null,"ovr":81,"att":79,"ply":85,"def":73,"spd":76},
+      {"qid":"Q16232851","name":"Tiago Pereira","pos":["CB"],"hand":null,"ovr":76,"att":74,"ply":80,"def":75,"spd":76},
+      {"qid":"Q18919863","name":"João Pedro Silva","pos":["CB"],"hand":null,"ovr":80,"att":80,"ply":82,"def":72,"spd":81},
+      {"qid":"Q83412015","name":"Belone Moreira","pos":["RB"],"hand":null,"ovr":80,"att":82,"ply":76,"def":73,"spd":79},
+      {"qid":"Q7606303","name":"Stefan Terzić","pos":["RB"],"hand":"L","ovr":79,"att":83,"ply":72,"def":73,"spd":74},
+      {"qid":"Q3201168","name":"Kévynn Nyokas","pos":["RB","RW"],"hand":"L","ovr":83,"att":86,"ply":76,"def":74,"spd":81,"fact":"World champion 2015"},
+      {"qid":"Q82813610","name":"António Areia","pos":["RW"],"hand":"L","ovr":79,"att":82,"ply":60,"def":66,"spd":85},
+      {"qid":"Q1364383","name":"René Toft Hansen","pos":["PV"],"hand":"R","ovr":86,"att":86,"ply":68,"def":88,"spd":71,"fact":"Olympic champion 2016"}
+    ],
+    "2020s": [
+      {"qid":"Q57786045","name":"Sergey Hernández","pos":["GK"],"hand":null,"ovr":87,"sav":88,"out":82},
+      {"qid":"Q96333379","name":"Gustavo Capdeville","pos":["GK"],"hand":null,"ovr":82,"sav":83,"out":77},
+      {"qid":"Q580491","name":"Jonas Källman","pos":["LW"],"hand":"R","ovr":83,"att":83,"ply":70,"def":80,"spd":82},
+      {"qid":"Q119947953","name":"Stiven Tobar Valencia","pos":["LW"],"hand":"R","ovr":80,"att":81,"ply":60,"def":68,"spd":91},
+      {"qid":"Q94554","name":"Petar Đorđić","pos":["LB"],"hand":"R","ovr":87,"att":92,"ply":80,"def":73,"spd":74},
+      {"qid":"Q17353038","name":"Filip Taleski","pos":["LB"],"hand":"R","ovr":80,"att":82,"ply":75,"def":82,"spd":75},
+      {"qid":"Q6015193","name":"Miguel Sánchez-Migallón","pos":["LB"],"hand":"R","ovr":81,"att":74,"ply":74,"def":93,"spd":79},
+      {"qid":"Q60662536","name":"Lazar Kukić","pos":["CB"],"hand":"R","ovr":85,"att":85,"ply":87,"def":75,"spd":83},
+      {"qid":"x-ander-izquierdo","name":"Ander Izquierdo","pos":["CB"],"hand":null,"ovr":80,"att":79,"ply":83,"def":74,"spd":79,"src":"https://www.flashscore.pt/noticias/exclusivo-com-ander-izquierdo-benfica-tem-todas-as-condicoes-para-fazer-uma-grande-epoca/nwIB3cKh/"},
+      {"qid":"Q27049315","name":"Demis Grigoraș","pos":["RB"],"hand":"L","ovr":84,"att":88,"ply":77,"def":75,"spd":75},
+      {"qid":"Q83412015","name":"Belone Moreira","pos":["RB"],"hand":null,"ovr":79,"att":81,"ply":77,"def":72,"spd":74},
+      {"qid":"Q2019061","name":"Ole Rahmel","pos":["RW"],"hand":"L","ovr":84,"att":86,"ply":66,"def":72,"spd":89},
+      {"qid":"Q72111198","name":"Mikita Vailupau","pos":["RW"],"hand":"L","ovr":83,"att":86,"ply":62,"def":68,"spd":86},
+      {"qid":"Q46998220","name":"Alexis Borges","pos":["PV"],"hand":"R","ovr":84,"att":84,"ply":62,"def":86,"spd":70},
+      {"qid":"Q23771461","name":"Rogério Moraes","pos":["PV"],"hand":"R","ovr":85,"att":87,"ply":59,"def":86,"spd":67}
+    ],
+    "now": [
+      {"qid":"x-tobias-thulin","name":"Tobias Thulin","pos":["GK"],"hand":null,"ovr":84,"sav":85,"out":79,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"x-breki-hrafn-arnason","name":"Breki Hrafn Árnason","pos":["GK"],"hand":null,"ovr":73,"sav":74,"out":71,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"x-sindre-heldal","name":"Sindre Heldal","pos":["LW"],"hand":null,"ovr":80,"att":82,"ply":60,"def":68,"spd":89,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"x-goncalo-meireles","name":"Gonçalo Meireles","pos":["LW"],"hand":null,"ovr":74,"att":75,"ply":58,"def":67,"spd":84,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"x-william-bogojevic","name":"William Bogojevic","pos":["LB"],"hand":null,"ovr":80,"att":83,"ply":75,"def":74,"spd":76,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"x-joao-bandeira","name":"João Bandeira","pos":["LB"],"hand":null,"ovr":78,"att":82,"ply":71,"def":70,"spd":79,"src":"https://globalsportsarchive.com/people/handball/joao-bandeira/506023/"},
+      {"qid":"x-aurelien-padolus","name":"Aurélien Padolus","pos":["LB"],"hand":null,"ovr":77,"att":79,"ply":71,"def":78,"spd":76,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"x-alejandro-barbeito","name":"Alejandro Barbeito","pos":["CB"],"hand":null,"ovr":81,"att":81,"ply":83,"def":74,"spd":81,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"x-ander-izquierdo","name":"Ander Izquierdo","pos":["CB"],"hand":null,"ovr":80,"att":79,"ply":83,"def":74,"spd":79,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"Q119819312","name":"Joaquim Nazaré","pos":["RB"],"hand":"L","ovr":82,"att":86,"ply":75,"def":74,"spd":78},
+      {"qid":"x-bernardo-pegas","name":"Bernardo Pegas","pos":["RB"],"hand":null,"ovr":72,"att":74,"ply":67,"def":69,"spd":74,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"Q72111198","name":"Mikita Vailupau","pos":["RW"],"hand":"L","ovr":82,"att":85,"ply":62,"def":67,"spd":84},
+      {"qid":"x-afonso-freire-mendes","name":"Afonso Freire Mendes","pos":["RW"],"hand":null,"ovr":72,"att":73,"ply":56,"def":66,"spd":84,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"},
+      {"qid":"Q46998220","name":"Alexis Borges","pos":["PV"],"hand":"R","ovr":80,"att":79,"ply":62,"def":84,"spd":65},
+      {"qid":"Q114980642","name":"Javier Rodríguez","pos":["PV"],"hand":"R","ovr":84,"att":86,"ply":64,"def":82,"spd":76},
+      {"qid":"x-fabio-silva","name":"Fábio Silva","pos":["PV"],"hand":null,"ovr":78,"att":81,"ply":60,"def":76,"spd":73,"src":"https://en.wikipedia.org/wiki/S.L._Benfica_(handball)"}
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "team": "AUT",
+  "eras": {
+    "1990s": [
+      {"qid": "Q496817", "name": "Andreas Dittert", "pos": ["LB"], "hand": "R", "ovr": 89, "att": 93, "ply": 81, "def": 79, "spd": 80, "fact": "Austria's record scorer with 1,089 goals"},
+      {"qid": "Q1382829", "name": "Ewald Humenberger", "pos": ["GK"], "hand": null, "ovr": 84, "sav": 84, "out": 75, "fact": "246 caps, an Austrian record", "src": "https://de.wikipedia.org/wiki/Ewald_Humenberger"},
+      {"qid": "Q113621877", "name": "Werner Möstl", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 80, "out": 71, "fact": "103 caps, father of Constantin Möstl", "src": "https://de.wikipedia.org/wiki/Werner_Möstl"},
+      {"qid": "Q1176794", "name": "David Szlezak", "pos": ["RW"], "hand": "L", "ovr": 79, "att": 82, "ply": 63, "def": 66, "spd": 84, "fact": "Made his debut in August 1996"},
+      {"qid": "Q876942", "name": "Viktor Szilágyi", "pos": ["CB", "LB"], "hand": "R", "ovr": 80, "att": 80, "ply": 81, "def": 71, "spd": 81, "fact": "Made his debut in February 1998"},
+      {"qid": "Q56419036", "name": "Zoltan Cordas", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 84, "ply": 76, "def": 72, "spd": 73, "fact": "198 goals in only 37 caps", "src": "https://de.wikipedia.org/wiki/Zoltan_Cordas"},
+      {"qid": "Q12798631", "name": "Peter Mahne", "pos": ["LB", "RB"], "hand": null, "ovr": 79, "att": 82, "ply": 74, "def": 75, "spd": 69, "fact": "2.00 m tall and could throw with both hands", "src": "https://de.wikipedia.org/wiki/Peter_Mahne"},
+      {"qid": "Q16508856", "name": "Harald Beilschmied", "pos": ["PV", "RB"], "hand": "L", "ovr": 77, "att": 78, "ply": 64, "def": 80, "spd": 68, "fact": "92 caps and 185 goals", "src": "https://de.wikipedia.org/wiki/Harald_Beilschmied"},
+      {"qid": "Q2057598", "name": "Patrick Fölser", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 76, "ply": 58, "def": 81, "spd": 70, "fact": "Made his debut in November 1996"}
+    ],
+    "2000s": [
+      {"qid": "Q876942", "name": "Viktor Szilágyi", "pos": ["CB", "LB"], "hand": "R", "ovr": 88, "att": 86, "ply": 90, "def": 81, "spd": 85, "fact": "Champions League winner 2007 with Kiel"},
+      {"qid": "Q2163023", "name": "Roland Schlinger", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 85, "ply": 77, "def": 77, "spd": 77, "fact": "595 goals in 168 games for Austria", "src": "https://de.wikipedia.org/wiki/Roland_Schlinger"},
+      {"qid": "Q1901857", "name": "Markus Wagesreiter", "pos": ["LB", "PV"], "hand": null, "ovr": 75, "att": 69, "ply": 68, "def": 85, "spd": 70, "fact": "143 games for Austria, played at the home Euro 2010", "src": "https://de.wikipedia.org/wiki/Markus_Wagesreiter"},
+      {"qid": "Q1115852", "name": "Konrad Wilczynski", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 68, "def": 68, "spd": 86, "fact": "Bundesliga top scorer 2008", "src": "https://de.wikipedia.org/wiki/Konrad_Wilczynski"},
+      {"qid": "Q2159164", "name": "Robert Weber", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 85, "ply": 64, "def": 66, "spd": 89, "fact": "First game for Austria in 2004"},
+      {"qid": "Q1176794", "name": "David Szlezak", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 85, "ply": 66, "def": 68, "spd": 84, "fact": "157 games for Austria, captain of the national team"},
+      {"qid": "Q1682807", "name": "Janko Božović", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 82, "ply": 71, "def": 68, "spd": 71, "fact": "Right back, 2.03 m tall"},
+      {"qid": "Q1370882", "name": "Lucas Mayer", "pos": ["RB", "LB"], "hand": "L", "ovr": 72, "att": 74, "ply": 69, "def": 70, "spd": 69},
+      {"qid": "Q2057598", "name": "Patrick Fölser", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 84, "ply": 63, "def": 86, "spd": 73, "fact": "567 goals in 218 games for Austria"},
+      {"qid": "Q1382829", "name": "Ewald Humenberger", "pos": ["GK"], "hand": null, "ovr": 81, "sav": 81, "out": 72, "fact": "Record 246 games for Austria", "src": "https://de.wikipedia.org/wiki/Ewald_Humenberger"},
+      {"qid": "Q2422267", "name": "Thomas Bauer", "pos": ["GK"], "hand": "R", "ovr": 78, "sav": 78, "out": 79, "fact": "First game for Austria in 2007"}
+    ],
+    "2010s": [
+      {"qid": "Q876942", "name": "Viktor Szilágyi", "pos": ["CB", "LB"], "hand": "R", "ovr": 87, "att": 84, "ply": 91, "def": 80, "spd": 78, "fact": "34 goals at the home Euro 2010"},
+      {"qid": "Q16102014", "name": "Nikola Bilyk", "pos": ["LB", "CB"], "hand": "R", "ovr": 87, "att": 90, "ply": 83, "def": 82, "spd": 83, "fact": "Moved to Kiel at 19"},
+      {"qid": "Q2163023", "name": "Roland Schlinger", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 87, "ply": 78, "def": 80, "spd": 77, "fact": "28 goals at the home Euro 2010", "src": "https://de.wikipedia.org/wiki/Roland_Schlinger"},
+      {"qid": "Q2535700", "name": "Vytautas Žiūra", "pos": ["CB"], "hand": "R", "ovr": 79, "att": 79, "ply": 81, "def": 72, "spd": 75, "fact": "15 goals at the home Euro 2010", "src": "https://de.wikipedia.org/wiki/Vytautas_Žiūra"},
+      {"qid": "Q2159164", "name": "Robert Weber", "pos": ["RW"], "hand": "L", "ovr": 89, "att": 94, "ply": 68, "def": 69, "spd": 90, "fact": "42 goals at the 2015 World Championship"},
+      {"qid": "Q13383428", "name": "Raul Santos", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 66, "def": 68, "spd": 91, "fact": "30 goals at the 2015 World Championship"},
+      {"qid": "Q1115852", "name": "Konrad Wilczynski", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 87, "ply": 69, "def": 68, "spd": 83, "fact": "30 goals at the 2011 World Championship", "src": "https://de.wikipedia.org/wiki/Konrad_Wilczynski"},
+      {"qid": "Q17496434", "name": "Sebastian Frimmel", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 87, "ply": 65, "def": 69, "spd": 89, "fact": "25 goals at the 2019 World Championship"},
+      {"qid": "Q1682807", "name": "Janko Božović", "pos": ["RB"], "hand": "L", "ovr": 83, "att": 87, "ply": 76, "def": 77, "spd": 74, "fact": "Right back, 2.03 m tall"},
+      {"qid": "Q1913975", "name": "Maximilian Hermann", "pos": ["RB"], "hand": "L", "ovr": 78, "att": 80, "ply": 74, "def": 75, "spd": 74, "fact": "Twin brother of left back Alexander"},
+      {"qid": "Q1341725", "name": "Nikola Marinovic", "pos": ["GK"], "hand": "R", "ovr": 86, "sav": 86, "out": 77, "fact": "169 games for Austria", "src": "https://de.wikipedia.org/wiki/Nikola_Marinovic"},
+      {"qid": "Q2422267", "name": "Thomas Bauer", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 84, "out": 85, "fact": "Played at eight major tournaments"},
+      {"qid": "Q2057598", "name": "Patrick Fölser", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 83, "ply": 63, "def": 86, "spd": 68, "fact": "22 goals at the 2011 World Championship"},
+      {"qid": "Q1390294", "name": "Fabian Posch", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 78, "ply": 61, "def": 85, "spd": 73},
+      {"qid": "Q18028656", "name": "Tobias Wagner", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 83, "ply": 59, "def": 80, "spd": 70}
+    ],
+    "2020s": [
+      {"qid": "Q16102014", "name": "Nikola Bilyk", "pos": ["LB", "CB"], "hand": "R", "ovr": 88, "att": 90, "ply": 85, "def": 83, "spd": 83, "fact": "46 goals at Euro 2020, where Austria came eighth"},
+      {"qid": "Q115636896", "name": "Constantin Möstl", "pos": ["GK"], "hand": "R", "ovr": 88, "sav": 88, "out": 82, "fact": "Eighth at Euro 2024"},
+      {"qid": "Q2422267", "name": "Thomas Bauer", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 80, "out": 82, "fact": "Eighth at Euro 2020"},
+      {"qid": "Q57170141", "name": "Thomas Eichberger", "pos": ["GK"], "hand": "L", "ovr": 77, "sav": 77, "out": 69, "fact": "Eighth at Euro 2020"},
+      {"qid": "Q17496434", "name": "Sebastian Frimmel", "pos": ["LW"], "hand": "R", "ovr": 87, "att": 90, "ply": 67, "def": 72, "spd": 90, "fact": "31 goals at the 2021 World Championship"},
+      {"qid": "Q13383428", "name": "Raul Santos", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 81, "ply": 62, "def": 64, "spd": 85, "fact": "Eighth at Euro 2020"},
+      {"qid": "Q2159164", "name": "Robert Weber", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 92, "ply": 68, "def": 66, "spd": 82, "fact": "All-star team at Euro 2024, aged 38"},
+      {"qid": "Q22938301", "name": "Julian Ranftl", "pos": ["RW"], "hand": "L", "ovr": 74, "att": 76, "ply": 60, "def": 65, "spd": 81, "fact": "Played at the 2021 World Championship", "src": "https://de.wikipedia.org/wiki/Österreichische_Männer-Handballnationalmannschaft"},
+      {"qid": "Q56293093", "name": "Lukas Hutecek", "pos": ["LB"], "hand": "R", "ovr": 86, "att": 88, "ply": 82, "def": 78, "spd": 82, "fact": "29 goals at Euro 2024"},
+      {"qid": "Q16739613", "name": "Gerald Zeiner", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 76, "ply": 80, "def": 71, "spd": 75, "fact": "Eighth at Euro 2020"},
+      {"qid": "Q1682807", "name": "Janko Božović", "pos": ["RB"], "hand": "L", "ovr": 83, "att": 88, "ply": 78, "def": 72, "spd": 67, "fact": "34 goals at Euro 2020"},
+      {"qid": "Q28803454", "name": "Boris Zivkovic", "pos": ["RB"], "hand": "L", "ovr": 78, "att": 80, "ply": 76, "def": 72, "spd": 76, "fact": "Eighth at Euro 2020 and 2024"},
+      {"qid": "Q18028656", "name": "Tobias Wagner", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 88, "ply": 62, "def": 82, "spd": 71, "fact": "30 goals at Euro 2024"},
+      {"qid": "Q29051863", "name": "Lukas Herburger", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 76, "ply": 61, "def": 93, "spd": 73, "fact": "Eighth at Euro 2020 and 2024"},
+      {"qid": "Q1390294", "name": "Fabian Posch", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 81, "ply": 62, "def": 83, "spd": 71, "fact": "21 goals at Euro 2020"}
+    ]
+  }
+}

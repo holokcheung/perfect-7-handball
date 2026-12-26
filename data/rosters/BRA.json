@@ -1,0 +1,72 @@
+{
+  "team": "BRA",
+  "eras": {
+    "2000s": [
+      {"qid":"Q6735619","name":"Maik dos Santos","pos":["GK"],"hand":null,"ovr":82,"sav":83,"out":77,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"x-alexandre-vasconcelos","name":"Alexandre Vasconcelos","pos":["GK"],"hand":null,"ovr":73,"sav":74,"out":70,"src":"https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_%E2%80%93_Men%27s_team_rosters"},
+      {"qid":"Q5442037","name":"Felipe Borges","pos":["LW"],"hand":"R","ovr":83,"att":85,"ply":64,"def":70,"spd":90,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"x-helio-justino","name":"Hélio Justino","pos":["LW","RW"],"hand":null,"ovr":76,"att":78,"ply":62,"def":68,"spd":82,"src":"https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_%E2%80%93_Men%27s_team_rosters"},
+      {"qid":"Q176228","name":"Bruno Souza","pos":["LB"],"hand":"R","ovr":90,"att":94,"ply":82,"def":77,"spd":79,"fact":"623 goals in 196 games for Brazil","src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"x-jaqson-kojoroski","name":"Jaqson Kojoroski","pos":["LB"],"hand":null,"ovr":75,"att":74,"ply":68,"def":82,"spd":73,"src":"https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_%E2%80%93_Men%27s_team_rosters"},
+      {"qid":"x-leonardo-bortolini","name":"Leonardo Bortolini","pos":["CB"],"hand":null,"ovr":77,"att":77,"ply":79,"def":71,"spd":76,"src":"https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_%E2%80%93_Men%27s_team_rosters"},
+      {"qid":"Q4979388","name":"Bruno Santana","pos":["CB"],"hand":null,"ovr":75,"att":72,"ply":79,"def":74,"spd":76,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q5444862","name":"Fernando Pacheco Filho","pos":["RB"],"hand":null,"ovr":79,"att":82,"ply":73,"def":73,"spd":77,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q7312688","name":"Renato Tupan Ruy","pos":["RB","RW"],"hand":"L","ovr":78,"att":80,"ply":72,"def":75,"spd":79},
+      {"qid":"Q27969181","name":"Adalberto Silva","pos":["RW"],"hand":null,"ovr":75,"att":77,"ply":58,"def":67,"spd":83,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"x-daniel-baldacin","name":"Daniel Baldacin","pos":["PV"],"hand":null,"ovr":74,"att":74,"ply":58,"def":77,"spd":69,"src":"https://en.wikipedia.org/wiki/Handball_at_the_2004_Summer_Olympics_%E2%80%93_Men%27s_team_rosters"},
+      {"qid":"x-carlos-ertel","name":"Carlos Ertel","pos":["PV"],"hand":null,"ovr":77,"att":78,"ply":60,"def":78,"spd":71,"src":"https://en.wikipedia.org/wiki/Handball_at_the_2008_Summer_Olympics_%E2%80%93_Men%27s_team_rosters"}
+    ],
+    "2010s": [
+      {"qid":"Q6735619","name":"Maik dos Santos","pos":["GK"],"hand":null,"ovr":83,"sav":84,"out":78,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q18921320","name":"César Almeida","pos":["GK"],"hand":null,"ovr":82,"sav":83,"out":76,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q5442037","name":"Felipe Borges","pos":["LW"],"hand":"R","ovr":86,"att":88,"ply":66,"def":72,"spd":90,"fact":"Record 228 games for Brazil","src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q10382112","name":"Thiagus Petrus","pos":["LB"],"hand":"R","ovr":84,"att":77,"ply":78,"def":98,"spd":77},
+      {"qid":"Q26260153","name":"Haniel Langaro","pos":["LB"],"hand":"R","ovr":84,"att":89,"ply":76,"def":75,"spd":79},
+      {"qid":"Q60728874","name":"Raul Nantes","pos":["LB"],"hand":null,"ovr":79,"att":83,"ply":71,"def":74,"spd":75,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q18919863","name":"João Pedro Silva","pos":["CB"],"hand":null,"ovr":82,"att":82,"ply":83,"def":73,"spd":83,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q10294846","name":"Henrique Teixeira","pos":["CB"],"hand":null,"ovr":79,"att":74,"ply":81,"def":86,"spd":75,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q18921927","name":"Diogo Hubner","pos":["CB"],"hand":null,"ovr":78,"att":73,"ply":80,"def":85,"spd":75,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q18919376","name":"José Toledo","pos":["RB"],"hand":"L","ovr":85,"att":89,"ply":78,"def":73,"spd":79},
+      {"qid":"Q5444862","name":"Fernando Pacheco Filho","pos":["RB"],"hand":null,"ovr":79,"att":82,"ply":73,"def":73,"spd":74,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q10286855","name":"Fábio Chiuffa","pos":["RW"],"hand":"L","ovr":83,"att":85,"ply":62,"def":70,"spd":90,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q18921502","name":"Lucas Cândido","pos":["RW"],"hand":null,"ovr":75,"att":77,"ply":58,"def":68,"spd":84,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q19662086","name":"Alexandro Pozzer","pos":["PV"],"hand":null,"ovr":80,"att":83,"ply":60,"def":78,"spd":71,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q10391634","name":"Vinícius Teixeira","pos":["PV"],"hand":null,"ovr":79,"att":81,"ply":60,"def":78,"spd":73,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"}
+    ],
+    "2020s": [
+      {"qid":"Q27049389","name":"Rangel da Rosa","pos":["GK"],"hand":null,"ovr":84,"sav":85,"out":78,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q26979969","name":"Leonardo Terçariol","pos":["GK"],"hand":null,"ovr":79,"sav":80,"out":76,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q28465853","name":"Guilherme Torriani","pos":["LW"],"hand":null,"ovr":78,"att":79,"ply":60,"def":70,"spd":88,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q116233665","name":"Jean-Pierre Dupoux","pos":["LW"],"hand":"R","ovr":79,"att":82,"ply":62,"def":66,"spd":84},
+      {"qid":"Q10382112","name":"Thiagus Petrus","pos":["LB"],"hand":"R","ovr":84,"att":77,"ply":78,"def":99,"spd":75},
+      {"qid":"Q26260153","name":"Haniel Langaro","pos":["LB"],"hand":"R","ovr":87,"att":91,"ply":80,"def":79,"spd":77},
+      {"qid":"Q125790217","name":"Bryan Monte","pos":["LB"],"hand":"R","ovr":82,"att":87,"ply":72,"def":74,"spd":78,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q18919863","name":"João Pedro Silva","pos":["CB"],"hand":null,"ovr":81,"att":81,"ply":83,"def":73,"spd":81,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q28465991","name":"Leonardo Dutra","pos":["CB"],"hand":null,"ovr":78,"att":78,"ply":80,"def":71,"spd":81},
+      {"qid":"Q18919376","name":"José Toledo","pos":["RB"],"hand":"L","ovr":82,"att":86,"ply":76,"def":71,"spd":75},
+      {"qid":"Q60729024","name":"Gustavo Rodrigues","pos":["RB"],"hand":null,"ovr":81,"att":85,"ply":73,"def":73,"spd":77},
+      {"qid":"Q60728900","name":"Rudolph Hackbarth","pos":["RW"],"hand":"L","ovr":83,"att":85,"ply":62,"def":72,"spd":89,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q10286855","name":"Fábio Chiuffa","pos":["RW"],"hand":"L","ovr":79,"att":82,"ply":62,"def":67,"spd":83,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q23771461","name":"Rogério Moraes","pos":["PV"],"hand":"R","ovr":86,"att":87,"ply":60,"def":88,"spd":67,"src":"https://de.wikipedia.org/wiki/Brasilianische_M%C3%A4nner-Handballnationalmannschaft"},
+      {"qid":"Q131916896","name":"Edy Silva","pos":["PV"],"hand":null,"ovr":82,"att":85,"ply":64,"def":78,"spd":75,"src":"https://en.wikipedia.org/wiki/Brazil_men%27s_national_handball_team"}
+    ],
+    "now": [
+      {"qid":"Q27049389","name":"Rangel da Rosa","pos":["GK"],"hand":null,"ovr":84,"sav":85,"out":78},
+      {"qid":"x-mateus-nascimento","name":"Mateus Nascimento","pos":["GK"],"hand":null,"ovr":75,"sav":76,"out":72,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/BRA.PDF"},
+      {"qid":"Q28465853","name":"Guilherme Torriani","pos":["LW"],"hand":null,"ovr":79,"att":80,"ply":60,"def":71,"spd":88},
+      {"qid":"Q116233665","name":"Jean-Pierre Dupoux","pos":["LW"],"hand":"R","ovr":78,"att":81,"ply":62,"def":66,"spd":82},
+      {"qid":"Q26260153","name":"Haniel Langaro","pos":["LB"],"hand":"R","ovr":86,"att":90,"ply":80,"def":79,"spd":75},
+      {"qid":"Q125790217","name":"Bryan Monte","pos":["LB"],"hand":"R","ovr":82,"att":87,"ply":72,"def":76,"spd":79},
+      {"qid":"Q10382112","name":"Thiagus Petrus","pos":["LB"],"hand":"R","ovr":83,"att":76,"ply":78,"def":98,"spd":71},
+      {"qid":"Q123339319","name":"Leonardo Abrahão","pos":["CB"],"hand":"R","ovr":76,"att":74,"ply":80,"def":69,"spd":81},
+      {"qid":"x-tarcisio-oliveira","name":"Tarcísio Oliveira","pos":["CB"],"hand":null,"ovr":75,"att":73,"ply":78,"def":73,"spd":78,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/BRA.PDF"},
+      {"qid":"x-vinicios-carvalho","name":"Vinícios Carvalho","pos":["RB"],"hand":null,"ovr":78,"att":81,"ply":72,"def":72,"spd":77,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/BRA.PDF"},
+      {"qid":"x-mikael-lopes-candido","name":"Mikael Lopes Cândido","pos":["RB"],"hand":null,"ovr":77,"att":80,"ply":71,"def":70,"spd":81,"src":"https://www.ihf.info/member-federations/brazil/120/news/261873"},
+      {"qid":"Q60728900","name":"Rudolph Hackbarth","pos":["RW"],"hand":"L","ovr":83,"att":85,"ply":62,"def":72,"spd":88,"fact":"South and Central American Championship top scorer 2026"},
+      {"qid":"x-marcos-da-silva","name":"Marcos da Silva","pos":["RW"],"hand":null,"ovr":77,"att":79,"ply":58,"def":69,"spd":86,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/BRA.PDF"},
+      {"qid":"Q23771461","name":"Rogério Moraes","pos":["PV"],"hand":"R","ovr":85,"att":86,"ply":60,"def":88,"spd":65},
+      {"qid":"Q131916896","name":"Edy Silva","pos":["PV"],"hand":null,"ovr":84,"att":87,"ply":66,"def":80,"spd":75},
+      {"qid":"x-guilherme-borges","name":"Guilherme Borges","pos":["PV"],"hand":null,"ovr":79,"att":80,"ply":60,"def":81,"spd":71,"src":"https://www.ihf.info/sites/default/files/competitions/44b73494-49fa-42b5-b16e-59cc0c6c0d8c/pdf/BRA.PDF"}
+    ]
+  }
+}

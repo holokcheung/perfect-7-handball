@@ -1,0 +1,57 @@
+{ "team": "drott", "eras": {
+  "1980s": [
+    {"qid": "Q110799394", "name": "Tomas Gustafsson", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 74, "fact": "Four Swedish titles with Drott", "src": "https://sv.wikipedia.org/wiki/Tomas_Gustafsson_(handbollsspelare)"},
+    {"qid": "Q5570201", "name": "Göran Bengtsson", "pos": ["LW"], "hand": "R", "ovr": 82, "att": 83, "ply": 69, "def": 71, "spd": 85, "fact": "Sweden's player of the year 1980/81"},
+    {"qid": "Q1379182", "name": "Ola Lindgren", "pos": ["LB", "PV"], "hand": "R", "ovr": 86, "att": 81, "ply": 78, "def": 94, "spd": 75, "fact": "Sweden's player of the year 1988/89"},
+    {"qid": "Q1374909", "name": "Magnus Andersson", "pos": ["CB"], "hand": "R", "ovr": 84, "att": 82, "ply": 87, "def": 74, "spd": 82, "fact": "Joined Drott in 1987"},
+    {"qid": "Q5788970", "name": "Bengt Hansson", "pos": ["CB"], "hand": "L", "ovr": 79, "att": 78, "ply": 82, "def": 68, "spd": 74, "fact": "1,319 league goals for Drott", "src": "https://sv.wikipedia.org/wiki/Bengt_Hansson_(handbollsspelare)"},
+    {"qid": "Q5541557", "name": "Jörgen Abrahamsson", "pos": ["PV"], "hand": null, "ovr": 83, "att": 84, "ply": 70, "def": 84, "spd": 74, "fact": "Seven Swedish titles with Drott"},
+    {"qid": "Q4499753", "name": "Tomas Sivertsson", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 77, "ply": 62, "def": 82, "spd": 71, "fact": "Joined Drott in 1988"}
+  ],
+  "1990s": [
+    {"qid": "Q110799394", "name": "Tomas Gustafsson", "pos": ["GK"], "hand": null, "ovr": 79, "sav": 80, "out": 72, "fact": "Four Swedish titles with Drott", "src": "https://sv.wikipedia.org/wiki/Tomas_Gustafsson_(handbollsspelare)"},
+    {"qid": "Q1688099", "name": "Jesper Larsson", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 81, "out": 74, "fact": "19 caps for Sweden"},
+    {"qid": "Q5764061", "name": "Niclas Gonzales", "pos": ["GK"], "hand": "R", "ovr": 74, "sav": 75, "out": 68, "fact": "Swedish champion 1994", "src": "https://sv.wikipedia.org/wiki/Niclas_Gonzales"},
+    {"qid": "Q5570201", "name": "Göran Bengtsson", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 79, "ply": 69, "def": 71, "spd": 80, "fact": "Six Swedish titles with Drott"},
+    {"qid": "Q5780378", "name": "Jan Göransson", "pos": ["LW"], "hand": null, "ovr": 69, "att": 70, "ply": 57, "def": 61, "spd": 76, "src": "https://sv.wikipedia.org/wiki/Jan_Göransson"},
+    {"qid": "Q1379182", "name": "Ola Lindgren", "pos": ["LB", "PV"], "hand": "R", "ovr": 89, "att": 83, "ply": 81, "def": 98, "spd": 75, "fact": "Sweden's player of the year 1988/89"},
+    {"qid": "Q6250738", "name": "Cristian Zaharia", "pos": ["LB"], "hand": null, "ovr": 81, "att": 84, "ply": 76, "def": 74, "spd": 76, "fact": "World Championship bronze 1990 with Romania"},
+    {"qid": "Q5542705", "name": "Mathias Adjovi", "pos": ["LB"], "hand": null, "ovr": 72, "att": 74, "ply": 68, "def": 68, "spd": 74, "fact": "Swedish champion 1999"},
+    {"qid": "Q1374909", "name": "Magnus Andersson", "pos": ["CB"], "hand": "R", "ovr": 91, "att": 88, "ply": 95, "def": 82, "spd": 82, "fact": "Sweden's player of the year 1990/91 and 1993/94"},
+    {"qid": "Q5554768", "name": "Henrik Andersson", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 80, "ply": 82, "def": 70, "spd": 80, "fact": "1,315 league goals for Drott", "src": "https://sv.wikipedia.org/wiki/Henrik_\"Kex\"_Andersson"},
+    {"qid": "Q6233865", "name": "Magnus Weberg", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 79, "ply": 73, "def": 74, "spd": 75, "fact": "Four Swedish titles with Drott", "src": "https://sv.wikipedia.org/wiki/Magnus_Weberg"},
+    {"qid": "Q4346736", "name": "Tommy Suoraniemi", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 82, "ply": 63, "def": 67, "spd": 87, "fact": "Olympic silver 1992"},
+    {"qid": "Q4499753", "name": "Tomas Sivertsson", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 84, "ply": 66, "def": 88, "spd": 72, "fact": "Sweden's player of the year 1996/97"},
+    {"qid": "Q5541557", "name": "Jörgen Abrahamsson", "pos": ["PV"], "hand": null, "ovr": 76, "att": 76, "ply": 66, "def": 78, "spd": 66, "fact": "Seven Swedish titles with Drott"},
+    {"qid": "Q5717422", "name": "Tomas Eriksson", "pos": ["PV"], "hand": null, "ovr": 75, "att": 72, "ply": 60, "def": 84, "spd": 70, "fact": "Swedish champion 1994 and 1999"}
+  ],
+  "2000s": [
+    {"qid": "Q580925", "name": "Mattias Andersson", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 83, "out": 77, "fact": "Moved from Drott to Kiel in 2001"},
+    {"qid": "Q5581170", "name": "Linus Bolin", "pos": ["GK"], "hand": null, "ovr": 72, "sav": 73, "out": 67, "src": "https://sv.wikipedia.org/wiki/Linus_Bolin"},
+    {"qid": "Q5542705", "name": "Mathias Adjovi", "pos": ["LB"], "hand": null, "ovr": 75, "att": 77, "ply": 70, "def": 72, "spd": 75},
+    {"qid": "Q5955883", "name": "Daniel Lindgren", "pos": ["LB"], "hand": null, "ovr": 74, "att": 76, "ply": 69, "def": 74, "spd": 72, "src": "https://sv.wikipedia.org/wiki/Daniel_Lindgren"},
+    {"qid": "Q1374909", "name": "Magnus Andersson", "pos": ["CB"], "hand": "R", "ovr": 85, "att": 81, "ply": 91, "def": 76, "spd": 74, "fact": "Swedish Player of the Year 2000"},
+    {"qid": "Q5554768", "name": "Henrik Andersson", "pos": ["CB"], "hand": "R", "ovr": 78, "att": 78, "ply": 81, "def": 70, "spd": 76, "fact": "1,315 league goals for Drott", "src": "https://sv.wikipedia.org/wiki/Henrik_\"Kex\"_Andersson"},
+    {"qid": "Q6041407", "name": "Diego Pérez Marne", "pos": ["CB"], "hand": "R", "ovr": 74, "att": 72, "ply": 76, "def": 72, "spd": 74, "src": "https://sv.wikipedia.org/wiki/Diego_Pérez_Marne"},
+    {"qid": "Q5715059", "name": "Christian Ericsson", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 83, "ply": 76, "def": 70, "spd": 76, "fact": "World champion 1999"},
+    {"qid": "Q6093298", "name": "Kristoffer Sandström", "pos": ["RB"], "hand": "L", "ovr": 72, "att": 74, "ply": 68, "def": 68, "spd": 72},
+    {"qid": "Q5927896", "name": "Tobias Küller", "pos": ["RW"], "hand": "L", "ovr": 75, "att": 77, "ply": 59, "def": 65, "spd": 82, "src": "https://sv.wikipedia.org/wiki/Tobias_Küller"},
+    {"qid": "Q5591481", "name": "Martin Bystedt", "pos": ["RW"], "hand": "L", "ovr": 78, "att": 80, "ply": 61, "def": 67, "spd": 85, "fact": "Swedish champion 2002 and 2013", "src": "https://sv.wikipedia.org/wiki/Martin_Bystedt"},
+    {"qid": "Q5783598", "name": "Anton Halén", "pos": ["RW"], "hand": "L", "ovr": 73, "att": 74, "ply": 59, "def": 63, "spd": 82},
+    {"qid": "Q834325", "name": "Daniel Kubeš", "pos": ["PV"], "hand": "R", "ovr": 81, "att": 74, "ply": 62, "def": 94, "spd": 70},
+    {"qid": "Q5717422", "name": "Tomas Eriksson", "pos": ["PV"], "hand": null, "ovr": 74, "att": 71, "ply": 60, "def": 83, "spd": 68, "fact": "Swedish champion 1994 and 1999"},
+    {"qid": "Q5901433", "name": "Hans Karlsson", "pos": ["PV"], "hand": "R", "ovr": 74, "att": 74, "ply": 60, "def": 79, "spd": 70, "src": "https://sv.wikipedia.org/wiki/Hans_Karlsson_(handbollsspelare)"}
+  ],
+  "2010s": [
+    {"qid": "Q5578556", "name": "Robert Bladh", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 72, "fact": "Swedish champion 2013", "src": "https://sv.wikipedia.org/wiki/Robert_Bladh"},
+    {"qid": "Q15717307", "name": "Philip Stenmalm", "pos": ["LB"], "hand": "R", "ovr": 81, "att": 85, "ply": 76, "def": 70, "spd": 78, "fact": "Swedish champion 2013"},
+    {"qid": "Q5955883", "name": "Daniel Lindgren", "pos": ["LB"], "hand": null, "ovr": 75, "att": 74, "ply": 70, "def": 84, "spd": 70, "fact": "Swedish champion 2013", "src": "https://sv.wikipedia.org/wiki/Daniel_Lindgren"},
+    {"qid": "Q1449478", "name": "Gunnar Steinn Jónsson", "pos": ["CB"], "hand": null, "ovr": 77, "att": 74, "ply": 81, "def": 70, "spd": 78},
+    {"qid": "Q5542994", "name": "Jesper Adolfsson", "pos": ["CB"], "hand": null, "ovr": 74, "att": 74, "ply": 76, "def": 68, "spd": 74, "fact": "Swedish champion 2013"},
+    {"qid": "Q6041407", "name": "Diego Pérez Marne", "pos": ["CB"], "hand": "R", "ovr": 75, "att": 72, "ply": 77, "def": 76, "spd": 72, "fact": "Swedish champion 2013", "src": "https://sv.wikipedia.org/wiki/Diego_Pérez_Marne"},
+    {"qid": "Q6043330", "name": "Magnus Persson", "pos": ["RB"], "hand": "L", "ovr": 79, "att": 81, "ply": 75, "def": 76, "spd": 76, "fact": "Scored the winning goal of the 2013 Swedish final"},
+    {"qid": "Q5783598", "name": "Anton Halén", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 82, "ply": 61, "def": 67, "spd": 88, "fact": "Swedish champion 2013"},
+    {"qid": "Q5591481", "name": "Martin Bystedt", "pos": ["RW"], "hand": "L", "ovr": 77, "att": 79, "ply": 61, "def": 69, "spd": 82, "fact": "Swedish champion 2002 and 2013", "src": "https://sv.wikipedia.org/wiki/Martin_Bystedt"},
+    {"qid": "Q5901433", "name": "Hans Karlsson", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 77, "ply": 62, "def": 80, "spd": 70, "src": "https://sv.wikipedia.org/wiki/Hans_Karlsson_(handbollsspelare)"}
+  ]
+} }

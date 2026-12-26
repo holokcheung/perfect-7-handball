@@ -1,0 +1,15 @@
+{
+  "name": "Perfect 7 Handball",
+  "short_name": "Perfect 7",
+  "description": "Draft an all-time handball seven and see if it can win every match.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#8FD3C1",
+  "theme_color": "#8FD3C1",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

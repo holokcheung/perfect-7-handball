@@ -1,0 +1,20 @@
+{ "team": "kolstad", "eras": {
+  "now": [
+    {"qid": "x-nicolai-neupart", "name": "Nicolai Neupart", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 74, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "x-sondre-orheim", "name": "Sondre Orheim", "pos": ["GK"], "hand": null, "ovr": 73, "sav": 74, "out": 70, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "x-adrian-aalberg", "name": "Adrian Aalberg", "pos": ["LW"], "hand": null, "ovr": 77, "att": 78, "ply": 61, "def": 69, "spd": 85, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "x-magnus-stolefjell", "name": "Magnus Stølefjell", "pos": ["LW"], "hand": null, "ovr": 69, "att": 70, "ply": 57, "def": 61, "spd": 78, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "Q28465646", "name": "Simon Jeppsson", "pos": ["LB"], "hand": "R", "ovr": 81, "att": 86, "ply": 76, "def": 68, "spd": 72, "fact": "Euro silver 2018"},
+    {"qid": "Q19381641", "name": "Mishels Liaba", "pos": ["LB"], "hand": null, "ovr": 75, "att": 78, "ply": 71, "def": 70, "spd": 72, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "Q4518803", "name": "Vetle Eck Aga", "pos": ["LB", "CB"], "hand": "R", "ovr": 78, "att": 62, "ply": 72, "def": 96, "spd": 76, "fact": "Captain of Kolstad"},
+    {"qid": "Q24663933", "name": "Gøran Johannessen", "pos": ["CB", "LB"], "hand": "R", "ovr": 84, "att": 83, "ply": 88, "def": 72, "spd": 81, "fact": "World Championship silver 2017 and 2019"},
+    {"qid": "x-leon-owrenn-bronken", "name": "Leon Owrenn Bronken", "pos": ["LB", "CB"], "hand": null, "ovr": 68, "att": 69, "ply": 67, "def": 62, "spd": 73, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "x-vemund-norheim-ask", "name": "Vemund Norheim Ask", "pos": ["CB"], "hand": null, "ovr": 67, "att": 66, "ply": 69, "def": 60, "spd": 73, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "x-sondre-mikal-solheim", "name": "Sondre Mikal Solheim", "pos": ["RB"], "hand": null, "ovr": 74, "att": 76, "ply": 70, "def": 68, "spd": 74, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "x-emre-christoffer-berge", "name": "Emre Christoffer Berge", "pos": ["RB"], "hand": null, "ovr": 67, "att": 69, "ply": 64, "def": 60, "spd": 72, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "x-erlend-johnsen", "name": "Erlend Johnsen", "pos": ["RW"], "hand": null, "ovr": 73, "att": 74, "ply": 59, "def": 65, "spd": 82, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "x-erik-magnus-skauge-jakobsen", "name": "Erik Magnus Skauge Jakobsen", "pos": ["RW"], "hand": null, "ovr": 66, "att": 67, "ply": 53, "def": 59, "spd": 76, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"},
+    {"qid": "Q15138783", "name": "Magnus Gullerud", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 83, "ply": 62, "def": 84, "spd": 68, "fact": "More than 200 games for Norway"},
+    {"qid": "x-adam-blanche", "name": "Adam Blanche", "pos": ["PV"], "hand": null, "ovr": 74, "att": 75, "ply": 58, "def": 76, "spd": 70, "src": "https://www.scm-handball.de/nvii-content/uploads/Saisonheft_EHF_CLM2627_01_Kolstad.pdf"}
+  ]
+} }

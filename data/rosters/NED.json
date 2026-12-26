@@ -1,0 +1,37 @@
+{
+ "team": "NED",
+ "eras": {
+  "2010s": [
+   {"qid": "Q1419067", "name": "Gerrie Eijlers", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 82, "out": 74},
+   {"qid": "Q65455788", "name": "Bart Ravensbergen", "pos": ["GK"], "hand": "L", "ovr": 74, "sav": 75, "out": 69},
+   {"qid": "Q2434237", "name": "Tim Remer", "pos": ["LW"], "hand": "R", "ovr": 76, "att": 78, "ply": 61, "def": 69, "spd": 82},
+   {"qid": "Q14901676", "name": "Jeffrey Boomhouwer", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 80, "ply": 66, "def": 72, "spd": 84},
+   {"qid": "Q15789106", "name": "Bobby Schagen", "pos": ["RW"], "hand": "L", "ovr": 81, "att": 83, "ply": 67, "def": 75, "spd": 86},
+   {"qid": "Q1390342", "name": "Fabian van Olphen", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 79, "ply": 74, "def": 87, "spd": 72, "src": "https://de.wikipedia.org/wiki/Fabian_van_Olphen"},
+   {"qid": "Q17322540", "name": "Jasper Adams", "pos": ["LB"], "hand": null, "ovr": 76, "att": 78, "ply": 71, "def": 75, "spd": 72},
+   {"qid": "Q61816827", "name": "Luc Steins", "pos": ["CB"], "hand": "R", "ovr": 85, "att": 80, "ply": 90, "def": 69, "spd": 93},
+   {"qid": "Q9166130", "name": "Bartosz Konitz", "pos": ["CB", "LB"], "hand": "R", "ovr": 76, "att": 76, "ply": 78, "def": 70, "spd": 72},
+   {"qid": "Q1532477", "name": "Mark Bult", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 82, "ply": 75, "def": 71, "spd": 78, "src": "https://de.wikipedia.org/wiki/Mark_Bult"},
+   {"qid": "Q15820472", "name": "Iso Sluijters", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 85, "ply": 76, "def": 73, "spd": 77},
+   {"qid": "Q15229121", "name": "Toon Leenders", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 73, "ply": 58, "def": 83, "spd": 68},
+   {"qid": "Q63419450", "name": "Samir Benghanem", "pos": ["PV"], "hand": "R", "ovr": 74, "att": 75, "ply": 57, "def": 75, "spd": 69}
+  ],
+  "2020s": [
+   {"qid": "Q65455788", "name": "Bart Ravensbergen", "pos": ["GK"], "hand": "L", "ovr": 79, "sav": 80, "out": 74},
+   {"qid": "Q1419067", "name": "Gerrie Eijlers", "pos": ["GK"], "hand": "R", "ovr": 77, "sav": 77, "out": 70},
+   {"qid": "Q110628855", "name": "Rutger ten Velde", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 82, "ply": 62, "def": 71, "spd": 87},
+   {"qid": "Q14901676", "name": "Jeffrey Boomhouwer", "pos": ["LW"], "hand": "R", "ovr": 77, "att": 78, "ply": 65, "def": 71, "spd": 81},
+   {"qid": "Q15789106", "name": "Bobby Schagen", "pos": ["RW"], "hand": "L", "ovr": 83, "att": 84, "ply": 70, "def": 78, "spd": 86},
+   {"qid": "Q61816827", "name": "Luc Steins", "pos": ["CB"], "hand": "R", "ovr": 91, "att": 85, "ply": 96, "def": 72, "spd": 95, "fact": "Best centre back at Euro 2022"},
+   {"qid": "Q58455068", "name": "Dani Baijens", "pos": ["CB", "LB"], "hand": "R", "ovr": 84, "att": 84, "ply": 86, "def": 67, "spd": 86},
+   {"qid": "Q83778206", "name": "Robin Schoenaker", "pos": ["LB"], "hand": "R", "ovr": 72, "att": 69, "ply": 68, "def": 83, "spd": 71},
+   {"qid": "Q94077817", "name": "Jorn Smits", "pos": ["LB"], "hand": null, "ovr": 77, "att": 79, "ply": 74, "def": 76, "spd": 74},
+   {"qid": "Q81337547", "name": "Kay Smits", "pos": ["RB", "RW"], "hand": "L", "ovr": 87, "att": 92, "ply": 77, "def": 64, "spd": 83, "fact": "45 goals at Euro 2022", "src": "https://en.wikipedia.org/wiki/2022_European_Men's_Handball_Championship"},
+   {"qid": "Q77207683", "name": "Niels Versteijnen", "pos": ["RB"], "hand": "L", "ovr": 85, "att": 89, "ply": 81, "def": 72, "spd": 82},
+   {"qid": "Q15820472", "name": "Iso Sluijters", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 84, "ply": 79, "def": 73, "spd": 74},
+   {"qid": "Q63419450", "name": "Samir Benghanem", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 80, "ply": 58, "def": 79, "spd": 71},
+   {"qid": "Q106192734", "name": "Lars Kooij", "pos": ["PV"], "hand": null, "ovr": 77, "att": 79, "ply": 58, "def": 78, "spd": 71},
+   {"qid": "Q61816835", "name": "Ivo Steins", "pos": ["PV"], "hand": "R", "ovr": 75, "att": 71, "ply": 57, "def": 83, "spd": 69}
+  ]
+ }
+}

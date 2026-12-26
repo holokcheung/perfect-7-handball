@@ -1,0 +1,37 @@
+{ "team": "redbergslid", "eras": {
+  "1980s": [
+    {"qid": "Q312403", "name": "Magnus Wislander", "pos": ["CB", "PV"], "hand": "R", "ovr": 94, "att": 94, "ply": 94, "def": 88, "spd": 86, "fact": "Four Swedish titles, later World Player of the Century", "src": "https://sv.wikipedia.org/wiki/Magnus_Wislander", "legend": true},
+    {"qid": "Q5883531", "name": "Björn Jilsén", "pos": ["LB"], "hand": "R", "ovr": 90, "att": 94, "ply": 82, "def": 74, "spd": 80, "fact": "Three Swedish titles, top scorer at the 1984 Olympics", "src": "https://sv.wikipedia.org/wiki/Björn_Jilsén", "legend": true}
+  ],
+  "1990s": [
+    {"qid": "Q569429", "name": "Peter Gentzel", "pos": ["GK"], "hand": "R", "ovr": 88, "sav": 89, "out": 81, "fact": "Best goalkeeper at Euro 1998 while at Redbergslid", "src": "https://en.wikipedia.org/wiki/1998_European_Men's_Handball_Championship", "legend": true},
+    {"qid": "Q4451177", "name": "Martin Frändesjö", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 86, "ply": 69, "def": 77, "spd": 90, "fact": "Four-time European champion"},
+    {"qid": "Q5605012", "name": "Magnus Cato", "pos": ["LW"], "hand": null, "ovr": 82, "att": 84, "ply": 67, "def": 69, "spd": 88, "fact": "World champion 1990", "src": "https://sv.wikipedia.org/wiki/Magnus_Cato"},
+    {"qid": "Q319601", "name": "Henrik Lundström", "pos": ["LW"], "hand": "R", "ovr": 72, "att": 74, "ply": 57, "def": 59, "spd": 82},
+    {"qid": "Q490830", "name": "Anders Bäckegren", "pos": ["LB", "CB"], "hand": "R", "ovr": 80, "att": 80, "ply": 78, "def": 82, "spd": 75, "fact": "Olympic silver medallist with Sweden"},
+    {"qid": "Q450636", "name": "Mathias Franzén", "pos": ["LB", "LW"], "hand": "R", "ovr": 78, "att": 80, "ply": 74, "def": 74, "spd": 77, "fact": "World champion 1999"},
+    {"qid": "Q5955210", "name": "Magnus Lindén", "pos": ["LB"], "hand": "R", "ovr": 71, "att": 72, "ply": 68, "def": 72, "spd": 72, "fact": "European champion 2000"},
+    {"qid": "Q536681", "name": "Stefan Lövgren", "pos": ["CB"], "hand": "R", "ovr": 90, "att": 90, "ply": 91, "def": 84, "spd": 82, "fact": "World champion 1999 and the tournament's best player", "src": "https://de.wikipedia.org/wiki/Stefan_Lövgren", "legend": true},
+    {"qid": "Q1338811", "name": "Ljubomir Vranjes", "pos": ["CB"], "hand": "R", "ovr": 86, "att": 83, "ply": 90, "def": 68, "spd": 88, "fact": "Sweden's player of the year 1998/99"},
+    {"qid": "Q554643", "name": "Martin Boquist", "pos": ["LB", "CB"], "hand": "R", "ovr": 79, "att": 80, "ply": 78, "def": 78, "spd": 77, "fact": "World champion 1999"},
+    {"qid": "Q136231443", "name": "Thomas Berntsson", "pos": ["RW", "RB"], "hand": "L", "ovr": 77, "att": 80, "ply": 65, "def": 67, "spd": 82, "fact": "Swedish champion 1996, 1997 and 1998", "src": "https://sv.wikipedia.org/wiki/Thomas_Berntsson"},
+    {"qid": "Q139239", "name": "Magnus Jernemyr", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 66, "ply": 58, "def": 90, "spd": 72},
+    {"qid": "Q6215025", "name": "Johan Eklund", "pos": ["PV"], "hand": null, "ovr": 78, "att": 78, "ply": 64, "def": 82, "spd": 71, "fact": "World champion 1990"},
+    {"qid": "Q5784414", "name": "Jerry Hallbäck", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 75, "ply": 62, "def": 89, "spd": 72, "fact": "Seven Swedish titles with the club", "src": "https://sv.wikipedia.org/wiki/Jerry_Hallbäck"},
+    {"qid": "Q5740934", "name": "Mikael Franzén", "pos": ["PV"], "hand": "R", "ovr": 74, "att": 72, "ply": 60, "def": 82, "spd": 70, "fact": "Seven Swedish titles with the club", "src": "https://sv.wikipedia.org/wiki/Mikael_Franzén"}
+  ],
+  "2000s": [
+    {"qid": "Q499872", "name": "Andreas Palicka", "pos": ["GK"], "hand": "R", "ovr": 78, "sav": 79, "out": 76, "fact": "Returned in 2021/22, helped Redbergslid avoid relegation"},
+    {"qid": "Q480012", "name": "Dan Beutler", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 83, "out": 78, "fact": "71 games for Sweden"},
+    {"qid": "Q4451177", "name": "Martin Frändesjö", "pos": ["LW"], "hand": "R", "ovr": 83, "att": 84, "ply": 69, "def": 77, "spd": 87, "fact": "Four-time European champion"},
+    {"qid": "Q319601", "name": "Henrik Lundström", "pos": ["LW"], "hand": "R", "ovr": 80, "att": 82, "ply": 61, "def": 65, "spd": 87},
+    {"qid": "Q554643", "name": "Martin Boquist", "pos": ["LB", "CB"], "hand": "R", "ovr": 85, "att": 86, "ply": 83, "def": 84, "spd": 78, "fact": "Swedish Player of the Year 2002 and 2003"},
+    {"qid": "Q5955210", "name": "Magnus Lindén", "pos": ["LB"], "hand": "R", "ovr": 76, "att": 77, "ply": 72, "def": 77, "spd": 74, "fact": "European champion 2000"},
+    {"qid": "Q5718300", "name": "Joacim Ernstsson", "pos": ["LB", "CB"], "hand": "R", "ovr": 76, "att": 77, "ply": 76, "def": 70, "spd": 76, "fact": "32 games for Sweden", "src": "https://sv.wikipedia.org/wiki/Joacim_Ernstsson"},
+    {"qid": "Q312403", "name": "Magnus Wislander", "pos": ["CB", "PV"], "hand": "R", "ovr": 89, "att": 86, "ply": 92, "def": 90, "spd": 72, "fact": "World Player of the Century"},
+    {"qid": "Q363333", "name": "Fredrik Lindahl", "pos": ["RW"], "hand": "L", "ovr": 77, "att": 78, "ply": 63, "def": 67, "spd": 85, "fact": "107 goals in 58 games for Sweden"},
+    {"qid": "Q139239", "name": "Magnus Jernemyr", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 68, "ply": 60, "def": 95, "spd": 72},
+    {"qid": "Q5740934", "name": "Mikael Franzén", "pos": ["PV"], "hand": "R", "ovr": 75, "att": 72, "ply": 60, "def": 85, "spd": 69, "fact": "Seven Swedish titles with Redbergslid", "src": "https://sv.wikipedia.org/wiki/Mikael_Franzén"},
+    {"qid": "Q5784414", "name": "Jerry Hallbäck", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 71, "ply": 60, "def": 88, "spd": 68, "fact": "Seven Swedish titles with Redbergslid", "src": "https://sv.wikipedia.org/wiki/Jerry_Hallbäck"}
+  ]
+} }

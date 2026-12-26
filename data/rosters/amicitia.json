@@ -1,0 +1,36 @@
+{
+  "team": "amicitia",
+  "eras": {
+    "2000s": [
+      {"qid": "Q704273", "name": "Daouda Karaboué", "pos": ["GK"], "hand": "R", "ovr": 88, "sav": 88, "out": 78, "fact": "Played for Zürich before his Olympic golds with France"},
+      {"qid": "Q1166305", "name": "Darko Stanić", "pos": ["GK"], "hand": null, "ovr": 86, "sav": 86, "out": 80, "fact": "At Zürich from 2005 to 2006"},
+      {"qid": "Q3616723", "name": "Ľubomír Švajlen", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 82, "out": 71, "fact": "149 games for Slovakia"},
+      {"qid": "Q4597700", "name": "Radoslav Antl", "pos": ["LW"], "hand": "R", "ovr": 83, "att": 86, "ply": 65, "def": 69, "spd": 87, "fact": "Swiss champion 2008 and 2009"},
+      {"qid": "Q16739516", "name": "Robert Nijdam", "pos": ["RW"], "hand": "L", "ovr": 75, "att": 76, "ply": 61, "def": 67, "spd": 80},
+      {"qid": "Q1900860", "name": "Marko Vukelic", "pos": ["RB", "RW"], "hand": "L", "ovr": 74, "att": 76, "ply": 69, "def": 64, "spd": 77, "fact": "Swiss champion 2008 and 2009"},
+      {"qid": "Q1782826", "name": "Konstantinos Chantziaras", "pos": ["RB"], "hand": "L", "ovr": 75, "att": 77, "ply": 71, "def": 71, "spd": 70},
+      {"qid": "Q527482", "name": "Andy Schmid", "pos": ["CB"], "hand": "R", "ovr": 86, "att": 85, "ply": 88, "def": 72, "spd": 86, "fact": "Swiss champion 2008 and 2009"},
+      {"qid": "Q3047585", "name": "Edin Bašić", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 79, "ply": 83, "def": 70, "spd": 78, "fact": "Swiss champion 2008 and 2009"},
+      {"qid": "Q6321218", "name": "József Éles", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 89, "ply": 78, "def": 73, "spd": 74, "fact": "828 goals in 179 games for Hungary"},
+      {"qid": "Q13566337", "name": "Branko Kokir", "pos": ["LB", "CB"], "hand": "R", "ovr": 81, "att": 84, "ply": 77, "def": 74, "spd": 72, "fact": "World Championship bronze with Yugoslavia"},
+      {"qid": "Q1160642", "name": "Daniel Fellmann", "pos": ["LB"], "hand": null, "ovr": 76, "att": 77, "ply": 70, "def": 77, "spd": 71, "fact": "Swiss champion 2008 and 2009", "src": "https://de.wikipedia.org/wiki/Daniel_Fellmann"},
+      {"qid": "Q674053", "name": "Frank Løke", "pos": ["PV"], "hand": "R", "ovr": 88, "att": 93, "ply": 67, "def": 80, "spd": 76, "fact": "646 goals in 186 games for Norway"},
+      {"qid": "Q72307721", "name": "Severin Brüngger", "pos": ["PV"], "hand": null, "ovr": 77, "att": 77, "ply": 60, "def": 82, "spd": 70, "fact": "Joined Zürich from Schaffhausen in 2003"}
+    ],
+    "2020s": [
+      {"qid": "Q1341725", "name": "Nikola Marinovic", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 82, "out": 74, "fact": "At Zürich from 2018 to 2022"},
+      {"qid": "Q22280246", "name": "Viachaslau Saldatsenka", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 82, "out": 73, "fact": "Goalkeeper for Belarus"},
+      {"qid": "x-noah-grau", "name": "Noah Grau", "pos": ["LW"], "hand": null, "ovr": 67, "att": 68, "ply": 54, "def": 61, "spd": 76, "fact": "Born in 2001, joined Zürich in 2024", "src": "https://de.wikipedia.org/wiki/GC_Amicitia_Zürich"},
+      {"qid": "x-david-poloz", "name": "David Poloz", "pos": ["RW"], "hand": null, "ovr": 75, "att": 77, "ply": 61, "def": 66, "spd": 81, "fact": "Czech right wing, joined Zürich in 2021", "src": "https://de.wikipedia.org/wiki/GC_Amicitia_Zürich"},
+      {"qid": "Q28089393", "name": "Martin Popovski", "pos": ["RW"], "hand": null, "ovr": 75, "att": 77, "ply": 60, "def": 65, "spd": 83},
+      {"qid": "Q875467", "name": "Gábor Császár", "pos": ["CB", "LB"], "hand": "R", "ovr": 85, "att": 84, "ply": 91, "def": 67, "spd": 74, "fact": "Swiss Cup winner 2022"},
+      {"qid": "Q15905579", "name": "Ante Kaleb", "pos": ["CB"], "hand": "R", "ovr": 78, "att": 78, "ply": 80, "def": 70, "spd": 77},
+      {"qid": "Q292977", "name": "Ólafur Guðmundsson", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 85, "ply": 78, "def": 81, "spd": 75, "fact": "Icelandic international"},
+      {"qid": "Q18410311", "name": "Anton Prakapenia", "pos": ["LB"], "hand": "R", "ovr": 79, "att": 82, "ply": 73, "def": 75, "spd": 72, "fact": "Swiss Cup winner 2022"},
+      {"qid": "Q53870881", "name": "Hleb Harbuz", "pos": ["LB"], "hand": "R", "ovr": 78, "att": 82, "ply": 71, "def": 70, "spd": 73},
+      {"qid": "Q94077817", "name": "Jorn Smits", "pos": ["LB"], "hand": null, "ovr": 78, "att": 80, "ply": 74, "def": 74, "spd": 73, "fact": "Dutch international"},
+      {"qid": "Q15820472", "name": "Iso Sluijters", "pos": ["RB"], "hand": "L", "ovr": 83, "att": 87, "ply": 78, "def": 72, "spd": 75, "fact": "Dutch right back"},
+      {"qid": "Q116811414", "name": "Lukas Laube", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 82, "ply": 61, "def": 80, "spd": 73, "fact": "Swiss international"}
+    ]
+  }
+}

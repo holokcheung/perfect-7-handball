@@ -1,0 +1,70 @@
+{
+  "team": "porto",
+  "eras": {
+    "2000s": [
+      {"qid":"x-hugo-laurentino","name":"Hugo Laurentino","pos":["GK"],"hand":null,"ovr":79,"sav":80,"out":74,"fact":"19 years at Porto","src":"https://www.noticiasaominuto.com/desporto/1358112/fc-porto-perde-com-kiel-na-liga-dos-campeoes-no-ultimo-suspiro"},
+      {"qid":"Q113636790","name":"Sérgio Morgado","pos":["GK"],"hand":null,"ovr":78,"sav":79,"out":74},
+      {"qid":"Q5042544","name":"Carlos Resende","pos":["LB","CB"],"hand":"R","ovr":89,"att":91,"ply":91,"def":77,"spd":73,"fact":"Portugal's record scorer with 1,444 goals"},
+      {"qid":"Q15812281","name":"Gilberto Duarte","pos":["LB"],"hand":"R","ovr":77,"att":79,"ply":73,"def":76,"spd":77},
+      {"qid":"Q113680978","name":"Eduardo Filipe Coelho","pos":["CB","LB"],"hand":"R","ovr":84,"att":87,"ply":82,"def":75,"spd":75,"fact":"1,005 goals in 202 games for Portugal"},
+      {"qid":"Q16295282","name":"Vladimir Petrić","pos":["RB"],"hand":"L","ovr":85,"att":88,"ply":78,"def":74,"spd":74},
+      {"qid":"Q2148685","name":"Ricardo Costa","pos":["RW"],"hand":"L","ovr":80,"att":83,"ply":60,"def":67,"spd":86},
+      {"qid":"Q15725825","name":"Alexandru Dedu","pos":["PV"],"hand":null,"ovr":82,"att":83,"ply":64,"def":83,"spd":69},
+      {"qid":"Q10382348","name":"Tiago Rocha","pos":["PV"],"hand":"R","ovr":80,"att":83,"ply":62,"def":77,"spd":72}
+    ],
+    "2010s": [
+      {"qid":"Q60735428","name":"Alfredo Quintana","pos":["GK"],"hand":null,"ovr":88,"sav":89,"out":80,"fact":"Porto retired his number 1"},
+      {"qid":"x-hugo-laurentino","name":"Hugo Laurentino","pos":["GK"],"hand":null,"ovr":80,"sav":81,"out":75,"fact":"19 years at Porto","src":"https://www.noticiasaominuto.com/desporto/1358112/fc-porto-perde-com-kiel-na-liga-dos-campeoes-no-ultimo-suspiro"},
+      {"qid":"Q60735426","name":"Diogo Branquinho","pos":["LW"],"hand":"R","ovr":82,"att":83,"ply":62,"def":72,"spd":91},
+      {"qid":"Q110663449","name":"Leonel Fernandes","pos":["LW"],"hand":"R","ovr":74,"att":75,"ply":58,"def":65,"spd":84},
+      {"qid":"Q15812281","name":"Gilberto Duarte","pos":["LB"],"hand":"R","ovr":87,"att":89,"ply":82,"def":85,"spd":80},
+      {"qid":"Q83408194","name":"André Gomes","pos":["LB","CB"],"hand":"R","ovr":78,"att":80,"ply":76,"def":72,"spd":79},
+      {"qid":"Q15843317","name":"Rui Silva","pos":["CB"],"hand":"R","ovr":83,"att":80,"ply":87,"def":79,"spd":81},
+      {"qid":"Q83406652","name":"Miguel Martins","pos":["CB"],"hand":"R","ovr":82,"att":81,"ply":85,"def":74,"spd":83},
+      {"qid":"Q250940","name":"Álvaro Ferrer","pos":["CB"],"hand":null,"ovr":78,"att":76,"ply":82,"def":74,"spd":75},
+      {"qid":"Q15736072","name":"João Ferraz","pos":["RB"],"hand":"L","ovr":83,"att":87,"ply":75,"def":73,"spd":76},
+      {"qid":"Q21973771","name":"Djibril M’Bengue","pos":["RB"],"hand":"L","ovr":79,"att":82,"ply":72,"def":76,"spd":77},
+      {"qid":"Q82813610","name":"António Areia","pos":["RW"],"hand":"L","ovr":82,"att":85,"ply":62,"def":68,"spd":86},
+      {"qid":"Q10382348","name":"Tiago Rocha","pos":["PV"],"hand":"R","ovr":85,"att":88,"ply":65,"def":80,"spd":73},
+      {"qid":"Q46998220","name":"Alexis Borges","pos":["PV"],"hand":"R","ovr":82,"att":82,"ply":62,"def":85,"spd":71},
+      {"qid":"Q105305830","name":"Victor Iturriza","pos":["PV"],"hand":"R","ovr":82,"att":85,"ply":61,"def":80,"spd":74},
+      {"qid":"Q60735434","name":"Daymaro Salina","pos":["PV"],"hand":"R","ovr":80,"att":77,"ply":62,"def":87,"spd":69}
+    ],
+    "2020s": [
+      {"qid":"Q60735428","name":"Alfredo Quintana","pos":["GK"],"hand":null,"ovr":88,"sav":89,"out":80,"fact":"Porto retired his number 1"},
+      {"qid":"Q6351641","name":"Nikola Mitrevski","pos":["GK"],"hand":null,"ovr":84,"sav":85,"out":79},
+      {"qid":"Q20090726","name":"Sebastian Frandsen","pos":["GK"],"hand":null,"ovr":82,"sav":83,"out":78},
+      {"qid":"Q60735426","name":"Diogo Branquinho","pos":["LW"],"hand":"R","ovr":83,"att":84,"ply":64,"def":74,"spd":91},
+      {"qid":"Q110663449","name":"Leonel Fernandes","pos":["LW"],"hand":"R","ovr":81,"att":83,"ply":61,"def":69,"spd":88},
+      {"qid":"Q15817246","name":"Ivan Slišković","pos":["LB"],"hand":"R","ovr":84,"att":88,"ply":77,"def":77,"spd":74},
+      {"qid":"Q104523749","name":"Nikolaj Læsø","pos":["LB"],"hand":"R","ovr":83,"att":86,"ply":77,"def":78,"spd":76},
+      {"qid":"Q44738801","name":"Fábio Magalhães","pos":["LB"],"hand":"R","ovr":81,"att":78,"ply":78,"def":90,"spd":70},
+      {"qid":"Q15843317","name":"Rui Silva","pos":["CB"],"hand":"R","ovr":85,"att":81,"ply":91,"def":80,"spd":79},
+      {"qid":"Q83406652","name":"Miguel Martins","pos":["CB"],"hand":"R","ovr":84,"att":84,"ply":86,"def":74,"spd":84},
+      {"qid":"Q21973771","name":"Djibril M’Bengue","pos":["RB"],"hand":"L","ovr":80,"att":83,"ply":73,"def":76,"spd":77},
+      {"qid":"Q105081427","name":"David Fernández","pos":["RB","LB"],"hand":"L","ovr":81,"att":83,"ply":76,"def":78,"spd":78},
+      {"qid":"Q82813610","name":"António Areia","pos":["RW"],"hand":"L","ovr":84,"att":87,"ply":63,"def":69,"spd":86},
+      {"qid":"Q105305830","name":"Victor Iturriza","pos":["PV"],"hand":"R","ovr":87,"att":90,"ply":64,"def":84,"spd":73},
+      {"qid":"Q60735434","name":"Daymaro Salina","pos":["PV"],"hand":"R","ovr":79,"att":75,"ply":62,"def":87,"spd":66},
+      {"qid":"Q18755906","name":"Ignacio Plaza","pos":["PV"],"hand":"R","ovr":80,"att":81,"ply":60,"def":80,"spd":75}
+    ],
+    "now": [
+      {"qid":"x-sebastian-abrahamsson","name":"Sebastian Abrahamsson","pos":["GK"],"hand":null,"ovr":81,"sav":82,"out":77,"src":"https://en.wikipedia.org/wiki/FC_Porto_(handball)"},
+      {"qid":"x-diogo-rema","name":"Diogo Rêma","pos":["GK"],"hand":null,"ovr":77,"sav":78,"out":74,"src":"https://en.wikipedia.org/wiki/FC_Porto_(handball)"},
+      {"qid":"Q110663449","name":"Leonel Fernandes","pos":["LW"],"hand":"R","ovr":82,"att":84,"ply":62,"def":70,"spd":88},
+      {"qid":"x-pedro-oliveira","name":"Pedro Oliveira","pos":["LW"],"hand":null,"ovr":72,"att":73,"ply":57,"def":65,"spd":83,"src":"https://en.wikipedia.org/wiki/FC_Porto_(handball)"},
+      {"qid":"Q131925507","name":"Þorsteinn Leó Gunnarsson","pos":["LB"],"hand":null,"ovr":83,"att":88,"ply":74,"def":75,"spd":73},
+      {"qid":"Q15812281","name":"Gilberto Duarte","pos":["LB"],"hand":"R","ovr":78,"att":77,"ply":79,"def":82,"spd":67},
+      {"qid":"x-miguel-oliveira","name":"Miguel Oliveira","pos":["LB"],"hand":null,"ovr":76,"att":78,"ply":70,"def":77,"spd":74,"src":"https://en.wikipedia.org/wiki/FC_Porto_(handball)"},
+      {"qid":"Q15843317","name":"Rui Silva","pos":["CB"],"hand":"R","ovr":82,"att":77,"ply":89,"def":79,"spd":75},
+      {"qid":"x-xavier-barbosa","name":"Xavier Barbosa","pos":["CB"],"hand":null,"ovr":74,"att":73,"ply":78,"def":68,"spd":79,"src":"https://en.wikipedia.org/wiki/FC_Porto_(handball)"},
+      {"qid":"Q24005205","name":"Linus Persson","pos":["RB"],"hand":"L","ovr":84,"att":87,"ply":78,"def":79,"spd":77},
+      {"qid":"Q131994707","name":"João Gomes","pos":["RB","CB"],"hand":"L","ovr":81,"att":82,"ply":81,"def":71,"spd":86},
+      {"qid":"Q115329200","name":"Antonio Martínez","pos":["RW"],"hand":"L","ovr":81,"att":83,"ply":60,"def":70,"spd":89},
+      {"qid":"x-jose-ferreira","name":"José Ferreira","pos":["RW"],"hand":null,"ovr":75,"att":76,"ply":57,"def":67,"spd":86,"src":"https://en.wikipedia.org/wiki/FC_Porto_(handball)"},
+      {"qid":"x-ricardo-brandao","name":"Ricardo Brandão","pos":["PV"],"hand":null,"ovr":81,"att":82,"ply":62,"def":81,"spd":77,"src":"https://en.wikipedia.org/wiki/FC_Porto_(handball)"},
+      {"qid":"Q60735434","name":"Daymaro Salina","pos":["PV"],"hand":"R","ovr":75,"att":70,"ply":60,"def":84,"spd":61},
+      {"qid":"x-guilherme-borges","name":"Guilherme Borges","pos":["PV"],"hand":null,"ovr":79,"att":80,"ply":60,"def":81,"spd":71,"src":"https://en.wikipedia.org/wiki/FC_Porto_(handball)"}
+    ]
+  }
+}

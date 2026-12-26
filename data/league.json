@@ -1,0 +1,70 @@
+[
+ {
+  "id": "barcelona",
+  "strength": 90
+ },
+ {
+  "id": "magdeburg",
+  "strength": 91
+ },
+ {
+  "id": "berlin",
+  "strength": 89
+ },
+ {
+  "id": "veszprem",
+  "strength": 90
+ },
+ {
+  "id": "kiel",
+  "strength": 88
+ },
+ {
+  "id": "flensburg",
+  "strength": 88
+ },
+ {
+  "id": "aalborg",
+  "strength": 87
+ },
+ {
+  "id": "psg",
+  "strength": 87
+ },
+ {
+  "id": "nantes",
+  "strength": 86
+ },
+ {
+  "id": "melsungen",
+  "strength": 87
+ },
+ {
+  "id": "kielce",
+  "strength": 87
+ },
+ {
+  "id": "szeged",
+  "strength": 86
+ },
+ {
+  "id": "sporting",
+  "strength": 88
+ },
+ {
+  "id": "plock",
+  "strength": 84
+ },
+ {
+  "id": "gummersbach",
+  "strength": 84
+ },
+ {
+  "id": "montpellier",
+  "strength": 85
+ },
+ {
+  "id": "gog",
+  "strength": 82
+ }
+]

@@ -1,0 +1,57 @@
+{
+  "team": "sporting",
+  "eras": {
+    "2010s": [
+      {"qid":"Q17265502","name":"Matej Ašanin","pos":["GK"],"hand":null,"ovr":83,"sav":84,"out":78},
+      {"qid":"Q6786715","name":"Matevž Skok","pos":["GK"],"hand":null,"ovr":84,"sav":85,"out":79},
+      {"qid":"x-pedro-solha","name":"Pedro Solha","pos":["LW"],"hand":null,"ovr":79,"att":82,"ply":61,"def":67,"spd":85,"fact":"57 goals in Sporting's 2010 Challenge Cup win","src":"https://www.eurohandball.com/en/player/Yvo05rP6Aib2EgDDz0WPOg/Pedro-Solha"},
+      {"qid":"Q252422","name":"Ivan Nikčević","pos":["LW"],"hand":"R","ovr":85,"att":87,"ply":66,"def":71,"spd":89},
+      {"qid":"Q48038670","name":"Frankis Carol","pos":["LB"],"hand":null,"ovr":86,"att":90,"ply":78,"def":73,"spd":81},
+      {"qid":"Q44738801","name":"Fábio Magalhães","pos":["LB"],"hand":"R","ovr":80,"att":80,"ply":76,"def":86,"spd":74},
+      {"qid":"Q1043206","name":"Carlos Ruesga","pos":["CB","LB"],"hand":"R","ovr":87,"att":87,"ply":90,"def":72,"spd":81,"fact":"World champion 2013"},
+      {"qid":"Q5041897","name":"Carlos Carneiro","pos":["CB"],"hand":null,"ovr":79,"att":77,"ply":83,"def":71,"spd":74},
+      {"qid":"Q15843317","name":"Rui Silva","pos":["CB"],"hand":"R","ovr":77,"att":74,"ply":80,"def":75,"spd":81},
+      {"qid":"Q1682807","name":"Janko Božović","pos":["RB"],"hand":"L","ovr":81,"att":83,"ply":75,"def":81,"spd":74},
+      {"qid":"Q16269156","name":"Pedro Portela","pos":["RW"],"hand":"L","ovr":83,"att":85,"ply":63,"def":69,"spd":90},
+      {"qid":"Q9368123","name":"Valentin Ghionea","pos":["RW"],"hand":null,"ovr":83,"att":86,"ply":62,"def":68,"spd":85},
+      {"qid":"Q10382348","name":"Tiago Rocha","pos":["PV"],"hand":"R","ovr":84,"att":87,"ply":64,"def":80,"spd":70},
+      {"qid":"Q82939249","name":"Luís Frade","pos":["PV"],"hand":"R","ovr":80,"att":81,"ply":62,"def":79,"spd":81}
+    ],
+    "2020s": [
+      {"qid":"Q131587549","name":"André Kristensen","pos":["GK"],"hand":null,"ovr":87,"sav":88,"out":82},
+      {"qid":"Q26978772","name":"Leonel Maciel","pos":["GK"],"hand":null,"ovr":83,"sav":84,"out":78},
+      {"qid":"Q113662871","name":"Manuel Gaspar","pos":["GK"],"hand":null,"ovr":80,"sav":81,"out":76},
+      {"qid":"Q124649386","name":"Orri Freyr Þorkelsson","pos":["LW"],"hand":"R","ovr":88,"att":90,"ply":67,"def":74,"spd":94},
+      {"qid":"Q60735426","name":"Diogo Branquinho","pos":["LW"],"hand":"R","ovr":81,"att":82,"ply":63,"def":73,"spd":88},
+      {"qid":"Q111919593","name":"Martim Costa","pos":["LB","CB"],"hand":"R","ovr":92,"att":94,"ply":91,"def":73,"spd":89},
+      {"qid":"Q110561370","name":"Salvador Salvador","pos":["LB"],"hand":"R","ovr":87,"att":84,"ply":80,"def":94,"spd":81,"fact":"Best defender at Euro 2026"},
+      {"qid":"Q1043206","name":"Carlos Ruesga","pos":["CB","LB"],"hand":"R","ovr":83,"att":82,"ply":88,"def":68,"spd":75,"fact":"World champion 2013"},
+      {"qid":"Q131400288","name":"Natan Suárez","pos":["CB"],"hand":null,"ovr":83,"att":81,"ply":87,"def":77,"spd":81},
+      {"qid":"Q115536439","name":"Jan Gurri","pos":["CB","LB"],"hand":"R","ovr":80,"att":79,"ply":82,"def":78,"spd":81},
+      {"qid":"Q111908236","name":"Francisco Costa","pos":["RB"],"hand":"L","ovr":93,"att":95,"ply":90,"def":73,"spd":93,"fact":"All-star team at Euro 2026"},
+      {"qid":"Q1576906","name":"Jens Schöngarth","pos":["RB"],"hand":"L","ovr":79,"att":83,"ply":73,"def":73,"spd":72},
+      {"qid":"Q16269156","name":"Pedro Portela","pos":["RW"],"hand":"L","ovr":82,"att":85,"ply":63,"def":68,"spd":85},
+      {"qid":"Q42428800","name":"Mamadou Gassama","pos":["RW"],"hand":null,"ovr":82,"att":83,"ply":60,"def":72,"spd":92},
+      {"qid":"Q131916896","name":"Edy Silva","pos":["PV"],"hand":null,"ovr":83,"att":86,"ply":64,"def":79,"spd":75},
+      {"qid":"Q10382348","name":"Tiago Rocha","pos":["PV"],"hand":"R","ovr":79,"att":82,"ply":63,"def":76,"spd":66}
+    ],
+    "now": [
+      {"qid":"Q131587549","name":"André Kristensen","pos":["GK"],"hand":null,"ovr":87,"sav":88,"out":82},
+      {"qid":"Q113608014","name":"Mohamed Aly","pos":["GK"],"hand":null,"ovr":83,"sav":84,"out":77},
+      {"qid":"Q124649386","name":"Orri Freyr Þorkelsson","pos":["LW"],"hand":"R","ovr":89,"att":91,"ply":67,"def":74,"spd":94},
+      {"qid":"Q60735426","name":"Diogo Branquinho","pos":["LW"],"hand":"R","ovr":81,"att":82,"ply":64,"def":73,"spd":87},
+      {"qid":"Q111919593","name":"Martim Costa","pos":["LB","CB"],"hand":"R","ovr":93,"att":95,"ply":92,"def":75,"spd":89},
+      {"qid":"Q110561370","name":"Salvador Salvador","pos":["LB"],"hand":"R","ovr":88,"att":85,"ply":81,"def":96,"spd":81,"fact":"Best defender at Euro 2026"},
+      {"qid":"Q131400288","name":"Natan Suárez","pos":["CB"],"hand":null,"ovr":84,"att":82,"ply":88,"def":78,"spd":81},
+      {"qid":"Q115536439","name":"Jan Gurri","pos":["CB","LB"],"hand":"R","ovr":80,"att":79,"ply":82,"def":78,"spd":81},
+      {"qid":"x-filipe-monteiro","name":"Filipe Monteiro","pos":["CB"],"hand":null,"ovr":77,"att":76,"ply":80,"def":70,"spd":81,"src":"https://en.wikipedia.org/wiki/Sporting_CP_(handball)"},
+      {"qid":"Q111908236","name":"Francisco Costa","pos":["RB"],"hand":"L","ovr":94,"att":96,"ply":91,"def":75,"spd":94,"fact":"All-star team at Euro 2026"},
+      {"qid":"x-emil-berlin","name":"Emil Berlin","pos":["RB"],"hand":null,"ovr":80,"att":82,"ply":76,"def":75,"spd":77,"src":"https://en.wikipedia.org/wiki/Sporting_CP_(handball)"},
+      {"qid":"Q42428800","name":"Mamadou Gassama","pos":["RW"],"hand":null,"ovr":81,"att":82,"ply":60,"def":72,"spd":90},
+      {"qid":"Q115689454","name":"Carlos Álvarez","pos":["RW"],"hand":"L","ovr":80,"att":81,"ply":60,"def":70,"spd":89},
+      {"qid":"Q131916896","name":"Edy Silva","pos":["PV"],"hand":null,"ovr":85,"att":88,"ply":66,"def":80,"spd":75},
+      {"qid":"x-christian-moga","name":"Christian Moga","pos":["PV"],"hand":null,"ovr":79,"att":79,"ply":60,"def":83,"spd":73,"src":"https://en.wikipedia.org/wiki/Sporting_CP_(handball)"},
+      {"qid":"Q121763222","name":"Víctor Romero","pos":["PV"],"hand":null,"ovr":76,"att":77,"ply":60,"def":77,"spd":73}
+    ]
+  }
+}

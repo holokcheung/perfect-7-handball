@@ -1,0 +1,22 @@
+{
+  "team": "hannover",
+  "eras": {
+    "now": [
+      {"qid": "Q81336807", "name": "Simon Gade", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 85, "out": 78, "fact": "At Hannover since 2023"},
+      {"qid": "Q20752183", "name": "Joel Birlehm", "pos": ["GK"], "hand": "R", "ovr": 83, "sav": 83, "out": 77},
+      {"qid": "Q112147170", "name": "August Pedersen", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 87, "ply": 66, "def": 70, "spd": 87, "fact": "Norwegian left wing"},
+      {"qid": "Q66311501", "name": "Hannes Feise", "pos": ["LW"], "hand": "R", "ovr": 72, "att": 72, "ply": 58, "def": 67, "spd": 80, "fact": "Joined Hannover as a junior in 2013"},
+      {"qid": "Q60538422", "name": "Sigvaldi Guðjónsson", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 86, "ply": 67, "def": 73, "spd": 89, "fact": "Joined Hannover in 2026"},
+      {"qid": "x-daniel-weber", "name": "Daniel Weber", "pos": ["RW"], "hand": null, "ovr": 67, "att": 68, "ply": 54, "def": 61, "spd": 76, "src": "https://de.wikipedia.org/wiki/TSV_Hannover-Burgdorf"},
+      {"qid": "Q120200061", "name": "Justus Fischer", "pos": ["PV"], "hand": "R", "ovr": 88, "att": 90, "ply": 68, "def": 86, "spd": 80, "fact": "Came through Hannover's youth teams"},
+      {"qid": "Q112944902", "name": "Tim Zechel", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 78, "ply": 62, "def": 84, "spd": 71},
+      {"qid": "Q60544123", "name": "Sebastian Heymann", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 85, "ply": 75, "def": 84, "spd": 77, "fact": "Joined Hannover from the Löwen in 2026"},
+      {"qid": "Q72604014", "name": "Lukas Stutzke", "pos": ["LB"], "hand": "R", "ovr": 78, "att": 76, "ply": 71, "def": 85, "spd": 74},
+      {"qid": "Q28132816", "name": "Marian Michalczik", "pos": ["CB", "LB"], "hand": "R", "ovr": 82, "att": 81, "ply": 83, "def": 78, "spd": 78, "fact": "Captain of Hannover"},
+      {"qid": "Q105106861", "name": "Jonathan Edvardsson", "pos": ["CB", "LB"], "hand": "R", "ovr": 84, "att": 84, "ply": 85, "def": 75, "spd": 84, "fact": "European champion 2022"},
+      {"qid": "Q105562205", "name": "Leif Tissier", "pos": ["CB"], "hand": "R", "ovr": 79, "att": 78, "ply": 82, "def": 67, "spd": 84},
+      {"qid": "Q108115174", "name": "Renārs Uščins", "pos": ["RB"], "hand": "L", "ovr": 91, "att": 95, "ply": 84, "def": 77, "spd": 85, "fact": "German Player of the Year 2024"},
+      {"qid": "Q125872978", "name": "Vilhelm Poulsen", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 84, "ply": 76, "def": 73, "spd": 75, "fact": "Faroese international"}
+    ]
+  }
+}

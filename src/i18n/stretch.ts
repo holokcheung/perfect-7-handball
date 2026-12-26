@@ -1,0 +1,24 @@
+import type { Texts } from './en'
+
+/*
+ * Only for tests and for looking at screens: the same catalogue with every word about 35 per cent longer, which is
+ * what German can do to an English layout. To see it in the running dev server, type this in the browser console:
+ *   (await import('/src/i18n/index.ts')).pretend((await import('/src/i18n/stretch.ts')).stretch)
+ */
+const longer = (text: string) => text.replace(/[\p{L}\u00AD]+/gu, (word) => {
+  if (word.length < 3) return word
+  const more = Math.max(1, Math.round(word.length * 0.35 + 0.25))
+  return word + (word === word.toUpperCase() ? 'N' : 'nenenenene'.slice(0, more))
+})
+
+const deep = (x: unknown): unknown => {
+  if (typeof x === 'string') return longer(x)
+  if (typeof x === 'function') return (...args: unknown[]) => deep((x as (...a: unknown[]) => unknown)(...args))
+  if (Array.isArray(x)) return x.map(deep)
+  if (typeof x === 'object' && x !== null) return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'locale' ? v : deep(v)]))
+  return x
+}
+export const stretch = (t: Texts): Texts => ({
+  ...(deep(t) as Texts),
+  posShort: Object.fromEntries(Object.entries(t.posShort).map(([k, v]) => [k, `${v}M`])) as Texts['posShort'],
+})

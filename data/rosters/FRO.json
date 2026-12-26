@@ -1,0 +1,23 @@
+{
+  "team": "FRO",
+  "eras": {
+    "now": [
+      { "qid": "Q114878450", "name": "Pauli Jacobsen", "pos": ["GK"], "hand": "R", "ovr": 81, "sav": 82, "out": 74 },
+      { "qid": "x-tordur-skorheim-guttesen", "name": "Tórður Skorheim Guttesen", "pos": ["GK"], "hand": null, "ovr": 68, "sav": 69, "out": 63, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "x-leivur-mortensen", "name": "Leivur Mortensen", "pos": ["LW"], "hand": null, "ovr": 75, "att": 77, "ply": 56, "def": 64, "spd": 81, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "x-roi-berg-hansen", "name": "Rói Berg Hansen", "pos": ["LW"], "hand": null, "ovr": 74, "att": 75, "ply": 58, "def": 65, "spd": 80, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "Q113505687", "name": "Óli Mittún", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 86, "ply": 85, "def": 62, "spd": 85, "fact": "Best player at the 2025 Junior World Championship" },
+      { "qid": "x-trondur-mikkelsen", "name": "Tróndur Mikkelsen", "pos": ["LB"], "hand": null, "ovr": 74, "att": 75, "ply": 69, "def": 72, "spd": 73, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "x-pauli-mittun", "name": "Pauli Mittún", "pos": ["LB"], "hand": null, "ovr": 72, "att": 71, "ply": 68, "def": 74, "spd": 72, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "Q110936225", "name": "Elias Ellefsen á Skipagøtu", "pos": ["CB"], "hand": null, "ovr": 91, "att": 93, "ply": 91, "def": 68, "spd": 93, "fact": "186 goals in his first 28 games for the Faroes" },
+      { "qid": "x-roi-ellefsen-a-skipagotu", "name": "Rói Ellefsen á Skipagøtu", "pos": ["CB"], "hand": null, "ovr": 73, "att": 72, "ply": 74, "def": 64, "spd": 79, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "Q125872978", "name": "Vilhelm Poulsen", "pos": ["RB"], "hand": "L", "ovr": 79, "att": 81, "ply": 74, "def": 74, "spd": 76 },
+      { "qid": "x-kjartan-johansen", "name": "Kjartan Johansen", "pos": ["RB"], "hand": null, "ovr": 73, "att": 74, "ply": 70, "def": 69, "spd": 73, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "Q114853686", "name": "Hákun West Av Teigum", "pos": ["RW"], "hand": "L", "ovr": 87, "att": 90, "ply": 64, "def": 69, "spd": 93, "fact": "206 goals in his first 37 games for the Faroes" },
+      { "qid": "x-allan-nordberg", "name": "Allan Norðberg", "pos": ["RW"], "hand": null, "ovr": 75, "att": 75, "ply": 60, "def": 73, "spd": 79, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "x-teis-horn-rasmussen", "name": "Teis Horn Rasmussen", "pos": ["PV"], "hand": null, "ovr": 76, "att": 76, "ply": 58, "def": 77, "spd": 66, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "x-isak-vedelsbol", "name": "Ísak Vedelsbøl", "pos": ["PV"], "hand": null, "ovr": 75, "att": 75, "ply": 56, "def": 76, "spd": 68, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" },
+      { "qid": "x-helgi-hoydal", "name": "Helgi Hoydal", "pos": ["PV"], "hand": null, "ovr": 72, "att": 71, "ply": 58, "def": 75, "spd": 67, "src": "https://en.wikipedia.org/wiki/Faroe_Islands_men's_national_handball_team" }
+    ]
+  }
+}

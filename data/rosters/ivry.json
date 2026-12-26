@@ -1,0 +1,57 @@
+{
+  "team": "ivry",
+  "eras": {
+    "1990s": [
+      { "qid": "Q502113", "name": "Andrey Lavrov", "pos": ["GK"], "hand": "R", "ovr": 95, "sav": 96, "out": 88, "fact": "Olympic champion 1988, 1992 and 2000, at Ivry in between", "legend": true },
+      { "qid": "Q2679569", "name": "Jean-Luc Thiébaut", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 74 },
+      { "qid": "x-marc-olivier-albertini", "name": "Marc-Olivier Albertini", "pos": ["GK"], "hand": null, "ovr": 76, "sav": 77, "out": 71, "fact": "259 games for Ivry", "src": "https://fr.wikipedia.org/wiki/Union_sportive_d%27Ivry_(handball)" },
+      { "qid": "Q48759619", "name": "Daniel Hager", "pos": ["LW"], "hand": "R", "ovr": 81, "att": 83, "ply": 68, "def": 74, "spd": 84, "fact": "747 goals for Ivry" },
+      { "qid": "Q3590945", "name": "Éric Amalou", "pos": ["LW"], "hand": "R", "ovr": 77, "att": 79, "ply": 62, "def": 71, "spd": 85, "fact": "French champion 1997" },
+      { "qid": "Q49695730", "name": "Franck Maurice", "pos": ["LW", "CB"], "hand": "R", "ovr": 74, "att": 74, "ply": 72, "def": 70, "spd": 80, "fact": "French champion 1997" },
+      { "qid": "Q2468853", "name": "Vasily Kudinov", "pos": ["LB"], "hand": "R", "ovr": 92, "att": 97, "ply": 84, "def": 80, "spd": 80, "fact": "Olympic champion 1992 and 2000, 796 goals for Ivry", "legend": true },
+      { "qid": "Q20089323", "name": "Raoul Prandi", "pos": ["CB", "LB"], "hand": "R", "ovr": 79, "att": 80, "ply": 81, "def": 74, "spd": 76, "fact": "French champion 1997" },
+      { "qid": "Q7184886", "name": "Philippe Schaaf", "pos": ["RB"], "hand": "L", "ovr": 79, "att": 82, "ply": 74, "def": 74, "spd": 73, "fact": "French Cup winner 1996", "src": "https://fr.wikipedia.org/wiki/Philippe_Schaaf" },
+      { "qid": "Q12637086", "name": "Mirza Šarić", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 83, "ply": 75, "def": 75, "spd": 76, "fact": "French champion 1997" },
+      { "qid": "Q114051950", "name": "Wadim Wassiljew", "pos": ["RB"], "hand": "L", "ovr": 79, "att": 82, "ply": 74, "def": 74, "spd": 74 },
+      { "qid": "Q2216814", "name": "Irfan Smajlagić", "pos": ["RW"], "hand": "L", "ovr": 90, "att": 93, "ply": 76, "def": 74, "spd": 90, "fact": "Three seasons at Ivry, later Olympic champion 1996", "legend": true },
+      { "qid": "x-tomislav-krizanovic", "name": "Tomislav Križanović", "pos": ["RW"], "hand": null, "ovr": 79, "att": 82, "ply": 68, "def": 70, "spd": 82, "fact": "Right wing in Ivry's team of the century", "src": "https://fr.wikipedia.org/wiki/Union_sportive_d%27Ivry_(handball)" },
+      { "qid": "Q3501859", "name": "Stéphane Joulin", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 85, "ply": 65, "def": 72, "spd": 88, "fact": "French champion 1997" },
+      { "qid": "Q1389672", "name": "Rolando Uríos", "pos": ["PV"], "hand": "R", "ovr": 90, "att": 92, "ply": 65, "def": 88, "spd": 74, "fact": "Top scorer at the 1999 World Championship while at Ivry", "legend": true },
+      { "qid": "x-manuel-blin", "name": "Manuel Blin", "pos": ["PV"], "hand": null, "ovr": 73, "att": 72, "ply": 58, "def": 79, "spd": 68, "fact": "French champion 1997", "src": "https://fr.wikipedia.org/wiki/Championnat_de_France_masculin_de_handball_1996-1997" }
+    ],
+    "2000s": [
+      { "qid": "Q1254607", "name": "Dragan Počuča", "pos": ["GK"], "hand": null, "ovr": 85, "sav": 86, "out": 79, "fact": "Best goalkeeper in the French league 2007", "src": "https://fr.wikipedia.org/wiki/Dragan_Po%C4%8Du%C4%8Da" },
+      { "qid": "Q3083689", "name": "François-Xavier Chapon", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 73, "fact": "530 games for Ivry" },
+      { "qid": "Q759048", "name": "Audräy Tuzolana", "pos": ["LW", "LB"], "hand": "R", "ovr": 76, "att": 78, "ply": 68, "def": 71, "spd": 82 },
+      { "qid": "Q3590945", "name": "Éric Amalou", "pos": ["LW"], "hand": "R", "ovr": 74, "att": 75, "ply": 62, "def": 70, "spd": 80 },
+      { "qid": "x-zoran-martinovic", "name": "Zoran Martinović", "pos": ["LB"], "hand": null, "ovr": 81, "att": 85, "ply": 75, "def": 74, "spd": 74, "fact": "681 goals for Ivry", "src": "https://fr.wikipedia.org/wiki/Union_sportive_d%27Ivry_(handball)" },
+      { "qid": "Q26214475", "name": "Eliodor Voica", "pos": ["LB"], "hand": null, "ovr": 77, "att": 80, "ply": 72, "def": 72, "spd": 73, "src": "https://fr.wikipedia.org/wiki/Eliodor_Voica" },
+      { "qid": "Q2127296", "name": "Ragnar Oskarsson", "pos": ["CB"], "hand": null, "ovr": 85, "att": 87, "ply": 87, "def": 72, "spd": 81, "fact": "Best centre back in the French league 2007", "src": "https://fr.wikipedia.org/wiki/Ragnar_%C3%9E%C3%B3r_%C3%93skarsson" },
+      { "qid": "Q1390734", "name": "Fabrice Guilbert", "pos": ["CB", "LB"], "hand": "R", "ovr": 79, "att": 81, "ply": 79, "def": 71, "spd": 77, "fact": "French champion 2007" },
+      { "qid": "x-thomas-richard", "name": "Thomas Richard", "pos": ["RB"], "hand": null, "ovr": 80, "att": 83, "ply": 74, "def": 77, "spd": 74, "fact": "863 goals for Ivry", "src": "https://fr.wikipedia.org/wiki/Union_sportive_d%27Ivry_(handball)" },
+      { "qid": "Q12637086", "name": "Mirza Šarić", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 80, "ply": 73, "def": 72, "spd": 72 },
+      { "qid": "Q445961", "name": "Luc Abalo", "pos": ["RW"], "hand": "L", "ovr": 89, "att": 91, "ply": 70, "def": 78, "spd": 96, "fact": "Best player in the French league 2007" },
+      { "qid": "Q123702485", "name": "Pascal Léandri", "pos": ["RW"], "hand": "L", "ovr": 76, "att": 78, "ply": 62, "def": 71, "spd": 84, "fact": "1,060 goals for Ivry" },
+      { "qid": "Q1274455", "name": "Mohamed Mokrani", "pos": ["PV"], "hand": null, "ovr": 81, "att": 81, "ply": 61, "def": 85, "spd": 71, "fact": "French champion 2007", "src": "https://fr.wikipedia.org/wiki/Mohamed_Mokrani_(handball)" },
+      { "qid": "Q7818590", "name": "Tomaž Tomšič", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 77, "ply": 59, "def": 78, "spd": 69 }
+    ],
+    "2010s": [
+      { "qid": "Q3083689", "name": "François-Xavier Chapon", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 73, "fact": "530 games for Ivry" },
+      { "qid": "Q1908137", "name": "Mate Šunjić", "pos": ["GK"], "hand": "R", "ovr": 80, "sav": 81, "out": 75 },
+      { "qid": "Q108427288", "name": "Damir Smajilagić", "pos": ["LW"], "hand": null, "ovr": 76, "att": 78, "ply": 62, "def": 70, "spd": 84, "src": "https://fr.wikipedia.org/wiki/Damir_Smajilagi%C4%87" },
+      { "qid": "Q104599893", "name": "Walid Badi", "pos": ["LW"], "hand": null, "ovr": 73, "att": 75, "ply": 60, "def": 67, "spd": 83 },
+      { "qid": "Q1178269", "name": "Davor Dominiković", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 75, "ply": 73, "def": 95, "spd": 70 },
+      { "qid": "Q16269105", "name": "Pablo Simonet", "pos": ["LB", "CB"], "hand": "R", "ovr": 78, "att": 79, "ply": 78, "def": 75, "spd": 78 },
+      { "qid": "Q3063650", "name": "Fabien Ruiz Margaria", "pos": ["LB"], "hand": null, "ovr": 73, "att": 70, "ply": 68, "def": 83, "spd": 72, "fact": "171 games for Ivry", "src": "https://fr.wikipedia.org/wiki/Fabien_Ruiz_Margaria" },
+      { "qid": "Q1220572", "name": "Diego Simonet", "pos": ["CB"], "hand": null, "ovr": 82, "att": 81, "ply": 86, "def": 74, "spd": 82, "fact": "147 goals for Ivry" },
+      { "qid": "Q3073757", "name": "Sebastián Simonet", "pos": ["CB"], "hand": null, "ovr": 79, "att": 78, "ply": 83, "def": 73, "spd": 77, "fact": "255 goals for Ivry" },
+      { "qid": "Q3569470", "name": "Ouissem Bousnina", "pos": ["RB"], "hand": null, "ovr": 80, "att": 82, "ply": 78, "def": 76, "spd": 73 },
+      { "qid": "Q24005205", "name": "Linus Persson", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 86, "ply": 77, "def": 72, "spd": 79, "fact": "251 goals for Ivry" },
+      { "qid": "Q594079", "name": "Olivier Marroux", "pos": ["RW"], "hand": null, "ovr": 79, "att": 83, "ply": 62, "def": 68, "spd": 85, "fact": "376 goals for Ivry", "src": "https://fr.wikipedia.org/wiki/Olivier_Marroux" },
+      { "qid": "Q16382988", "name": "Thomas Cauwenberghs", "pos": ["RW"], "hand": null, "ovr": 73, "att": 75, "ply": 60, "def": 67, "spd": 82, "fact": "142 goals for Ivry", "src": "https://fr.wikipedia.org/wiki/Thomas_Cauwenberghs" },
+      { "qid": "Q104772458", "name": "Mathieu Bataille", "pos": ["PV"], "hand": null, "ovr": 78, "att": 80, "ply": 60, "def": 80, "spd": 68, "fact": "479 goals for Ivry", "src": "https://fr.wikipedia.org/wiki/Mathieu_Bataille_(handball)" },
+      { "qid": "Q3555348", "name": "Veljko Inđić", "pos": ["PV"], "hand": "R", "ovr": 75, "att": 74, "ply": 59, "def": 80, "spd": 68 },
+      { "qid": "Q1930261", "name": "Mikhail Chipurin", "pos": ["PV"], "hand": null, "ovr": 78, "att": 80, "ply": 60, "def": 80, "spd": 70 }
+    ]
+  }
+}

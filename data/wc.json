@@ -1,0 +1,234 @@
+[
+ {
+  "id": "A",
+  "teams": [
+   {
+    "id": "GER",
+    "name": "Germany",
+    "short": "GER",
+    "strength": 89
+   },
+   {
+    "id": "SRB",
+    "name": "Serbia",
+    "short": "SRB",
+    "strength": 82
+   },
+   {
+    "id": "TUN",
+    "name": "Tunisia",
+    "short": "TUN",
+    "strength": 77
+   },
+   {
+    "id": "URU",
+    "name": "Uruguay",
+    "short": "URU",
+    "strength": 67
+   }
+  ]
+ },
+ {
+  "id": "B",
+  "teams": [
+   {
+    "id": "EGY",
+    "name": "Egypt",
+    "short": "EGY",
+    "strength": 85
+   },
+   {
+    "id": "ITA",
+    "name": "Italy",
+    "short": "ITA",
+    "strength": 78
+   },
+   {
+    "id": "CPV",
+    "name": "Cape Verde",
+    "short": "CPV",
+    "strength": 76
+   },
+   {
+    "id": "KSA",
+    "name": "Saudi Arabia",
+    "short": "KSA",
+    "strength": 68
+   }
+  ]
+ },
+ {
+  "id": "C",
+  "teams": [
+   {
+    "id": "CRO",
+    "name": "Croatia",
+    "short": "CRO",
+    "strength": 86
+   },
+   {
+    "id": "ESP",
+    "name": "Spain",
+    "short": "ESP",
+    "strength": 86
+   },
+   {
+    "id": "CHI",
+    "name": "Chile",
+    "short": "CHI",
+    "strength": 73
+   },
+   {
+    "id": "TUR",
+    "name": "Türkiye",
+    "short": "TUR",
+    "strength": 72
+   }
+  ]
+ },
+ {
+  "id": "D",
+  "teams": [
+   {
+    "id": "ARG",
+    "name": "Argentina",
+    "short": "ARG",
+    "strength": 77
+   },
+   {
+    "id": "FRA",
+    "name": "France",
+    "short": "FRA",
+    "strength": 90
+   },
+   {
+    "id": "BRA",
+    "name": "Brazil",
+    "short": "BRA",
+    "strength": 81
+   },
+   {
+    "id": "KUW",
+    "name": "Kuwait",
+    "short": "KUW",
+    "strength": 70
+   }
+  ]
+ },
+ {
+  "id": "E",
+  "teams": [
+   {
+    "id": "SWE",
+    "name": "Sweden",
+    "short": "SWE",
+    "strength": 87
+   },
+   {
+    "id": "NOR",
+    "name": "Norway",
+    "short": "NOR",
+    "strength": 85
+   },
+   {
+    "id": "GRE",
+    "name": "Greece",
+    "short": "GRE",
+    "strength": 74
+   },
+   {
+    "id": "QAT",
+    "name": "Qatar",
+    "short": "QAT",
+    "strength": 76
+   }
+  ]
+ },
+ {
+  "id": "F",
+  "teams": [
+   {
+    "id": "POR",
+    "name": "Portugal",
+    "short": "POR",
+    "strength": 86
+   },
+   {
+    "id": "FRO",
+    "name": "Faroe Islands",
+    "short": "FRO",
+    "strength": 82
+   },
+   {
+    "id": "POL",
+    "name": "Poland",
+    "short": "POL",
+    "strength": 80
+   },
+   {
+    "id": "ALG",
+    "name": "Algeria",
+    "short": "ALG",
+    "strength": 74
+   }
+  ]
+ },
+ {
+  "id": "G",
+  "teams": [
+   {
+    "id": "DEN",
+    "name": "Denmark",
+    "short": "DEN",
+    "strength": 92
+   },
+   {
+    "id": "SLO",
+    "name": "Slovenia",
+    "short": "SLO",
+    "strength": 83
+   },
+   {
+    "id": "USA",
+    "name": "United States",
+    "short": "USA",
+    "strength": 68
+   },
+   {
+    "id": "ANG",
+    "name": "Angola",
+    "short": "ANG",
+    "strength": 71
+   }
+  ]
+ },
+ {
+  "id": "H",
+  "teams": [
+   {
+    "id": "ISL",
+    "name": "Iceland",
+    "short": "ISL",
+    "strength": 88
+   },
+   {
+    "id": "MKD",
+    "name": "North Macedonia",
+    "short": "MKD",
+    "strength": 77
+   },
+   {
+    "id": "BRN",
+    "name": "Bahrain",
+    "short": "BRN",
+    "strength": 75
+   },
+   {
+    "id": "JPN",
+    "name": "Japan",
+    "short": "JPN",
+    "strength": 76
+   }
+  ]
+ }
+]

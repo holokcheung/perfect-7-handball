@@ -1,0 +1,49 @@
+{
+  "team": "valladolid",
+  "eras": {
+    "1990s": [
+      {"qid":"Q18224148","name":"Iñaki Malumbres","pos":["GK"],"hand":null,"ovr":78,"sav":79,"out":73},
+      {"qid":"Q342661","name":"Iker Romero","pos":["LB","CB"],"hand":"R","ovr":85,"att":88,"ply":80,"def":74,"spd":80,"fact":"World champion 2005"},
+      {"qid":"Q5946563","name":"José Angel Delgado Ávila","pos":["LB","CB"],"hand":"R","ovr":77,"att":77,"ply":75,"def":77,"spd":74},
+      {"qid":"Q2256500","name":"Raúl González","pos":["CB"],"hand":"R","ovr":82,"att":78,"ply":88,"def":76,"spd":80},
+      {"qid":"Q3499726","name":"Mariano Ortega","pos":["RB"],"hand":"L","ovr":80,"att":82,"ply":72,"def":77,"spd":74,"fact":"World champion 2005"},
+      {"qid":"Q1406698","name":"Fernando Hernández","pos":["RW"],"hand":"L","ovr":85,"att":89,"ply":60,"def":66,"spd":88,"fact":"183 league goals in 1995-96"},
+      {"qid":"Q2034204","name":"Roberto García Parrondo","pos":["RW"],"hand":"L","ovr":74,"att":75,"ply":60,"def":68,"spd":80,"src":"https://es.wikipedia.org/wiki/Roberto_Garc%C3%ADa_Parrondo"},
+      {"qid":"Q687518","name":"Juan Pérez","pos":["PV"],"hand":"R","ovr":82,"att":81,"ply":62,"def":84,"spd":72,"fact":"World champion 2005"},
+      {"qid":"Q64547384","name":"David Pisonero","pos":["PV"],"hand":null,"ovr":74,"att":72,"ply":56,"def":78,"spd":68}
+    ],
+    "2000s": [
+      {"qid":"Q744310","name":"José Manuel Sierra","pos":["GK"],"hand":null,"ovr":88,"sav":89,"out":81},
+      {"qid":"Q677363","name":"Gregor Lorger","pos":["GK"],"hand":null,"ovr":77,"sav":78,"out":71},
+      {"qid":"Q1174177","name":"David Davis","pos":["LW"],"hand":"R","ovr":85,"att":85,"ply":70,"def":84,"spd":86,"fact":"World champion 2005"},
+      {"qid":"Q1364859","name":"Håvard Tvedten","pos":["LW"],"hand":"R","ovr":88,"att":90,"ply":66,"def":70,"spd":90},
+      {"qid":"Q832715","name":"Julio Fis","pos":["LB"],"hand":"R","ovr":90,"att":95,"ply":78,"def":72,"spd":78,"fact":"Spanish league top scorer 2004 and 2005"},
+      {"qid":"Q2640951","name":"Alen Muratović","pos":["LB"],"hand":"R","ovr":83,"att":85,"ply":78,"def":78,"spd":72},
+      {"qid":"Q353772","name":"Chema Rodríguez","pos":["CB"],"hand":"R","ovr":88,"att":85,"ply":92,"def":78,"spd":82,"fact":"World champion 2005"},
+      {"qid":"Q704927","name":"Raúl Entrerríos","pos":["CB","LB"],"hand":"R","ovr":87,"att":85,"ply":90,"def":82,"spd":80,"fact":"World champion 2013"},
+      {"qid":"Q1351313","name":"Eric Gull","pos":["RB","CB"],"hand":"L","ovr":85,"att":88,"ply":79,"def":74,"spd":74,"fact":"Spanish league top scorer 2006 with 220 goals"},
+      {"qid":"Q6165541","name":"Víctor Hugo López Romero","pos":["RB"],"hand":"L","ovr":77,"att":78,"ply":72,"def":75,"spd":72},
+      {"qid":"Q523037","name":"Albert Rocas","pos":["RW"],"hand":"L","ovr":84,"att":85,"ply":64,"def":74,"spd":88,"fact":"World champion 2005 and 2013"},
+      {"qid":"Q9099078","name":"Žikica Milosavljević","pos":["RW"],"hand":"L","ovr":83,"att":86,"ply":62,"def":68,"spd":82},
+      {"qid":"Q673998","name":"Rubén Garabaya","pos":["PV"],"hand":"R","ovr":86,"att":85,"ply":64,"def":88,"spd":70,"fact":"World champion 2005"},
+      {"qid":"Q528494","name":"Carlos Prieto","pos":["PV"],"hand":"R","ovr":83,"att":82,"ply":62,"def":85,"spd":70},
+      {"qid":"Q455514","name":"Asier Antonio","pos":["PV"],"hand":"R","ovr":78,"att":76,"ply":58,"def":82,"spd":68}
+    ],
+    "2010s": [
+      {"qid":"Q187369","name":"Tomas Svensson","pos":["GK"],"hand":null,"ovr":84,"sav":85,"out":81},
+      {"qid":"Q744310","name":"José Manuel Sierra","pos":["GK"],"hand":null,"ovr":86,"sav":87,"out":81},
+      {"qid":"Q1364859","name":"Håvard Tvedten","pos":["LW"],"hand":"R","ovr":87,"att":89,"ply":66,"def":69,"spd":88},
+      {"qid":"Q252422","name":"Ivan Nikčević","pos":["LW"],"hand":"R","ovr":84,"att":86,"ply":65,"def":70,"spd":86},
+      {"qid":"Q1977263","name":"Nenad Bilbija","pos":["LB"],"hand":"R","ovr":81,"att":84,"ply":74,"def":74,"spd":74},
+      {"qid":"Q9029303","name":"Marko Krivokapić","pos":["LB"],"hand":"R","ovr":80,"att":77,"ply":74,"def":90,"spd":68},
+      {"qid":"Q5946563","name":"José Angel Delgado Ávila","pos":["CB","LB"],"hand":"R","ovr":74,"att":72,"ply":77,"def":75,"spd":68},
+      {"qid":"Q1290996","name":"Eduardo Gurbindo","pos":["RB"],"hand":"L","ovr":84,"att":85,"ply":79,"def":85,"spd":76},
+      {"qid":"Q17916846","name":"Victor Alonso","pos":["RB"],"hand":null,"ovr":75,"att":77,"ply":68,"def":73,"spd":74},
+      {"qid":"Q555811","name":"Guillaume Joli","pos":["RW"],"hand":"L","ovr":86,"att":89,"ply":64,"def":68,"spd":87,"fact":"Olympic champion 2012"},
+      {"qid":"Q1406698","name":"Fernando Hernández","pos":["RW"],"hand":"L","ovr":75,"att":79,"ply":60,"def":62,"spd":74},
+      {"qid":"Q455514","name":"Asier Antonio","pos":["PV"],"hand":"R","ovr":79,"att":77,"ply":60,"def":83,"spd":68},
+      {"qid":"Q5818900","name":"Eduard Fernández Roura","pos":["PV"],"hand":"R","ovr":74,"att":73,"ply":56,"def":77,"spd":67},
+      {"qid":"Q110502280","name":"Iñaki Peciña","pos":["PV"],"hand":"R","ovr":75,"att":71,"ply":56,"def":82,"spd":68}
+    ]
+  }
+}

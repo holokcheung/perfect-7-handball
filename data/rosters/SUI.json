@@ -1,0 +1,67 @@
+{
+  "team": "SUI",
+  "eras": {
+    "1990s": [
+      {"qid": "Q682255", "name": "Marc Baumgartner", "pos": ["LB", "CB"], "hand": "R", "ovr": 92, "att": 97, "ply": 82, "def": 77, "spd": 82, "fact": "Top scorer and All-Star at the 1993 World Cup", "src": "https://de.wikipedia.org/wiki/Marc_Baumgartner"},
+      {"qid": "Q88069181", "name": "Peter Hürlimann", "pos": ["GK"], "hand": null, "ovr": 85, "sav": 85, "out": 74, "fact": "241 caps, fourth at the 1993 World Cup", "src": "https://de.wikipedia.org/wiki/Schweizer_Männer-Handballnationalmannschaft"},
+      {"qid": "Q88379887", "name": "Rolf Dobler", "pos": ["GK"], "hand": null, "ovr": 84, "sav": 84, "out": 74, "fact": "Fourth at the 1993 World Cup"},
+      {"qid": "Q72310396", "name": "Christian Meisterhans", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 78, "out": 69, "fact": "Played at the 1996 Olympics"},
+      {"qid": "Q48541383", "name": "Stefan Schärer", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 69, "def": 71, "spd": 87, "fact": "204 caps and 533 goals for Switzerland"},
+      {"qid": "Q1043010", "name": "Carlos Lima", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 77, "ply": 63, "def": 77, "spd": 82, "fact": "181 caps and 351 goals for Switzerland"},
+      {"qid": "Q72700942", "name": "Daniel Spengler", "pos": ["RW"], "hand": null, "ovr": 84, "att": 87, "ply": 66, "def": 70, "spd": 87, "fact": "Scored 34 at the 1995 World Cup"},
+      {"qid": "Q1343782", "name": "Martin Rubin", "pos": ["RB"], "hand": "L", "ovr": 86, "att": 89, "ply": 81, "def": 77, "spd": 80, "fact": "239 caps, played at the 1984 Olympics"},
+      {"qid": "Q15842693", "name": "Robert Kostadinovich", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 82, "ply": 83, "def": 69, "spd": 80, "fact": "Made his debut in October 1993"},
+      {"qid": "Q72676360", "name": "Matthias Zumstein", "pos": ["PV"], "hand": null, "ovr": 73, "att": 72, "ply": 57, "def": 79, "spd": 65, "fact": "Played at the 1996 Olympics"}
+    ],
+    "2000s": [
+      {"qid": "Q527482", "name": "Andy Schmid", "pos": ["CB"], "hand": "R", "ovr": 87, "att": 86, "ply": 89, "def": 72, "spd": 87, "fact": "Played his first Euro in 2006"},
+      {"qid": "Q15842693", "name": "Robert Kostadinovich", "pos": ["CB"], "hand": "R", "ovr": 86, "att": 88, "ply": 88, "def": 70, "spd": 81, "fact": "40 goals at Euro 2004"},
+      {"qid": "Q682255", "name": "Marc Baumgartner", "pos": ["LB", "CB"], "hand": "R", "ovr": 84, "att": 89, "ply": 77, "def": 69, "spd": 73, "fact": "Played at Euro 2002", "src": "https://de.wikipedia.org/wiki/Schweizer_Männer-Handballnationalmannschaft"},
+      {"qid": "Q2424153", "name": "Thomas Gautschi", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 83, "ply": 74, "def": 76, "spd": 72, "fact": "2.02 m tall, played at Euro 2002, 2004 and 2006", "src": "https://de.wikipedia.org/wiki/Schweizer_Männer-Handballnationalmannschaft"},
+      {"qid": "Q15804788", "name": "David Graubner", "pos": ["LB"], "hand": "R", "ovr": 76, "att": 78, "ply": 70, "def": 75, "spd": 70, "fact": "128 games for Switzerland"},
+      {"qid": "Q586093", "name": "Antoine Ebinger", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 80, "out": 71, "fact": "Played at Euro 2002, 2004 and 2006", "src": "https://de.wikipedia.org/wiki/Antoine_Ebinger"},
+      {"qid": "Q72310396", "name": "Christian Meisterhans", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 77, "out": 68, "fact": "Played at Euro 2004"},
+      {"qid": "Q88379887", "name": "Rolf Dobler", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 80, "out": 71, "fact": "Played at Euro 2002"},
+      {"qid": "Q1891591", "name": "Manuel Liniger", "pos": ["LW"], "hand": "R", "ovr": 82, "att": 84, "ply": 66, "def": 70, "spd": 87, "fact": "902 goals in 214 games for Switzerland"},
+      {"qid": "Q1043010", "name": "Carlos Lima", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 77, "ply": 64, "def": 78, "spd": 79, "fact": "Played at Euro 2002 and 2004"},
+      {"qid": "Q97356385", "name": "Michael Suter", "pos": ["RW"], "hand": null, "ovr": 72, "att": 73, "ply": 59, "def": 66, "spd": 78, "fact": "Later Switzerland's coach"},
+      {"qid": "Q1900860", "name": "Marko Vukelic", "pos": ["RB", "RW"], "hand": "L", "ovr": 72, "att": 74, "ply": 67, "def": 63, "spd": 76, "fact": "First game for Switzerland in 2006"},
+      {"qid": "Q1676004", "name": "Iwan Ursic", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 85, "ply": 63, "def": 87, "spd": 71, "fact": "571 goals in 195 games for Switzerland", "src": "https://de.wikipedia.org/wiki/Schweizer_Männer-Handballnationalmannschaft"},
+      {"qid": "Q72307721", "name": "Severin Brüngger", "pos": ["PV"], "hand": null, "ovr": 77, "att": 77, "ply": 60, "def": 82, "spd": 70, "fact": "Played at three Euros in a row"}
+    ],
+    "2010s": [
+      {"qid": "Q527482", "name": "Andy Schmid", "pos": ["CB"], "hand": "R", "ovr": 95, "att": 92, "ply": 98, "def": 71, "spd": 84, "fact": "Best player in the Bundesliga every year from 2014 to 2018"},
+      {"qid": "Q15831351", "name": "Nikola Portner", "pos": ["GK"], "hand": "R", "ovr": 85, "sav": 85, "out": 79, "fact": "First game for Switzerland in 2011"},
+      {"qid": "Q15856716", "name": "Aurel Bringolf", "pos": ["GK"], "hand": null, "ovr": 76, "sav": 76, "out": 67},
+      {"qid": "Q1891591", "name": "Manuel Liniger", "pos": ["LW"], "hand": "R", "ovr": 81, "att": 83, "ply": 66, "def": 70, "spd": 83, "fact": "902 goals in 214 games for Switzerland"},
+      {"qid": "Q69895865", "name": "Marvin Lier", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 80, "ply": 63, "def": 67, "spd": 84},
+      {"qid": "Q96485987", "name": "Nik Tominec", "pos": ["RW"], "hand": "L", "ovr": 72, "att": 71, "ply": 58, "def": 71, "spd": 79},
+      {"qid": "Q96485881", "name": "Maximilian Gerbl", "pos": ["RW"], "hand": "L", "ovr": 73, "att": 74, "ply": 59, "def": 66, "spd": 81},
+      {"qid": "Q15836750", "name": "Nicolas Raemy", "pos": ["RB", "RW"], "hand": "L", "ovr": 76, "att": 78, "ply": 74, "def": 69, "spd": 77},
+      {"qid": "Q96486112", "name": "Dimitrij Küttel", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 79, "ply": 74, "def": 72, "spd": 74},
+      {"qid": "Q15833014", "name": "Lukas von Deschwanden", "pos": ["LB", "CB"], "hand": "R", "ovr": 77, "att": 80, "ply": 76, "def": 66, "spd": 75},
+      {"qid": "Q64711033", "name": "Lenny Rubin", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 87, "ply": 73, "def": 73, "spd": 74, "fact": "2.05 m tall, son of Martin Rubin"},
+      {"qid": "Q15804788", "name": "David Graubner", "pos": ["LB"], "hand": "R", "ovr": 77, "att": 79, "ply": 71, "def": 77, "spd": 70, "fact": "128 games for Switzerland"},
+      {"qid": "Q29079333", "name": "Roman Sidorowicz", "pos": ["LB", "CB"], "hand": "R", "ovr": 79, "att": 80, "ply": 76, "def": 80, "spd": 73},
+      {"qid": "Q15905546", "name": "Alen Milosevic", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 83, "ply": 63, "def": 84, "spd": 72},
+      {"qid": "Q60041317", "name": "Lucas Meister", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 78, "ply": 61, "def": 81, "spd": 71}
+    ],
+    "2020s": [
+      {"qid": "Q527482", "name": "Andy Schmid", "pos": ["CB"], "hand": "R", "ovr": 92, "att": 88, "ply": 96, "def": 69, "spd": 77, "fact": "Switzerland's record scorer with 1,094 goals"},
+      {"qid": "Q15831351", "name": "Nikola Portner", "pos": ["GK"], "hand": "R", "ovr": 90, "sav": 90, "out": 83, "fact": "Captain at Euro 2024"},
+      {"qid": "Q116817898", "name": "Leonard Grazioli", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 78, "out": 70, "fact": "Played at Euro 2024"},
+      {"qid": "Q64711033", "name": "Lenny Rubin", "pos": ["LB"], "hand": "R", "ovr": 85, "att": 90, "ply": 75, "def": 77, "spd": 74, "fact": "36 goals at Euro 2026"},
+      {"qid": "Q96486042", "name": "Luka Maros", "pos": ["LB"], "hand": null, "ovr": 78, "att": 80, "ply": 74, "def": 74, "spd": 74, "fact": "Played at three Euros"},
+      {"qid": "Q116270229", "name": "Manuel Zehnder", "pos": ["CB"], "hand": "R", "ovr": 87, "att": 90, "ply": 84, "def": 67, "spd": 88, "fact": "Bundesliga top scorer 2024"},
+      {"qid": "Q123764832", "name": "Mehdi Ben Romdhane", "pos": ["CB"], "hand": "R", "ovr": 79, "att": 77, "ply": 82, "def": 72, "spd": 79, "fact": "15 goals at Euro 2026"},
+      {"qid": "Q112269939", "name": "Samuel Zehnder", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 88, "ply": 65, "def": 66, "spd": 86},
+      {"qid": "Q131919173", "name": "Noam Leopold", "pos": ["LW"], "hand": "R", "ovr": 83, "att": 86, "ply": 65, "def": 69, "spd": 88, "fact": "27 goals at Euro 2026"},
+      {"qid": "Q131717524", "name": "Gino Steenaerts", "pos": ["RW"], "hand": "L", "ovr": 82, "att": 85, "ply": 64, "def": 68, "spd": 90, "fact": "26 goals at Euro 2026"},
+      {"qid": "Q96485881", "name": "Maximilian Gerbl", "pos": ["RW"], "hand": "L", "ovr": 73, "att": 74, "ply": 59, "def": 67, "spd": 80},
+      {"qid": "Q96486112", "name": "Dimitrij Küttel", "pos": ["RB"], "hand": "L", "ovr": 77, "att": 78, "ply": 75, "def": 73, "spd": 73},
+      {"qid": "Q116811414", "name": "Lukas Laube", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 85, "ply": 63, "def": 84, "spd": 74, "fact": "15 goals at Euro 2026"},
+      {"qid": "Q60041317", "name": "Lucas Meister", "pos": ["PV"], "hand": "R", "ovr": 79, "att": 78, "ply": 61, "def": 85, "spd": 71},
+      {"qid": "Q28916691", "name": "Samuel Röthlisberger", "pos": ["PV", "LB"], "hand": "R", "ovr": 80, "att": 70, "ply": 58, "def": 95, "spd": 69, "fact": "Played at Euro 2020 and the 2025 World Championship"}
+    ]
+  }
+}

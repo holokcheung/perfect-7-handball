@@ -1,0 +1,29 @@
+{
+ "team": "steaua",
+ "eras": {
+  "1970s": [
+   {"qid": "Q3774101", "name": "Nicolae Munteanu", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 75, "src": "https://en.wikipedia.org/wiki/Nicolae_Munteanu_(handballer)"},
+   {"qid": "Q1241314", "name": "Alexandru Dincă", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 74, "src": "https://de.wikipedia.org/wiki/Alexandru_Dincă"},
+   {"qid": "Q1127969", "name": "Constantin Tudosie", "pos": ["LW"], "hand": null, "ovr": 83, "att": 84, "ply": 66, "def": 77, "spd": 87, "src": "https://de.wikipedia.org/wiki/Constantin_Tudosie"},
+   {"qid": "Q1672228", "name": "Josef Jakob", "pos": ["RW"], "hand": "L", "ovr": 79, "att": 81, "ply": 62, "def": 72, "spd": 84},
+   {"qid": "Q3774074", "name": "Cezar Drăgăniță", "pos": ["RW", "RB"], "hand": null, "ovr": 84, "att": 86, "ply": 70, "def": 75, "spd": 84, "fact": "European Cup winner 1977", "src": "https://de.wikipedia.org/wiki/Cezar_Drăgăniță"},
+   {"qid": "Q3775277", "name": "Ștefan Birtalan", "pos": ["LB"], "hand": "R", "ovr": 94, "att": 98, "ply": 81, "def": 79, "spd": 79, "fact": "12 Romanian titles and the 1977 European Cup with Steaua", "src": "https://www.olympedia.org/athletes/32558", "legend": true},
+   {"qid": "Q3774086", "name": "Gabriel Kicsid", "pos": ["LB"], "hand": null, "ovr": 85, "att": 89, "ply": 75, "def": 80, "spd": 74, "src": "https://de.wikipedia.org/wiki/Gabriel_Kicsid"},
+   {"qid": "Q3772214", "name": "Cristian Gațu", "pos": ["CB"], "hand": "R", "ovr": 92, "att": 87, "ply": 96, "def": 84, "spd": 84, "fact": "World champion 1970 and 1974, European Cup winner 1977", "src": "https://en.wikipedia.org/wiki/Cristian_Gațu", "legend": true},
+   {"qid": "Q1386144", "name": "Gheorghe Gruia", "pos": ["RB"], "hand": "L", "ovr": 94, "att": 98, "ply": 80, "def": 79, "spd": 83, "fact": "European Cup winner 1968, later named greatest of all time", "src": "https://en.wikipedia.org/wiki/Gheorghe_Gruia", "legend": true},
+   {"qid": "Q1379159", "name": "Radu Voina", "pos": ["RB", "CB"], "hand": "R", "ovr": 87, "att": 88, "ply": 85, "def": 80, "spd": 80, "fact": "European Cup winner 1977"},
+   {"qid": "Q3774104", "name": "Werner Stöckl", "pos": ["PV"], "hand": null, "ovr": 81, "att": 82, "ply": 60, "def": 82, "spd": 67, "fact": "European Cup winner 1977", "src": "https://en.wikipedia.org/wiki/Werner_Stöckl"}
+  ],
+  "1980s": [
+   {"qid": "Q3774101", "name": "Nicolae Munteanu", "pos": ["GK"], "hand": null, "ovr": 86, "sav": 87, "out": 77, "fact": "Olympic bronze 1980 and 1984", "src": "https://en.wikipedia.org/wiki/Nicolae_Munteanu_(handballer)"},
+   {"qid": "Q3774108", "name": "Adrian Simion", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 73, "fact": "Olympic bronze 1984", "src": "https://en.wikipedia.org/wiki/Adrian_Simion"},
+   {"qid": "Q3774057", "name": "Dumitru Berbece", "pos": ["RW"], "hand": null, "ovr": 85, "att": 87, "ply": 65, "def": 74, "spd": 88, "fact": "Olympic bronze 1984", "src": "https://de.wikipedia.org/wiki/Dumitru_Berbece"},
+   {"qid": "Q3774074", "name": "Cezar Drăgăniță", "pos": ["RW", "RB"], "hand": null, "ovr": 82, "att": 84, "ply": 69, "def": 74, "spd": 78, "fact": "Olympic bronze 1980", "src": "https://de.wikipedia.org/wiki/Cezar_Drăgăniță"},
+   {"qid": "Q927093", "name": "Vasile Stîngă", "pos": ["LB", "CB"], "hand": "R", "ovr": 94, "att": 98, "ply": 85, "def": 76, "spd": 80, "fact": "12 years at Steaua, Romania's record scorer", "src": "https://en.wikipedia.org/wiki/Vasile_Stîngă", "legend": true},
+   {"qid": "Q3775277", "name": "Ștefan Birtalan", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 92, "ply": 80, "def": 76, "spd": 69, "fact": "Olympic bronze 1980"},
+   {"qid": "Q1379159", "name": "Radu Voina", "pos": ["CB", "RB", "LW"], "hand": "R", "ovr": 85, "att": 85, "ply": 86, "def": 78, "spd": 75, "fact": "Olympic bronze 1980"},
+   {"qid": "Q3774094", "name": "Marian Dumitru", "pos": ["RB"], "hand": null, "ovr": 89, "att": 92, "ply": 83, "def": 81, "spd": 80, "fact": "European Cup finalist 1989", "src": "https://de.wikipedia.org/wiki/Marian_Dumitru"},
+   {"qid": "Q3774104", "name": "Werner Stöckl", "pos": ["PV"], "hand": null, "ovr": 79, "att": 80, "ply": 60, "def": 80, "spd": 64, "src": "https://en.wikipedia.org/wiki/Werner_Stöckl"}
+  ]
+ }
+}

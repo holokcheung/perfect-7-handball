@@ -1,0 +1,57 @@
+{
+  "team": "vardar",
+  "eras": {
+    "2000s": [
+      {"qid": "Q893854", "name": "Borko Ristovski", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 71},
+      {"qid": "Q6351641", "name": "Nikola Mitrevski", "pos": ["GK"], "hand": "R", "ovr": 75, "sav": 76, "out": 70},
+      {"qid": "Q12906578", "name": "Zlatko Daskalovski", "pos": ["GK"], "hand": null, "ovr": 71, "sav": 72, "out": 66},
+      {"qid": "Q7615644", "name": "Stevče Aluševski", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 88, "ply": 66, "def": 70, "spd": 86},
+      {"qid": "Q19408097", "name": "Vlado Nedanovski", "pos": ["LW"], "hand": null, "ovr": 72, "att": 75, "ply": 58, "def": 62, "spd": 83},
+      {"qid": "Q12906581", "name": "Zlatko Mojsoski", "pos": ["RW"], "hand": null, "ovr": 74, "att": 77, "ply": 59, "def": 64, "spd": 83},
+      {"qid": "Q7166284", "name": "Pepi Manaskov", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 84, "ply": 73, "def": 71, "spd": 72},
+      {"qid": "Q6313648", "name": "Velko Markoski", "pos": ["LB"], "hand": "R", "ovr": 75, "att": 78, "ply": 69, "def": 71, "spd": 74},
+      {"qid": "Q4957388", "name": "Branislav Angelovski", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 80, "ply": 83, "def": 72, "spd": 76},
+      {"qid": "Q3574677", "name": "Naumče Mojsovski", "pos": ["CB"], "hand": "R", "ovr": 78, "att": 77, "ply": 81, "def": 73, "spd": 76},
+      {"qid": "Q6191102", "name": "Nikola Stojčevski", "pos": ["CB"], "hand": null, "ovr": 72, "att": 73, "ply": 74, "def": 66, "spd": 74},
+      {"qid": "Q4714874", "name": "Aleksandar Stojanović", "pos": ["RB"], "hand": null, "ovr": 75, "att": 78, "ply": 71, "def": 68, "spd": 75},
+      {"qid": "Q17431817", "name": "Lazo Majnov", "pos": ["RB"], "hand": null, "ovr": 74, "att": 76, "ply": 70, "def": 70, "spd": 73},
+      {"qid": "Q7279967", "name": "Vančo Dimovski", "pos": ["PV"], "hand": "R", "ovr": 76, "att": 78, "ply": 60, "def": 77, "spd": 68},
+      {"qid": "Q17386601", "name": "Mladen Rakčević", "pos": ["PV"], "hand": null, "ovr": 75, "att": 76, "ply": 58, "def": 78, "spd": 68}
+    ],
+    "2010s": [
+      {"qid": "Q443465", "name": "Arpad Sterbik", "pos": ["GK"], "hand": "R", "ovr": 93, "sav": 94, "out": 84, "fact": "Best player at the 2017 Champions League Final Four"},
+      {"qid": "Q56877108", "name": "Dejan Milosavljev", "pos": ["GK"], "hand": null, "ovr": 87, "sav": 88, "out": 82, "fact": "Champions League winner 2019"},
+      {"qid": "Q198511", "name": "Timur Dibirov", "pos": ["LW"], "hand": "R", "ovr": 90, "att": 94, "ply": 70, "def": 72, "spd": 91, "fact": "Champions League winner 2017 and 2019"},
+      {"qid": "Q529074", "name": "Ivan Čupić", "pos": ["RW", "RB"], "hand": "L", "ovr": 90, "att": 93, "ply": 74, "def": 72, "spd": 89, "fact": "Champions League winner 2017 and 2019"},
+      {"qid": "Q1163940", "name": "Daniil Shishkaryov", "pos": ["RW"], "hand": null, "ovr": 85, "att": 87, "ply": 64, "def": 70, "spd": 90, "fact": "Champions League winner 2017 and 2019"},
+      {"qid": "Q17712315", "name": "Vuko Borozan", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 93, "ply": 79, "def": 80, "spd": 72, "fact": "Champions League winner 2017"},
+      {"qid": "Q1690726", "name": "Joan Cañellas", "pos": ["LB", "CB"], "hand": "R", "ovr": 87, "att": 89, "ply": 85, "def": 80, "spd": 79, "fact": "Champions League winner 2017"},
+      {"qid": "Q18351050", "name": "Ilija Abutović", "pos": ["LB"], "hand": "R", "ovr": 79, "att": 71, "ply": 71, "def": 93, "spd": 69, "fact": "Champions League winner 2017"},
+      {"qid": "Q16218107", "name": "Luka Cindrić", "pos": ["CB"], "hand": "R", "ovr": 90, "att": 89, "ply": 93, "def": 72, "spd": 92, "fact": "Champions League winner 2017"},
+      {"qid": "Q16319482", "name": "Igor Karačić", "pos": ["CB", "LB"], "hand": "R", "ovr": 87, "att": 86, "ply": 90, "def": 74, "spd": 82, "fact": "Best player at the 2019 Champions League Final Four"},
+      {"qid": "Q15845238", "name": "Staš Skube", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 79, "ply": 87, "def": 78, "spd": 77, "fact": "Champions League winner 2019"},
+      {"qid": "Q2641289", "name": "Alex Dujshebaev", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 89, "ply": 89, "def": 80, "spd": 84, "fact": "Champions League winner 2017"},
+      {"qid": "Q4993074", "name": "Dainis Krištopāns", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 92, "ply": 81, "def": 79, "spd": 69, "fact": "Champions League winner 2019"},
+      {"qid": "Q544312", "name": "Jorge Maqueda", "pos": ["RB"], "hand": "L", "ovr": 85, "att": 87, "ply": 78, "def": 85, "spd": 78, "fact": "Champions League winner 2017"},
+      {"qid": "Q6351221", "name": "Stojanče Stoilov", "pos": ["PV"], "hand": "R", "ovr": 87, "att": 87, "ply": 66, "def": 89, "spd": 71, "fact": "Champions League winner 2017 and 2019"},
+      {"qid": "Q23771461", "name": "Rogério Moraes", "pos": ["PV"], "hand": "R", "ovr": 86, "att": 87, "ply": 59, "def": 90, "spd": 67, "fact": "Champions League winner 2017 and 2019"}
+    ],
+    "2020s": [
+      {"qid": "Q893854", "name": "Borko Ristovski", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 84, "out": 78},
+      {"qid": "Q21623140", "name": "Martin Tomovski", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 72},
+      {"qid": "Q198511", "name": "Timur Dibirov", "pos": ["LW"], "hand": "R", "ovr": 87, "att": 90, "ply": 71, "def": 72, "spd": 88},
+      {"qid": "Q3914712", "name": "Dejan Manaskov", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 87, "ply": 66, "def": 68, "spd": 88},
+      {"qid": "Q529074", "name": "Ivan Čupić", "pos": ["RW", "RB"], "hand": "L", "ovr": 87, "att": 90, "ply": 75, "def": 71, "spd": 84},
+      {"qid": "Q5575617", "name": "Goce Georgievski", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 82, "ply": 64, "def": 70, "spd": 82},
+      {"qid": "Q17712315", "name": "Vuko Borozan", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 88, "ply": 78, "def": 78, "spd": 68},
+      {"qid": "Q3351253", "name": "Olivier Nyokas", "pos": ["LB"], "hand": "R", "ovr": 82, "att": 86, "ply": 76, "def": 70, "spd": 76},
+      {"qid": "Q1079294", "name": "Christian Dissinger", "pos": ["LB"], "hand": "R", "ovr": 81, "att": 84, "ply": 74, "def": 82, "spd": 72},
+      {"qid": "Q17353038", "name": "Filip Taleski", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 82, "ply": 75, "def": 81, "spd": 74},
+      {"qid": "Q28313130", "name": "Lovro Jotić", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 80, "ply": 83, "def": 71, "spd": 78},
+      {"qid": "Q28465991", "name": "Leonardo Dutra", "pos": ["CB"], "hand": null, "ovr": 78, "att": 78, "ply": 80, "def": 70, "spd": 80},
+      {"qid": "Q725236", "name": "Marko Vujin", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 87, "ply": 80, "def": 60, "spd": 66},
+      {"qid": "Q6351221", "name": "Stojanče Stoilov", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 85, "ply": 66, "def": 88, "spd": 67},
+      {"qid": "Q22283652", "name": "Gleb Kalarash", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 78, "ply": 63, "def": 83, "spd": 70}
+    ]
+  }
+}

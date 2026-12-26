@@ -1,0 +1,55 @@
+{
+ "team": "skaminsk",
+ "eras": {
+  "1980s": [
+   {"qid": "Q3918755", "name": "Anatoli Galuza", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 84, "out": 75, "fact": "European Cup winner 1987"},
+   {"qid": "Q114355768", "name": "Ihar Papruha", "pos": ["GK"], "hand": null, "ovr": 70, "sav": 71, "out": 65},
+   {"qid": "Q2989809", "name": "Aleksandr Karshakevich", "pos": ["LW"], "hand": "R", "ovr": 91, "att": 93, "ply": 70, "def": 80, "spd": 93, "fact": "Three European Cups and six Soviet titles with Minsk", "src": "https://fr.wikipedia.org/wiki/Alexandre_Karchakevitch", "legend": true},
+   {"qid": "Q347226", "name": "Yuri Shevtsov", "pos": ["RW"], "hand": "L", "ovr": 90, "att": 91, "ply": 72, "def": 83, "spd": 91, "fact": "World and Olympic champion, three European Cups with Minsk", "src": "https://en.wikipedia.org/wiki/Yuri_Shevtsov", "legend": true},
+   {"qid": "Q2782788", "name": "Konstantin Sharovarov", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 85, "ply": 65, "def": 75, "spd": 88, "fact": "Olympic champion 1988"},
+   {"qid": "Q1987752", "name": "Mikhail Yakimovich", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 91, "ply": 79, "def": 83, "spd": 81, "fact": "European Cup winner 1987 and 1989", "src": "https://fr.wikipedia.org/wiki/SKA_Minsk"},
+   {"qid": "Q110493828", "name": "Juryj Karpuk", "pos": ["LB"], "hand": "R", "ovr": 77, "att": 80, "ply": 71, "def": 74, "spd": 75},
+   {"qid": "Q1502396", "name": "Gennady Chalepo", "pos": ["LB"], "hand": "R", "ovr": 75, "att": 78, "ply": 68, "def": 70, "spd": 75},
+   {"qid": "Q2026500", "name": "Serhiy Bebeshko", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 79, "ply": 82, "def": 72, "spd": 79},
+   {"qid": "Q17352947", "name": "Andrej Paraščanka", "pos": ["CB"], "hand": "R", "ovr": 77, "att": 76, "ply": 80, "def": 69, "spd": 78},
+   {"qid": "Q1238341", "name": "Aleksandr Tuchkin", "pos": ["RB"], "hand": "L", "ovr": 93, "att": 96, "ply": 82, "def": 78, "spd": 83, "fact": "Started handball at 17, won three European Cups with Minsk", "src": "https://fr.wikipedia.org/wiki/Alexandre_Toutchkine", "legend": true},
+   {"qid": "Q2026513", "name": "Andrey Barbashinsky", "pos": ["PV"], "hand": "R", "ovr": 75, "att": 75, "ply": 57, "def": 77, "spd": 69},
+   {"qid": "Q4294107", "name": "Andrey Minevski", "pos": ["PV", "CB"], "hand": "R", "ovr": 74, "att": 73, "ply": 64, "def": 77, "spd": 68}
+  ],
+  "1990s": [
+   {"qid": "Q114355768", "name": "Ihar Papruha", "pos": ["GK"], "hand": null, "ovr": 78, "sav": 79, "out": 70},
+   {"qid": "Q1675903", "name": "Ivan Brouka", "pos": ["LW"], "hand": "R", "ovr": 72, "att": 74, "ply": 58, "def": 64, "spd": 82},
+   {"qid": "Q2782788", "name": "Konstantin Sharovarov", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 86, "ply": 65, "def": 75, "spd": 87},
+   {"qid": "Q347226", "name": "Yuri Shevtsov", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 86, "ply": 72, "def": 82, "spd": 85},
+   {"qid": "Q1987752", "name": "Mikhail Yakimovich", "pos": ["LB"], "hand": "R", "ovr": 93, "att": 95, "ply": 86, "def": 87, "spd": 81, "fact": "Won five European Cups, three of them with Minsk", "src": "https://de.wikipedia.org/wiki/Michail_Iwanowitsch_Jakimowitsch", "legend": true},
+   {"qid": "Q110493828", "name": "Juryj Karpuk", "pos": ["LB"], "hand": "R", "ovr": 79, "att": 82, "ply": 73, "def": 74, "spd": 75},
+   {"qid": "Q1502396", "name": "Gennady Chalepo", "pos": ["LB"], "hand": "R", "ovr": 80, "att": 84, "ply": 72, "def": 72, "spd": 76},
+   {"qid": "Q591366", "name": "Anton Lakisa", "pos": ["LB"], "hand": "R", "ovr": 71, "att": 74, "ply": 66, "def": 69, "spd": 69},
+   {"qid": "Q2026500", "name": "Serhiy Bebeshko", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 80, "ply": 83, "def": 72, "spd": 78},
+   {"qid": "Q17352947", "name": "Andrej Paraščanka", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 80, "ply": 84, "def": 70, "spd": 79},
+   {"qid": "Q503053", "name": "Andrej Sinjak", "pos": ["CB", "LW"], "hand": "R", "ovr": 73, "att": 73, "ply": 75, "def": 66, "spd": 76},
+   {"qid": "Q502917", "name": "Andrej Kurtschau", "pos": ["RB", "CB"], "hand": "L", "ovr": 72, "att": 75, "ply": 70, "def": 65, "spd": 72},
+   {"qid": "Q472406", "name": "Andrej Klimovets", "pos": ["PV"], "hand": "R", "ovr": 81, "att": 83, "ply": 60, "def": 79, "spd": 70},
+   {"qid": "Q2026513", "name": "Andrey Barbashinsky", "pos": ["PV"], "hand": "R", "ovr": 81, "att": 82, "ply": 59, "def": 81, "spd": 68},
+   {"qid": "Q709991", "name": "Siarhei Rutenka", "pos": ["LB", "PV"], "hand": "R", "ovr": 74, "att": 78, "ply": 68, "def": 68, "spd": 76}
+  ],
+  "2010s": [
+   {"qid": "Q19571625", "name": "Ivan Matskevich", "pos": ["GK"], "hand": "R", "ovr": 78, "sav": 79, "out": 72, "fact": "Challenge Cup winner 2013"},
+   {"qid": "Q22280246", "name": "Viachaslau Saldatsenka", "pos": ["GK"], "hand": null, "ovr": 76, "sav": 77, "out": 71, "fact": "Challenge Cup winner 2013"},
+   {"qid": "Q1675903", "name": "Ivan Brouka", "pos": ["LW"], "hand": "R", "ovr": 77, "att": 79, "ply": 66, "def": 70, "spd": 80},
+   {"qid": "Q22668161", "name": "Andrei Yurynok", "pos": ["LW"], "hand": "R", "ovr": 74, "att": 75, "ply": 60, "def": 68, "spd": 83},
+   {"qid": "Q72111198", "name": "Mikita Vailupau", "pos": ["RW"], "hand": "L", "ovr": 76, "att": 79, "ply": 59, "def": 64, "spd": 83},
+   {"qid": "Q15891064", "name": "Barys Pukhouski", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 81, "ply": 85, "def": 70, "spd": 77, "fact": "Challenge Cup winner 2013"},
+   {"qid": "Q11695764", "name": "Dzmitry Nikulenkau", "pos": ["CB"], "hand": "R", "ovr": 75, "att": 74, "ply": 78, "def": 72, "spd": 71},
+   {"qid": "Q28075067", "name": "Aliaksandr Padshyvalau", "pos": ["CB"], "hand": "R", "ovr": 72, "att": 72, "ply": 74, "def": 67, "spd": 74},
+   {"qid": "Q22278737", "name": "Uladzislau Kulesh", "pos": ["LB"], "hand": "R", "ovr": 79, "att": 84, "ply": 70, "def": 69, "spd": 74},
+   {"qid": "Q28075070", "name": "Vadim Gayduchenko", "pos": ["LB", "CB"], "hand": "R", "ovr": 73, "att": 75, "ply": 70, "def": 70, "spd": 72},
+   {"qid": "Q22278576", "name": "Aliaksei Khadkevich", "pos": ["LB"], "hand": null, "ovr": 73, "att": 76, "ply": 67, "def": 70, "spd": 70},
+   {"qid": "Q17198718", "name": "Siarhei Shylovich", "pos": ["RB"], "hand": "L", "ovr": 78, "att": 81, "ply": 73, "def": 71, "spd": 72, "fact": "Challenge Cup winner 2013"},
+   {"qid": "Q28075068", "name": "Artur Karvatski", "pos": ["RB"], "hand": "L", "ovr": 73, "att": 77, "ply": 67, "def": 65, "spd": 72},
+   {"qid": "Q22278520", "name": "Artsem Karalek", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 79, "ply": 60, "def": 78, "spd": 71},
+   {"qid": "Q17198808", "name": "Aliaksandr Tsitou", "pos": ["PV"], "hand": null, "ovr": 76, "att": 71, "ply": 57, "def": 85, "spd": 65, "fact": "Challenge Cup winner 2013"},
+   {"qid": "Q28075072", "name": "Viachaslau Bokhan", "pos": ["PV"], "hand": "R", "ovr": 72, "att": 69, "ply": 55, "def": 79, "spd": 67}
+  ]
+ }
+}

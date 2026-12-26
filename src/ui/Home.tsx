@@ -1,0 +1,162 @@
+import { useMemo, useState, useSyncExternalStore } from 'react'
+import { bestKey } from '../engine'
+import { COINS } from '../engine/tuning'
+import type { Style } from '../engine/types'
+import { APP_LINES, capital, LANG_NAME, LANGS, type Lang } from '../i18n'
+import { Court } from './court/Court'
+import { teamsOf } from './data'
+import { Fit } from './Fit'
+import { Down } from './Icons'
+import { go } from './router'
+import { Segmented } from './Segmented'
+import { reelTo, SpinTape } from './SpinTape'
+import { freeMode, type Settings } from './storage'
+import { dailyResult, setLanguage, setSettings, startDaily, startFree, today, useSave } from './store'
+import { whole } from './whole'
+import { useWords } from './words'
+
+const STYLES: Style[] = ['open', 'memory', 'budget']
+
+export function Home() {
+  const save = useSave()
+  const words = useWords()
+  const { t, lang } = words
+  const [failed, setFailed] = useState(false)
+  const h = t.home
+  const s = save.settings
+  /** The row that was touched last. Its hint is the one to read. */
+  const [asked, setAsked] = useState<keyof Settings>('kind')
+  const change = (part: Partial<Settings>) => { setSettings({ ...s, ...part }); setAsked(Object.keys(part)[0] as keyof Settings); setReplacing(undefined) }
+  const hints = { kind: h.kind[s.kind].hint, pool: h.pool[s.pool].hint, style: s.style === 'budget' ? h.style.budget.hint(COINS) : h.style[s.style].hint }
+
+  const bestIn = (style: Style) => save.best[bestKey(freeMode({ ...s, style }))]
+  const best = bestIn(s.style)
+  const fresh = !Object.keys(save.best).length
+
+  const going = save.drafts.free
+  const same = going && going.mode.kind === s.kind && going.mode.pool === s.pool && going.mode.style === s.style
+  /** Set while we ask if the half-done draft can go, false once the answer was no. */
+  const [replacing, setReplacing] = useState<boolean>()
+  const begin = () => { startFree(s); go('draft') }
+  // An empty draft is nothing to lose. One with players in it is only thrown away on purpose.
+  const fromScratch = () => (going?.order.length ? setReplacing(true) : begin())
+  const carryOn = () => go('draft')
+  const speak = (l: Lang) => setLanguage(l).then(() => setFailed(false), () => setFailed(true))
+
+  // One sentence in every language. The record in the middle of it is set as large as it goes.
+  const record = t.record({ w: s.kind === 'nation' ? 9 : 34, d: 0, l: 0 })
+  const [before = '', after = ''] = h.ask(record).split(record)
+  // A question mark stands right behind the record, a word goes on a line of its own.
+  const mark = after.trim().length === 1
+
+  // An example of a spin on the 9 m line. It turns once, and again when it would look different.
+  const reel = useMemo(() => {
+    const mode = { kind: s.kind, pool: s.pool }
+    return reelTo({ teamId: teamsOf(s.kind, s.pool)[0]!.id, era: s.pool === 'now' ? 'now' : '2010s' }, mode, words, { first: true, delay: 400 })
+  }, [s.kind, s.pool, words])
+
+  return (
+    <main className="home">
+      <Court className="court-home"><SpinTape reel={reel} room={10.4} /></Court>
+      <header className="home-bar">
+        <p className="brand">{APP_LINES[0]} <span>{APP_LINES[1]}</span></p>
+        <label className="pick-list">
+          <span className="sr">{h.language}</span>
+          <select value={lang} onChange={(e) => void speak(e.target.value as Lang)}>
+            {LANGS.map((l) => <option key={l} value={l} lang={l}>{LANG_NAME[l]}</option>)}
+          </select>
+          <Down />
+        </label>
+      </header>
+      <div className="home-top">
+        <h1 className="ask" tabIndex={-1}>
+          <span className="ask-small">{before}</span>
+          <span className="ask-big"><Fit max={150} wrap={false} after={mark ? after.trim() : undefined} hang>{record}</Fit></span>
+          {!mark && <span className="ask-small">{after}</span>}
+        </h1>
+      </div>
+
+      {failed && <p className="failed" role="alert">{h.languageFailed}</p>}
+      <p className="lead"><span><span>{h.lead}</span></span></p>
+
+      <div className="choices">
+        <Segmented
+          legend={h.kind.legend}
+          value={s.kind}
+          onChange={(kind) => change({ kind })}
+          options={[{ value: 'nation', label: h.kind.nation.label }, { value: 'club', label: h.kind.club.label }]}
+        />
+        <Segmented
+          legend={h.pool.legend}
+          value={s.pool}
+          onChange={(pool) => change({ pool })}
+          options={[{ value: 'alltime', label: h.pool.alltime.label }, { value: 'now', label: h.pool.now.label }]}
+        />
+        <Segmented
+          legend={h.style.legend}
+          value={s.style}
+          onChange={(style) => change({ style })}
+          options={STYLES.map((value) => ({ value, label: h.style[value].label }))}
+        />
+        <p className="hint" aria-live="polite">{hints[asked]}</p>
+      </div>
+
+      <div className="start">
+        {going && replacing ? (
+          <>
+            <p className="start-note" id="replace">{h.replace.ask(going.round)}</p>
+            <button type="button" className="btn btn-main btn-big" autoFocus aria-describedby="replace" onClick={() => setReplacing(false)}><Fit max={120}>{h.replace.no}</Fit></button>
+            <button type="button" className="btn btn-plain" onClick={begin}>{h.replace.yes}</button>
+          </>
+        ) : (
+          <>
+            {/* The big button always plays what the switches say. */}
+            <button type="button" className="btn btn-main btn-big" autoFocus={replacing === false} onClick={same ? carryOn : fromScratch}><Fit max={120}>{same ? h.resume : h.start}</Fit></button>
+            {going && <p className="start-note">{h.progress(going.round, going.mode)}</p>}
+            {going && <button type="button" className="btn btn-plain" onClick={same ? fromScratch : carryOn}>{same ? h.startNew : h.resume}</button>}
+          </>
+        )}
+        <p className="start-note">
+          {best?.perfect ? whole(h.perfect(best, STYLES.find((x) => !bestIn(x)?.perfect))) : best ? whole(h.best(best)) : fresh && !going ? h.first : h.noBest}
+          {save.finished.free && <a href="#/result" onClick={(e) => { e.preventDefault(); go('result') }}>{h.last}</a>}
+        </p>
+      </div>
+
+      <Daily />
+
+      <nav className="home-links" aria-label={h.more}>
+        <a href="#/how" onClick={(e) => { e.preventDefault(); go('how') }}>{h.how}</a>
+        <a href="#/about" onClick={(e) => { e.preventDefault(); go('about') }}>{h.about}</a>
+      </nav>
+    </main>
+  )
+}
+
+const onReturn = (cb: () => void) => {
+  document.addEventListener('visibilitychange', cb)
+  return () => document.removeEventListener('visibilitychange', cb)
+}
+
+function Daily() {
+  const save = useSave()
+  const { t } = useWords()
+  const d = t.daily
+  // The app can come back from the background on another day.
+  const date = useSyncExternalStore(onReturn, () => today())
+  const run = dailyResult(save, date)
+  const canSee = save.finished.daily?.draft.mode.daily === date
+  const going = save.drafts.daily?.mode.daily === date ? save.drafts.daily : undefined
+
+  return (
+    <section className="daily" aria-labelledby="daily-title">
+      <div>
+        <h2 id="daily-title">{d.title}</h2>
+        <p className="daily-date">{capital(d.date(date), t.locale)}</p>
+        <p>{run ? whole(d.done(run)) : going ? d.going(going.round) : d.pitch}</p>
+      </div>
+      {run
+        ? canSee && <button type="button" className="btn btn-plain" onClick={() => go('result', 'daily')}>{d.see}</button>
+        : <button type="button" className="btn btn-plain" onClick={() => { if (!going) startDaily(); go('draft', 'daily') }}>{going ? d.resume : d.play}</button>}
+    </section>
+  )
+}

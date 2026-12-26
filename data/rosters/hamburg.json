@@ -1,0 +1,52 @@
+{
+  "team": "hamburg",
+  "eras": {
+    "2000s": [
+      {"qid": "Q571335", "name": "Johannes Bitter", "pos": ["GK"], "hand": "R", "ovr": 90, "sav": 90, "out": 82, "fact": "World champion 2007"},
+      {"qid": "Q187369", "name": "Tomas Svensson", "pos": ["GK"], "hand": "R", "ovr": 89, "sav": 90, "out": 80},
+      {"qid": "Q869833", "name": "Per Sandström", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 84, "out": 76},
+      {"qid": "Q541480", "name": "Torsten Jansen", "pos": ["LW"], "hand": "R", "ovr": 88, "att": 88, "ply": 72, "def": 86, "spd": 92, "fact": "World champion 2007"},
+      {"qid": "Q1720888", "name": "Matthias Flohr", "pos": ["LW", "PV"], "hand": "R", "ovr": 77, "att": 73, "ply": 66, "def": 92, "spd": 83},
+      {"qid": "Q707435", "name": "Pascal Hens", "pos": ["LB"], "hand": "R", "ovr": 90, "att": 93, "ply": 80, "def": 83, "spd": 80, "fact": "World champion 2007"},
+      {"qid": "Q472038", "name": "Guillaume Gille", "pos": ["CB"], "hand": "R", "ovr": 90, "att": 84, "ply": 93, "def": 90, "spd": 86, "fact": "Olympic champion 2008"},
+      {"qid": "Q360534", "name": "Igor Lavrov", "pos": ["CB"], "hand": "R", "ovr": 83, "att": 80, "ply": 88, "def": 75, "spd": 72, "fact": "Olympic champion 2000"},
+      {"qid": "Q495197", "name": "Yoon Kyung-shin", "pos": ["RB"], "hand": "L", "ovr": 91, "att": 97, "ply": 80, "def": 69, "spd": 74, "fact": "World Player of the Year 2001"},
+      {"qid": "Q551245", "name": "Krzysztof Lijewski", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 89, "ply": 80, "def": 87, "spd": 82, "fact": "World Championship silver 2007"},
+      {"qid": "Q707444", "name": "Hans Lindberg", "pos": ["RW"], "hand": "L", "ovr": 88, "att": 91, "ply": 68, "def": 70, "spd": 89, "fact": "European champion 2008"},
+      {"qid": "Q464807", "name": "Stefan Schröder", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 81, "ply": 66, "def": 70, "spd": 87},
+      {"qid": "Q263086", "name": "Bertrand Gille", "pos": ["PV"], "hand": "R", "ovr": 93, "att": 91, "ply": 74, "def": 95, "spd": 78, "fact": "World Player of the Year 2002"},
+      {"qid": "Q951984", "name": "Dmitri Torgovanov", "pos": ["PV"], "hand": "R", "ovr": 85, "att": 84, "ply": 60, "def": 87, "spd": 64, "fact": "World champion 1997"}
+    ],
+    "2010s": [
+      {"qid": "Q571335", "name": "Johannes Bitter", "pos": ["GK"], "hand": "R", "ovr": 90, "sav": 90, "out": 82, "fact": "Champions League winner 2013"},
+      {"qid": "Q480012", "name": "Dan Beutler", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 84, "out": 76, "fact": "Champions League winner 2013"},
+      {"qid": "Q541480", "name": "Torsten Jansen", "pos": ["LW"], "hand": "R", "ovr": 85, "att": 84, "ply": 72, "def": 86, "spd": 88, "fact": "Champions League winner 2013"},
+      {"qid": "Q256697", "name": "Blaženko Lacković", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 91, "ply": 78, "def": 83, "spd": 76, "fact": "Champions League winner 2013"},
+      {"qid": "Q707435", "name": "Pascal Hens", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 90, "ply": 78, "def": 83, "spd": 74, "fact": "Champions League winner 2013"},
+      {"qid": "Q595531", "name": "Domagoj Duvnjak", "pos": ["CB", "LB"], "hand": "R", "ovr": 94, "att": 93, "ply": 93, "def": 90, "spd": 88, "fact": "World Player of the Year 2013"},
+      {"qid": "Q472038", "name": "Guillaume Gille", "pos": ["CB"], "hand": "R", "ovr": 86, "att": 78, "ply": 90, "def": 87, "spd": 78, "fact": "German champion 2011"},
+      {"qid": "Q467457", "name": "Michael Kraus", "pos": ["CB"], "hand": "R", "ovr": 85, "att": 86, "ply": 85, "def": 65, "spd": 85, "fact": "World champion 2007"},
+      {"qid": "Q962948", "name": "Kentin Mahé", "pos": ["CB", "LW"], "hand": "R", "ovr": 84, "att": 84, "ply": 82, "def": 69, "spd": 89, "fact": "World champion 2015"},
+      {"qid": "Q666543", "name": "Marcin Lijewski", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 88, "ply": 84, "def": 77, "spd": 76, "fact": "Champions League winner 2013"},
+      {"qid": "Q551245", "name": "Krzysztof Lijewski", "pos": ["RB"], "hand": "L", "ovr": 89, "att": 90, "ply": 82, "def": 88, "spd": 82, "fact": "German champion 2011"},
+      {"qid": "Q707444", "name": "Hans Lindberg", "pos": ["RW"], "hand": "L", "ovr": 92, "att": 96, "ply": 70, "def": 70, "spd": 90, "fact": "Champions League winner 2013"},
+      {"qid": "Q464807", "name": "Stefan Schröder", "pos": ["RW"], "hand": "L", "ovr": 79, "att": 80, "ply": 66, "def": 70, "spd": 85, "fact": "Champions League winner 2013"},
+      {"qid": "Q263086", "name": "Bertrand Gille", "pos": ["PV"], "hand": "R", "ovr": 90, "att": 87, "ply": 72, "def": 92, "spd": 70, "fact": "German champion 2011"},
+      {"qid": "Q367587", "name": "Igor Vori", "pos": ["PV"], "hand": "R", "ovr": 92, "att": 92, "ply": 72, "def": 90, "spd": 71, "fact": "Olympic champion 2004"}
+    ],
+    "2020s": [
+      {"qid": "Q571335", "name": "Johannes Bitter", "pos": ["GK"], "hand": "R", "ovr": 83, "sav": 83, "out": 78, "fact": "World champion 2007"},
+      {"qid": "Q60890752", "name": "Mohamed El-Tayar", "pos": ["GK"], "hand": "R", "ovr": 82, "sav": 82, "out": 76},
+      {"qid": "Q3178805", "name": "Casper Ulrich Mortensen", "pos": ["LW"], "hand": "R", "ovr": 88, "att": 92, "ply": 68, "def": 68, "spd": 88, "fact": "Bundesliga top scorer 2023"},
+      {"qid": "Q28528643", "name": "Azat Valiullin", "pos": ["LB"], "hand": "R", "ovr": 78, "att": 84, "ply": 66, "def": 77, "spd": 66},
+      {"qid": "Q58455068", "name": "Dani Baijens", "pos": ["CB", "LB"], "hand": "R", "ovr": 85, "att": 85, "ply": 87, "def": 67, "spd": 86},
+      {"qid": "Q105562205", "name": "Leif Tissier", "pos": ["CB", "LB"], "hand": "R", "ovr": 79, "att": 78, "ply": 81, "def": 75, "spd": 84, "src": "https://de.wikipedia.org/wiki/Leif_Tissier"},
+      {"qid": "Q111279827", "name": "Jacob Lassen", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 87, "ply": 77, "def": 79, "spd": 76},
+      {"qid": "Q116221806", "name": "Zoran Ilić", "pos": ["RB", "RW"], "hand": "L", "ovr": 79, "att": 82, "ply": 74, "def": 71, "spd": 76},
+      {"qid": "Q109567960", "name": "Frederik Bo Andersen", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 85, "ply": 66, "def": 76, "spd": 89},
+      {"qid": "Q106847593", "name": "Thies Bergemann", "pos": ["RW"], "hand": "L", "ovr": 71, "att": 72, "ply": 62, "def": 66, "spd": 79},
+      {"qid": "Q105605799", "name": "Niklas Weller", "pos": ["PV"], "hand": "R", "ovr": 78, "att": 77, "ply": 60, "def": 82, "spd": 66},
+      {"qid": "Q123222132", "name": "Andreas Magaard", "pos": ["PV"], "hand": null, "ovr": 79, "att": 79, "ply": 58, "def": 80, "spd": 71}
+    ]
+  }
+}

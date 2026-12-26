@@ -1,0 +1,92 @@
+{
+ "team": "ROU",
+ "eras": {
+  "1970s": [
+   {"qid": "Q966667", "name": "Cornel Penu", "pos": ["GK"], "hand": null, "ovr": 93, "sav": 94, "out": 82, "fact": "Goalkeeper in the World Team of the Century, chosen in 2000", "src": "https://en.wikipedia.org/wiki/IHF_World_Player_of_the_Year", "legend": true},
+   {"qid": "Q1241314", "name": "Alexandru Dincă", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 74, "fact": "World champion 1970 and 1974", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974"},
+   {"qid": "Q1127969", "name": "Constantin Tudosie", "pos": ["LW"], "hand": null, "ovr": 84, "att": 85, "ply": 66, "def": 77, "spd": 88, "fact": "World champion 1974", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974"},
+   {"qid": "Q3772681", "name": "Adrian Cosma", "pos": ["RW"], "hand": null, "ovr": 82, "att": 83, "ply": 64, "def": 76, "spd": 86, "fact": "World champion 1974", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974"},
+   {"qid": "Q3774074", "name": "Cezar Drăgăniță", "pos": ["RW", "RB"], "hand": null, "ovr": 84, "att": 86, "ply": 70, "def": 75, "spd": 84, "fact": "Olympic silver 1976", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1976_Summer_Olympics_–_Men's_tournament"},
+   {"qid": "Q3775277", "name": "Ștefan Birtalan", "pos": ["LB"], "hand": "R", "ovr": 94, "att": 98, "ply": 81, "def": 79, "spd": 79, "fact": "World champion 1974 and the tournament's top scorer", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974", "legend": true},
+   {"qid": "Q3774086", "name": "Gabriel Kicsid", "pos": ["LB"], "hand": null, "ovr": 85, "att": 89, "ply": 75, "def": 80, "spd": 74, "fact": "World champion 1970 and 1974", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974"},
+   {"qid": "Q974007", "name": "Roland Gunnesch", "pos": ["LB"], "hand": null, "ovr": 82, "att": 84, "ply": 74, "def": 82, "spd": 74, "fact": "World champion 1970 and 1974", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974"},
+   {"qid": "Q3772214", "name": "Cristian Gațu", "pos": ["CB"], "hand": "R", "ovr": 92, "att": 87, "ply": 96, "def": 84, "spd": 84, "fact": "World champion 1970 and 1974, voted most skilful in 1974", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974", "legend": true},
+   {"qid": "Q1386144", "name": "Gheorghe Gruia", "pos": ["RB"], "hand": "L", "ovr": 95, "att": 99, "ply": 80, "def": 80, "spd": 84, "fact": "Named greatest of all time by the world federation in 1992", "src": "https://en.wikipedia.org/wiki/Gheorghe_Gruia", "legend": true},
+   {"qid": "Q1379159", "name": "Radu Voina", "pos": ["RB", "CB"], "hand": "R", "ovr": 87, "att": 88, "ply": 85, "def": 80, "spd": 80, "fact": "World champion 1974"},
+   {"qid": "Q1366257", "name": "Ghiță Licu", "pos": ["PV"], "hand": null, "ovr": 85, "att": 85, "ply": 63, "def": 87, "spd": 68, "fact": "World champion 1970 and 1974", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974"},
+   {"qid": "Q3774104", "name": "Werner Stöckl", "pos": ["PV"], "hand": null, "ovr": 81, "att": 82, "ply": 60, "def": 82, "spd": 67, "fact": "World champion 1974", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1974"},
+   {"qid": "Q3774097", "name": "Valentin Samungi", "pos": ["PV"], "hand": null, "ovr": 78, "att": 72, "ply": 57, "def": 88, "spd": 66, "fact": "World champion 1970", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1970"}
+  ],
+  "1980s": [
+   {"qid": "Q3774101", "name": "Nicolae Munteanu", "pos": ["GK"], "hand": null, "ovr": 85, "sav": 86, "out": 76, "fact": "Olympic bronze 1980 and 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"},
+   {"qid": "Q3774083", "name": "Alexandru Buligan", "pos": ["GK"], "hand": "R", "ovr": 83, "sav": 84, "out": 75, "fact": "Olympic bronze 1984"},
+   {"qid": "Q3772350", "name": "Maricel Voinea", "pos": ["LW", "LB"], "hand": null, "ovr": 87, "att": 91, "ply": 72, "def": 74, "spd": 86, "fact": "Olympic bronze 1980 and 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"},
+   {"qid": "Q3774057", "name": "Dumitru Berbece", "pos": ["RW"], "hand": null, "ovr": 85, "att": 87, "ply": 65, "def": 74, "spd": 88, "fact": "Olympic bronze 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"},
+   {"qid": "Q3774089", "name": "Cornel Durău", "pos": ["RW"], "hand": null, "ovr": 84, "att": 85, "ply": 64, "def": 76, "spd": 87, "fact": "Olympic bronze 1980 and 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"},
+   {"qid": "Q3774074", "name": "Cezar Drăgăniță", "pos": ["RW", "RB"], "hand": null, "ovr": 83, "att": 85, "ply": 69, "def": 74, "spd": 80, "fact": "Olympic bronze 1980", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1980_Summer_Olympics_–_Men's_tournament"},
+   {"qid": "Q3775277", "name": "Ștefan Birtalan", "pos": ["LB"], "hand": "R", "ovr": 88, "att": 92, "ply": 80, "def": 76, "spd": 70, "fact": "Olympic bronze 1980"},
+   {"qid": "Q3772284", "name": "Alexandru Fölker", "pos": ["LB", "LW"], "hand": null, "ovr": 85, "att": 88, "ply": 76, "def": 79, "spd": 77, "fact": "Olympic bronze 1980 and 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"},
+   {"qid": "Q927093", "name": "Vasile Stîngă", "pos": ["LB", "CB"], "hand": "R", "ovr": 94, "att": 98, "ply": 85, "def": 76, "spd": 80, "fact": "Romania's record scorer with 1,414 goals", "src": "https://fr.wikipedia.org/wiki/Vasile_Stîngă", "legend": true},
+   {"qid": "Q1379159", "name": "Radu Voina", "pos": ["CB", "RB"], "hand": "R", "ovr": 86, "att": 86, "ply": 87, "def": 78, "spd": 76, "fact": "Olympic bronze 1980"},
+   {"qid": "Q3774094", "name": "Marian Dumitru", "pos": ["RB"], "hand": null, "ovr": 89, "att": 92, "ply": 83, "def": 81, "spd": 80, "fact": "Olympic bronze 1980 and 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"},
+   {"qid": "Q3772288", "name": "Gheorghe Covaciu", "pos": ["RB", "RW"], "hand": null, "ovr": 79, "att": 82, "ply": 70, "def": 75, "spd": 79, "fact": "Olympic bronze 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"},
+   {"qid": "Q3774091", "name": "Neculai Vasilcă", "pos": ["PV"], "hand": null, "ovr": 81, "att": 81, "ply": 60, "def": 83, "spd": 67, "fact": "Olympic bronze 1980 and 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"},
+   {"qid": "Q717784", "name": "Vasile Oprea", "pos": ["PV"], "hand": "R", "ovr": 82, "att": 83, "ply": 61, "def": 82, "spd": 68, "fact": "Olympic bronze 1984", "src": "https://en.wikipedia.org/wiki/Handball_at_the_1984_Summer_Olympics"}
+  ],
+  "1990s": [
+   {"qid": "Q3774083", "name": "Alexandru Buligan", "pos": ["GK"], "hand": "R", "ovr": 86, "sav": 87, "out": 77, "fact": "World Championship bronze 1990"},
+   {"qid": "Q26036601", "name": "Sorin Toacsen", "pos": ["GK"], "hand": null, "ovr": 77, "sav": 78, "out": 70, "src": "https://en.wikipedia.org/wiki/Handball_at_the_1992_Summer_Olympics_–_Men's_team_squads"},
+   {"qid": "Q3772350", "name": "Maricel Voinea", "pos": ["LW", "CB"], "hand": null, "ovr": 85, "att": 88, "ply": 75, "def": 73, "spd": 82, "fact": "World Championship bronze 1990", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1990"},
+   {"qid": "Q3774057", "name": "Dumitru Berbece", "pos": ["RW"], "hand": null, "ovr": 83, "att": 85, "ply": 65, "def": 74, "spd": 84, "fact": "World Championship bronze 1990", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1990"},
+   {"qid": "Q6250738", "name": "Cristian Zaharia", "pos": ["LB"], "hand": null, "ovr": 83, "att": 87, "ply": 76, "def": 75, "spd": 77, "fact": "World Championship bronze 1990"},
+   {"qid": "Q26036598", "name": "Rudi Prisăcaru", "pos": ["CB"], "hand": null, "ovr": 80, "att": 75, "ply": 82, "def": 86, "spd": 74, "fact": "World Championship bronze 1990"},
+   {"qid": "Q2158039", "name": "Robert Licu", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 92, "ply": 82, "def": 69, "spd": 80, "fact": "World Championship bronze 1990"},
+   {"qid": "Q3774094", "name": "Marian Dumitru", "pos": ["RB"], "hand": null, "ovr": 87, "att": 90, "ply": 82, "def": 79, "spd": 74, "fact": "World Championship bronze 1990", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1990"},
+   {"qid": "Q27075345", "name": "Ion Mocanu", "pos": ["PV"], "hand": null, "ovr": 83, "att": 84, "ply": 62, "def": 82, "spd": 64, "fact": "World Championship bronze 1990", "src": "https://fr.wikipedia.org/wiki/Championnat_du_monde_masculin_de_handball_1990"},
+   {"qid": "Q15725825", "name": "Alexandru Dedu", "pos": ["PV"], "hand": null, "ovr": 81, "att": 81, "ply": 61, "def": 84, "spd": 65}
+  ],
+  "2000s": [
+   {"qid": "Q15813263", "name": "Mihai Popescu", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 73},
+   {"qid": "Q6063875", "name": "Ionuț Stănescu", "pos": ["GK"], "hand": null, "ovr": 76, "sav": 77, "out": 70, "src": "https://en.wikipedia.org/wiki/2009_World_Men's_Handball_Championship_squads"},
+   {"qid": "x-mihai-timofte", "name": "Mihai Timofte", "pos": ["LW"], "hand": null, "ovr": 72, "att": 74, "ply": 58, "def": 66, "spd": 80, "src": "https://en.wikipedia.org/wiki/2009_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q9368123", "name": "Valentin Ghionea", "pos": ["RW"], "hand": null, "ovr": 83, "att": 87, "ply": 60, "def": 67, "spd": 87},
+   {"qid": "Q6501339", "name": "Laurențiu Toma", "pos": ["RW"], "hand": null, "ovr": 77, "att": 79, "ply": 60, "def": 68, "spd": 83, "src": "https://en.wikipedia.org/wiki/2009_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q15813261", "name": "Alexandru Șimicu", "pos": ["LB"], "hand": "R", "ovr": 73, "att": 76, "ply": 67, "def": 70, "spd": 71},
+   {"qid": "Q17123757", "name": "Alexandru Csepreghi", "pos": ["LB", "CB"], "hand": "R", "ovr": 74, "att": 76, "ply": 74, "def": 66, "spd": 73},
+   {"qid": "x-marius-stavrositu", "name": "Marius Stavrositu", "pos": ["CB"], "hand": null, "ovr": 74, "att": 74, "ply": 76, "def": 67, "spd": 73, "src": "https://en.wikipedia.org/wiki/2009_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q2158039", "name": "Robert Licu", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 87, "ply": 81, "def": 67, "spd": 72},
+   {"qid": "Q1369506", "name": "Rareș Jurcă", "pos": ["RB"], "hand": "L", "ovr": 80, "att": 84, "ply": 75, "def": 74, "spd": 76, "src": "https://en.wikipedia.org/wiki/2009_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q460466", "name": "Marian Cozma", "pos": ["PV"], "hand": "R", "ovr": 86, "att": 86, "ply": 60, "def": 89, "spd": 70},
+   {"qid": "Q15725825", "name": "Alexandru Dedu", "pos": ["PV"], "hand": null, "ovr": 82, "att": 82, "ply": 62, "def": 85, "spd": 64}
+  ],
+  "2010s": [
+   {"qid": "Q15813263", "name": "Mihai Popescu", "pos": ["GK"], "hand": null, "ovr": 82, "sav": 83, "out": 75},
+   {"qid": "Q12731016", "name": "Ionuț Ciobanu", "pos": ["GK"], "hand": null, "ovr": 74, "sav": 75, "out": 68, "src": "https://en.wikipedia.org/wiki/2011_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q27663392", "name": "Andrei Negru", "pos": ["LW"], "hand": null, "ovr": 73, "att": 74, "ply": 58, "def": 67, "spd": 82},
+   {"qid": "Q9368123", "name": "Valentin Ghionea", "pos": ["RW"], "hand": null, "ovr": 84, "att": 88, "ply": 61, "def": 67, "spd": 86},
+   {"qid": "Q6501339", "name": "Laurențiu Toma", "pos": ["RW"], "hand": null, "ovr": 76, "att": 78, "ply": 60, "def": 68, "spd": 80, "src": "https://en.wikipedia.org/wiki/2011_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q17285718", "name": "Dan Racoțea", "pos": ["LB"], "hand": null, "ovr": 80, "att": 84, "ply": 73, "def": 69, "spd": 74},
+   {"qid": "Q15813261", "name": "Alexandru Șimicu", "pos": ["LB"], "hand": "R", "ovr": 75, "att": 78, "ply": 69, "def": 72, "spd": 71},
+   {"qid": "Q17123757", "name": "Alexandru Csepreghi", "pos": ["CB", "LB"], "hand": "R", "ovr": 76, "att": 77, "ply": 77, "def": 67, "spd": 73},
+   {"qid": "Q27050083", "name": "Cristian Fenici", "pos": ["CB"], "hand": null, "ovr": 75, "att": 74, "ply": 77, "def": 69, "spd": 74, "src": "https://en.wikipedia.org/wiki/2011_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q27049315", "name": "Demis Grigoraș", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 86, "ply": 75, "def": 72, "spd": 75},
+   {"qid": "Q1369506", "name": "Rareș Jurcă", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 85, "ply": 76, "def": 74, "spd": 74, "src": "https://en.wikipedia.org/wiki/2011_World_Men's_Handball_Championship_squads"},
+   {"qid": "Q27663381", "name": "Adrian Rotaru", "pos": ["PV"], "hand": null, "ovr": 74, "att": 74, "ply": 57, "def": 77, "spd": 66}
+  ],
+  "2020s": [
+   {"qid": "Q27049326", "name": "Ionuț Iancu", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 80, "out": 75, "src": "https://en.wikipedia.org/wiki/2026_European_Men's_Handball_Championship_squads"},
+   {"qid": "Q15813263", "name": "Mihai Popescu", "pos": ["GK"], "hand": null, "ovr": 80, "sav": 81, "out": 74},
+   {"qid": "Q27663392", "name": "Andrei Negru", "pos": ["LW"], "hand": null, "ovr": 76, "att": 77, "ply": 60, "def": 69, "spd": 83},
+   {"qid": "x-ionut-nistor", "name": "Ionuț Nistor", "pos": ["RW"], "hand": null, "ovr": 75, "att": 76, "ply": 60, "def": 68, "spd": 82, "src": "https://en.wikipedia.org/wiki/2026_European_Men's_Handball_Championship_squads"},
+   {"qid": "Q16931163", "name": "Radu Ghiță", "pos": ["RB"], "hand": null, "ovr": 72, "att": 74, "ply": 68, "def": 70, "spd": 71, "src": "https://en.wikipedia.org/wiki/2026_European_Men's_Handball_Championship_squads"},
+   {"qid": "Q17285718", "name": "Dan Racoțea", "pos": ["LB"], "hand": null, "ovr": 79, "att": 83, "ply": 72, "def": 70, "spd": 72},
+   {"qid": "x-andrei-buzle", "name": "Andrei Buzle", "pos": ["LB"], "hand": null, "ovr": 76, "att": 80, "ply": 70, "def": 70, "spd": 73, "src": "https://en.wikipedia.org/wiki/2026_European_Men's_Handball_Championship_squads"},
+   {"qid": "x-robert-militaru", "name": "Robert Militaru", "pos": ["LB"], "hand": null, "ovr": 74, "att": 69, "ply": 69, "def": 88, "spd": 69, "src": "https://en.wikipedia.org/wiki/2026_European_Men's_Handball_Championship_squads"},
+   {"qid": "Q43233995", "name": "Octavian Bizău", "pos": ["CB"], "hand": null, "ovr": 74, "att": 74, "ply": 76, "def": 66, "spd": 74},
+   {"qid": "x-daniel-stanciuc", "name": "Daniel Stanciuc", "pos": ["CB"], "hand": null, "ovr": 74, "att": 76, "ply": 75, "def": 63, "spd": 78, "src": "https://en.wikipedia.org/wiki/2026_European_Men's_Handball_Championship_squads"},
+   {"qid": "Q27049315", "name": "Demis Grigoraș", "pos": ["RB"], "hand": "L", "ovr": 83, "att": 87, "ply": 77, "def": 73, "spd": 74},
+   {"qid": "Q27663381", "name": "Adrian Rotaru", "pos": ["PV"], "hand": null, "ovr": 75, "att": 75, "ply": 58, "def": 78, "spd": 65},
+   {"qid": "Q124541042", "name": "Călin Dedu", "pos": ["PV"], "hand": null, "ovr": 77, "att": 79, "ply": 58, "def": 77, "spd": 66, "src": "https://en.wikipedia.org/wiki/2026_European_Men's_Handball_Championship_squads"}
+  ]
+ }
+}

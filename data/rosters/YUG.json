@@ -1,0 +1,41 @@
+{
+  "team": "YUG",
+  "eras": {
+    "1970s": [
+      {"qid": "Q1288986", "name": "Abas Arslanagić", "pos": ["GK"], "hand": "R", "ovr": 91, "sav": 92, "out": 83, "fact": "Olympic champion 1972"},
+      {"qid": "Q2628218", "name": "Zdenko Zorko", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 83, "out": 78, "fact": "Olympic champion 1972"},
+      {"qid": "Q226685", "name": "Zoran Živković", "pos": ["GK"], "hand": null, "ovr": 81, "sav": 81, "out": 76, "fact": "Olympic champion 1972", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q593847", "name": "Branislav Pokrajac", "pos": ["LW", "RW"], "hand": "R", "ovr": 89, "att": 91, "ply": 75, "def": 76, "spd": 89, "fact": "Olympic champion 1972 as a player and 1984 as a coach", "src": "https://en.wikipedia.org/wiki/Branislav_Pokrajac", "legend": true},
+      {"qid": "Q384616", "name": "Petar Fajfrić", "pos": ["LW"], "hand": null, "ovr": 81, "att": 79, "ply": 69, "def": 88, "spd": 83, "fact": "Olympic champion 1972", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q2118784", "name": "Miroslav Pribanić", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 88, "ply": 69, "def": 74, "spd": 87, "fact": "Olympic champion 1972"},
+      {"qid": "Q2789000", "name": "Vlado Bojović", "pos": ["RW"], "hand": "L", "ovr": 80, "att": 82, "ply": 65, "def": 70, "spd": 84, "fact": "Fifth at the 1976 Olympics", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q4796567", "name": "Milan Lazarević", "pos": ["LB"], "hand": "R", "ovr": 90, "att": 94, "ply": 80, "def": 79, "spd": 79, "fact": "Olympic champion 1972, voted the tournament's best player", "src": "https://de.wikipedia.org/wiki/Milan_Lazarević", "legend": true},
+      {"qid": "Q7281339", "name": "Radisav Pavićević", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 86, "ply": 75, "def": 77, "spd": 76, "fact": "World Championship bronze 1974", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q2744994", "name": "Hrvoje Horvat", "pos": ["CB"], "hand": "R", "ovr": 92, "att": 91, "ply": 95, "def": 81, "spd": 80, "fact": "Olympic champion 1972, carried Yugoslavia's flag in 1976", "src": "https://www.olympedia.org/athletes/33063", "legend": true},
+      {"qid": "Q3463642", "name": "Slobodan Mišković", "pos": ["CB"], "hand": "R", "ovr": 81, "att": 79, "ply": 84, "def": 76, "spd": 74, "fact": "Olympic champion 1972"},
+      {"qid": "Q1989048", "name": "Zdravko Rađenović", "pos": ["CB", "LB"], "hand": "R", "ovr": 82, "att": 82, "ply": 83, "def": 77, "spd": 76, "fact": "European Cup winner with Borac 1976", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q2166098", "name": "Đorđe Lavrnić", "pos": ["RB"], "hand": "L", "ovr": 88, "att": 93, "ply": 78, "def": 71, "spd": 78, "fact": "Olympic champion 1972", "src": "https://sr.wikipedia.org/wiki/Ђорђе_Лаврнић"},
+      {"qid": "Q169161", "name": "Zdravko Miljak", "pos": ["RB"], "hand": "L", "ovr": 84, "att": 89, "ply": 77, "def": 75, "spd": 77, "fact": "Olympic champion 1972", "src": "https://de.wikipedia.org/wiki/Zdravko_Miljak"},
+      {"qid": "Q231461", "name": "Zvonimir Serdarušić", "pos": ["PV"], "hand": "R", "ovr": 83, "att": 82, "ply": 67, "def": 85, "spd": 69, "fact": "World Championship bronze 1974"},
+      {"qid": "Q110045596", "name": "Čedomir Bugarski", "pos": ["PV"], "hand": "R", "ovr": 77, "att": 75, "ply": 61, "def": 81, "spd": 67, "fact": "World Championship bronze 1970 and 1974", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"}
+    ],
+    "1980s": [
+      {"qid": "Q1938292", "name": "Mirko Bašić", "pos": ["GK"], "hand": "R", "ovr": 93, "sav": 94, "out": 85, "fact": "World champion 1986, saved five penalties in the 1982 final", "src": "https://de.wikipedia.org/wiki/Mirko_Bašić", "legend": true},
+      {"qid": "Q2312000", "name": "Zlatan Arnautović", "pos": ["GK"], "hand": null, "ovr": 88, "sav": 88, "out": 81, "fact": "World champion 1986, Olympic champion 1984"},
+      {"qid": "Q1288735", "name": "Mile Isaković", "pos": ["LW"], "hand": "R", "ovr": 94, "att": 96, "ply": 79, "def": 80, "spd": 93, "fact": "Olympic and world champion, 734 goals for Yugoslavia", "src": "https://de.wikipedia.org/wiki/Mile_Isaković", "legend": true},
+      {"qid": "Q722588", "name": "Veselin Vujović", "pos": ["LB"], "hand": "R", "ovr": 97, "att": 99, "ply": 90, "def": 89, "spd": 88, "fact": "World Player of the Year 1988, the first ever to win it", "src": "https://en.wikipedia.org/wiki/Veselin_Vujović", "legend": true},
+      {"qid": "Q2402165", "name": "Jovica Elezović", "pos": ["LB"], "hand": "R", "ovr": 87, "att": 90, "ply": 80, "def": 81, "spd": 78, "fact": "Olympic champion 1984", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q207168", "name": "Zlatko Portner", "pos": ["CB"], "hand": "R", "ovr": 90, "att": 88, "ply": 93, "def": 81, "spd": 83, "fact": "World champion 1986, best centre back at the 1988 Olympics", "src": "https://fr.wikipedia.org/wiki/Handball_aux_Jeux_olympiques_d'été_de_1988", "legend": true},
+      {"qid": "Q1989048", "name": "Zdravko Rađenović", "pos": ["CB", "LB"], "hand": "R", "ovr": 86, "att": 85, "ply": 88, "def": 81, "spd": 75, "fact": "Captain of the 1984 Olympic champions", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q2147186", "name": "Milan Kalina", "pos": ["CB"], "hand": "R", "ovr": 85, "att": 84, "ply": 87, "def": 79, "spd": 78, "fact": "Olympic champion 1984", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q938742", "name": "Jovica Cvetković", "pos": ["RB"], "hand": "L", "ovr": 87, "att": 90, "ply": 80, "def": 77, "spd": 79, "fact": "World champion 1986", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q1968797", "name": "Slobodan Kuzmanovski", "pos": ["RB"], "hand": "L", "ovr": 86, "att": 88, "ply": 80, "def": 81, "spd": 78, "fact": "Olympic champion 1984", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q2088600", "name": "Pavle Jurina", "pos": ["RB", "LB"], "hand": "L", "ovr": 87, "att": 91, "ply": 80, "def": 77, "spd": 76, "fact": "Yugoslav player of the year 1979, 1980 and 1982", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q2255008", "name": "Zlatko Saračević", "pos": ["RB", "RW"], "hand": "L", "ovr": 87, "att": 89, "ply": 80, "def": 79, "spd": 84, "fact": "World champion 1986"},
+      {"qid": "Q2216814", "name": "Irfan Smajlagić", "pos": ["RW"], "hand": "L", "ovr": 86, "att": 88, "ply": 71, "def": 74, "spd": 89, "fact": "Olympic bronze 1988"},
+      {"qid": "Q87987638", "name": "Jasmin Mrkonja", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 86, "ply": 69, "def": 74, "spd": 86, "fact": "World champion 1986", "src": "https://en.wikipedia.org/wiki/Yugoslavia_men's_national_handball_team"},
+      {"qid": "Q3000423", "name": "Veselin Vuković", "pos": ["PV"], "hand": "R", "ovr": 92, "att": 90, "ply": 73, "def": 94, "spd": 75, "fact": "Olympic champion 1984, world champion 1986", "src": "https://en.wikipedia.org/wiki/Veselin_Vuković", "legend": true},
+      {"qid": "Q1937656", "name": "Momir Rnić", "pos": ["PV"], "hand": "R", "ovr": 90, "att": 90, "ply": 73, "def": 88, "spd": 75, "fact": "Captain of the 1986 world champions"}
+    ]
+  }
+}

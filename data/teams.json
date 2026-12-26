@@ -1,0 +1,1548 @@
+[
+ {
+  "id": "DEN",
+  "kind": "nation",
+  "name": "Denmark",
+  "short": "DEN",
+  "colors": [
+   "#C8102E",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Denmark men's national handball team",
+   "Denmark national handball team",
+   "Dänische Männer-Handballnationalmannschaft",
+   "Dänische Handballnationalmannschaft",
+   "Dänische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "FRA",
+  "kind": "nation",
+  "name": "France",
+  "short": "FRA",
+  "colors": [
+   "#0B2A6F",
+   "#E1000F"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "France men's national handball team",
+   "France national handball team",
+   "Französische Männer-Handballnationalmannschaft",
+   "Französische Handballnationalmannschaft",
+   "Französische Handballnationalmannschaft der Männer",
+   "France men's national handball"
+  ]
+ },
+ {
+  "id": "SWE",
+  "kind": "nation",
+  "name": "Sweden",
+  "short": "SWE",
+  "colors": [
+   "#FFCD00",
+   "#005293"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Sweden men's national handball team",
+   "Sweden national handball team",
+   "Schwedische Männer-Handballnationalmannschaft",
+   "Schwedische Handballnationalmannschaft",
+   "Schwedische Handballnationalmannschaft der Männer",
+   "hb|Sweden"
+  ]
+ },
+ {
+  "id": "GER",
+  "kind": "nation",
+  "name": "Germany",
+  "short": "GER",
+  "colors": [
+   "#FFFFFF",
+   "#111111"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Germany men's national handball team",
+   "Germany national handball team",
+   "Deutsche Männer-Handballnationalmannschaft",
+   "Deutsche Handballnationalmannschaft",
+   "Deutsche Handballnationalmannschaft der Männer",
+   "West Germany men's national handball team"
+  ]
+ },
+ {
+  "id": "GDR",
+  "kind": "nation",
+  "name": "East Germany",
+  "short": "GDR",
+  "colors": [
+   "#1F4FA3",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "East Germany men's national handball team",
+   "East Germany national handball team",
+   "Handballnationalmannschaft der DDR",
+   "DDR-Handballnationalmannschaft der Männer",
+   "Handballnationalmannschaft der Männer (DDR)"
+  ]
+ },
+ {
+  "id": "ESP",
+  "kind": "nation",
+  "name": "Spain",
+  "short": "ESP",
+  "colors": [
+   "#C60B1E",
+   "#FFC400"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Spain men's national handball team",
+   "Spain national handball team",
+   "Spanische Männer-Handballnationalmannschaft",
+   "Spanische Handballnationalmannschaft",
+   "Spanische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "CRO",
+  "kind": "nation",
+  "name": "Croatia",
+  "short": "CRO",
+  "colors": [
+   "#E4002B",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Croatia men's national handball team",
+   "Croatia national handball team",
+   "Kroatische Männer-Handballnationalmannschaft",
+   "Kroatische Handballnationalmannschaft",
+   "Kroatische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "NOR",
+  "kind": "nation",
+  "name": "Norway",
+  "short": "NOR",
+  "colors": [
+   "#BA0C2F",
+   "#00205B"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Norway men's national handball team",
+   "Norway national handball team",
+   "Norwegische Männer-Handballnationalmannschaft",
+   "Norwegische Handballnationalmannschaft",
+   "Norwegische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "ISL",
+  "kind": "nation",
+  "name": "Iceland",
+  "short": "ISL",
+  "colors": [
+   "#02529C",
+   "#DC1E35"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Iceland men's national handball team",
+   "Iceland national handball team",
+   "Isländische Männer-Handballnationalmannschaft",
+   "Isländische Handballnationalmannschaft",
+   "Isländische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "HUN",
+  "kind": "nation",
+  "name": "Hungary",
+  "short": "HUN",
+  "colors": [
+   "#CE2939",
+   "#477050"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Hungary men's national handball team",
+   "Hungary national handball team",
+   "Ungarische Männer-Handballnationalmannschaft",
+   "Ungarische Handballnationalmannschaft",
+   "Ungarische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "POL",
+  "kind": "nation",
+  "name": "Poland",
+  "short": "POL",
+  "colors": [
+   "#FFFFFF",
+   "#DC143C"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Poland men's national handball team",
+   "Poland national handball team",
+   "Polnische Männer-Handballnationalmannschaft",
+   "Polnische Handballnationalmannschaft",
+   "Polnische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "SLO",
+  "kind": "nation",
+  "name": "Slovenia",
+  "short": "SLO",
+  "colors": [
+   "#1B6EC2",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Slovenia men's national handball team",
+   "Slovenia national handball team",
+   "Slowenische Männer-Handballnationalmannschaft",
+   "Slowenische Handballnationalmannschaft",
+   "Slowenische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "RUS",
+  "kind": "nation",
+  "name": "Russia",
+  "short": "RUS",
+  "colors": [
+   "#FFFFFF",
+   "#0039A6"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Russia men's national handball team",
+   "Russia national handball team",
+   "Russische Männer-Handballnationalmannschaft",
+   "Russische Handballnationalmannschaft",
+   "Russische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "URS",
+  "kind": "nation",
+  "name": "Soviet Union",
+  "short": "URS",
+  "colors": [
+   "#CC0000",
+   "#FFD700"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Soviet Union men's national handball team",
+   "Soviet Union national handball team",
+   "Sowjetische Männer-Handballnationalmannschaft",
+   "Sowjetische Handballnationalmannschaft",
+   "Sowjetische Handballnationalmannschaft der Männer",
+   "Unified Team at the Olympics"
+  ]
+ },
+ {
+  "id": "YUG",
+  "kind": "nation",
+  "name": "Yugoslavia",
+  "short": "YUG",
+  "colors": [
+   "#0C4DA2",
+   "#DE0000"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Yugoslavia men's national handball team",
+   "Yugoslavia national handball team",
+   "Jugoslawische Männer-Handballnationalmannschaft",
+   "Jugoslawische Handballnationalmannschaft",
+   "Jugoslawische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "SRB",
+  "kind": "nation",
+  "name": "Serbia",
+  "short": "SRB",
+  "colors": [
+   "#C6363C",
+   "#0C4076"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Serbia men's national handball team",
+   "Serbia national handball team",
+   "Serbische Männer-Handballnationalmannschaft",
+   "Serbische Handballnationalmannschaft",
+   "Serbische Handballnationalmannschaft der Männer",
+   "Serbia and Montenegro men's national handball team",
+   "Serbisch-montenegrinische Männer-Handballnationalmannschaft"
+  ]
+ },
+ {
+  "id": "ROU",
+  "kind": "nation",
+  "name": "Romania",
+  "short": "ROU",
+  "colors": [
+   "#FCD116",
+   "#002B7F"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Romania men's national handball team",
+   "Romania national handball team",
+   "Rumänische Männer-Handballnationalmannschaft",
+   "Rumänische Handballnationalmannschaft",
+   "Rumänische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "EGY",
+  "kind": "nation",
+  "name": "Egypt",
+  "short": "EGY",
+  "colors": [
+   "#CE1126",
+   "#111111"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Egypt men's national handball team",
+   "Egypt national handball team",
+   "Ägyptische Männer-Handballnationalmannschaft",
+   "Ägyptische Handballnationalmannschaft",
+   "Ägyptische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "POR",
+  "kind": "nation",
+  "name": "Portugal",
+  "short": "POR",
+  "colors": [
+   "#A5001E",
+   "#046A38"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Portugal men's national handball team",
+   "Portugal national handball team",
+   "Portugiesische Männer-Handballnationalmannschaft",
+   "Portugiesische Handballnationalmannschaft",
+   "Portugiesische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "MKD",
+  "kind": "nation",
+  "name": "North Macedonia",
+  "short": "MKD",
+  "colors": [
+   "#D20000",
+   "#FFE600"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "North Macedonia men's national handball team",
+   "North Macedonia national handball team",
+   "Nordmazedonische Männer-Handballnationalmannschaft",
+   "Nordmazedonische Handballnationalmannschaft",
+   "Nordmazedonische Handballnationalmannschaft der Männer",
+   "Macedonia men's national handball team",
+   "Mazedonische Männer-Handballnationalmannschaft"
+  ]
+ },
+ {
+  "id": "TUN",
+  "kind": "nation",
+  "name": "Tunisia",
+  "short": "TUN",
+  "colors": [
+   "#E70013",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Tunisia men's national handball team",
+   "Tunisia national handball team",
+   "Tunesische Männer-Handballnationalmannschaft",
+   "Tunesische Handballnationalmannschaft",
+   "Tunesische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "KOR",
+  "kind": "nation",
+  "name": "South Korea",
+  "short": "KOR",
+  "colors": [
+   "#CD2E3A",
+   "#0047A0"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "South Korea men's national handball team",
+   "South Korea national handball team",
+   "Südkoreanische Männer-Handballnationalmannschaft",
+   "Südkoreanische Handballnationalmannschaft",
+   "Südkoreanische Handballnationalmannschaft der Männer",
+   "Korea men's national handball team"
+  ]
+ },
+ {
+  "id": "SUI",
+  "kind": "nation",
+  "name": "Switzerland",
+  "short": "SUI",
+  "colors": [
+   "#DA291C",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Switzerland men's national handball team",
+   "Switzerland national handball team",
+   "Schweizer Männer-Handballnationalmannschaft",
+   "Schweizer Handballnationalmannschaft",
+   "Schweizer Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "BRA",
+  "kind": "nation",
+  "name": "Brazil",
+  "short": "BRA",
+  "colors": [
+   "#FFDC02",
+   "#009739"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Brazil men's national handball team",
+   "Brazil national handball team",
+   "Brasilianische Männer-Handballnationalmannschaft",
+   "Brasilianische Handballnationalmannschaft",
+   "Brasilianische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "ARG",
+  "kind": "nation",
+  "name": "Argentina",
+  "short": "ARG",
+  "colors": [
+   "#6CACE4",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Argentina men's national handball team",
+   "Argentina national handball team",
+   "Argentinische Männer-Handballnationalmannschaft",
+   "Argentinische Handballnationalmannschaft",
+   "Argentinische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "QAT",
+  "kind": "nation",
+  "name": "Qatar",
+  "short": "QAT",
+  "colors": [
+   "#8A1538",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Qatar men's national handball team",
+   "Qatar national handball team",
+   "Katarische Männer-Handballnationalmannschaft",
+   "Katarische Handballnationalmannschaft",
+   "Katarische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "NED",
+  "kind": "nation",
+  "name": "Netherlands",
+  "short": "NED",
+  "colors": [
+   "#FF6A13",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Netherlands men's national handball team",
+   "Netherlands national handball team",
+   "Niederländische Männer-Handballnationalmannschaft",
+   "Niederländische Handballnationalmannschaft",
+   "Niederländische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "AUT",
+  "kind": "nation",
+  "name": "Austria",
+  "short": "AUT",
+  "colors": [
+   "#EF3340",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Austria men's national handball team",
+   "Austria national handball team",
+   "Österreichische Männer-Handballnationalmannschaft",
+   "Österreichische Handballnationalmannschaft",
+   "Österreichische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "BLR",
+  "kind": "nation",
+  "name": "Belarus",
+  "short": "BLR",
+  "colors": [
+   "#C8313E",
+   "#4AA657"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Belarus men's national handball team",
+   "Belarus national handball team",
+   "Belarussische Männer-Handballnationalmannschaft",
+   "Belarussische Handballnationalmannschaft",
+   "Belarussische Handballnationalmannschaft der Männer",
+   "Weißrussische Männer-Handballnationalmannschaft"
+  ]
+ },
+ {
+  "id": "HKG",
+  "kind": "nation",
+  "name": "Hong Kong",
+  "short": "HKG",
+  "colors": [
+   "#DE2910",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Hong Kong men's national handball team",
+   "Hong Kong national handball team",
+   "Hongkongische Männer-Handballnationalmannschaft",
+   "Hongkongische Handballnationalmannschaft",
+   "Hongkongische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "FRO",
+  "kind": "nation",
+  "name": "Faroe Islands",
+  "short": "FRO",
+  "colors": [
+   "#FFFFFF",
+   "#0065BD"
+  ],
+  "alltime": false,
+  "now": true,
+  "aliases": [
+   "Faroe Islands men's national handball team",
+   "Faroe Islands national handball team",
+   "Färöische Männer-Handballnationalmannschaft",
+   "Färöische Handballnationalmannschaft",
+   "Färöische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "ITA",
+  "kind": "nation",
+  "name": "Italy",
+  "short": "ITA",
+  "colors": [
+   "#0066B2",
+   "#FFFFFF"
+  ],
+  "alltime": false,
+  "now": true,
+  "aliases": [
+   "Italy men's national handball team",
+   "Italy national handball team",
+   "Italienische Männer-Handballnationalmannschaft",
+   "Italienische Handballnationalmannschaft",
+   "Italienische Handballnationalmannschaft der Männer"
+  ]
+ },
+ {
+  "id": "kiel",
+  "kind": "club",
+  "name": "THW Kiel",
+  "short": "KIE",
+  "country": "Germany",
+  "colors": [
+   "#111111",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "THW Kiel"
+  ]
+ },
+ {
+  "id": "flensburg",
+  "kind": "club",
+  "name": "SG Flensburg-Handewitt",
+  "short": "FLE",
+  "country": "Germany",
+  "colors": [
+   "#0A2F6B",
+   "#D4002A"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "SG Flensburg-Handewitt"
+  ]
+ },
+ {
+  "id": "magdeburg",
+  "kind": "club",
+  "name": "SC Magdeburg",
+  "short": "MAG",
+  "country": "Germany",
+  "colors": [
+   "#0B7A3B",
+   "#D9001B"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "SC Magdeburg"
+  ]
+ },
+ {
+  "id": "berlin",
+  "kind": "club",
+  "name": "Füchse Berlin",
+  "short": "BER",
+  "country": "Germany",
+  "colors": [
+   "#0B8A43",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Füchse Berlin",
+   "Füchse Berlin (handball)",
+   "Füchse Berlin Reinickendorf HBC",
+   "Reinickendorfer Füchse"
+  ]
+ },
+ {
+  "id": "loewen",
+  "kind": "club",
+  "name": "Rhein-Neckar Löwen",
+  "short": "RNL",
+  "country": "Germany",
+  "colors": [
+   "#FFD500",
+   "#0B3B8C"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Rhein-Neckar Löwen",
+   "SG Kronau/Östringen",
+   "SG Kronau-Östringen"
+  ]
+ },
+ {
+  "id": "gummersbach",
+  "kind": "club",
+  "name": "VfL Gummersbach",
+  "short": "GUM",
+  "country": "Germany",
+  "colors": [
+   "#1D4FA0",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "VfL Gummersbach"
+  ]
+ },
+ {
+  "id": "lemgo",
+  "kind": "club",
+  "name": "TBV Lemgo",
+  "short": "LEM",
+  "country": "Germany",
+  "colors": [
+   "#0A4DA1",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "TBV Lemgo",
+   "TBV Lemgo Lippe"
+  ]
+ },
+ {
+  "id": "melsungen",
+  "kind": "club",
+  "name": "MT Melsungen",
+  "short": "MEL",
+  "country": "Germany",
+  "colors": [
+   "#D4001A",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "MT Melsungen"
+  ]
+ },
+ {
+  "id": "hannover",
+  "kind": "club",
+  "name": "TSV Hannover-Burgdorf",
+  "short": "HAN",
+  "country": "Germany",
+  "colors": [
+   "#0F6B3A",
+   "#FFFFFF"
+  ],
+  "alltime": false,
+  "now": true,
+  "aliases": [
+   "TSV Hannover-Burgdorf"
+  ]
+ },
+ {
+  "id": "hamburg",
+  "kind": "club",
+  "name": "HSV Hamburg",
+  "short": "HAM",
+  "country": "Germany",
+  "colors": [
+   "#0E5AA7",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "HSV Hamburg",
+   "HSV Handball",
+   "Handball Sport Verein Hamburg",
+   "VfL Bad Schwartau"
+  ]
+ },
+ {
+  "id": "grosswallstadt",
+  "kind": "club",
+  "name": "TV Großwallstadt",
+  "short": "TVG",
+  "country": "Germany",
+  "colors": [
+   "#0055A4",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "TV Großwallstadt",
+   "TV Grosswallstadt"
+  ]
+ },
+ {
+  "id": "essen",
+  "kind": "club",
+  "name": "TUSEM Essen",
+  "short": "ESS",
+  "country": "Germany",
+  "colors": [
+   "#D50032",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "TUSEM Essen"
+  ]
+ },
+ {
+  "id": "wallau",
+  "kind": "club",
+  "name": "SG Wallau-Massenheim",
+  "short": "WAL",
+  "country": "Germany",
+  "colors": [
+   "#1B4F9C",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "SG Wallau-Massenheim",
+   "SG Wallau/Massenheim"
+  ]
+ },
+ {
+  "id": "barcelona",
+  "kind": "club",
+  "name": "Barcelona",
+  "short": "BAR",
+  "country": "Spain",
+  "colors": [
+   "#A50044",
+   "#004D98"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Barcelona",
+   "FC Barcelona Handbol",
+   "FC Barcelona",
+   "FC Barcelona (Handball)",
+   "FC Barcelona (handball)"
+  ]
+ },
+ {
+  "id": "ciudadreal",
+  "kind": "club",
+  "name": "BM Ciudad Real",
+  "short": "CRE",
+  "country": "Spain",
+  "colors": [
+   "#0A4C9A",
+   "#FFD200"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "BM Ciudad Real",
+   "Atlético Madrid BM",
+   "BM Atlético de Madrid",
+   "BM Atlético Madrid"
+  ]
+ },
+ {
+  "id": "sanantonio",
+  "kind": "club",
+  "name": "Portland San Antonio",
+  "short": "PSA",
+  "country": "Spain",
+  "colors": [
+   "#0A3E8C",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Portland San Antonio",
+   "SDC San Antonio",
+   "SDC San Antonio Pamplona"
+  ]
+ },
+ {
+  "id": "leon",
+  "kind": "club",
+  "name": "Ademar León",
+  "short": "ADE",
+  "country": "Spain",
+  "colors": [
+   "#0A5FA8",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Ademar León",
+   "CB Ademar León",
+   "BM Ademar León"
+  ]
+ },
+ {
+  "id": "santander",
+  "kind": "club",
+  "name": "Teka Santander",
+  "short": "SAN",
+  "country": "Spain",
+  "colors": [
+   "#FFFFFF",
+   "#D50032"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Teka Santander",
+   "CB Cantabria",
+   "CB Cantabria Santander",
+   "Teka Cantabria"
+  ]
+ },
+ {
+  "id": "valladolid",
+  "kind": "club",
+  "name": "BM Valladolid",
+  "short": "VAL",
+  "country": "Spain",
+  "colors": [
+   "#6A2C91",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "BM Valladolid"
+  ]
+ },
+ {
+  "id": "bidasoa",
+  "kind": "club",
+  "name": "Bidasoa Irún",
+  "short": "BID",
+  "country": "Spain",
+  "colors": [
+   "#FFD100",
+   "#1A3E8C"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Bidasoa Irún",
+   "CD Bidasoa",
+   "Bidasoa Irun",
+   "CD Bidasoa Irún"
+  ]
+ },
+ {
+  "id": "psg",
+  "kind": "club",
+  "name": "Paris Saint-Germain",
+  "short": "PSG",
+  "country": "France",
+  "colors": [
+   "#0A2240",
+   "#DA291C"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Paris Saint-Germain",
+   "Paris Saint-Germain Handball",
+   "Paris Saint-Germain (Handball)",
+   "Paris Handball",
+   "PSG-Asnières",
+   "Paris SG"
+  ]
+ },
+ {
+  "id": "montpellier",
+  "kind": "club",
+  "name": "Montpellier Handball",
+  "short": "MON",
+  "country": "France",
+  "colors": [
+   "#0A3C7D",
+   "#F26522"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Montpellier Handball",
+   "Montpellier AHB",
+   "Montpellier HB",
+   "Montpellier Agglomération Handball"
+  ]
+ },
+ {
+  "id": "nantes",
+  "kind": "club",
+  "name": "HBC Nantes",
+  "short": "NAN",
+  "country": "France",
+  "colors": [
+   "#4B2A7B",
+   "#F2C6DE"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "HBC Nantes"
+  ]
+ },
+ {
+  "id": "chambery",
+  "kind": "club",
+  "name": "Chambéry Savoie",
+  "short": "CHA",
+  "country": "France",
+  "colors": [
+   "#111111",
+   "#FFD100"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Chambéry Savoie",
+   "Chambéry Savoie Mont Blanc Handball",
+   "Chambéry Savoie Mont-Blanc Handball",
+   "Chambéry Savoie Handball",
+   "Chambéry Savoie HB"
+  ]
+ },
+ {
+  "id": "ivry",
+  "kind": "club",
+  "name": "US Ivry",
+  "short": "IVR",
+  "country": "France",
+  "colors": [
+   "#D50032",
+   "#111111"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "US Ivry",
+   "US Ivry Handball",
+   "US Ivry HB"
+  ]
+ },
+ {
+  "id": "vitrolles",
+  "kind": "club",
+  "name": "OM Vitrolles",
+  "short": "OMV",
+  "country": "France",
+  "colors": [
+   "#2FAEE0",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "OM Vitrolles",
+   "Vitrolles SMUC",
+   "OM Vitrolles Handball"
+  ]
+ },
+ {
+  "id": "veszprem",
+  "kind": "club",
+  "name": "Veszprém",
+  "short": "VES",
+  "country": "Hungary",
+  "colors": [
+   "#C8102E",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Veszprém",
+   "Veszprém KC",
+   "KC Veszprém",
+   "MVM Veszprém KC",
+   "Telekom Veszprém",
+   "MKB Veszprém KC",
+   "Fotex Veszprém",
+   "One Veszprém HC",
+   "Veszprém Handball Team"
+  ]
+ },
+ {
+  "id": "szeged",
+  "kind": "club",
+  "name": "Pick Szeged",
+  "short": "SZE",
+  "country": "Hungary",
+  "colors": [
+   "#1D5BA6",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Pick Szeged",
+   "SC Pick Szeged",
+   "OTP Bank-Pick Szeged",
+   "MOL-Pick Szeged",
+   "Tisza Volán SC"
+  ]
+ },
+ {
+  "id": "kielce",
+  "kind": "club",
+  "name": "Kielce",
+  "short": "KCE",
+  "country": "Poland",
+  "colors": [
+   "#FFD400",
+   "#1B5BA8"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Kielce",
+   "PGE VIVE Kielce",
+   "Vive Kielce",
+   "Vive Targi Kielce",
+   "KS Kielce",
+   "Industria Kielce",
+   "Barlinek Industria Kielce",
+   "Łomża Vive Kielce",
+   "KS Vive Kielce",
+   "Iskra Kielce",
+   "KS Iskra Kielce",
+   "KS Kielce (Handball)"
+  ]
+ },
+ {
+  "id": "plock",
+  "kind": "club",
+  "name": "Wisła Płock",
+  "short": "PLO",
+  "country": "Poland",
+  "colors": [
+   "#0A4C9A",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Wisła Płock",
+   "Wisła Płock (handball)",
+   "Orlen Wisła Płock",
+   "Wisła Płock (Handball)"
+  ]
+ },
+ {
+  "id": "zagreb",
+  "kind": "club",
+  "name": "RK Zagreb",
+  "short": "ZAG",
+  "country": "Croatia",
+  "colors": [
+   "#0A3F8F",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "RK Zagreb",
+   "HRK Zagreb",
+   "Badel 1862 Zagreb",
+   "RK Croatia Osiguranje Zagreb"
+  ]
+ },
+ {
+  "id": "celje",
+  "kind": "club",
+  "name": "RK Celje",
+  "short": "CEL",
+  "country": "Slovenia",
+  "colors": [
+   "#FFD200",
+   "#0E4DA4"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "RK Celje",
+   "RK Celje Pivovarna Laško",
+   "Celje Pivovarna Laško"
+  ]
+ },
+ {
+  "id": "vardar",
+  "kind": "club",
+  "name": "Vardar Skopje",
+  "short": "VAR",
+  "country": "North Macedonia",
+  "colors": [
+   "#C8102E",
+   "#111111"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Vardar Skopje",
+   "RK Vardar",
+   "HC Vardar",
+   "RK Vardar Skopje",
+   "RK Vardar 1961"
+  ]
+ },
+ {
+  "id": "metaloplastika",
+  "kind": "club",
+  "name": "Metaloplastika Šabac",
+  "short": "MET",
+  "country": "Serbia",
+  "colors": [
+   "#1C5AA6",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Metaloplastika Šabac",
+   "RK Metaloplastika",
+   "RK Metaloplastika Šabac",
+   "Metaloplastika Sabac"
+  ]
+ },
+ {
+  "id": "partizan",
+  "kind": "club",
+  "name": "Partizan Belgrade",
+  "short": "PAR",
+  "country": "Serbia",
+  "colors": [
+   "#111111",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Partizan Belgrade",
+   "RK Partizan",
+   "RK Partizan Belgrad",
+   "RK Partizan Beograd"
+  ]
+ },
+ {
+  "id": "aalborg",
+  "kind": "club",
+  "name": "Aalborg Håndbold",
+  "short": "AAL",
+  "country": "Denmark",
+  "colors": [
+   "#C8102E",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Aalborg Håndbold",
+   "AaB Håndbold",
+   "Aalborg HK"
+  ]
+ },
+ {
+  "id": "kolding",
+  "kind": "club",
+  "name": "KIF Kolding",
+  "short": "KIF",
+  "country": "Denmark",
+  "colors": [
+   "#0A4DA1",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "KIF Kolding",
+   "KIF Kolding København",
+   "KIF Kolding-København",
+   "KIF København"
+  ]
+ },
+ {
+  "id": "gog",
+  "kind": "club",
+  "name": "GOG",
+  "short": "GOG",
+  "country": "Denmark",
+  "colors": [
+   "#FFD400",
+   "#111111"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "GOG",
+   "GOG Håndbold",
+   "GOG Gudme",
+   "GOG Svendborg TGI",
+   "GOG Svendborg TGI Gudme"
+  ]
+ },
+ {
+  "id": "agk",
+  "kind": "club",
+  "name": "AG København",
+  "short": "AGK",
+  "country": "Denmark",
+  "colors": [
+   "#111111",
+   "#C9A24A"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "AG København",
+   "AG Kopenhagen",
+   "AG Copenhagen"
+  ]
+ },
+ {
+  "id": "sporting",
+  "kind": "club",
+  "name": "Sporting CP",
+  "short": "SCP",
+  "country": "Portugal",
+  "colors": [
+   "#00713D",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Sporting CP",
+   "Sporting CP (handball)",
+   "Sporting CP (Handball)",
+   "Sporting Clube de Portugal (handball)",
+   "Sporting Lissabon",
+   "Sporting Lissabon (Handball)"
+  ]
+ },
+ {
+  "id": "porto",
+  "kind": "club",
+  "name": "FC Porto",
+  "short": "POR",
+  "country": "Portugal",
+  "colors": [
+   "#00428C",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "FC Porto",
+   "FC Porto (handball)",
+   "FC Porto (Handball)"
+  ]
+ },
+ {
+  "id": "benfica",
+  "kind": "club",
+  "name": "Benfica",
+  "short": "SLB",
+  "country": "Portugal",
+  "colors": [
+   "#E30613",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Benfica",
+   "S.L. Benfica (handball)",
+   "Benfica Lissabon",
+   "Benfica Lissabon (Handball)"
+  ]
+ },
+ {
+  "id": "redbergslid",
+  "kind": "club",
+  "name": "Redbergslids IK",
+  "short": "RIK",
+  "country": "Sweden",
+  "colors": [
+   "#1C4E9D",
+   "#FFD200"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Redbergslids IK"
+  ]
+ },
+ {
+  "id": "drott",
+  "kind": "club",
+  "name": "HK Drott",
+  "short": "DRO",
+  "country": "Sweden",
+  "colors": [
+   "#C8102E",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "HK Drott",
+   "HK Drott Halmstad"
+  ]
+ },
+ {
+  "id": "kolstad",
+  "kind": "club",
+  "name": "Kolstad",
+  "short": "KOL",
+  "country": "Norway",
+  "colors": [
+   "#1A1A1A",
+   "#4FB6E8"
+  ],
+  "alltime": false,
+  "now": true,
+  "aliases": [
+   "Kolstad",
+   "Kolstad Håndball",
+   "Kolstad IL"
+  ]
+ },
+ {
+  "id": "skaminsk",
+  "kind": "club",
+  "name": "SKA Minsk",
+  "short": "SKA",
+  "country": "Belarus",
+  "colors": [
+   "#C8102E",
+   "#FFD700"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "SKA Minsk",
+   "SKA Minsk (Handball)",
+   "SKA Minsk (handball)"
+  ]
+ },
+ {
+  "id": "dinamo",
+  "kind": "club",
+  "name": "Dinamo București",
+  "short": "DIN",
+  "country": "Romania",
+  "colors": [
+   "#D50032",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": true,
+  "aliases": [
+   "Dinamo București",
+   "CS Dinamo București (men's handball)",
+   "CS Dinamo Bucureşti",
+   "CS Dinamo București",
+   "Dinamo Bukarest",
+   "CS Dinamo București (Handball)",
+   "Dinamo Bukarest (Handball)"
+  ]
+ },
+ {
+  "id": "steaua",
+  "kind": "club",
+  "name": "Steaua București",
+  "short": "STE",
+  "country": "Romania",
+  "colors": [
+   "#0A2F7A",
+   "#E30613"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Steaua București",
+   "CSA Steaua București",
+   "CSA Steaua București (handball)",
+   "CSA Steaua Alexandrion București (handball)",
+   "Steaua Bukarest",
+   "Steaua Bukarest (Handball)",
+   "CSA Steaua Bukarest"
+  ]
+ },
+ {
+  "id": "schaffhausen",
+  "kind": "club",
+  "name": "Kadetten Schaffhausen",
+  "short": "KAD",
+  "country": "Switzerland",
+  "colors": [
+   "#F26A21",
+   "#111111"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Kadetten Schaffhausen"
+  ]
+ },
+ {
+  "id": "amicitia",
+  "kind": "club",
+  "name": "Grasshoppers Zürich",
+  "short": "GCZ",
+  "country": "Switzerland",
+  "colors": [
+   "#0A3D91",
+   "#FFFFFF"
+  ],
+  "alltime": true,
+  "now": false,
+  "aliases": [
+   "Grasshoppers Zürich",
+   "Grasshopper Club Zürich",
+   "GC Amicitia Zürich",
+   "GC Amicitia Zürich (men's handball)",
+   "Grasshopper Club Zürich (Handball)",
+   "ZMC Amicitia Zürich"
+  ]
+ }
+]

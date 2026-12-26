@@ -1,0 +1,36 @@
+{
+  "team": "GDR",
+  "eras": {
+    "1970s": [
+      {"qid": "Q464250", "name": "Wieland Schmidt", "pos": ["GK"], "hand": "L", "ovr": 90, "sav": 91, "out": 81, "fact": "World Championship bronze 1978", "src": "https://de.wikipedia.org/wiki/Wieland_Schmidt_(Handballspieler)"},
+      {"qid": "Q321159", "name": "Siegfried Voigt", "pos": ["GK"], "hand": null, "ovr": 84, "sav": 85, "out": 77, "fact": "World Championship silver 1974, bronze 1978", "src": "https://de.wikipedia.org/wiki/Siegfried_Voigt"},
+      {"qid": "Q1579345", "name": "Hans Engel", "pos": ["LW"], "hand": "R", "ovr": 84, "att": 85, "ply": 67, "def": 71, "spd": 86, "fact": "World Championship silver 1974, bronze 1978", "src": "https://de.wikipedia.org/wiki/Hans_Engel_(Handballspieler)"},
+      {"qid": "Q321115", "name": "Hartmut Krüger", "pos": ["LW"], "hand": null, "ovr": 84, "att": 85, "ply": 68, "def": 75, "spd": 88, "fact": "World Championship bronze 1978", "src": "https://de.wikipedia.org/wiki/Hartmut_Kr%C3%BCger_(Handballspieler)"},
+      {"qid": "Q325918", "name": "Reiner Ganschow", "pos": ["LB"], "hand": null, "ovr": 90, "att": 93, "ply": 84, "def": 81, "spd": 78, "fact": "754 goals in 206 caps", "src": "https://de.wikipedia.org/wiki/Reiner_Ganschow"},
+      {"qid": "Q321124", "name": "Frank-Michael Wahl", "pos": ["LB"], "hand": "R", "ovr": 84, "att": 87, "ply": 78, "def": 77, "spd": 76, "fact": "World Championship bronze 1978", "src": "https://de.wikipedia.org/wiki/Frank-Michael_Wahl"},
+      {"qid": "Q321132", "name": "Klaus Gruner", "pos": ["LB"], "hand": null, "ovr": 82, "att": 85, "ply": 72, "def": 79, "spd": 75, "fact": "295 goals in 112 caps", "src": "https://de.wikipedia.org/wiki/Klaus_Gruner"},
+      {"qid": "Q321343", "name": "Günter Dreibrodt", "pos": ["RB"], "hand": null, "ovr": 87, "att": 90, "ply": 76, "def": 81, "spd": 74, "fact": "691 goals in 186 caps", "src": "https://de.wikipedia.org/wiki/G%C3%BCnter_Dreibrodt"},
+      {"qid": "Q185762", "name": "Peter Rost", "pos": ["CB"], "hand": null, "ovr": 86, "att": 82, "ply": 90, "def": 79, "spd": 80, "fact": "World Championship silver 1974", "src": "https://de.wikipedia.org/wiki/Peter_Rost_(Handballspieler)"},
+      {"qid": "Q321409", "name": "Ernst Gerlach", "pos": ["CB"], "hand": null, "ovr": 82, "att": 78, "ply": 87, "def": 75, "spd": 76, "fact": "World Championship bronze 1978", "src": "https://de.wikipedia.org/wiki/Ernst_Gerlach"},
+      {"qid": "Q88685", "name": "Wolfgang Böhme", "pos": ["RB", "RW"], "hand": "L", "ovr": 91, "att": 92, "ply": 84, "def": 85, "spd": 88, "fact": "Captain of East Germany, banned before the 1980 Olympic gold", "src": "https://de.wikipedia.org/wiki/Wolfgang_Böhme_(Handballspieler)", "legend": true},
+      {"qid": "Q877606", "name": "Wolfgang Lakenmacher", "pos": ["PV"], "hand": null, "ovr": 88, "att": 87, "ply": 69, "def": 89, "spd": 72, "fact": "World Championship silver 1970 and 1974, 198 caps", "src": "https://de.wikipedia.org/wiki/Wolfgang_Lakenmacher"},
+      {"qid": "Q321424", "name": "Dietmar Schmidt", "pos": ["PV"], "hand": "L", "ovr": 84, "att": 84, "ply": 65, "def": 86, "spd": 72, "fact": "World Championship silver 1974, bronze 1978", "src": "https://de.wikipedia.org/wiki/Dietmar_Schmidt_(Handballspieler)"}
+    ],
+    "1980s": [
+      {"qid": "Q464250", "name": "Wieland Schmidt", "pos": ["GK"], "hand": "L", "ovr": 95, "sav": 96, "out": 85, "fact": "Olympic champion 1980, saved the last shot of the final", "src": "https://de.wikipedia.org/wiki/Olympische_Sommerspiele_1980/Handball", "legend": true},
+      {"qid": "Q2075765", "name": "Peter Hofmann", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 84, "out": 77, "fact": "World Championship bronze 1986, 148 caps", "src": "https://de.wikipedia.org/wiki/Peter_Hofmann_(Handballspieler)"},
+      {"qid": "Q321115", "name": "Hartmut Krüger", "pos": ["LW"], "hand": null, "ovr": 88, "att": 89, "ply": 69, "def": 79, "spd": 89, "fact": "Olympic champion 1980, East German Player of the Year 1986", "src": "https://de.wikipedia.org/wiki/Hartmut_Krüger_(Handballspieler)", "legend": true},
+      {"qid": "Q1230483", "name": "Holger Schneider", "pos": ["LW"], "hand": "R", "ovr": 79, "att": 80, "ply": 63, "def": 69, "spd": 84, "fact": "Played at the 1988 Olympics", "src": "https://de.wikipedia.org/wiki/Holger_Schneider"},
+      {"qid": "Q321174", "name": "Hans-Georg Beyer", "pos": ["RW"], "hand": null, "ovr": 83, "att": 85, "ply": 69, "def": 71, "spd": 84, "fact": "Scored the decisive goal of the 1980 Olympic final", "src": "https://de.wikipedia.org/wiki/Hans-Georg_Beyer_(Handballspieler)"},
+      {"qid": "Q1624655", "name": "Holger Winselmann", "pos": ["RW"], "hand": null, "ovr": 86, "att": 87, "ply": 67, "def": 71, "spd": 91, "fact": "World Championship bronze 1986", "src": "https://de.wikipedia.org/wiki/Holger_Winselmann"},
+      {"qid": "Q321124", "name": "Frank-Michael Wahl", "pos": ["LB"], "hand": "R", "ovr": 94, "att": 96, "ply": 86, "def": 81, "spd": 80, "fact": "1,412 international goals, more than any other German", "src": "https://de.wikipedia.org/wiki/Frank-Michael_Wahl", "legend": true},
+      {"qid": "Q321343", "name": "Günter Dreibrodt", "pos": ["RB"], "hand": null, "ovr": 86, "att": 89, "ply": 76, "def": 81, "spd": 72, "fact": "Olympic champion 1980", "src": "https://de.wikipedia.org/wiki/G%C3%BCnter_Dreibrodt"},
+      {"qid": "Q185762", "name": "Peter Rost", "pos": ["CB"], "hand": null, "ovr": 88, "att": 84, "ply": 93, "def": 81, "spd": 78, "fact": "Captain and playmaker of the 1980 Olympic champions", "src": "https://de.wikipedia.org/wiki/Peter_Rost_(Handballspieler)", "legend": true},
+      {"qid": "Q1409638", "name": "Stephan Hauck", "pos": ["CB"], "hand": null, "ovr": 86, "att": 84, "ply": 90, "def": 79, "spd": 78, "fact": "World Championship bronze 1986", "src": "https://de.wikipedia.org/wiki/Stephan_Hauck"},
+      {"qid": "Q2077652", "name": "Peter Pysall", "pos": ["CB"], "hand": null, "ovr": 84, "att": 81, "ply": 88, "def": 79, "spd": 77, "fact": "World Championship bronze 1986, 155 caps", "src": "https://de.wikipedia.org/wiki/Peter_Pysall"},
+      {"qid": "Q2203560", "name": "Rüdiger Borchardt", "pos": ["RB"], "hand": "L", "ovr": 91, "att": 95, "ply": 78, "def": 77, "spd": 78, "fact": "42 goals in six games at the 1988 Olympics", "src": "https://de.wikipedia.org/wiki/Rüdiger_Borchardt", "legend": true},
+      {"qid": "Q321383", "name": "Ingolf Wiegert", "pos": ["PV"], "hand": null, "ovr": 90, "att": 89, "ply": 71, "def": 92, "spd": 76, "fact": "Olympic champion 1980, East German Player of the Year 1983", "src": "https://de.wikipedia.org/wiki/Ingolf_Wiegert", "legend": true},
+      {"qid": "Q321424", "name": "Dietmar Schmidt", "pos": ["PV"], "hand": "L", "ovr": 85, "att": 85, "ply": 65, "def": 86, "spd": 71, "fact": "Olympic champion 1980, 242 caps", "src": "https://de.wikipedia.org/wiki/Dietmar_Schmidt_(Handballspieler)"}
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "team": "chambery",
+  "eras": {
+    "2000s": [
+      {"qid": "Q738190", "name": "Vlado Šola", "pos": ["GK"], "hand": "R", "ovr": 87, "sav": 88, "out": 78, "fact": "World champion 2003, Olympic champion 2004"},
+      {"qid": "Q24934554", "name": "Nebojša Stojinović", "pos": ["GK"], "hand": null, "ovr": 83, "sav": 84, "out": 74, "src": "https://fr.wikipedia.org/wiki/Neboj%C5%A1a_Stojinovi%C4%87"},
+      {"qid": "Q1808064", "name": "Laurent Busselier", "pos": ["LW"], "hand": "R", "ovr": 81, "att": 82, "ply": 66, "def": 76, "spd": 86, "fact": "French champion 2001"},
+      {"qid": "Q463545", "name": "Daniel Narcisse", "pos": ["LB", "CB"], "hand": "R", "ovr": 92, "att": 93, "ply": 86, "def": 85, "spd": 96, "fact": "World champion 2001"},
+      {"qid": "Q575075", "name": "Bertrand Roiné", "pos": ["LB"], "hand": "R", "ovr": 83, "att": 84, "ply": 76, "def": 83, "spd": 77, "fact": "World champion 2011"},
+      {"qid": "Q248576", "name": "Jackson Richardson", "pos": ["CB"], "hand": "R", "ovr": 86, "att": 78, "ply": 92, "def": 86, "spd": 80, "fact": "World champion 1995 and 2001"},
+      {"qid": "Q472038", "name": "Guillaume Gille", "pos": ["CB"], "hand": "R", "ovr": 88, "att": 86, "ply": 89, "def": 86, "spd": 85, "fact": "World champion 2001"},
+      {"qid": "Q359000", "name": "Nenad Vučković", "pos": ["CB", "LB"], "hand": "R", "ovr": 83, "att": 82, "ply": 85, "def": 74, "spd": 77},
+      {"qid": "Q1273176", "name": "Stéphane Stoecklin", "pos": ["RB"], "hand": "L", "ovr": 83, "att": 85, "ply": 82, "def": 70, "spd": 70, "fact": "World Player of the Year 1997"},
+      {"qid": "Q553876", "name": "Xavier Barachet", "pos": ["RB"], "hand": "L", "ovr": 82, "att": 85, "ply": 75, "def": 72, "spd": 80},
+      {"qid": "Q2679904", "name": "Laurent Munier", "pos": ["RB", "CB"], "hand": "L", "ovr": 83, "att": 83, "ply": 83, "def": 74, "spd": 76, "fact": "World champion 1995"},
+      {"qid": "Q555811", "name": "Guillaume Joli", "pos": ["RW"], "hand": "L", "ovr": 84, "att": 88, "ply": 62, "def": 64, "spd": 88, "fact": "Olympic champion 2012"},
+      {"qid": "Q1150266", "name": "Cédric Paty", "pos": ["RW", "RB"], "hand": "L", "ovr": 82, "att": 84, "ply": 65, "def": 72, "spd": 87, "fact": "Olympic champion 2008"},
+      {"qid": "Q263086", "name": "Bertrand Gille", "pos": ["PV"], "hand": "R", "ovr": 93, "att": 92, "ply": 72, "def": 93, "spd": 76, "fact": "World Player of the Year 2002"},
+      {"qid": "Q92415587", "name": "Edouard Moskalenko", "pos": ["PV"], "hand": "L", "ovr": 82, "att": 84, "ply": 62, "def": 80, "spd": 58}
+    ],
+    "2010s": [
+      {"qid": "Q675310", "name": "Cyril Dumoulin", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 79},
+      {"qid": "Q20851307", "name": "Yann Genty", "pos": ["GK"], "hand": "R", "ovr": 84, "sav": 85, "out": 76, "fact": "Best goalkeeper in the French league 2019"},
+      {"qid": "Q1808064", "name": "Laurent Busselier", "pos": ["LW"], "hand": "R", "ovr": 78, "att": 78, "ply": 66, "def": 75, "spd": 80, "fact": "French champion 2001"},
+      {"qid": "Q73243694", "name": "Queido Traoré", "pos": ["LW"], "hand": null, "ovr": 77, "att": 78, "ply": 60, "def": 74, "spd": 86, "src": "https://fr.wikipedia.org/wiki/Queido_Traor%C3%A9"},
+      {"qid": "Q2912940", "name": "Timothey N'Guessan", "pos": ["LB"], "hand": "R", "ovr": 86, "att": 90, "ply": 76, "def": 77, "spd": 80, "fact": "Olympic champion 2020"},
+      {"qid": "Q595585", "name": "Damir Bičanić", "pos": ["LB"], "hand": null, "ovr": 82, "att": 82, "ply": 77, "def": 83, "spd": 75},
+      {"qid": "Q3047585", "name": "Edin Bašić", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 81, "ply": 84, "def": 72, "spd": 76},
+      {"qid": "Q472038", "name": "Guillaume Gille", "pos": ["CB"], "hand": "R", "ovr": 80, "att": 75, "ply": 83, "def": 84, "spd": 70, "fact": "Olympic champion 2008 and 2012"},
+      {"qid": "Q16320495", "name": "Niko Mindegía", "pos": ["CB"], "hand": "R", "ovr": 82, "att": 78, "ply": 87, "def": 72, "spd": 82},
+      {"qid": "Q553876", "name": "Xavier Barachet", "pos": ["RB"], "hand": "L", "ovr": 85, "att": 88, "ply": 78, "def": 74, "spd": 80, "fact": "Olympic champion 2012"},
+      {"qid": "Q23900297", "name": "Melvyn Richardson", "pos": ["RB"], "hand": "L", "ovr": 81, "att": 84, "ply": 80, "def": 60, "spd": 82},
+      {"qid": "Q1150266", "name": "Cédric Paty", "pos": ["RW", "RB"], "hand": "L", "ovr": 82, "att": 84, "ply": 65, "def": 72, "spd": 85, "fact": "Olympic champion 2008"},
+      {"qid": "Q15839834", "name": "Fahrudin Melić", "pos": ["RW"], "hand": "L", "ovr": 83, "att": 86, "ply": 62, "def": 68, "spd": 86, "fact": "Best right wing in the French league 2019"},
+      {"qid": "Q263086", "name": "Bertrand Gille", "pos": ["PV"], "hand": "R", "ovr": 84, "att": 83, "ply": 70, "def": 85, "spd": 58, "fact": "Olympic champion 2008 and 2012"},
+      {"qid": "Q817509", "name": "Benjamin Gille", "pos": ["PV"], "hand": "R", "ovr": 80, "att": 68, "ply": 62, "def": 93, "spd": 64, "fact": "Best defender in the French league 2010 and 2011"}
+    ]
+  }
+}
