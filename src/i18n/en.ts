@@ -209,6 +209,8 @@ const en = {
   back: 'Back to start',
   /** Label of the cross on a sheet, and a small button. */
   close: 'Close',
+  /** The name of the button that turns the sound effects on and off, for screen readers. They add whether it is on. */
+  sound: 'Sound',
 
   /** Wins and losses, set very large. The perfect one is nine wins or 34, the longest have two digits on both sides. Room: 5 characters. */
   record: ({ w, l }: Tally) => `${w}-${l}`,
@@ -326,7 +328,7 @@ const en = {
      * It says what happened, and that the line under each name tells them who he was. Room: two lines, 95 letters.
      * Not in Real Baller, which has no such lines.
      */
-    legends: (team: TeamWord) => `A rare one: the greats of ${the(team)}, from before 2000. Under each name it says who he was.`,
+    legends: (team: TeamWord) => `A rare one: the greats of ${the(team)}, from before 2000. The lines below say who they were.`,
     /** The same in Real Baller, where nothing says who they were. Room: 95 letters. */
     legendsMemory: (team: TeamWord) => `A rare one: the greats of ${the(team)}, from before 2000. No hints. Do you know them?`,
 
@@ -547,6 +549,7 @@ const en = {
     matches: 'The matches',
     matches1: 'National teams play the 2027 World Championship with the real draw. You take the place of the weakest team in one of the groups. Nine wins out of nine makes you a perfect champion.',
     matches2: "Clubs play a league season against 17 of today's best clubs, home and away. The perfect season is 34-0. THW Kiel did it in the Bundesliga in 2011/12.",
+    matches3: 'The results come in one by one. Tap the matches to speed them up, or skip straight to your result.',
 
     /** Followed by the names of the three styles, as on the home screen, each with one of these sentences. */
     styles: 'Three ways to draft',
@@ -569,12 +572,14 @@ const en = {
     free: 'Free, with no ads',
     free1: 'There is nothing to buy, and there are no ads.',
     privacy: 'Your privacy',
-    privacy1: "Nothing is collected. There is no account and no tracking. Your drafts, results and language stay on this device, and they are gone if you clear the app's data.",
+    privacy1: "Nothing is collected. There is no account and no tracking. Your drafts, results and settings stay on this device, and they are gone if you clear the app's data.",
     /** Two links to pages of their own. */
     privacyLink: 'Privacy policy',
     supportLink: 'Support and contact',
     fonts: 'Fonts',
     fonts1: 'Anybody, Familjen Grotesk and Noto Sans HK, all under the SIL Open Font License.',
+    flags: 'Flags',
+    flags1: 'The emblems on the flags come from country-flag-icons (© 2020 @catamphetamine) and flag-icons (© 2013 Panayiotis Lipiridis), both under the MIT License.',
   },
 
   notes,

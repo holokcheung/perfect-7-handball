@@ -4,7 +4,7 @@ import type { Draft, Run } from '../engine/types'
 import { current, detect, use, type Lang } from '../i18n'
 import { data } from './data'
 import type { Slot } from './router'
-import { dailyMode, freeMode, KEY, load, store, type Save, type Settings } from './storage'
+import { dailyMode, freeMode, KEY, load, store, type Finished, type Save, type Settings } from './storage'
 
 let save: Save | null = null
 const listeners = new Set<() => void>()
@@ -47,6 +47,14 @@ export async function setLanguage(lang: Lang) {
   if (current().lang === lang) set({ ...get(), lang })
 }
 
+/** On, unless somebody has turned it off. */
+export const soundOn = (s: Save = get()) => s.sound !== false
+
+export function setSound(on: boolean) {
+  const { sound: _, ...rest } = get()
+  set(on ? rest : { ...rest, sound: false })
+}
+
 export const setSettings = (settings: Settings) => set({ ...get(), settings })
 
 export const setDraft = (slot: Slot, draft: Draft) => set({ ...get(), drafts: { ...get().drafts, [slot]: draft } })
@@ -82,6 +90,12 @@ export function finish(slot: Slot, draft: Draft) {
     best: best || !before ? { ...s.best, [key]: slim(run) } : s.best,
   })
 }
+
+/** Whose matches were watched or skipped a moment ago. Nothing else leads to a result that has not been opened yet. */
+let watched: string | undefined
+export const watch = (slot: Slot) => { watched = get().finished[slot]?.draft.seed }
+/** Too early for its result, whatever address or way back leads there. */
+export const isSecret = ({ unseen, draft }: Finished) => !!unseen && draft.seed !== watched
 
 /** The result has been opened, so from now on it is no secret any more. */
 export function seen(slot: Slot) {

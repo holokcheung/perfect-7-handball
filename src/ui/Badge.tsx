@@ -2,6 +2,8 @@ import { useId } from 'react'
 import type { Team } from '../engine/types'
 import { BADGES, H, LETTERS, PATTERNS, SHAPE, W } from './badges'
 import { team } from './data'
+import { Flag } from './Flag'
+import { FLAGS } from './flags'
 import { kitStyle } from './kit'
 import { useWords } from './words'
 
@@ -14,20 +16,22 @@ const TOP = 19
  */
 export function TeamMark({ id, small = false }: { id: string; small?: boolean }) {
   const t = team(id)
-  if (!t) return null
+  // Some opponents in the World Championship have a flag, but no players in the game.
+  const flag = FLAGS[id]
+  if (!t && !flag) return null
   return (
     <span className={`mark ${small ? 'is-small' : ''}`} style={kitStyle(id)} aria-hidden="true">
-      {t.kind === 'club' ? <Badge team={t} small={small} /> : <FlagSlot team={t} small={small} />}
+      {flag ? <Flag id={id} /> : t?.kind === 'club' ? <Badge team={t} small={small} /> : t && <Letters team={t} small={small} />}
     </span>
   )
 }
 
 /**
- * The place for the flag. A country without one has its letters there, on its colours. When its name is nothing but letters
- * in this language, they are the ones: DDR, not GDR. The small one is a disc like those on the court, because two plain
- * stripes would be the flag of somebody else: red over white is Monaco.
+ * A country that no longer exists has no flag here, but its letters, on its colours. When its name is nothing but letters in
+ * this language, they are the ones: DDR, not GDR. The small one is a disc like those on the court, because two plain stripes
+ * would be the flag of somebody else: red over white is Monaco.
  */
-function FlagSlot({ team: t, small }: { team: Team; small: boolean }) {
+function Letters({ team: t, small }: { team: Team; small: boolean }) {
   const name = useWords().teamName(t.id)
   const letters = /^[A-Z]{2,4}$/.test(name) ? name : t.short
   return small ? <span className="mark-disc" /> : <span className={`mark-flag ${letters.length > 3 ? 'is-long' : ''}`}>{letters}</span>

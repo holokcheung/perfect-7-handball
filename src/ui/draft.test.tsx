@@ -2,7 +2,7 @@
 import { act, cleanup, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Card, GameData, Pos, Team } from '../engine/types'
+import type { Card, GameData, Pos, Run, Team } from '../engine/types'
 
 // A tiny game: two nations and two clubs with one squad each, so the tests don't depend on the real player lists.
 vi.mock('../data/game.json', () => {
@@ -41,6 +41,7 @@ vi.mock('../native', async (original) => ({
 vi.mock('./shareImage', () => ({ drawShareImage: async () => new Blob(['picture']) }))
 
 const { App } = await import('./App')
+const { MatchList } = await import('./MatchList')
 const { reload } = await import('./store')
 const { data } = await import('./data')
 const { pool, rate, reserve } = await import('../engine')
@@ -62,6 +63,8 @@ const baller = () => {
   fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
   skipSpin()
 }
+/** What the back button does, or a typed address: the app stays open. */
+const walk = (to: string) => act(() => { location.hash = to; window.dispatchEvent(new HashChangeEvent('hashchange')) })
 /** Close the app and open it again at an address. */
 const reopen = (at = '#/') => { cleanup(); location.hash = at; reload(); render(<App />) }
 /** Takes the first player on the list who can still be placed. */
@@ -401,6 +404,7 @@ describe('a damaged save', () => {
     ['a match', (f: any) => { f.run.matches[0] = null }],
     ['an opponent', (f: any) => { delete f.run.matches[0].opponent }],
     ['the score of a match', (f: any) => { f.run.matches[0].us = '31' }],
+    ['the score after 60 minutes', (f: any) => { f.run.matches[0].level = 24 }],
     ['a row of a table', (f: any) => { f.run.tables[0].rows[0] = null }],
     ['a line of the team', (f: any) => { delete f.rating.lines.pace }],
     ['the rating of a player', (f: any) => { delete f.rating.players.GK }],
@@ -485,6 +489,12 @@ describe('the matches', () => {
     finishDraft()
   }
 
+  /** Lets the matches run until something is true. No single one takes ten seconds. */
+  const until = (done: () => boolean) => {
+    for (let ms = 0; ms < 10_000 && !done(); ms += 10) act(() => { vi.advanceTimersByTime(10) })
+    expect(done()).toBe(true)
+  }
+
   it('come in one at a time, also in strict mode, and stop when you leave', () => {
     vi.useFakeTimers()
     toMatches()
@@ -493,13 +503,16 @@ describe('the matches', () => {
     // The whole way to the final is there from the start.
     expect(document.querySelectorAll('.match').length).toBe(9)
     expect(played()).toBe(0)
-    act(() => { vi.advanceTimersByTime(1000) })
-    expect(played()).toBe(1)
-    act(() => { vi.advanceTimersByTime(590) })
-    expect(played()).toBe(1)
-    act(() => { vi.advanceTimersByTime(10) })
-    expect(played()).toBe(2)
+    until(() => played() === 1)
+    // Every result is said once, and the goals on the way to it aren't.
+    const said = screen.getByRole('status').textContent
+    expect(said).toBe(document.querySelector('.match .sr')!.textContent)
+    until(() => document.querySelectorAll('.match.is-now').length === 1)
+    expect(screen.getByRole('status').textContent).toBe(said)
+    until(() => played() === 2)
     fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
+    // The grade is stamped a moment after the result opens. The matches would have gone on for much longer.
+    act(() => { vi.advanceTimersByTime(300) })
     expect(leftRunning()).toBe(0)
   })
 
@@ -515,10 +528,152 @@ describe('the matches', () => {
     finishDraft()
     kickOff()
     for (let n = 1; n <= 34; n++) {
-      act(() => { vi.advanceTimersByTime(n === 34 ? 900 : 200) })
+      until(() => document.querySelectorAll('.cell:not(.is-next)').length === n)
       expect(seen.at(-1), `match ${n}`).toBe(document.querySelectorAll('.cell')[n - 1])
     }
     delete (Element.prototype as Partial<Element>).scrollIntoView
+  })
+
+  it('can be hurried by a tap or a key, one step at a time, and the button for the sound doesn\'t do that', () => {
+    vi.useFakeTimers()
+    toMatches()
+    kickOff()
+    const played = () => document.querySelectorAll('.match:not(.is-next)').length
+    const main = document.querySelector('main')!
+    fireEvent.click(screen.getByRole('button', { name: 'Sound' }))
+    expect(document.querySelector('.match.is-now .match-who')).toBeNull()
+    expect(saved().sound).toBe(false)
+    fireEvent.click(main)
+    expect(document.querySelector('.match-who')!.textContent).toMatch(/^Team/)
+    expect(played()).toBe(0)
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+    expect(played()).toBe(1)
+    // It ends where it would have ended anyway.
+    for (let i = 0; i < 40 && !screen.queryByRole('button', { name: 'See your result' }); i++) fireEvent.click(main)
+    expect(document.querySelectorAll('.match-score:not(:empty)').length).toBe(saved().finished.free.run.matches.length)
+    // Half a second later a switch falls, if the lights went out.
+    act(() => { vi.advanceTimersByTime(500) })
+    expect(leftRunning()).toBe(0)
+  })
+
+  it.each(['Easy', 'Real Baller', 'Budget'])('keep their secret and lose nothing when the game is closed in the middle of them, in %s', (style) => {
+    vi.useFakeTimers()
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: style }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    finishDraft()
+    kickOff()
+    const played = () => document.querySelectorAll('.match:not(.is-next)').length
+    until(() => played() === 2)
+    const { finished } = saved()
+    const { run, rating } = finished.free
+    reopen('#/run')
+    expect(saved().finished).toEqual(finished)
+    // The line-up again, with no word about how it went. In Real Baller not about the ratings either.
+    expect(document.querySelector('.lineup')).toBeTruthy()
+    expect(document.querySelector('.match, [data-mood="cup"], [data-mood="perfect"], [data-mood="out"]')).toBeNull()
+    if (style === 'Real Baller') expect(document.body.textContent).not.toMatch(new RegExp(Object.values<number>(rating.players).join('|')))
+    act(() => { location.hash = '#/'; window.dispatchEvent(new HashChangeEvent('hashchange')) })
+    expect(document.querySelector('.home')!.textContent).not.toMatch(new RegExp(`${run.w}-\u2060?${run.l}|Your best|You went`))
+    fireEvent.click(document.querySelector('.start a')!)
+    act(() => { location.hash = '#/run'; window.dispatchEvent(new HashChangeEvent('hashchange')) })
+    kickOff()
+    expect(played()).toBe(0)
+    until(() => played() === 1)
+    // Only where the ratings are still a secret does the button promise a score.
+    for (let i = 0; i < 60 && screen.queryByRole('button', { name: 'Skip' }); i++) fireEvent.keyDown(document.body, { key: 'Enter' })
+    expect(document.querySelector('.run-foot button')!.textContent).toBe(style === 'Real Baller' ? 'See your score' : 'See your result')
+    fireEvent.click(document.querySelector('.run-foot button')!)
+    expect(saved().finished.free).toMatchObject({ run, rating })
+    expect(saved().finished.free.unseen).toBeUndefined()
+  })
+
+  it.each([['National teams', 147], ['Clubs', 0]])('go back up to the record only as far as the last score of a tournament stays above the button: %s', (kind, top) => {
+    vi.useFakeTimers()
+    render(<App />)
+    fireEvent.click(screen.getByRole('radio', { name: kind }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    skipSpin()
+    finishDraft()
+    kickOff()
+    // A low phone: scrolled down by 100, and the last row ends 47 px below the upper edge of the button.
+    const real = Element.prototype.getBoundingClientRect
+    Element.prototype.getBoundingClientRect = function () {
+      const [y, bottom] = this.matches('.is-last') ? [557, 623] : this.matches('.run-foot') ? [576, 664] : [0, 0]
+      return { ...real.call(this), top: y, bottom }
+    }
+    vi.stubGlobal('scrollY', 100)
+    const tops = vi.fn()
+    window.scrollTo = tops
+    try {
+      for (let i = 0; i < 80 && !screen.queryByRole('button', { name: 'See your result' }); i++) fireEvent.click(document.querySelector('.run')!)
+      expect(tops.mock.calls).toEqual([[{ top, behavior: 'smooth' }]])
+    } finally {
+      Element.prototype.getBoundingClientRect = real
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('call the last one the bronze match as soon as the semi-final is lost, and not before', () => {
+    const stages = ['group', 'group', 'group', 'main', 'main', 'main', 'quarter', 'semi', 'bronze'] as const
+    const match = (stage: string, i: number) => ({ n: i + 1, stage, opponent: { id: 'A0', name: 'Team A0', short: 'A0' }, us: 30, them: i === 7 ? 31 : 20, result: i === 7 ? 'L' : 'W' })
+    const run = { kind: 'nation', matches: stages.map(match), tables: [] } as unknown as Run
+    const last = (upTo: number) => {
+      const { container, unmount } = render(<MatchList run={run} upTo={upTo} />)
+      const row = [...container.querySelectorAll('.match')].at(-1)!
+      const said = [row.querySelector('.match-stage')!.textContent, row.querySelector('.match-who')!.textContent, /match-(final|bronze)/.exec(row.className)![1]]
+      unmount()
+      return said
+    }
+    expect([0, 5, 7].map(last)).toEqual(Array(3).fill(['Final', '', 'final']))
+    // Against whom is only said when it begins.
+    expect(last(8)).toEqual(['Bronze match', '', 'bronze'])
+    // Out in the quarter-final: the rest of the way stays as it was.
+    const out = { ...run, matches: run.matches.slice(0, 7) }
+    const { container } = render(<MatchList run={out} upTo={7} />)
+    expect([...container.querySelectorAll('.match-stage')].slice(-2).map((x) => x.textContent)).toEqual(['Semi-final', 'Final'])
+  })
+
+  it('don\'t start again when another tab saves something', () => {
+    vi.useFakeTimers()
+    toMatches()
+    kickOff()
+    const played = () => document.querySelectorAll('.match:not(.is-next)').length
+    until(() => played() === 2)
+    act(() => { reload() })
+    expect(played()).toBe(2)
+  })
+
+  it('go back to the record when they are over, and then leave the keys alone', () => {
+    vi.useFakeTimers()
+    const seen: Element[] = []
+    const tops = vi.fn()
+    Element.prototype.scrollIntoView = function () { seen.push(this) }
+    toMatches()
+    kickOff()
+    window.scrollTo = tops
+    const press = () => { const e = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }); act(() => { document.body.dispatchEvent(e) }); return e.defaultPrevented }
+    expect(press()).toBe(true)
+    expect(tops).not.toHaveBeenCalled()
+    for (let i = 0; i < 40 && !screen.queryByRole('button', { name: 'See your result' }); i++) press()
+    expect(seen.length).toBeGreaterThan(2)
+    expect(tops).toHaveBeenCalledTimes(1)
+    expect(tops).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
+    expect(press()).toBe(false)
+    delete (Element.prototype as Partial<Element>).scrollIntoView
+  })
+
+  it('are all there at once for somebody who wants no motion', () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Start draft' }))
+    finishDraft()
+    kickOff()
+    expect(screen.getByRole('button', { name: 'See your result' })).toBeTruthy()
+    expect(document.querySelectorAll('.match-score:not(:empty)').length).toBe(saved().finished.free.run.matches.length)
+    vi.unstubAllGlobals()
   })
 
   it('leave no spin running when you go back in the middle of one', () => {
@@ -574,6 +729,7 @@ describe('the result', () => {
   it('is kinder about the weak spots the better it went', () => {
     begin()
     finishDraft()
+    toResult()
     const s = saved()
     s.finished.free.rating.notes = [{ id: 'def-nobody', good: false, who: [], wording: 0 }, { id: 'pace-slow', good: false, who: [], wording: 0 }]
     const lost = { perfect: false, finish: 'quarter-final' }
@@ -588,6 +744,7 @@ describe('the result', () => {
   it('names the match that got away, and opens again with it', () => {
     begin()
     finishDraft()
+    toResult()
     const s = saved()
     const match = { n: 7, stage: 'quarter', opponent: { id: 'A0', name: 'Team A0', short: 'A0' }, us: 28, them: 29, result: 'L' }
     const said = (note: object) => {
@@ -654,6 +811,36 @@ describe('the result', () => {
     expect(location.hash).toBe('#/draft')
   })
 
+  it('shows them with Enter, Space or Escape too, but not with a key that leads to a button', () => {
+    baller()
+    finishDraft()
+    vi.useFakeTimers()
+    toResult()
+    for (const ms of REVEAL.slice(0, 2)) act(() => { vi.advanceTimersByTime(ms) })
+    const again = screen.getByRole('button', { name: 'Play again' })
+    /** True means the browser goes on and does what the key does there. */
+    for (const key of ['Tab', 'Shift', 'ArrowDown', 'PageDown', 'a']) {
+      expect(fireEvent.keyDown(again, { key }), key).toBe(true)
+      expect(turned(), key).toBe(2)
+    }
+    expect(fireEvent.keyDown(screen.getByRole('button', { name: 'Sound' }), { key: 'Enter' })).toBe(true)
+    expect(turned()).toBe(2)
+    // The key means the ratings, not the button it stands on.
+    expect(fireEvent.keyDown(again, { key: 'Enter' })).toBe(false)
+    expect(turned()).toBe(7)
+    expect(location.hash).toBe('#/result')
+    expect(fireEvent.keyDown(again, { key: 'Enter' })).toBe(true)
+  })
+
+  it.each([' ', 'Escape'])('shows them with the key "%s"', (key) => {
+    baller()
+    finishDraft()
+    toResult()
+    expect(turned()).toBe(0)
+    fireEvent.keyDown(document.activeElement!, { key })
+    expect(turned()).toBe(7)
+  })
+
   it('does not lose the ratings of a Real Baller draft to a double tap on the button that leads to them', () => {
     baller()
     finishDraft()
@@ -694,6 +881,38 @@ describe('the result', () => {
     fireEvent.click(link())
     await screen.findByRole('button', { name: 'Play again' })
     expect(turned()).toBe(7)
+  })
+
+  it('leads to the line-up instead when the back button or an address gets there before the matches are over', () => {
+    begin()
+    finishDraft()
+    toResult()
+    fireEvent.click(screen.getByRole('button', { name: 'Play again' }))
+    skipSpin()
+    finishDraft()
+    const { finished } = saved()
+    expect(finished.free.unseen).toBe(true)
+    const secret = (where: string) => {
+      expect(location.hash, where).toBe('#/run')
+      expect(document.querySelector('.lineup'), where).toBeTruthy()
+      expect(document.querySelector('.result'), where).toBeNull()
+      expect(saved().finished, where).toEqual(finished)
+    }
+    // The first game's result is still behind the draft of the second one. Its address is the same.
+    kickOff()
+    walk('#/')
+    walk('#/result')
+    secret('back')
+    kickOff()
+    walk('#/share')
+    secret('the shared picture')
+    for (const address of ['#/result', '#/share']) { reopen(address); secret(address) }
+    // And after the matches it opens like any other, also with back.
+    toResult()
+    expect(document.querySelector('.result')).toBeTruthy()
+    walk('#/')
+    walk('#/result')
+    expect(document.querySelector('.result')).toBeTruthy()
   })
 
   it('stays a secret after the daily draw too', async () => {

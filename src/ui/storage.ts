@@ -24,6 +24,8 @@ export interface Save {
   settings: Settings
   /** Only there once the player has chosen a language. Until then the device decides. */
   lang?: Lang
+  /** Only there once somebody has turned the sound off. */
+  sound?: false
   drafts: Partial<Record<Slot, Draft>>
   finished: Partial<Record<Slot, Finished>>
   /** Best run for each combination of choices. The key comes from the engine. */
@@ -84,7 +86,8 @@ const LINES = ['goalkeeping', 'defence', 'attack', 'playmaking', 'pace'] as cons
 /* The screens turn these ids into words, so an id nobody knows any more would leave them speechless. */
 const isMatch = (x: unknown) =>
   isObject(x) && hasNumbers(x, ['n', 'us', 'them']) && hasStrings(x.opponent, ['id', 'name', 'short']) &&
-  STAGES.includes(x.stage) && ['W', 'D', 'L'].some((r) => r === x.result) && DECIDED.includes(x.decidedBy)
+  STAGES.includes(x.stage) && ['W', 'D', 'L'].some((r) => r === x.result) && DECIDED.includes(x.decidedBy) &&
+  (x.level === undefined || (Array.isArray(x.level) && x.level.every(isNumber)))
 const isTable = (x: unknown) =>
   isObject(x) && STAGES.includes(x.stage) && Array.isArray(x.rows) &&
   x.rows.every((r) => hasStrings(r, ['id', 'name']) && hasNumbers(r, ['played', 'w', 'd', 'l', 'gf', 'ga', 'pts']))
@@ -108,6 +111,7 @@ function clean(x: unknown): Save {
   }
   const lang = LANGS.find((l) => l === x.lang)
   if (lang) out.lang = lang
+  if (x.sound === false) out.sound = false
   for (const slot of ['free', 'daily'] as const) {
     const draft = isObject(x.drafts) ? x.drafts[slot] : undefined
     if (usable(draft) && playable(draft)) out.drafts[slot] = draft
@@ -137,10 +141,10 @@ export function store(save: Save) {
   try { localStorage.setItem(KEY, JSON.stringify(save)) } catch { /* nothing to do */ }
 }
 
-/** Forgets everything except the language. */
+/** Forgets everything except the language and whether there is sound. */
 export function wipe() {
-  const { lang } = load()
-  store({ ...fresh(), ...(lang && { lang }) })
+  const { lang, sound } = load()
+  store({ ...fresh(), ...(lang && { lang }), ...(sound === false && { sound }) })
 }
 
 export const freeMode = (s: Settings): Mode => ({ ...s })

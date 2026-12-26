@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { POSITIONS, type LineKey, type Pos, type Run } from '../engine/types'
 import { APP_LINES } from '../i18n'
-import { canCopyImage, copyImage, copyText, haptic, isNative, saveImage, share } from '../native'
+import { canCopyImage, copyImage, copyText, isNative, saveImage, share } from '../native'
 import { TeamMark } from './Badge'
 import { Court } from './court/Court'
 import { Spots } from './court/Spots'
@@ -14,9 +14,12 @@ import { PlayerRow } from './PlayerRow'
 import { back, go, swap, type Slot } from './router'
 import { Sheet } from './Sheet'
 import { drawShareImage } from './shareImage'
+import { cue } from './sound'
+import { ends, SoundButton } from './SoundButton'
 import type { Finished } from './storage'
 import { seen, startFree, useSave } from './store'
-import { REVEAL } from './tempo'
+import { REVEAL, STAMP } from './tempo'
+import { useHush } from './useHush'
 import { whole } from './whole'
 import { eraOf, useWords } from './words'
 
@@ -27,27 +30,53 @@ const LINES: LineKey[] = ['goalkeeping', 'defence', 'attack', 'playmaking', 'pac
 
 /** How many of the seven discs show their rating. The grade is the eighth. */
 const ALL = REVEAL.length
+/** One note higher with every player: D E F# G A B C#. */
+const SCALE = [0, 2, 4, 5, 7, 9, 11]
 
 /**
- * After Real Baller the players turn over from the worst to the best, and the grade comes last. Only when the result opens
- * for the first time. A tap shows everything at once.
+ * After Real Baller the players turn over from the worst to the best, and the grade comes last. In the other styles only the
+ * grade can be heard. Both only when the result opens for the first time. A tap shows everything at once.
  */
 function useReveal({ draft, rating, unseen }: Finished, slot: Slot) {
   const [open, setOpen] = useState(() => (draft.mode.style === 'memory' && unseen && !reduced() ? 0 : ALL))
+  /** Whether there is still a grade to be heard. Read once, because from now on the result is no secret any more. */
+  const fresh = useRef(!!unseen)
+  const turns = useRef(open < ALL)
+  const [stamped, setStamped] = useState(false)
   useEffect(() => { if (unseen) seen(slot) }, [unseen, slot])
   useEffect(() => {
+    if (!fresh.current) return
+    if (open < ALL) {
+      if (open) cue('turn', { step: SCALE[open - 1] })
+      return
+    }
+    const stamp = () => {
+      fresh.current = false
+      setStamped(true)
+      cue('grade', { size: /^[SA]/.test(rating.grade) ? 2 : 1 })
+    }
+    if (turns.current || reduced()) { stamp(); return }
+    // Nothing turned over on the way here, so the eye gets a moment to find the grade.
+    const timer = setTimeout(stamp, STAMP)
+    return () => clearTimeout(timer)
+  }, [open, rating])
+  useEffect(() => {
     if (open >= ALL) return
-    const all = () => { haptic('medium'); setOpen(ALL) }
     // A whole tap, not a finger that comes down to scroll. The second one of a double tap never gets here (doubleTap.ts), and
-    // the tap does nothing else: "Play again" lies where the button to this page was.
-    const tap = (e: Event) => { e.preventDefault(); e.stopPropagation(); all() }
-    window.addEventListener('click', tap, true)
-    window.addEventListener('keydown', all)
-    const timer = setTimeout(() => { haptic(open + 1 === ALL ? 'medium' : 'light'); setOpen(open + 1) }, REVEAL[open])
-    return () => { window.removeEventListener('click', tap, true); window.removeEventListener('keydown', all); clearTimeout(timer) }
+    // it does nothing else: "Play again" lies where the button to this page was. Only the button for the sound works.
+    const all = (e: Event) => {
+      if (!ends(e)) return
+      e.preventDefault()
+      e.stopPropagation()
+      setOpen(ALL)
+    }
+    window.addEventListener('click', all, true)
+    window.addEventListener('keydown', all, true)
+    const timer = setTimeout(() => setOpen(open + 1), REVEAL[open])
+    return () => { window.removeEventListener('click', all, true); window.removeEventListener('keydown', all, true); clearTimeout(timer) }
   }, [open])
   const order = [...POSITIONS].sort((a, b) => rating.players[a] - rating.players[b])
-  return { done: open >= ALL, last: open < ALL ? order[open - 1] : undefined, shows: (p: Pos) => order.indexOf(p) < open }
+  return { done: open >= ALL, stamped, last: open < ALL ? order[open - 1] : undefined, shows: (p: Pos) => order.indexOf(p) < open }
 }
 
 /** `sharing` puts the sheet for browsers without a share menu of their own on top. It is a screen with an address, so back closes it. */
@@ -63,6 +92,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
   const title = now === 'won' || now === 'perfect'
   useStatusBar(now)
   const reveal = useReveal(finished, slot)
+  useHush()
 
   // The picture is made ahead of time. Safari only opens the share sheet straight after a tap.
   const image = useRef<Promise<Blob | null> | null>(null)
@@ -100,8 +130,9 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
       <div className="result-floor" data-mood={now}>
         <header className="bar">
           <button type="button" className="icon-btn" aria-label={t.back} onClick={() => go('home')}><Back /></button>
-          <p className="bar-title">{words.played(draft)}</p>
+          <p className="bar-title">{whole(words.played(draft))}</p>
           <p className="bar-end" aria-hidden="true">{APP_LINES[1]}</p>
+          <SoundButton />
         </header>
         <div className="result-top">
           <div>
@@ -110,7 +141,7 @@ export function ResultScreen({ finished, slot, sharing }: { finished: Finished; 
             <p className="result-finish"><Fit>{r.finish(run)}</Fit>{run.d > 0 && <span className="result-draws">{r.draws(run.d)}</span>}</p>
             {best && !draft.mode.daily && <p className="new-best">{r.newBest}</p>}
           </div>
-          <p className="grade">{reveal.done && <><span className="sr">{r.grade(rating.grade, rating.ovr)}</span><b aria-hidden="true">{rating.grade}</b><span aria-hidden="true">{rating.ovr}</span></>}</p>
+          <p className={`grade ${reveal.stamped ? 'is-stamped' : ''}`}>{reveal.done && <><span className="sr">{r.grade(rating.grade, rating.ovr)}</span><b aria-hidden="true">{rating.grade}</b><span aria-hidden="true">{rating.ovr}</span></>}</p>
         </div>
         <div className="result-court">
           <Court className="court-result">
@@ -207,7 +238,7 @@ function Table({ title, named, stage, rows }: { title: string; named: boolean } 
         {rows.map((r, i) => (
           <tr key={r.id} className={r.you ? 'is-you' : ''}>
             <td>{i + 1}</td>
-            <th scope="row">{stage === 'league' && !r.you && <TeamMark id={r.id} small />}{r.you ? t.result.seven : teamName(r.id, r.name)}</th>
+            <th scope="row">{r.you ? t.result.seven : <><TeamMark id={r.id} small />{teamName(r.id, r.name)}</>}</th>
             <td>{r.played}</td><td>{r.w}</td><td>{r.d}</td><td>{r.l}</td>
             <td>{r.gf > r.ga ? `+${r.gf - r.ga}` : r.gf - r.ga}</td><td><b>{t.result.points({ ...r, stage })}</b></td>
           </tr>

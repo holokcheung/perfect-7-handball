@@ -42,7 +42,7 @@ describe.each(['open', 'memory', 'budget'] as const)('a legend spin in %s', (sty
     const { name } = team(draft.spin.teamId)
     expect(document.querySelector('.spin-era')!.textContent).toBe('Legends')
     expect(document.querySelector('.legends-say')!.textContent).toContain(name)
-    expect(document.querySelector('.legends-say')!.textContent).toMatch(style === 'memory' ? /No hints/ : /who he was/)
+    expect(document.querySelector('.legends-say')!.textContent).toMatch(style === 'memory' ? /No hints/ : /who they were/)
     if (style === 'memory') expect(document.querySelector('.panel')!.innerHTML).not.toMatch(/19[789]0s|Made-up/)
     const entries = pool(draft, data)
     expect(rows().length).toBe(entries.length)

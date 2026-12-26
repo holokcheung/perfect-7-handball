@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { newDraft, pick, play, pool, reroll } from '../engine'
+import { newDraft, pick, pool, reroll } from '../engine'
 import { DECADES, type Draft, type Kind, type Pool, type Spin, type Style } from '../engine/types'
 
 vi.mock('../data/game.json', async () => ({ default: (await import('../engine/fixture')).fixture }))
@@ -16,7 +16,7 @@ const { poolIndex } = await import('../engine/lookup')
 const { current } = await import('../i18n')
 const { wordsOf } = await import('./words')
 const { lasts, reelTo } = await import('./SpinTape')
-const { REVEAL, SPARE, wait } = await import('./tempo')
+const { REVEAL, SPARE } = await import('./tempo')
 
 const KEY = 'perfect-seven'
 const saved = () => JSON.parse(localStorage.getItem(KEY)!)
@@ -265,7 +265,7 @@ describe('a running spin', () => {
         else fireEvent.keyDown(document.activeElement!, { key: how })
         expect(turning(), `${how} at ${at}`).toBe(false)
         expect(free(), `${how} at ${at}`).toEqual(after)
-        expect(document.querySelector('.confirm, [aria-pressed="true"]'), `${how} at ${at}`).toBeNull()
+        expect(document.querySelector('.confirm, [aria-pressed="true"]:not(.sound-btn)'), `${how} at ${at}`).toBeNull()
       }
     }
   }, 30_000)
@@ -337,28 +337,7 @@ it('with reduced motion there is no spin, and one click in the hand', () => {
   }
 })
 
-describe('the other waits', () => {
-  const finished = (kind: Kind, seed: string) => {
-    let d = newDraft({ kind, pool: 'alltime', style: 'open' }, seed, data)
-    while (!d.done) {
-      const e = pool(d, data).find((x) => x.open.length)!
-      d = pick(d, e.card.id, e.open[0]!, data)
-    }
-    return play(d, data)
-  }
-  const sum = (run: ReturnType<typeof play>) => run.matches.reduce((n, m) => n + wait(run, m), 0)
-
-  it('are ten seconds for a World Championship up to the final, and seven and a half for a season', () => {
-    const cups = Array.from({ length: 40 }, (_, i) => finished('nation', `cup:${i}`))
-    const final = cups.filter((r) => r.matches.at(-1)!.stage === 'final')
-    expect(final.length).toBeGreaterThan(0)
-    for (const r of final) expect(sum(r)).toBe(9900)
-    for (const r of cups) expect(sum(r)).toBeLessThanOrEqual(9900)
-    expect(sum(finished('club', 'season'))).toBe(7500)
-  })
-
-  it('are just under five seconds for the ratings of Real Baller', () => {
-    expect(REVEAL.length).toBe(8)
-    expect(REVEAL.reduce((a, b) => a + b)).toBe(4750)
-  })
+it('the ratings of Real Baller take just under five seconds', () => {
+  expect(REVEAL.length).toBe(8)
+  expect(REVEAL.reduce((a, b) => a + b)).toBe(4750)
 })

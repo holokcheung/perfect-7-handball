@@ -206,6 +206,7 @@ const fr: Texts = {
 
   back: "Retour à l'accueil",
   close: 'Fermer',
+  sound: 'Son',
 
   record: ({ w, d, l, of = w + d + l }) => `${w}/${of}`,
   recordWord: '',
@@ -284,7 +285,7 @@ const fr: Texts = {
     spin: 'Ce tirage',
     team: (team: TeamWord, when: EraWord) => `${team.name}, ${when === 'now' ? era.now : eraLong[when]}`,
     players: (team: TeamWord, when: EraWord) => (when === 'legends' ? `Joueurs de légende, ${team.name}` : `Joueurs, ${team.name}, ${eraLong[when]}`),
-    legends: (team: TeamWord) => `Tirage rare\u00a0: ${team.name}, les légendes d'avant 2000. Sous chaque nom, tu lis qui c'était.`,
+    legends: (team: TeamWord) => `Tirage rare\u00a0: ${team.name}, les légendes d'avant 2000. La ligne sous le nom te dit qui c'était.`,
     legendsMemory: (team: TeamWord) => `Tirage rare\u00a0: ${team.name}, les légendes d'avant 2000. Aucun indice. Tu les connais\u202f?`,
 
     newTeam: 'Autre équipe',
@@ -445,6 +446,7 @@ const fr: Texts = {
     matches: 'Les matchs',
     matches1: "Les nations jouent le Mondial 2027, avec le vrai tirage au sort. Tu prends la place de l'équipe la plus faible d'un des groupes. Le sans-faute, c'est 9/9\u00a0: neuf victoires en neuf matchs, et le titre au bout.",
     matches2: "Les clubs jouent une saison de championnat contre 17 des meilleurs clubs d'aujourd'hui, à domicile et à l'extérieur. Là, le sans-faute, c'est 34/34. Le THW Kiel l'a fait en Bundesliga en 2011/12.",
+    matches3: "Les scores tombent un par un. Touche l'écran pour aller plus vite, ou passe directement à ton résultat.",
 
     styles: 'Trois façons de jouer',
     open: 'Tu vois toutes les notes.',
@@ -466,11 +468,13 @@ const fr: Texts = {
     free: 'Gratuit et sans pub',
     free1: "Il n'y a rien à acheter, et pas de pub.",
     privacy: 'Tes données',
-    privacy1: "Rien n'est collecté. Pas de compte, pas de pistage. Tes drafts, tes résultats et ta langue restent sur cet appareil, et ils disparaissent si tu effaces les données de l'appli.",
+    privacy1: "Rien n'est collecté. Pas de compte, pas de pistage. Tes drafts, tes résultats et tes réglages restent sur cet appareil, et ils disparaissent si tu effaces les données de l'appli.",
     privacyLink: 'Confidentialité',
     supportLink: 'Aide et contact',
     fonts: 'Polices',
     fonts1: 'Anybody, Familjen Grotesk et Noto Sans HK, toutes sous licence SIL Open Font License.',
+    flags: 'Drapeaux',
+    flags1: 'Les emblèmes des drapeaux viennent de country-flag-icons (© 2020 @catamphetamine) et de flag-icons (© 2013 Panayiotis Lipiridis), tous les deux sous licence MIT.',
   },
 
   notes,

@@ -31,6 +31,7 @@ export function HowTo() {
       <h3>{whole(h.matches)}</h3>
       <p>{whole(h.matches1)}</p>
       <p>{whole(h.matches2)}</p>
+      <p>{whole(h.matches3)}</p>
 
       <h3>{whole(h.styles)}</h3>
       <dl>{styles.map(([s, text]) => <div key={s}><dt>{t.home.style[s].label}</dt><dd>{whole(text)}</dd></div>)}</dl>
@@ -116,6 +117,8 @@ export function About() {
       </ul>
       <h3>{whole(a.fonts)}</h3>
       <p>{whole(a.fonts1)}</p>
+      <h3>{whole(a.flags)}</h3>
+      <p>{whole(a.flags1)}</p>
     </Sheet>
   )
 }

@@ -39,7 +39,7 @@ export function worldCup(seed: string, luck: string, strength: number, data: Gam
         opponent: { id, name, short },
         us,
         them,
-        ...(s.decidedBy && { decidedBy: s.decidedBy }),
+        ...(s.decidedBy && { decidedBy: s.decidedBy, level: s.level }),
         result: us > them ? 'W' : us < them ? 'L' : 'D',
       })
     }

@@ -31,6 +31,8 @@ export interface Kit {
   second: string
   /** Letters and figures on `main`: the second colour where it reads, otherwise white or ink. */
   on: string
+  /** White or ink, whichever is seen better on `second`: the line around a flag on the strip. */
+  onSecond: string
   /** The outline on white and on the bench, where a white or yellow shirt would melt away. */
   rim: string
   /** The line between the two colours, white like every line on a court. Only where they would run into each other: red on blue. */
@@ -39,15 +41,18 @@ export interface Kit {
   post: string
 }
 
+/** White or ink, whichever is seen better. */
+const plain = (on: string) => (contrast(on, WHITE) >= contrast(on, INK) ? WHITE : INK)
+
 export function kit([shirt, second]: readonly [string, string]): Kit {
-  const best = [second, contrast(shirt, WHITE) >= contrast(shirt, INK) ? WHITE : INK].find((c) => contrast(shirt, c) >= READS)
+  const best = [second, plain(shirt)].find((c) => contrast(shirt, c) >= READS)
   let main = shirt.toUpperCase()
   // Halfway between light and dark, neither colour of letters is good enough. Then the shirt gives way, not the reader.
   if (!best) for (let by = 0.01; contrast(main, WHITE) < READS; by += 0.01) main = darker(shirt, by)
   // White itself needs no white line. On sky blue or orange it is seen well enough.
   const close = contrast(main, second) < STANDS_OUT && contrast(second, WHITE) > 2
   const deep = light(main) < light(second) ? main : second
-  return { main, second, on: best ?? WHITE, rim: contrast(deep, WHITE) >= STANDS_OUT ? deep : INK, seam: close ? WHITE : 'transparent', post: close ? WHITE : main }
+  return { main, second, on: best ?? WHITE, onSecond: plain(second), rim: contrast(deep, WHITE) >= STANDS_OUT ? deep : INK, seam: close ? WHITE : 'transparent', post: close ? WHITE : main }
 }
 
 const kits = new Map<string, Kit>()
@@ -59,6 +64,6 @@ export function kitOf(teamId: string): Kit {
 
 /** The same as CSS variables, for everything inside an element. */
 export const kitStyle = (teamId: string): CSSProperties => {
-  const { main, second, on, rim, seam, post } = kitOf(teamId)
-  return { '--main': main, '--second': second, '--on-main': on, '--rim': rim, '--seam': seam, '--post': post } as CSSProperties
+  const { main, second, on, onSecond, rim, seam, post } = kitOf(teamId)
+  return { '--main': main, '--second': second, '--on-main': on, '--on-second': onSecond, '--rim': rim, '--seam': seam, '--post': post } as CSSProperties
 }

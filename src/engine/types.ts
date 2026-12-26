@@ -175,6 +175,8 @@ export interface Match {
   them: number
   /** Set when a knockout match was level after 60 minutes. */
   decidedBy?: 'extra-time' | 'shoot-out'
+  /** Then also the goals both had after 60 minutes, and after 70 if it went to a shoot-out. Only for the show. */
+  level?: number[]
   result: 'W' | 'D' | 'L'
 }
 

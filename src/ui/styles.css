@@ -150,8 +150,10 @@ button.spot-in { cursor: pointer; min-height: 60px; }
 .bar-title { font: 600 16px/1.1 var(--text); }
 .bar-end { margin-left: auto; text-align: right; line-height: 1.1; font-weight: 600; font-size: 15px; }
 .bar-end > * { display: block; }
+/* The button for the sound comes last. */
+.bar:has(.sound-btn) { padding-right: calc(4px + var(--right)); }
 /* The goal stands in the middle of this bar. A longer text breaks before it gets there. */
-.draft .bar-end { max-width: calc(50% - var(--m) * 1.7); text-wrap: balance; }
+.draft .bar-end { max-width: calc(50% - var(--m) * 1.7 - 44px); text-wrap: balance; }
 .bar-end span { font-size: 14px; }
 .result .bar-end { flex: none; padding-left: 12px; font: 900 16px/1 var(--display); }
 
@@ -286,6 +288,10 @@ button.row:focus-visible { outline-offset: -3px; }
 .court-lineup .spot-name { animation: lay .3s calc(.55s + var(--i) * .3s) ease-out both; }
 @keyframes walk-on { from { transform: scale(0); } 60% { transform: scale(1.18); } }
 
+/* No bar here: the button for the sound stays in the corner, on a disc that interrupts the lines of the court. */
+:is(.lineup, .run) > .sound-btn { position: fixed; z-index: 5; top: var(--top); right: calc(4px + var(--right)); }
+:is(.lineup, .run) > .sound-btn svg { box-sizing: content-box; padding: 6px; border-radius: 50%; background: var(--page, var(--floor)); }
+
 /* The run */
 .run {
   --m: min(8.6vw, 60px);
@@ -296,7 +302,7 @@ button.row:focus-visible { outline-offset: -3px; }
   background: var(--page);
   transition: background-color .7s, color .7s;
 }
-.run > *:not(.court, .run-foot) { position: relative; }
+.run > *:not(.court, .run-foot, .sound-btn) { position: relative; }
 .run-top { min-height: calc(var(--goal-y) + var(--m) * 6.3); padding: calc(var(--goal-y) + 22px) var(--pad) 0; text-align: center; }
 .run-record { font: 900 min(31vw, 200px)/.92 var(--display); letter-spacing: -.02em; }
 .run-club .run-record { font-size: min(24vw, 200px); line-height: 1.16; }
@@ -315,25 +321,39 @@ button.row:focus-visible { outline-offset: -3px; }
 .run-nation .run-list { display: flex; }
 .run-list ol { background: var(--page); transition: background-color .7s; }
 .run-nation .matches { flex: 1; min-width: 0; display: flex; flex-direction: column; max-height: 500px; }
-.run-nation .match { flex: 34 0 auto; }
-.run-nation :is(.match-quarter, .match-semi, .match-bronze) { flex-grow: 40; }
-.run-nation .match-final { flex-grow: 66; }
+/* How high a row is doesn't depend on what is written in it yet, or the list would move whenever a match begins. The last row is the same for the final and the bronze match. */
+.run-nation .match { flex: 34 0 34px; min-height: auto; }
+.run-nation :is(.match-quarter, .match-semi) { flex: 40 0 40px; }
+.run-nation :is(.match-final, .match-bronze) { flex: 14 0 66px; }
 /* Always in reach, however long the list is. */
 .run-foot { position: sticky; z-index: 3; bottom: 0; display: flex; justify-content: center; width: 100%; max-width: 560px; margin: 0 auto; padding: 12px calc(var(--pad) + var(--right)) calc(12px + var(--bottom)) calc(var(--pad) + var(--left)); }
 .run .run-foot { background: var(--page); transition: background-color .7s; }
 .run-foot .btn-plain { min-width: 160px; }
 
 /* The higher the stakes, the higher the row. */
-.match { display: grid; grid-template-columns: 6.6em minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 34px; margin-bottom: 2px; padding: 2px 10px; scroll-margin-bottom: 110px; background: var(--line); color: var(--ink); line-height: 1.15; }
+.match { display: grid; grid-template-columns: 6.6em auto minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 34px; margin-bottom: 2px; padding: 2px 10px; scroll-margin-bottom: 110px; background: var(--line); color: var(--ink); line-height: 1.15; }
 .match-quarter, .match-semi, .match-bronze { min-height: 40px; }
 /* Its big score must not cover the opponent: the word in front gives way first. */
-.match-final { grid-template-columns: minmax(auto, 6.6em) minmax(min-content, 1fr) auto; min-height: 66px; }
+.match-final { grid-template-columns: auto minmax(min-content, 1fr) auto; grid-template-areas: 'flag stage score' 'flag who score'; gap: 0 12px; align-content: center; min-height: 66px; }
 .match-stage { font-size: 15px; }
-.match-who { font-weight: 700; hyphens: auto; }
-.match-who small { font-weight: 500; font-size: 14px; }
-.match-score { font: 800 18px/1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
-.match-final .match-score { font-size: 34px; }
-.match-final .match-who { font-size: 20px; }
+/* Not "Nordmazedoni-en". Safari has its own word for that. */
+.match-who { grid-column: 3; font-weight: 700; hyphens: auto; hyphenate-limit-chars: auto 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+.match-who small { display: block; font-weight: 500; font-size: 14px; line-height: 1.1; }
+/* As wide as two scores of two digits, so the name doesn't move while the goals go up. */
+.match-score { min-width: 2.75em; text-align: right; font: 800 18px/1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.match-final .match-stage { grid-area: stage; }
+/* Without a flag it begins where the other rounds do. */
+.match-final.is-next:not(.is-now) .match-stage { grid-column: 1 / 3; }
+.match-final .match-who { grid-area: who; font-size: 20px; }
+.match-final .match-score { grid-area: score; font-size: 34px; }
+/*
+ * Flags. The line around them has the colour of the text, so it can be seen on every ground. It lies outside, and nothing
+ * ever covers, fades, darkens or cuts off a flag, not even for a moment: the law on the flag of Hong Kong asks for that.
+ */
+.flag { display: block; width: 27px; height: 18px; box-shadow: 0 0 0 1px currentColor; }
+/* Whoever is up next is laid down like tape. The flag is there at once. */
+.match.is-now .match-who { animation: lay .16s ease-out; }
+.match-final .flag { grid-area: flag; width: 48px; height: 32px; }
 .match.is-next { background: var(--page); box-shadow: inset 0 0 0 2px var(--lines); color: inherit; }
 .match.is-now { background: var(--bench); box-shadow: none; color: var(--ink); }
 .match.res-D { background: var(--draw); }
@@ -376,6 +396,7 @@ button.row:focus-visible { outline-offset: -3px; }
 .new-best { display: inline-block; margin-top: 6px; padding: 2px 10px; background: var(--tape); color: var(--ink); font-weight: 700; }
 [data-mood='perfect'] .new-best { background: var(--line); }
 .grade { flex: none; display: grid; place-content: center; justify-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--tape); color: var(--ink); line-height: 1; }
+.grade.is-stamped { animation: lit .18s ease-out; }
 [data-mood='perfect'] .grade { background: var(--ink); color: var(--tape); }
 /* After Real Baller the grade waits until all seven have shown what they are worth, and so does everything below that says it. */
 .is-veiled .grade { background: transparent; box-shadow: inset 0 0 0 var(--w) var(--lines); }
@@ -461,6 +482,14 @@ dt { font-weight: 700; }
 .broken { display: grid; gap: 16px; align-content: center; justify-items: start; min-height: 100vh; max-width: 480px; margin: 0 auto; padding: var(--pad); }
 .broken h1 { font: 900 34px/1.05 var(--display); }
 
+/* Next to a flag the round gives way. */
+@media (max-width: 399px) {
+  .match:not(.match-final) { grid-template-columns: 92px auto minmax(0, 1fr) auto; gap: 7px; }
+  .match-stage { font-size: 14px; line-height: 1.1; }
+  .match-final { gap: 0 10px; }
+  .draft .bar:has(.sound-btn) .bar-end span { font-size: 13px; line-height: 1; }
+  .draft .bar:has(.sound-btn) .bar-end strong { font-size: 14px; line-height: 1; }
+}
 /* Small phones */
 @media (max-width: 359px) {
   .brand { font-size: 16px; }
@@ -478,9 +507,13 @@ dt { font-weight: 700; }
   .run-line, .run[data-mood='out'] .run-line, .run[data-mood='won'] .run-line { font-size: 17px; }
   .run-perfect { font-size: 20px; }
   .run[data-mood='perfect'] .run-line { font-size: 15px; }
-  .match { grid-template-columns: 98px minmax(0, 1fr) auto; }
-  /* The big score of the final takes its room from the word in front. */
-  .match-final { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .result .bar-title { font-size: 13px; line-height: 1.05; }
+  .match:not(.match-final) { grid-template-columns: 80px auto minmax(0, 1fr) auto; gap: 6px; padding: 2px 8px; }
+  .match-stage { font-size: 13px; }
+  .match-who { font-size: 16px; }
+  .match-who small { font-size: 13px; }
+  .match-final { gap: 0 9px; }
+  .match-final .flag { width: 42px; height: 28px; }
   .match-final .match-who { font-size: 18px; }
   .match-final .match-score { font-size: 30px; }
   .is-blind .row-name { font-size: 21px; }
@@ -493,6 +526,17 @@ dt { font-weight: 700; }
   .choice:last-of-type .segments, .share-btns, .confirm-btns, .rerolls { display: grid; grid-template-columns: 1fr; }
   .result-top { flex-direction: column; align-items: flex-start; }
   .row-stats { display: none; }
+  /* The round goes above the name, as it does in the final. */
+  .match:not(.match-final) { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'flag stage score' 'flag who score'; gap: 0 8px; align-content: center; }
+  .match:not(.match-final) .flag { grid-area: flag; }
+  .match:not(.match-final) .match-stage { grid-area: stage; }
+  .match:not(.match-final) .match-who { grid-area: who; }
+  .match:not(.match-final) .match-score { grid-area: score; }
+  .match.is-next:not(.match-final, .is-now) .match-stage { grid-column: 1 / 3; }
+  .match-final { gap: 0 8px; }
+  .match-final .flag { width: 27px; height: 18px; }
+  .match-final .match-who { font-size: 17px; }
+  .match-final .match-score { font-size: 24px; white-space: nowrap; }
   .tools select { font-size: 14px; }
   /* Three lines of text and the tape don't both fit between the goal area and the choices. */
   .home .spin-tape { display: none; }
@@ -549,8 +593,6 @@ dt { font-weight: 700; }
   .lineup { --m: calc((100dvh - var(--bottom) - 130px) / 13.4); --disc: clamp(32px, calc(var(--m) * 2.26), 96px); }
   .lineup-say { display: block; padding-top: calc(var(--goal-y) + var(--m) * 11.4 + var(--disc) / 2 + 22px); }
   .lineup-say h1, .lineup-say p { display: inline; font: 600 16px/1.2 var(--text); }
-  /* The panel is no wider than a small phone, and needs the same room for the final's score and a long country. */
-  .match-final { grid-template-columns: auto minmax(0, 1fr) auto; }
   .seven .stat { min-width: 31px; padding: 0 1px; }
   .seven .stat small { font-size: 11px; }
 }
@@ -558,6 +600,7 @@ dt { font-weight: 700; }
   :root { --pad: 24px; }
   .spot-name { font-size: 20px; line-height: 20px; }
   .spot-empty { font-size: 17px; line-height: 17px; }
+  .match-final .flag { width: 54px; height: 36px; }
   .stat { min-width: 46px; }
   .row { min-height: 64px; }
   .row-name { font-size: 19px; }

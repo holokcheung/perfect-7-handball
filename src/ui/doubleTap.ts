@@ -18,7 +18,7 @@ let burst = false
  * For what can't be taken back. Somebody who taps on and on to get past the spin would choose whoever lies under the thumb
  * and place him with one of the next taps. As long as the taps come that fast, nobody has looked at the button.
  */
-export const hurried = () => burst
+export const tapping = () => burst
 
 function onlyMeant(e: MouseEvent) {
   burst = e.detail > 0 && e.timeStamp - before.at < THIRD && Math.hypot(e.clientX - before.x, e.clientY - before.y) < NEAR

@@ -4,15 +4,18 @@ import { POSITIONS, type Card, type Draft, type PoolEntry, type Pos } from '../e
 import { haptic } from '../native'
 import { Court } from './court/Court'
 import { Spots } from './court/Spots'
-import { hurried } from './doubleTap'
+import { tapping } from './doubleTap'
 import { Back, Close, Down } from './Icons'
 import { reduced } from './motion'
 import { PlayerRow } from './PlayerRow'
 import { go, swap, type Slot } from './router'
+import { cue, play } from './sound'
+import { ends, onSound, SoundButton } from './SoundButton'
 import { lasts, reelTo, SpinTape, surprises, type Reel } from './SpinTape'
 import { finish, setDraft } from './store'
 import { TeamStrip } from './TeamStrip'
 import { SPARE } from './tempo'
+import { useHush } from './useHush'
 import { whole } from './whole'
 import { useWords } from './words'
 
@@ -20,6 +23,8 @@ type Sort = 'ovr' | 'att' | 'ply' | 'def' | 'spd' | 'price' | 'name'
 type Selected = { card: string } | { placed: Pos } | null
 
 const SORTS: Sort[] = ['ovr', 'att', 'ply', 'def', 'spd', 'name']
+
+const tick = () => play('tick')
 
 const spinKey = (d: Draft) => `${d.history.length}:${d.spin.teamId}:${d.spin.era}`
 
@@ -39,6 +44,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   const listRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLHeadingElement>(null)
   const barRef = useRef<HTMLElement>(null)
+  useHush()
   /** The row or disc that was selected, for the way back. */
   const origin = useRef<HTMLElement | null>(null)
 
@@ -88,12 +94,17 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
     }
   }, [spinning, landed, draft, words])
 
-  /** The spin whose last click the phone has given. One that is cut short still gets that click, but never a second one. */
+  /** The spin that has landed for hand and ear. One that is cut short still lands, but never a second time. */
   const felt = useRef<Reel | null>(null)
   const feel = useCallback((last: boolean) => {
     if (!spin || felt.current === spin.reel) return
-    if (last) felt.current = spin.reel
-    haptic(last && surprises(spin.reel) ? 'medium' : 'light')
+    if (last) {
+      felt.current = spin.reel
+      cue(surprises(spin.reel) ? 'legend' : 'land')
+    } else {
+      haptic('light')
+      play('click')
+    }
   }, [spin])
   const land = useCallback(() => {
     feel(true)
@@ -106,7 +117,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   useEffect(() => {
     const down = () => { early.current = spinning }
     const up = (e: MouseEvent) => {
-      if (early.current && !spinning && e.detail) { e.preventDefault(); e.stopPropagation() }
+      if (early.current && !spinning && e.detail && !onSound(e)) { e.preventDefault(); e.stopPropagation() }
       early.current = false
     }
     window.addEventListener('pointerdown', down, true)
@@ -117,9 +128,9 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   useEffect(() => {
     if (!spin) return
     if (reduced()) { land(); return }
-    // Any tap or key ends the spin early, and only does that.
+    // Any tap or key ends the spin early, and only does that. Only the button for the sound works while it turns.
     const skip = (e: Event) => {
-      if (e instanceof KeyboardEvent && e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Escape') return
+      if (!ends(e)) return
       e.preventDefault()
       e.stopPropagation()
       land()
@@ -173,12 +184,12 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
 
   const place = (entry: PoolEntry, pos: Pos) => {
     const next = pick(draft, entry.card.id, pos, data)
-    haptic('medium')
+    cue('place')
     update(next, next.done ? `${w.placed(entry.card.name, pos)} ${w.complete}` : w.placed(entry.card.name, pos))
   }
 
   const shift = (from: Pos, to: Pos) => {
-    haptic('medium')
+    cue('place')
     setDraft(slot, move(draft, from, to, data))
     setSelected(null)
     setFilter('all')
@@ -207,7 +218,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
   const tapPlayer = (entry: PoolEntry, on: HTMLElement) => {
     origin.current = on
     if (chosen?.card.id === entry.card.id) { setSelected(null); return }
-    haptic('light')
+    cue('pick')
     setSelected({ card: entry.card.id })
     say(w.selected(entry.card.name, entry.open))
   }
@@ -236,9 +247,10 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
               ? <><strong>{w.coins(draft.coins)}</strong>{keep > 0 && <span>{w.keep(keep)}</span>}</>
               : <span>{slot === 'daily' ? w.daily : memory ? w.memory : ''}</span>}
           </p>
+          <SoundButton />
         </header>
         <Court className="court-draft">
-          {spin && <SpinTape reel={spin.reel} onStop={feel} onLand={land} />}
+          {spin && <SpinTape reel={spin.reel} onTick={tick} onStop={feel} onLand={land} />}
           <Spots
             picks={draft.picks}
             number={(pos) => worth(card(draft.picks[pos]), pos)}
@@ -327,7 +339,7 @@ export function DraftScreen({ draft, slot }: { draft: Draft; slot: Slot }) {
             </p>
             <div className="confirm-btns">
               {places?.map((pos) => (
-                <button key={pos} type="button" className="btn btn-main" onClick={() => { if (!hurried()) place(chosen, pos) }}>
+                <button key={pos} type="button" className="btn btn-main" onClick={() => { if (!tapping()) place(chosen, pos) }}>
                   {w.place[pos]}{!memory && cost(chosen.card, pos) > 0 && <small> {w.cost(cost(chosen.card, pos))}</small>}
                 </button>
               ))}

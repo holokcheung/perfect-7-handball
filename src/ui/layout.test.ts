@@ -64,3 +64,23 @@ it('draws the ring of a lit disc inside it, away from the word below', () => {
 it('puts the share buttons under each other when large letters need the width', () => {
   expect(css).toMatch(/^\.share-btns \{[^}]*flex-wrap: wrap/m)
 })
+
+it('keeps the rows of the matches as high as they are, whatever is written in them and whichever match is the last', () => {
+  // With a basis of its own a row doesn't grow with its flag, and the final and the bronze match share one rule.
+  expect(css).toMatch(/^\.run-nation \.match \{ flex: \d+ 0 \d+px;/m)
+  expect(css).toMatch(/^\.run-nation :is\(\.match-quarter, \.match-semi\) \{ flex: \d+ 0 \d+px;/m)
+  expect(css).toMatch(/^\.run-nation :is\(\.match-final, \.match-bronze\) \{ flex: \d+ 0 \d+px;/m)
+})
+
+it('takes the licence of every font along, with the names it asks for', () => {
+  const read = (file: string) => readFileSync(file, 'utf8')
+  const shipped = read('public/licences-fonts.txt')
+  const licences = ['node_modules/@fontsource-variable/anybody/LICENSE', 'node_modules/@fontsource-variable/familjen-grotesk/LICENSE', 'src/ui/fonts/LICENSE.txt'].map(read)
+  // Whatever font the page loads has to be one of these.
+  expect(new Set([...read('src/ui/fonts.css').matchAll(/font-family: '([^']+)'/g)].map((m) => m[1])).size).toBe(licences.length)
+  const terms = (text: string) => text.slice(text.indexOf('PREAMBLE')).replace(/\s+/g, ' ').trim()
+  for (const licence of licences) {
+    expect(shipped).toContain(licence.split('\n')[0]!.trim())
+    expect(terms(shipped)).toBe(terms(licence))
+  }
+})

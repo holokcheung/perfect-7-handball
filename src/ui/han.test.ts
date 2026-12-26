@@ -93,6 +93,7 @@ it('keeps names, figures and the last two letters of a Chinese sentence together
   expect(whole('第3輪，贏34 場。')).toBe(`第${J}3${J}輪，贏34${J} ${J}場。`)
   expect(whole('連贏9場就是冠軍。')).toBe(`連贏9${J}場就是冠${J}軍。`)
   expect(whole('你的球隊，你做得到嗎？')).toBe(`你${J}的球隊，你做得到${J}嗎？`)
+  expect(whole('歷代球員、真．高手')).toBe(`歷代球員、真．${J}高${J}手`)
   expect(inOne('梁嵐熹')).toBe(`梁${J}嵐${J}熹`)
   // Other languages only keep their scores.
   expect(whole('Hansen won 32-0 in 7 rounds')).toBe(`Hansen won 32-${J}0 in 7 rounds`)

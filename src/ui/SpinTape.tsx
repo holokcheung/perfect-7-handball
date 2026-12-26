@@ -111,11 +111,13 @@ export function reelTo(spin: Spin, { kind, pool }: Pick<Mode, 'kind' | 'pool'>, 
  * on its own for a moment, then the decade clicks round, and only then comes the list. On a spin onto legends the edges of
  * the tape turn into goal posts. tempo.ts says how long all of it takes.
  */
-export function SpinTape({ reel, room = 20, onStop, onLand }: {
+export function SpinTape({ reel, room = 20, onTick, onStop, onLand }: {
   reel: Reel
   /** Metres of the line a name may cover. On Home the sidelines are off the screen. */
   room?: number
-  /** Every click of the wheel once the names stand still, for the hand. Not when the tape shows the end at once. */
+  /** A name runs over the top of the arc. Not for the one that stays: that is the first onStop. */
+  onTick?: () => void
+  /** Every click of the wheel once the names stand still, for hand and ear. Not when the tape shows the end at once. */
   onStop?: (last: boolean) => void
   onLand?: () => void
 }) {
@@ -124,6 +126,8 @@ export function SpinTape({ reel, room = 20, onStop, onLand }: {
   land.current = onLand
   const click = useRef(onStop)
   click.current = onStop
+  const tick = useRef(onTick)
+  tick.current = onTick
 
   useLayoutEffect(() => {
     const el = svg.current
@@ -172,6 +176,8 @@ export function SpinTape({ reel, room = 20, onStop, onLand }: {
       let from = 0
       // When no name moves, the first stop is what stood there already.
       let clicked = run ? -1 : 0
+      /** How many names have reached the top of the arc. The first one stands there from the start. */
+      let passed = 1
       const step = (now: number) => {
         from ||= now
         const t = now - from - before
@@ -179,7 +185,11 @@ export function SpinTape({ reel, room = 20, onStop, onLand }: {
         let stop = 0
         for (let left = t - run; stop < stops.length && left >= stops[stop]!.ms; stop++) left -= stops[stop]!.ms
         // Slows down evenly, so that the last names can still be read.
-        show(1 - (1 - part) ** 2, Math.min(stop, stops.length - 1))
+        const gone = 1 - (1 - part) ** 2
+        show(gone, Math.min(stop, stops.length - 1))
+        const top = behind.filter((b) => b <= gone * way).length
+        if (top > passed && top <= winner) tick.current?.()
+        passed = top
         if (stop === stops.length) { land.current?.(); return }
         if (part === 1 && stop > clicked) { clicked = stop; click.current?.(stop === stops.length - 1) }
         frame = requestAnimationFrame(step)

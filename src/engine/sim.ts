@@ -15,6 +15,8 @@ export interface Score {
   a: number
   b: number
   decidedBy?: 'extra-time' | 'shoot-out'
+  /** The goals both had after 60 minutes, and after 70 before a shoot-out. */
+  level?: number[]
 }
 
 /** Expected goal difference. A rating point is worth less in a mismatch than in an even match. */
@@ -30,6 +32,7 @@ export function simulate(a: Side, b: Side, rng: Rng, { home = false, knockout = 
   const score: Score = { a: Math.max(FEWEST, Math.round((goals + diff) / 2)), b: Math.max(FEWEST, Math.round((goals - diff) / 2)) }
   if (!knockout || score.a !== score.b) return score
 
+  score.level = [score.a]
   // Extra time is ten minutes, a sixth of a match.
   const extraDiff = lead / 6 + (LUCK / 2.45) * gauss(rng)
   const extraGoals = GOALS / 6 + 2 * gauss(rng)
@@ -40,6 +43,7 @@ export function simulate(a: Side, b: Side, rng: Rng, { home = false, knockout = 
 
   // Five throws each, stopping once it's decided, then one each until somebody misses.
   score.decidedBy = 'shoot-out'
+  score.level.push(score.a)
   let x = 0
   let y = 0
   for (let taken = 1; ; taken++) {

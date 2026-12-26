@@ -179,6 +179,7 @@ const de: Texts = {
 
   back: 'Zurück zum Start',
   close: 'Schließen',
+  sound: 'Ton',
 
   record: ({ w, l }) => `${w}:${l}`,
   recordWord: 'Siege',
@@ -407,6 +408,7 @@ const de: Texts = {
     matches: 'Die Spiele',
     matches1: 'Nationalteams spielen die WM 2027 mit der echten Auslosung. Du übernimmst in einer der Gruppen den Platz des schwächsten Teams. Neun Siege in neun Spielen, und du bist der perfekte Weltmeister.',
     matches2: 'Vereine spielen eine Saison gegen 17 der besten Vereine von heute, mit Hin- und Rückrunde. Perfekt sind 34:0\u00A0Siege. Der THW Kiel hat das 2011/12 in der Bundesliga geschafft.',
+    matches3: 'Die Ergebnisse kommen eins nach dem anderen. Tipp auf den Bildschirm, dann geht es schneller, oder überspring die Spiele ganz.',
 
     styles: 'Drei Arten zu draften',
     open: 'Du siehst alle Werte.',
@@ -428,11 +430,13 @@ const de: Texts = {
     free: 'Kostenlos und ohne Werbung',
     free1: 'Es gibt nichts zu kaufen, und es gibt keine Werbung.',
     privacy: 'Deine Daten',
-    privacy1: 'Wir sammeln nichts. Es gibt kein Konto und kein Tracking. Deine Drafts, deine Ergebnisse und die gewählte Sprache bleiben auf diesem Gerät. Wenn du die Daten der App löschst, sind sie weg.',
+    privacy1: 'Wir sammeln nichts. Es gibt kein Konto und kein Tracking. Deine Drafts, deine Ergebnisse und deine Einstellungen bleiben auf diesem Gerät. Wenn du die Daten der App löschst, sind sie weg.',
     privacyLink: 'Datenschutz',
     supportLink: 'Hilfe und Kontakt',
     fonts: 'Schriften',
     fonts1: 'Anybody, Familjen Grotesk und Noto Sans HK, alle unter der SIL Open Font License.',
+    flags: 'Flaggen',
+    flags1: 'Die Wappen und Zeichen auf den Flaggen stammen aus country-flag-icons (© 2020 @catamphetamine) und flag-icons (© 2013 Panayiotis Lipiridis), beide unter der MIT-Lizenz.',
   },
 
   notes,

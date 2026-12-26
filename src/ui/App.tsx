@@ -9,7 +9,7 @@ import { ResultScreen } from './ResultScreen'
 import { swap, under, useRoute } from './router'
 import { RunScreen } from './RunScreen'
 import { wipe } from './storage'
-import { useSave } from './store'
+import { isSecret, useSave } from './store'
 import { useWords } from './words'
 
 function Screens() {
@@ -18,11 +18,13 @@ function Screens() {
   const { t } = useWords()
   const draft = save.drafts[slot]
   const finished = save.finished[slot]
-  // A link to a draft or result that isn't there leads home.
   const base = under(screen)
+  // A link to a draft or result that isn't there leads home. One to a result whose matches nobody has seen leads to them:
+  // behind the second game of a visit lies the result of the first, and the back button would tell how the second one ends.
   const lost = (base === 'draft' && !draft) || ((base === 'run' || base === 'result') && !finished)
+  const instead = lost ? 'home' : base === 'result' && finished && isSecret(finished) ? 'run' : undefined
 
-  useEffect(() => { if (lost) swap('home') }, [lost])
+  useEffect(() => { if (instead) swap(instead, slot) }, [instead, slot])
 
   useEffect(() => { document.title = t.title[screen] }, [t, screen])
 
@@ -36,7 +38,7 @@ function Screens() {
     document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
   }, [here])
 
-  if (lost) return null
+  if (instead) return null
   if (base === 'draft' && draft) return <DraftScreen key={draft.seed} draft={draft} slot={slot} />
   if (base === 'run' && finished) return <RunScreen key={finished.draft.seed} finished={finished} slot={slot} />
   if (base === 'result' && finished) return <ResultScreen key={finished.draft.seed} finished={finished} slot={slot} sharing={screen === 'share'} />

@@ -579,9 +579,11 @@ describe('the random order in memory mode', () => {
 
   it('left every seed with the spins and matches it had before there was an order', () => {
     // Taken from the version that still sorted by position. Only new test data or new rules may change these numbers.
+    // The score after 60 and 70 minutes came later. It is only kept, not drawn, so without it the matches are the old ones.
+    const old = (key: string, value: unknown) => (key === 'level' ? undefined : value)
     const seen = (['nation', 'club'] as const).map((kind) => {
       const drafts = Array.from({ length: 40 }, (_, i) => play7(newDraft({ ...memory, kind }, `before:${i}`, fixture), `before:${i}`))
-      return [hash(JSON.stringify(drafts.map((d) => d.history))), hash(JSON.stringify(drafts.map((d) => play(d, fixture))))]
+      return [hash(JSON.stringify(drafts.map((d) => d.history))), hash(JSON.stringify(drafts.map((d) => play(d, fixture)), old))]
     })
     expect(seen).toEqual([[2369626319511659, 8442211389864536], [7487899049640918, 1915287889722217]])
   })

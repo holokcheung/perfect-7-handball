@@ -10,7 +10,7 @@ A handball draft game you play in the browser. Spin a team, take one of its play
 
 1. **Spin.** The wheel stops on a country or a club, and in all-time drafts on a decade since 2000. About once in eight spins it stops on legends from before 2000.
 2. **Pick.** Take one player and put him in an open position. Seven rounds, seven positions.
-3. **Play.** Your seven plays nine matches at the World Championship, or 34 in a club season. Then you see your grade, what won it and what cost you.
+3. **Play.** Your seven plays nine matches at the World Championship, or 34 in a club season, one result after the other, with sound if you like. Then you see your grade, what won it and what cost you.
 
 | Choice | Options |
 | --- | --- |
@@ -52,7 +52,7 @@ Then open `http://127.0.0.1:5177`.
 | `npm run balance` | Play thousands of games by computer to see how hard each mode is |
 | `npm run ios:sync` | Build the game into the iPhone app in `ios/` (needs a Mac with Xcode) |
 
-Built with React, TypeScript, Vite and Capacitor. Fonts: Anybody, Familjen Grotesk and Noto Sans HK, all under the SIL Open Font License. How the game is designed is in [docs/DESIGN.md](docs/DESIGN.md), and how the player data works is in [docs/DATA.md](docs/DATA.md).
+Built with React, TypeScript, Vite and Capacitor. Fonts: Anybody, Familjen Grotesk and Noto Sans HK, all under the SIL Open Font License. The flags use drawings from country-flag-icons and flag-icons (MIT License). The full licence texts are in [public/licences.txt](public/licences.txt) and [public/licences-fonts.txt](public/licences-fonts.txt). How the game is designed is in [docs/DESIGN.md](docs/DESIGN.md), and how the player data works is in [docs/DATA.md](docs/DATA.md).
 
 ## Not official
 

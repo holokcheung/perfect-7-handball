@@ -163,6 +163,7 @@ const zh: Texts = {
 
   back: '返回主頁',
   close: '關閉',
+  sound: '音效',
 
   record: ({ w, l }) => `${w}-${l}`,
   recordWord: '戰績',
@@ -380,7 +381,7 @@ const zh: Texts = {
 
     legends: '名宿',
     legends1: `「${say.alltime}」由2000年到今天。不過大約每抽8次，就有1次抽到名宿：一支球隊在2000年以前的頂尖球星。不認識他們也不要緊，名字下面那行字會告訴你他是誰，「${say.memory}」模式除外。`,
-    legends2: `想選其他人？按「${say.newLegends}」，會抽出另一隊的名宿。按「${say.leaveLegends}」，就會放下名宿，換成同一隊2000年起某個年代的陣容，如果這隊有的話。`,
+    legends2: `想選其他人？按「${say.newLegends}」，會抽出另一隊的名宿。按「${say.leaveLegends}」，就會留在同一隊，換成2000年起某個年代的陣容。這隊2000年起沒有陣容的話，就沒有這個選擇。`,
 
     good: '好陣容的條件',
     good1: '門將最重要，其次是控球後衛。不過，7個只會入球、不懂防守的人，很少能走到最後。守門、防守、進攻、組織和速度各有評分，任何一項偏低，都會拖低整隊。',
@@ -389,6 +390,7 @@ const zh: Texts = {
     matches: '比賽',
     matches1: '代表隊按真實的抽籤結果，出戰2027年世錦賽。你會頂替其中一組最弱的球隊。打出9-0戰績，即9戰全勝，就是完美的冠軍。',
     matches2: '球會打一季聯賽，對手是當今17家頂尖球會，主場和作客各打一場。完美的球季是34-0，即34戰全勝。基爾在2011/12球季的德甲做到過。',
+    matches3: '賽果會逐場公布。想快一點，可以按一下賽程，也可以按「略過」，直接看你的賽果。',
 
     styles: '3種組隊方式',
     open: '你會看到所有評分。',
@@ -410,11 +412,13 @@ const zh: Texts = {
     free: '免費，沒有廣告',
     free1: '遊戲沒有任何收費項目，也沒有廣告。',
     privacy: '你的私隱',
-    privacy1: '我們不收集任何資料，沒有帳戶，也沒有追蹤。你的組隊進度、賽果和語言都只留在這部裝置上，清除應用程式的資料後就會消失。',
+    privacy1: '我們不收集任何資料，沒有帳戶，也沒有追蹤。你的組隊進度、賽果和設定都只留在這部裝置上，清除應用程式的資料後就會消失。',
     privacyLink: '私隱政策',
     supportLink: '支援及聯絡',
     fonts: '字體',
     fonts1: 'Anybody、Familjen Grotesk和Noto Sans HK，全部採用SIL Open Font License。',
+    flags: '旗幟',
+    flags1: '旗幟上的圖案來自country-flag-icons（© 2020 @catamphetamine）和flag-icons（© 2013 Panayiotis Lipiridis），兩者均採用MIT License。',
   },
 
   notes,

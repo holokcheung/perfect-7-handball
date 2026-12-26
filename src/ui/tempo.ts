@@ -1,8 +1,8 @@
-import type { Kind, Match, Run } from '../engine/types'
+import type { Kind } from '../engine/types'
 
 /*
- * How long everything takes that the game makes people wait for, in milliseconds. A tap ends every one of these waits, and
- * with reduced motion there are none. The seven walking out are the exception: they need no timer, so they are in styles.css.
+ * How long the spin and the result take, in milliseconds. The matches are in matchTempo.ts, and the seven walking out in
+ * styles.css, because they need no timer. A tap ends every one of these waits, and with reduced motion there are none.
  */
 
 /** Why the wheels turn: a new draft, a player was picked, one of the two rerolls, or the example on Home. */
@@ -45,17 +45,7 @@ export const SPIN: Record<Turn, Beat> = {
  */
 export const SPARE = 500
 
-/** How long both scores of the final take to climb to the end. */
-export const FINAL = 3000
-
-/** How long a match hangs before its score appears. A World Championship takes about ten seconds, a season seven and a half. */
-export function wait(run: Run, m: Match): number {
-  const last = m.n === run.matches.length
-  if (run.kind === 'club') return last ? 900 : 200
-  if (m.stage === 'final') return FINAL + 200
-  const base = m.n === 1 ? 1000 : m.stage === 'group' ? 600 : m.stage === 'main' ? 700 : m.stage === 'quarter' ? 1100 : 1300
-  return last ? base + 350 : base
-}
-
 /** After Real Baller the ratings turn over one by one, the worst first. What to wait before each of the seven, and before the grade. */
 export const REVEAL = [900, 450, 450, 450, 450, 450, 700, 900]
+/** Where nothing turns over, the grade is stamped this long after the result has opened. The eye has to find it first. */
+export const STAMP = 300

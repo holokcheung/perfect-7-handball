@@ -197,6 +197,9 @@ These are this game's own words, so no page can confirm them all. Let a Hong Kon
 | result | 賽果 | H |
 | share, play again | 分享, 再玩一次 | |
 | how to play, about | 玩法說明, 關於遊戲 | Two letters are too small to tap |
+| sound (the button) | 音效 | **Own choice.** The effects of a game, not 聲音 |
+| skip (the matches) | 略過 | |
+| flags | 旗幟 | A single one: 旗, 區旗 for Hong Kong's |
 | unofficial fan game | 非官方球迷遊戲 | |
 
 ### The three styles

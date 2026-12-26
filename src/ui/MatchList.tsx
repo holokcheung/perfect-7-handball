@@ -1,32 +1,27 @@
-import { useEffect, useState } from 'react'
 import { STEPS } from '../engine'
 import type { Match, Run } from '../engine/types'
-import { FINAL } from './tempo'
+import { Flag } from './Flag'
+import type { Goals } from './matchTempo'
 import { useWords } from './words'
 
-const BEAT = 50
+/** A match while it is on: the score as far as it is known, and the clock if it goes on after 60 minutes. */
+export interface Live { score?: Goals; clock?: string }
 
-/** The final isn't over in a blink: the goals go up on both sides until the last one is in. */
-function Climb({ us, them }: Pick<Match, 'us' | 'them'>) {
-  const { t } = useWords()
-  const [beats, setBeats] = useState(0)
-  const part = Math.min((beats * BEAT) / FINAL, 1)
-  useEffect(() => {
-    if (part >= 1) return
-    const timer = setTimeout(() => setBeats(beats + 1), BEAT)
-    return () => clearTimeout(timer)
-  }, [beats, part])
-  return t.goals(Math.round(us * part), Math.round(them * part))
+/** A match in one sentence, for a screen reader. */
+export function useAloud() {
+  const { t, teamWord } = useWords()
+  return (m: Match) => t.matchAloud({ ...m, opponent: teamWord(m.opponent.id, m.opponent.name) })
 }
 
 /**
  * Nine matches get a line each. A season of 34 becomes a compact grid. `upTo` is how many have been played so far while
- * they come in: then the whole way to the final is there from the start, and what isn't played yet is only outlined.
+ * they come in: then the whole way to the final is there from the start, and what isn't played yet is only outlined. `live`
+ * is the one after that, if it is on.
  */
-export function MatchList({ run, upTo }: { run: Run; upTo?: number }) {
-  const { t, teamName, teamWord } = useWords()
+export function MatchList({ run, upTo, live }: { run: Run; upTo?: number; live?: Live }) {
+  const { t, teamName } = useWords()
   const played = upTo ?? run.matches.length
-  const aloud = (m: Match) => t.matchAloud({ ...m, opponent: teamWord(m.opponent.id, m.opponent.name) })
+  const aloud = useAloud()
   const { sides, columns } = t.result
   return run.kind === 'club' ? (
     <>
@@ -52,8 +47,9 @@ export function MatchList({ run, upTo }: { run: Run; upTo?: number }) {
   ) : (
     <ol className="matches">
       {(upTo === undefined ? run.matches : STEPS).map((step, i) => {
-        const m = i <= played ? run.matches[i] : undefined
-        const stage = m?.stage ?? (typeof step === 'string' ? step : step.stage)
+        const m = i < played || (live && i === played) ? run.matches[i] : undefined
+        // What comes next is known as soon as the match before it is over: after a lost semi-final the bronze match, not the final.
+        const stage = (i <= played ? run.matches[i]?.stage : undefined) ?? (typeof step === 'string' ? step : step.stage)
         const done = i < played && m
         const how = [
           'match', `match-${stage}`,
@@ -65,8 +61,12 @@ export function MatchList({ run, upTo }: { run: Run; upTo?: number }) {
           <li key={i} className={how} aria-hidden={!done}>
             {done && <span className="sr">{aloud(m)}</span>}
             <span aria-hidden="true" className="match-stage">{t.stage[stage]}</span>
-            <span aria-hidden="true" className="match-who">{m && teamName(m.opponent.id, m.opponent.name)}{done && m.decidedBy && <small> {t.decidedBy[m.decidedBy]}</small>}</span>
-            <span aria-hidden="true" className="match-score">{done ? t.goals(m.us, m.them) : m?.stage === 'final' && <Climb us={m.us} them={m.them} />}</span>
+            {m && <Flag id={m.opponent.id} />}
+            <span aria-hidden="true" className="match-who">
+              {m && teamName(m.opponent.id, m.opponent.name)}
+              {done ? m.decidedBy && <small> {t.decidedBy[m.decidedBy]}</small> : m && live?.clock && <small> {live.clock}</small>}
+            </span>
+            <span aria-hidden="true" className="match-score">{done ? t.goals(m.us, m.them) : m && live?.score && t.goals(...live.score)}</span>
           </li>
         )
       })}

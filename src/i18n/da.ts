@@ -183,6 +183,7 @@ const da: Texts = {
 
   back: 'Tilbage til forsiden',
   close: 'Luk',
+  sound: 'Lyd',
 
   record: ({ w, l }) => `${w}-${l}`,
   // Not just "sejre": 14-19 sejre would be somewhere between 14 and 19 wins.
@@ -412,7 +413,7 @@ const da: Texts = {
 
     legends: 'Legender',
     legends1: 'Alle tider går fra 2000 til i dag. Men cirka hver ottende gang trækker du i stedet legender: de største fra ét hold før 2000. Du behøver ikke at kende dem. Linjen under hvert navn fortæller, hvem han var, undtagen når du spiller Benhård.',
-    legends2: 'Vil du hellere have nogle andre? Knappen Nyt legendehold giver dig legenderne fra et andet hold. Knappen Holdet efter 2000 dropper legenderne og giver dig samme hold i et nyere årti. Den virker kun, hvis holdet har et.',
+    legends2: 'Vil du hellere have nogle andre? Knappen Nyt legendehold giver dig legenderne fra et andet hold. Knappen Holdet efter 2000 dropper legenderne og giver dig samme hold i et nyere årti. Den er der kun, hvis holdet har et.',
 
     good: 'Sådan sætter du et godt hold',
     good1: 'Målmanden betyder mest, derefter playmakeren. Men syv målscorere, der ikke kan dække op, når sjældent hele vejen. Dit hold får tal for målmandsspil, forsvar, angreb, overblik og fart, og er bare ét af dem lavt, trækker det hele holdet ned.',
@@ -421,6 +422,7 @@ const da: Texts = {
     matches: 'Kampene',
     matches1: 'Landsholdene spiller VM 2027 med den rigtige lodtrækning. Du overtager pladsen fra det svageste hold i en af grupperne. Vinder du alle ni kampe, er du den perfekte verdensmester.',
     matches2: 'Klubberne spiller en ligasæson mod 17 af de bedste klubber lige nu, hjemme og ude. Den perfekte sæson er 34-0 i sejre. Det klarede THW Kiel i Bundesligaen i 2011/12.',
+    matches3: 'Resultaterne kommer ét ad gangen. Tryk på kampene, hvis det skal gå hurtigere, eller spring direkte til dit resultat.',
 
     styles: 'Tre måder at drafte på',
     open: 'Du ser alle ratings.',
@@ -442,11 +444,13 @@ const da: Texts = {
     free: 'Gratis og uden reklamer',
     free1: 'Der er ikke noget at købe, og der er ingen reklamer.',
     privacy: 'Dit privatliv',
-    privacy1: 'Vi indsamler ingenting. Der er ingen konto og ingen sporing. Dine drafts, dine resultater og dit sprog bliver på denne enhed, og de forsvinder, hvis du sletter appens data.',
+    privacy1: 'Vi indsamler ingenting. Der er ingen konto og ingen sporing. Dine drafts, dine resultater og dine indstillinger bliver på denne enhed, og de forsvinder, hvis du sletter appens data.',
     privacyLink: 'Privatlivspolitik',
     supportLink: 'Hjælp og kontakt',
     fonts: 'Skrifttyper',
     fonts1: 'Anybody, Familjen Grotesk og Noto Sans HK, alle under SIL Open Font License.',
+    flags: 'Flag',
+    flags1: 'Symbolerne på flagene kommer fra country-flag-icons (© 2020 @catamphetamine) og flag-icons (© 2013 Panayiotis Lipiridis), begge under MIT-licensen.',
   },
 
   notes,
