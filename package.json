@@ -11,7 +11,7 @@
     "data": "node scripts/build-data.mjs",
     "balance": "vite-node scripts/balance.ts",
     "check": "tsc --noEmit && vitest run && npm run data -- --strict && vite build",
-    "ios:sync": "npm run build && cap sync ios"
+    "ios:sync": "VITE_SITE_URL=${VITE_SITE_URL:-https://handball.win/} npm run build && cap sync ios"
   },
   "dependencies": {
     "@capacitor/core": "^7.6.11",
