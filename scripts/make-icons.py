@@ -1,9 +1,11 @@
-"""Draws the app icon, launch image and website icons. Needs Pillow. Run: python3 scripts/make-icons.py"""
+"""Makes the app icon and the website icons from scripts/icon.png, and draws the launch image. Needs Pillow. Run: python3 scripts/make-icons.py"""
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-FLOOR, GOAL, INK, LINE = "#8FD3C1", "#F2643D", "#2A1036", "#FFFFFF"
+FLOOR, INK = "#8FD3C1", "#2A1036"
+# The owner's picture: a player with the ball, above the goal area. 1024 x 1024, no transparency, or Apple refuses it.
+ICON = Image.open(ROOT / "scripts/icon.png").convert("RGB")
 SEVEN = [(232, 206), (806, 176), (812, 326), (560, 858), (386, 842), (612, 337), (240, 358)]
 
 
@@ -12,12 +14,15 @@ def seven(draw, scale, dx=0.0, dy=0.0):
 
 
 def icon(size):
-    s = 4096 / 1024
-    im = Image.new("RGB", (4096, 4096), FLOOR)
-    d = ImageDraw.Draw(im)
-    for r, c in ((742, LINE), (708, GOAL)):
-        d.ellipse([(512 - r) * s, (1290 - r) * s, (512 + r) * s, (1290 + r) * s], fill=c)
-    seven(d, s)
+    return ICON.resize((size, size), Image.LANCZOS)
+
+
+def maskable(size):
+    """Android cuts an icon into a circle or another shape. Only a circle of 80 per cent of the width is safe, so the picture is
+    smaller here. It stands on the bottom edge, where the goal area ends inside the picture, so the floor goes on without a seam."""
+    im = Image.new("RGB", (1024, 1024), FLOOR)
+    n = round(1024 * 0.84)
+    im.paste(ICON.resize((n, n), Image.LANCZOS), ((1024 - n) // 2, 1024 - n))
     return im.resize((size, size), Image.LANCZOS)
 
 
@@ -38,5 +43,6 @@ public = ROOT / "public"
 icon(180).save(public / "apple-touch-icon.png")
 icon(192).save(public / "icon-192.png")
 icon(512).save(public / "icon-512.png")
+maskable(512).save(public / "icon-maskable-512.png")
 icon(48).save(public / "favicon.png")
 print("icons written")

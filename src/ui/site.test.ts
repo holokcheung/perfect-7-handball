@@ -102,12 +102,13 @@ it('shows the support address as plain text, next to the link that writes to it'
   expect(new Set(addresses).size).toBe(1)
 })
 
-it('uses one icon: every icon the page asks for is one of the pictures with the 7', () => {
+it('uses one icon: every icon the page and the manifest ask for is there', () => {
   const icons = [...read('index.html').matchAll(/rel="(?:apple-touch-)?icon" href="\.\/([^"]+)"/g)].map((m) => m[1]!)
   expect(icons).toEqual(['favicon.png', 'icon-192.png', 'apple-touch-icon.png'])
   for (const icon of icons) expect(existsSync(file(`public/${icon}`)), icon).toBe(true)
   expect(existsSync(file('public/icon.svg')) || existsSync(file('public/favicon.svg'))).toBe(false)
   expect(read('public/manifest.webmanifest')).not.toContain('.svg')
+  for (const { src } of JSON.parse(read('public/manifest.webmanifest')).icons as { src: string }[]) expect(existsSync(file(`public/${src}`)), src).toBe(true)
 })
 
 it('says on every privacy page who delivers the website', () => {
