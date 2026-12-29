@@ -1,4 +1,4 @@
-"""Makes the app icon and the website icons from scripts/icon.png, and draws the launch image. Needs Pillow. Run: python3 scripts/make-icons.py"""
+"""Makes the app icon and the website icons from scripts/icon.png, and the launch image. Needs Pillow. Run: python3 scripts/make-icons.py"""
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -6,11 +6,6 @@ ROOT = Path(__file__).resolve().parent.parent
 FLOOR, INK = "#8FD3C1", "#2A1036"
 # The owner's picture: a player with the ball, above the goal area. 1024 x 1024, no transparency, or Apple refuses it.
 ICON = Image.open(ROOT / "scripts/icon.png").convert("RGB")
-SEVEN = [(232, 206), (806, 176), (812, 326), (560, 858), (386, 842), (612, 337), (240, 358)]
-
-
-def seven(draw, scale, dx=0.0, dy=0.0):
-    draw.polygon([(x * scale + dx, y * scale + dy) for x, y in SEVEN], fill=INK)
 
 
 def icon(size):
@@ -27,16 +22,25 @@ def maskable(size):
 
 
 def launch(size):
-    """Only the 7, with nothing around it. The storyboard has the floor. As one big picture it took 30 MB while the app starts."""
-    im = Image.new("RGBA", (2048, 2048), INK + "00")
-    seven(ImageDraw.Draw(im), 2)
-    return im.resize((size, size), Image.LANCZOS)
+    """Only the player, with nothing around him. The storyboard has the floor. As one big picture it took 30 MB while the app starts."""
+    # Between the mint floor and the ink of the player, red says how much of a pixel belongs to him. The ball is inside his ink ring.
+    floor, ink = 0x8F, 0x2A
+    ball = Image.new("L", ICON.size, 0)
+    ImageDraw.Draw(ball).ellipse([326 - 112, 208 - 112, 326 + 112, 208 + 112], fill=255)
+    alpha = ICON.getchannel("R").point([max(0, min(255, round((floor - r) * 255 / (floor - ink)))) for r in range(256)])
+    alpha.paste(255, mask=ball)
+    alpha.paste(0, (0, 859, 1024, 1024))  # the goal area starts under his foot
+    im = Image.new("RGB", ICON.size, INK)
+    im.paste(ICON, mask=ball)
+    im.putalpha(alpha)
+    # He is 641 x 767 with his middle at 523, 468.
+    return im.crop((523 - 480, 468 - 480, 523 + 480, 468 + 480)).resize((size, size), Image.LANCZOS)
 
 
 assets = ROOT / "ios/App/App/Assets.xcassets"
 if assets.exists():
     icon(1024).save(assets / "AppIcon.appiconset/AppIcon-512@2x.png")
-    for n, name in ((1, "seven.png"), (2, "seven@2x.png"), (3, "seven@3x.png")):
+    for n, name in ((1, "player.png"), (2, "player@2x.png"), (3, "player@3x.png")):
         launch(180 * n).save(assets / "Splash.imageset" / name, optimize=True)
 
 public = ROOT / "public"
